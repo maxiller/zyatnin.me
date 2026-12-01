@@ -74,7 +74,7 @@ flowchart TD
 Что уходит в список «делегирую»:
 
 - разбор тикетов в пределах регламента — включая нестандартные, если цена ошибки умеренная;
-- коммуникацию с клиентом по типовым ситуациям: статусы, переносы в рамках SLA, уточнения;
+- коммуникацию с клиентом по типовым ситуациям: статусы, переносы в рамках {{SLA | Service Level Agreement — соглашение об уровне сервиса с клиентом}}, уточнения;
 - дежурства и распределение потока внутри смены;
 - наставничество и приём новых инженеров;
 - подготовку регулярных статусов и отчётов.
@@ -177,7 +177,7 @@ Behind these symptoms is the same mechanics. And the flip side matters: boundari
 The first list — decisions that stay with the lead. The selection principle: decisions whose error cost is high, or that set the rules for everyone.
 
 - **Contested priority.** When engineers disagree on severity, the lead decides: reaction timers and queue order depend on it.
-- **Client promises beyond the process.** Compensation, deadline changes, SLA exceptions — obligations absent from the contract or the process.
+- **Client promises beyond the process.** Compensation, deadline changes, {{SLA | Service Level Agreement — the service commitment made to a customer}} exceptions — obligations absent from the contract or the process.
 - **Team composition and project allocation.** Who works which line, who joins a project, who is on duty.
 - **Rules of the game.** Processes, queue priorities, quality criteria: whoever owns the result changes them.
 - **Escalation upward.** When a problem leaves the service's scope for management level, how and when to raise it stays with the lead.
@@ -308,7 +308,7 @@ flowchart TD
 מה נכנס לרשימה "מאציל":
 
 - טיפול בפניות במסגרת הנוהל — כולל לא־סטנדרטיות, כשעלות הטעות מתונה;
-- תקשורת עם הלקוח במצבים שגרתיים: סטטוסים, דחיות בתוך SLA, הבהרות;
+- תקשורת עם הלקוח במצבים שגרתיים: סטטוסים, דחיות בתוך {{SLA | Service Level Agreement — הסכם רמת השירות עם הלקוח}}, הבהרות;
 - תורנויות וחלוקת זרימה בתוך משמרת;
 - חונכות וקליטת מהנדסים חדשים;
 - הכנת סטטוסים ודוחות קבועים.

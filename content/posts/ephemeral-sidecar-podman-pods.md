@@ -21,7 +21,7 @@ translations:
 <p>При работе с микросервисной архитектурой на базе Podman часто возникает потребность в динамическом управлении вспомогательными контейнерами внутри пода. Один из самых распространённых сценариев — SSH-туннели к удалённым сервисам: базам данных, API, системам мониторинга. В этой статье я расскажу о паттерне «эфемерных sidecar-контейнеров» и его реализации на Python.</p>
 
 <h2>Архитектура пода</h2>
-<p>Наш Podman-под состоит из трёх основных компонентов: Valkey (форк Redis) для очереди задач, RQ-воркер для обработки задач и эфемерный SSH-туннель, который запускается по требованию. Все контейнеры находятся в одном поде, что означает общее сетевое пространство — туннель, открытый в sidecar-контейнере, доступен воркеру через localhost.</p>
+<p>Наш Podman-под состоит из трёх основных компонентов: Valkey (форк Redis) для очереди задач, {{RQ | Redis Queue}}-воркер для обработки задач и эфемерный SSH-туннель, который запускается по требованию. Все контейнеры находятся в одном поде, что означает общее сетевое пространство — туннель, открытый в sidecar-контейнере, доступен воркеру через localhost.</p>
 
 <pre><code><span class="cm"># Создание пода с проброшенными портами</span>
 <span class="fn">podman</span> pod create --name jira-stack \
@@ -117,7 +117,7 @@ logger = logging.getLogger(__name__)
 <p>When working with microservice architecture based on Podman, you often need to dynamically manage auxiliary containers within a pod. One of the most common scenarios involves SSH tunnels to remote services: databases, APIs, and monitoring systems. In this article, I'll describe the "ephemeral sidecar container" pattern and its Python implementation.</p>
 
 <h2>Pod Architecture</h2>
-<p>Our Podman pod consists of three main components: Valkey (a Redis fork) for the task queue, an RQ worker for processing tasks, and an ephemeral SSH tunnel that starts on demand. All containers share a pod, which means a shared network namespace — a tunnel opened in the sidecar container is accessible to the worker via localhost.</p>
+<p>Our Podman pod consists of three main components: Valkey (a Redis fork) for the task queue, an {{RQ | Redis Queue}} worker for processing tasks, and an ephemeral SSH tunnel that starts on demand. All containers share a pod, which means a shared network namespace — a tunnel opened in the sidecar container is accessible to the worker via localhost.</p>
 
 <pre><code><span class="cm"># Create pod with forwarded ports</span>
 <span class="fn">podman</span> pod create --name jira-stack \
@@ -213,7 +213,7 @@ logger = logging.getLogger(__name__)
 <p>כשעובדים עם ארכיטקטורת מיקרו-שירותים המבוססת על Podman, לעיתים קרובות נדרש לנהל באופן דינמי קונטיינרים עזר בתוך פוד. אחד התרחישים הנפוצים ביותר כולל מנהרות SSH לשירותים מרוחקים: מסדי נתונים, ממשקי API ומערכות ניטור. במאמר זה אתאר את תבנית "קונטיינר sidecar זמני" ואת המימוש שלה ב-Python.</p>
 
 <h2>ארכיטקטורת הפוד</h2>
-<p>הפוד שלנו ב-Podman מורכב משלושה רכיבים עיקריים: Valkey (fork של Redis) לתור המשימות, עובד RQ לעיבוד משימות, ומנהרת SSH זמנית שמופעלת לפי דרישה. כל הקונטיינרים נמצאים בפוד אחד, מה שמשמעו מרחב רשת משותף — מנהרה שנפתחת בקונטיינר ה-sidecar נגישה לעובד דרך localhost.</p>
+<p>הפוד שלנו ב-Podman מורכב משלושה רכיבים עיקריים: Valkey (fork של Redis) לתור המשימות, עובד {{RQ | Redis Queue}} לעיבוד משימות, ומנהרת SSH זמנית שמופעלת לפי דרישה. כל הקונטיינרים נמצאים בפוד אחד, מה שמשמעו מרחב רשת משותף — מנהרה שנפתחת בקונטיינר ה-sidecar נגישה לעובד דרך localhost.</p>
 
 <pre><code><span class="cm"># יצירת פוד עם העברת פורטים</span>
 <span class="fn">podman</span> pod create --name jira-stack   -p 6379:6379   -p 8080:8080

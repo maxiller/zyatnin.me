@@ -26,7 +26,7 @@ translations:
 Прежде чем открывать вакансию, я раскладываю проект на три вопроса:
 
 - что нужно сделать в ближайшие 3–6 месяцев;
-- какие ограничения уже зафиксированы (SLA, регуляторика, инфраструктура);
+- какие ограничения уже зафиксированы ({{SLA | Service Level Agreement — соглашение об уровне сервиса с клиентом}}, регуляторика, инфраструктура);
 - что команда будет делать после: поддерживать или передавать.
 
 Из ответов получается матрица требований, а не список технологий: must-have — без этого задача не решается; nice-to-have — ускоряет, но обучаемо; всё остальное — избыточное. Разница принципиальна: «знает Jira API» и «выстраивал на Jira автоматизацию обработки обращений» — разные уровни уверенности. Первый проверяется вопросом, второй — только разбором реального кейса.
@@ -66,7 +66,7 @@ Hiring "for a project" is not the same as hiring "for the team". A project has a
 Before opening a vacancy, I break the project down into three questions:
 
 - what has to be done in the next 3–6 months;
-- which constraints are already fixed (SLA, regulations, infrastructure);
+- which constraints are already fixed ({{SLA | Service Level Agreement — the service commitment made to a customer}}, regulations, infrastructure);
 - what the team will do afterwards: maintain or hand over.
 
 The answers produce a requirement matrix rather than a list of technologies: must-have — without it the problem cannot be solved; nice-to-have — speeds things up but is trainable; everything else is redundant. The distinction matters: "knows the Jira API" and "has built ticket automation on Jira" are different levels of confidence. The first is easy to check with a question, the second only by walking through a real case.
@@ -106,7 +106,7 @@ Hiring for a project means decomposing the task first, then the requirement matr
 לפני שפותחים משרה, אני מפרק את הפרויקט לשלוש שאלות:
 
 - מה צריך לעשות בשלושת–ששת החודשים הקרובים;
-- אילו אילוצים כבר קבועים (SLA, רגולציה, תשתית);
+- אילו אילוצים כבר קבועים ({{SLA | Service Level Agreement — הסכם רמת השירות עם הלקוח}}, רגולציה, תשתית);
 - מה הצוות יעשה אחר כך: לתחזק או להעביר הלאה.
 
 מהתשובות מתקבלת מטריצת דרישות ולא רשימת טכנולוגיות: must-have — בלעדיו המשימה לא נפתרת; nice-to-have — מאיץ אבל ניתן ללימוד; כל השאר — מיותר. ההבחנה מכריעה: "מכיר את Jira API" ו"בנה אוטומציה לטיפול בפניות על בסיס Jira" הן רמות ביטחון שונות. את הראשונה בודקים בשאלה, את השנייה — רק בניתוח קייס אמיתי.

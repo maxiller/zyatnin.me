@@ -70,7 +70,7 @@ mindmap
 
 ### 1. Предсказуемость сервиса
 
-Предсказуемость — это когда клиент, инженер и руководство знают, что и когда произойдёт с заявкой. Заявка с критичной проблемой получает таймер реакции; эскалация в L3 уходит с понятным пакетом и договорённостью о сроке; SLA-нарушение не «случается», а прогнозируется заранее — и клиент предупреждён до того, как срок истёк.
+Предсказуемость — это когда клиент, инженер и руководство знают, что и когда произойдёт с заявкой. Заявка с критичной проблемой получает таймер реакции; эскалация в {{L3 | третья линия поддержки}} уходит с понятным пакетом и договорённостью о сроке; {{SLA | Service Level Agreement — соглашение об уровне сервиса с клиентом}}-нарушение не «случается», а прогнозируется заранее — и клиент предупреждён до того, как срок истёк.
 
 Разница между сервисом с регламентом и предсказуемым сервисом видна в первый же сбой. В первом случае регламент есть, но живёт в документе: заявка с горящим сроком лежит в общей очереди, эскалация заменяется сообщением «передали профильной команде», и клиент узнаёт о нарушении первым. Во втором случае регламент встроен в работу: критичность назначена при первом касании, срок виден в очереди каждый день, риск нарушения — повод для действия, а не для надежды.
 
@@ -201,7 +201,7 @@ mindmap
 
 ### 1. Service predictability
 
-Predictability means the client, the engineer, and management all know what will happen to a ticket and when. A critical ticket gets a response timer; an escalation to L3 goes out with a clear package and an agreed deadline; an SLA breach is not something that "happens" — it is predicted in advance, and the client is warned before the deadline expires.
+Predictability means the client, the engineer, and management all know what will happen to a ticket and when. A critical ticket gets a response timer; an escalation to {{L3 | third-line support}} goes out with a clear package and an agreed deadline; an {{SLA | Service Level Agreement — the service commitment made to a customer}} breach is not something that "happens" — it is predicted in advance, and the client is warned before the deadline expires.
 
 The difference between a service that has a regulation and a predictable service shows at the very first failure. In the first case, the regulation exists but lives in a document: a ticket with a burning deadline sits in the general queue, escalation is replaced by a message "we passed it to the relevant team," and the client is the first to learn about the breach. In the second, the regulation is built into the work: criticality is assigned at first touch, deadlines are visible in the queue every day, and breach risk is a reason to act, not to hope.
 
@@ -332,7 +332,7 @@ mindmap
 
 ### 1. צפיות השירות
 
-צפיות — זה כשללקוח, למהנדס ולהנהלה ידוע מה יקרה עם הכרטיס ומתי. כרטיס עם בעיה קריטית מקבל טיימר תגובה; הסלמה ל-L3 יוצאת עם חבילה ברורה ומועד מוסכם; חריגת SLA לא "קורית" — היא חזויה מראש, והלקוח מוזהר לפני שהמועד פג.
+צפיות — זה כשללקוח, למהנדס ולהנהלה ידוע מה יקרה עם הכרטיס ומתי. כרטיס עם בעיה קריטית מקבל טיימר תגובה; הסלמה ל-{{L3 | קו תמיכה שלישי}} יוצאת עם חבילה ברורה ומועד מוסכם; חריגת {{SLA | Service Level Agreement — הסכם רמת השירות עם הלקוח}} לא "קורית" — היא חזויה מראש, והלקוח מוזהר לפני שהמועד פג.
 
 ההבדל בין שירות שיש לו נוהל לבין שירות צפוי נראה כבר בתקלה הראשונה. במקרה הראשון הנוהל קיים, אבל הוא חי במסמך: כרטיס עם מועד שנשרף יושב בתור הכללי, ההסלמה מוחלפת בהודעה "העברנו לצוות הרלוונטי", והלקוח הוא הראשון לגלות על החריגה. במקרה השני הנוהל מובנה בעבודה: הקריטיות נקבעת במגע הראשון, המועדים נראים בתור בכל יום, וסיכון חריגה הוא סיבה לפעול — לא לקוות.
 

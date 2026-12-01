@@ -36,7 +36,7 @@ AI-агенты в поддержке перестали быть экспери
 - Отправка ответа без проверки: уверенный неверный ответ дороже честного «сейчас уточню». Доверие клиента восстанавливается дольше, чем экономятся минуты.
 - Автономное закрытие обращений: «решение», которое не решает, возвращает клиента через день — экономика становится отрицательной.
 - Редкие и дорогие кейсы: там, где мало данных и высока цена ошибки, агент должен эскалировать, а не отвечать.
-- Ответы «из головы» по SLA и регуляторным вопросам.
+- Ответы «из головы» по {{SLA | Service Level Agreement — соглашение об уровне сервиса с клиентом}} и регуляторным вопросам.
 
 ## Как внедрять
 
@@ -75,7 +75,7 @@ The common property of these scenarios: the result is checked by a human and the
 - Sending replies without review: a confident wrong answer costs more than an honest "let me check". Client trust takes longer to rebuild than the minutes saved.
 - Closing tickets autonomously: a "solution" that does not solve brings the client back the next day — the economics turn negative.
 - Rare and expensive cases: where data is scarce and the stakes are high, the agent must escalate, not answer.
-- Guessing on SLA and regulatory questions.
+- Guessing on {{SLA | Service Level Agreement — the service commitment made to a customer}} and regulatory questions.
 
 ## How to roll it out
 
@@ -114,7 +114,7 @@ An agent is not a replacement for an engineer but a new team member with their o
 - שליחת תשובה בלי בדיקה: תשובה שגויה ובטוחה עצמה עולה יותר מ"אבדוק ואחזור" כנה. אמון הלקוח משוחזר יותר זמן ממה שחוסכות הדקות.
 - סגירת פניות באופן אוטונומי: "פתרון" שלא פותר מחזיר את הלקוח למחרת — הכלכלה נהיית שלילית.
 - מקרים נדירים ויקרים: שם שבהם מעט נתונים והסיכון גבוה, הסוכן צריך להסלים ולא לענות.
-- תשובות "מהאוויר" בנושאי SLA ורגולציה.
+- תשובות "מהאוויר" בנושאי {{SLA | Service Level Agreement — הסכם רמת השירות עם הלקוח}} ורגולציה.
 
 ## איך מטמיעים
 

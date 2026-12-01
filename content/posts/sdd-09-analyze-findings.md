@@ -21,7 +21,7 @@ translations:
 
 `/speckit.analyze` — это кросс-проверка трёх документов: спеки, плана и задач. Он ищет три вещи: несогласованность формулировок между документами, требования без покрытия тестами и задачи, которые ни к чему не относятся.
 
-Звучит скучно. На практике это единственный артефакт SDD, который нашёл дефект, невидимый остальным трём.
+Звучит скучно. На практике это единственный артефакт {{SDD | spec-driven development — разработка от спецификации: сначала требование, потом код}}, который нашёл дефект, невидимый остальным трём.
 
 ## Что нашлось на нашем прогоне
 
@@ -77,7 +77,7 @@ Findings размечены по важности:
 
 `/speckit.analyze` is a cross-check of three documents: the spec, the plan and the tasks. It looks for three things: inconsistent wording between documents, requirements without test coverage, and tasks unrelated to anything.
 
-That sounds boring. In practice this is the only SDD artefact that found a defect invisible to the other three.
+That sounds boring. In practice this is the only {{SDD | spec-driven development — requirements first, code second}} artefact that found a defect invisible to the other three.
 
 ## What the run found
 
@@ -133,7 +133,7 @@ Which is why the next post starts with a line that still annoys me: "the spec is
 
 `/speckit.analyze` הוא הצלבה של שלושה מסמכים: המפרט, התוכנית והמשימות. הוא מחפש שלושה דברים: חוסר עקביות בניסוחים בין המסמכים, דרישות בלי כיסוי טסטים, ומשימות שאין להן קשר לכלום.
 
-נשמע משעמם. בפועל זה הארטיפקט היחיד ב-SDD שמצא פגם שלא היה נראה לשלושת האחרים.
+נשמע משעמם. בפועל זה הארטיפקט היחיד ב-{{SDD | פיתוח מונחה מפרט — קודם דרישה, אחר כך קוד}} שמצא פגם שלא היה נראה לשלושת האחרים.
 
 ## מה נמצא בהרצה
 

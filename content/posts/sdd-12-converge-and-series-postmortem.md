@@ -86,7 +86,7 @@ translations:
 
 Spec-driven development окупается не на «написать новую фичу». Он окупается на «передумать»: поменять решение владельца продукта и получить не день рефакторинга со страхом, а пересобранный план, обновлённый контракт и шестнадцать тестов, которые продолжают охранять то, что должны.
 
-Именно там, где обычный проект молча гниёт, SDD даёт второй шанс дёшево.
+Именно там, где обычный проект молча гниёт, {{SDD | spec-driven development — разработка от спецификации: сначала требование, потом код}} даёт второй шанс дёшево.
 
 ---
 
@@ -98,7 +98,7 @@ Spec-driven development окупается не на «написать нову
 
 `/speckit.converge` is the final step of the cycle: reconciling the code with the spec, plan and tasks. Not tests — correspondence.
 
-Result: **0 findings**, all **20 tasks** marked as done, no open SDD steps left for feature `002`. The code and the documents say the same thing.
+Result: **0 findings**, all **20 tasks** marked as done, no open {{SDD | spec-driven development — requirements first, code second}} steps left for feature `002`. The code and the documents say the same thing.
 
 The feature is committed as one set: `1433449`, contract v4.12, `SRS-04/05/08`, `TROUBLESHOOTING`, the whole spec, sixteen tests and the code.
 
@@ -175,7 +175,7 @@ That is exactly where an ordinary project rots silently, and SDD gives a second 
 
 `/speckit.converge` הוא הצעד האחרון במחזור: הצלבת הקוד עם המפרט, התוכנית והמשימות. לא טסטים — התאמה.
 
-תוצאה: **0 ממצאים**, כל **20 המשימות** מסומנות כבוצעו, אין שלבי SDD פתוחים לפיצ'ר `002`. הקוד והמסמכים אומרים אותו דבר.
+תוצאה: **0 ממצאים**, כל **20 המשימות** מסומנות כבוצעו, אין שלבי {{SDD | פיתוח מונחה מפרט — קודם דרישה, אחר כך קוד}} פתוחים לפיצ'ר `002`. הקוד והמסמכים אומרים אותו דבר.
 
 הפיצ'ר ב-commit אחד: `1433449`, חוזה v4.12, `SRS-04/05/08`, `TROUBLESHOOTING`, המפרט כולו, שישה-עשר טסטים והקוד.
 

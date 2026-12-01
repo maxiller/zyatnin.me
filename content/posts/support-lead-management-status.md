@@ -77,7 +77,7 @@ flowchart TD
 Повестка часа у меня всегда одна и та же:
 
 - **Пять минут — картина по метрикам.** Не пересчёт цифр из писем, а динамика за месяц и один вывод из неё.
-- **Пятнадцать минут — SLA-нарушения.** Не сводка, а два-три разбора: что именно произошло, какой системный элемент это породил, какое изменение последует.
+- **Пятнадцать минут — {{SLA | Service Level Agreement — соглашение об уровне сервиса с клиентом}}-нарушения.** Не сводка, а два-три разбора: что именно произошло, какой системный элемент это породил, какое изменение последует.
 - **Пятнадцать минут — инициативы.** Статус по каждой: сделано, в работе, встало. На «встало» — причина и решение, а не описание.
 - **Пятнадцать минут — риски.** То, что ещё не случилось, но случится, если не менять ничего: ёмкость, ключевые люди, зависимости от третьих команд.
 - **Десять минут — решения и поручения.** Фиксируются владельцы и сроки, всё остальное записывается в протокол.
@@ -167,7 +167,7 @@ A letter is good for state, bad for conversation. Once a month you need an hour 
 The agenda of that hour is always the same:
 
 - **Five minutes - the metric picture.** Not a recount of the numbers from the letters, but the month's movement and one conclusion from it.
-- **Fifteen minutes - SLA breaches.** Not a summary but two or three reviews: what exactly happened, which systemic element produced it, which change follows.
+- **Fifteen minutes - {{SLA | Service Level Agreement — the service commitment made to a customer}} breaches.** Not a summary but two or three reviews: what exactly happened, which systemic element produced it, which change follows.
 - **Fifteen minutes - initiatives.** Status for each: done, in progress, stalled. For "stalled" - a cause and a decision, not a description.
 - **Fifteen minutes - risks.** What hasn't happened yet but will if nothing changes: capacity, key people, dependencies on third teams.
 - **Ten minutes - decisions and assignments.** Owners and dates get recorded; everything else goes into the minutes.
@@ -257,7 +257,7 @@ flowchart TD
 סדר היום של השעה אצלי תמיד אותו דבר:
 
 - **חמש דקות — תמונת המדדים.** לא ספירה מחדש של המספרים מהמכתבים אלא התנועה של החודש ומסקנה אחת ממנה.
-- **חמש עשרה דקות — הפרות SLA.** לא סיכום אלא שניים־שלושה ניתוחים: מה בדיוק קרה, איזה יסוד מערכתי הוליד את זה ואיזה שינוי יבוא בעקבותיו.
+- **חמש עשרה דקות — הפרות {{SLA | Service Level Agreement — הסכם רמת השירות עם הלקוח}}.** לא סיכום אלא שניים־שלושה ניתוחים: מה בדיוק קרה, איזה יסוד מערכתי הוליד את זה ואיזה שינוי יבוא בעקבותיו.
 - **חמש עשרה דקות — יוזמות.** סטטוס לכל אחת: נעשה, בתהליך, נעצר. על "נעצר" — סיבה והחלטה, לא תיאור.
 - **חמש עשרה דקות — סיכונים.** מה שעדיין לא קרה אבל יקרה אם לא נשנה דבר: כושר נשיאה, אנשים מרכזיים, תלות בצוותים שלישיים.
 - **עשר דקות — החלטות ומטלות.** נרשמים בעלים ומועדים, כל השאר נכנס לפרוטוקול.

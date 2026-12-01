@@ -19,7 +19,7 @@ translations:
 
 ## Введение
 
-Не у каждой команды на старте есть ITSM-система. Обращения приходят в общий ящик, инженеры отвечают из Outlook, и SLA на реакцию существует скорее на бумаге: измерять его нечем. Но отсутствие тикет-системы не отменяет измеримость — в почте уже есть всё необходимое, если договориться, что считать ответом.
+Не у каждой команды на старте есть ITSM-система. Обращения приходят в общий ящик, инженеры отвечают из Outlook, и {{SLA | Service Level Agreement — соглашение об уровне сервиса с клиентом}} на реакцию существует скорее на бумаге: измерять его нечем. Но отсутствие тикет-системы не отменяет измеримость — в почте уже есть всё необходимое, если договориться, что считать ответом.
 
 ## Что считать реакцией
 
@@ -59,7 +59,7 @@ translations:
 
 ## Introduction
 
-Not every team starts with an ITSM platform. Requests arrive in a shared mailbox, engineers reply from Outlook, and the response-time SLA exists mostly on paper: there is nothing to measure it with. But the absence of a ticketing system does not cancel measurability — email already keeps everything you need, once you agree on what counts as a response.
+Not every team starts with an ITSM platform. Requests arrive in a shared mailbox, engineers reply from Outlook, and the response-time {{SLA | Service Level Agreement — the service commitment made to a customer}} exists mostly on paper: there is nothing to measure it with. But the absence of a ticketing system does not cancel measurability — email already keeps everything you need, once you agree on what counts as a response.
 
 ## What counts as a response
 
@@ -99,7 +99,7 @@ The Exchange + Power BI + PagerDuty stack delivers a measurable response SLA wit
 
 ## מבוא
 
-לא לכל צוות יש מערכת ITSM בהתחלה. פניות מגיעות לתיבה משותפת, המהנדסים עונים מ-Outlook, ו-SLA לזמן תגובה קיים בעיקר על הנייר: אין במה למדוד אותו. אבל היעדר מערכת טיקטים לא מבטל מדידה — באימייל כבר יש את כל מה שצריך, אם מגדירים מה נחשב לתשובה.
+לא לכל צוות יש מערכת ITSM בהתחלה. פניות מגיעות לתיבה משותפת, המהנדסים עונים מ-Outlook, ו-{{SLA | Service Level Agreement — הסכם רמת השירות עם הלקוח}} לזמן תגובה קיים בעיקר על הנייר: אין במה למדוד אותו. אבל היעדר מערכת טיקטים לא מבטל מדידה — באימייל כבר יש את כל מה שצריך, אם מגדירים מה נחשב לתשובה.
 
 ## מה נחשב לתגובה
 

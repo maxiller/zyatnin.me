@@ -143,7 +143,7 @@ ip neigh show dev br0</code></pre>
 </ul>
 
 <h2>Conclusion</h2>
-<p>KVM bridge networking setup via nmcli is straightforward once you understand the principles. Key points: IP address on br0, physical interface as slave, STP disabled for simple configurations, and firewall rule verification.</p>
+<p>KVM bridge networking setup via nmcli is straightforward once you understand the principles. Key points: IP address on br0, physical interface as slave, {{STP | spanning tree protocol}} disabled for simple configurations, and firewall rule verification.</p>
 
 <!-- lang:he -->
 
@@ -191,4 +191,4 @@ nmcli connection up br0</code></pre>
 </ul>
 
 <h2>סיכום</h2>
-<p>הגדרת KVM bridge networking דרך nmcli היא ישירה ברגע שמבינים את העקרונות. נקודות מפתח: כתובת IP על br0, ממשק פיזי כ-slave, STP מושבת לתצורות פשוטות, ואימות כללי firewall.</p>
+<p>הגדרת KVM bridge networking דרך nmcli היא ישירה ברגע שמבינים את העקרונות. נקודות מפתח: כתובת IP על br0, ממשק פיזי כ-slave, {{STP | spanning tree protocol}} מושבת לתצורות פשוטות, ואימות כללי firewall.</p>

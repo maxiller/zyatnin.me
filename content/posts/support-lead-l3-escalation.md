@@ -63,13 +63,13 @@ mindmap
 
 Пакет решает половину проблемы: третья линия получает всё нужное. Вторая половина — время. Здесь начинается то, что в ITIL 4 называется {{OLA | Operational Level Agreement — внутреннее соглашение об уровне обслуживания между командами, в отличие от SLA с клиентом}}.
 
-OLA отличается от SLA только стороной: обещание даётся не клиенту, а соседней команде. Механика та же: что именно обещаем, в каких единицах измеряется, что происходит при нарушении.
+OLA отличается от {{SLA | Service Level Agreement — соглашение об уровне сервиса с клиентом}} только стороной: обещание даётся не клиенту, а соседней команде. Механика та же: что именно обещаем, в каких единицах измеряется, что происходит при нарушении.
 
 У OLA с разработкой обычно три предмета:
 
 1. **Время первого ответа.** Не решения — ответа: «принял, смотрю» уже снимает неопределённость и позволяет сказать клиенту что-то определённое.
 2. **Время до оценки.** Когда третья линия скажет, решается проблема в этом релизе или нет. Оценка — самый важный элемент: без неё нельзя назвать клиенту новый срок.
-3. **Что при отказе.** Если L3 не берёт задачу — кто и в какой срок об этом сообщает, и куда задача идёт дальше.
+3. **Что при отказе.** Если {{L3 | третья линия поддержки}} не берёт задачу — кто и в какой срок об этом сообщает, и куда задача идёт дальше.
 
 Установить OLA проще всего не переговорами, а цифрой: прийти к разработке с фактическим временем первого ответа за последний месяц и спросить, какое значение они готовы держать. Договорённость, названная самим исполнителем, живёт дольше спущенной сверху.
 
@@ -169,13 +169,13 @@ It's worth saying what the package isn't, too. It isn't a forwarded customer ema
 
 The package solves half the problem: the third line gets everything it needs. The other half is time. That's where the ITIL 4 concept of an {{OLA | Operational Level Agreement — an internal service commitment between teams, as opposed to an SLA with a customer}} comes in.
 
-An OLA differs from an SLA only in the party: the promise is made to a neighbouring team rather than to the customer. The mechanics are the same: what exactly we promise, how it is measured, and what happens when it's broken.
+An OLA differs from an {{SLA | Service Level Agreement — the service commitment made to a customer}} only in the party: the promise is made to a neighbouring team rather than to the customer. The mechanics are the same: what exactly we promise, how it is measured, and what happens when it's broken.
 
 An OLA with development usually covers three things:
 
 1. **First response time.** Not resolution — a response: "got it, looking" already removes the uncertainty and lets you tell the customer something definite.
 2. **Time to an estimate.** When the third line will say whether the problem makes this release or not. The estimate matters most: without it you can't give the customer a new date.
-3. **What happens on refusal.** If L3 doesn't take the task — who says so, by when, and where the task goes next.
+3. **What happens on refusal.** If {{L3 | third-line support}} doesn't take the task — who says so, by when, and where the task goes next.
 
 An OLA is easiest to establish not with negotiation but with a number: come to development with the actual first response time from last month and ask which value they're ready to hold. An agreement the executor names themselves outlives one handed down from above.
 
@@ -275,13 +275,13 @@ mindmap
 
 החבילה פותרת חצי מהבעיה: הקו השלישי מקבל את כל הדרוש. החצי השני הוא הזמן. כאן מתחיל מה שנקרא ב-ITIL 4 בשם {{OLA | Operational Level Agreement — הסכם פנימי על רמת שירות בין צוותים, להבדיל מ-SLA מול הלקוח}}.
 
-ה-OLA נבדל מה-SLA רק בצד: ההבטחה ניתנת לא לצוות השכן ולא ללקוח. המכניקה זהה: מה בדיוק מבטיחים, באילו יחידות מודדים, ומה קורה כשמפרים.
+ה-OLA נבדל מה-{{SLA | Service Level Agreement — הסכם רמת השירות עם הלקוח}} רק בצד: ההבטחה ניתנת לא לצוות השכן ולא ללקוח. המכניקה זהה: מה בדיוק מבטיחים, באילו יחידות מודדים, ומה קורה כשמפרים.
 
 ל-OLA עם הפיתוח יש בדרך כלל שלושה נושאים:
 
 1. **זמן תגובה ראשונה.** לא פתרון — תגובה: "קיבלתי, מסתכל" כבר מסיר את אי הוודאות ומאפשר לומר ללקוח משהו מוגדר.
 2. **זמן עד הערכה.** מתי הקו השלישי יגיד אם הבעיה נכנסת לגרסה הזאת או לא. ההערכה היא הרכיב החשוב ביותר: בלעדיה אי אפשר לתת ללקוח מועד חדש.
-3. **מה קורה בסירוב.** אם L3 לא לוקח את המשימה — מי אומר על כך, באיזה מועד, ולאן המשימה ממשיכה.
+3. **מה קורה בסירוב.** אם {{L3 | קו תמיכה שלישי}} לא לוקח את המשימה — מי אומר על כך, באיזה מועד, ולאן המשימה ממשיכה.
 
 את ה-OLA הכי קל לקבוע לא במשא ומתן אלא במספר: לבוא לפיתוח עם זמן התגובה הראשונה בפועל מהחודש האחרון ולשאול איזה ערך הם מוכנים להחזיק. הסכמה שהמבצע עצמו נוקב בה מחזיקה מעמד יותר מזו שמורדת מלמעלה.
 

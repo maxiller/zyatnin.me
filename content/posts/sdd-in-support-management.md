@@ -26,7 +26,7 @@ translations:
 Устная спека — самая дорогая форма. Три случая из моей практики, все узнаваемые:
 
 - **«Нужен дашборд по просроченным заявкам».** Через две недели дашборд есть — общий, с суммарной цифрой по всем линиям. Нужного разреза нет, фильтр по клиенту невозможен по приватности, а «просроченные» разработчик понял как «нарушен SLA», хотя я имел в виду «висит без ответа». Переделка, вторая итерация и слегка испорченное доверие к моим постановкам.
-- **«Опиши регламент эскалации в L3».** Документ получился гладкий и на этом закончился: в нём не было правила для самого частого случая — инженер L3 не ответил два часа. Смена импровизирует, каждый по-своему, и разбор каждого такого случая снова приходит ко мне.
+- **«Опиши регламент эскалации в L3».** Документ получился гладкий и на этом закончился: в нём не было правила для самого частого случая — инженер {{L3 | третья линия поддержки}} не ответил два часа. Смена импровизирует, каждый по-своему, и разбор каждого такого случая снова приходит ко мне.
 - **«Сделай бота, чтобы напоминал инженерам о зависших заявках».** Бот напоминает. Через неделю в рабочем канале сорок уведомлений в день, канал выключен, а вместе с ним и остальные оповещения. Никто не написал, когда напоминать не надо и сколько раз повторять.
 
 Во всех трёх случаях работа была выполнена. Провалилась формулировка.
@@ -86,7 +86,7 @@ flowchart TD
 
 Внедрение я бы не начинал с шаблона в вики. Порядок важен, потому что каждый шаг использует предыдущий.
 
-**Шаг 0. Конституция сервиса.** Одна страница принципов, которые не переопределяет ни одна спека: границы SLA, приватность (какие данные клиента в каком канале допустимы), тон общения, кто какие решения принимает, правило «ни одного тихого нарушения SLA». Без этого каждая спека спорит с предыдущей, и спор каждый раз решается голосом лида. Логика границ разобрана в статье [«Границы ответственности»](/ru/blog/support-lead-boundaries/), а формула неизменяемых принципов — в dev-серии: [пять принципов конституции](/ru/dev/blog/sdd-03-constitution-five-principles/).
+**Шаг 0. Конституция сервиса.** Одна страница принципов, которые не переопределяет ни одна спека: границы {{SLA | Service Level Agreement — соглашение об уровне сервиса с клиентом}}, приватность (какие данные клиента в каком канале допустимы), тон общения, кто какие решения принимает, правило «ни одного тихого нарушения SLA». Без этого каждая спека спорит с предыдущей, и спор каждый раз решается голосом лида. Логика границ разобрана в статье [«Границы ответственности»](/ru/blog/support-lead-boundaries/), а формула неизменяемых принципов — в dev-серии: [пять принципов конституции](/ru/dev/blog/sdd-03-constitution-five-principles/).
 
 **Шаг 1. Пилот на прошлой переделке.** Возьмите последнюю заявку, которую пришлось переделывать, и напишите спеку, которая должна была быть. Никакого риска, полчаса работы — и сразу видно, где именно разошлись. Это лучше любой презентации о пользе спецификаций.
 
@@ -191,7 +191,7 @@ flowchart LR
 
 **Как быть с обращениями клиентов?** Обращение — это заявка, но спека на неё внутренняя: клиент описывает боль, мы формулируем поведение и критерии приёмки. Пересылать клиенту нашу внутреннюю спеку не нужно, а вот показать, что мы поняли проблему, — полезно.
 
-**SDD против Agile и канбана?** Не против. SDD не меняет процесс, он задаёт форму входа в него: спека с критериями — это и есть Definition of Ready, без которого задача не попадает в работу.
+**{{SDD | spec-driven development — разработка от спецификации: сначала требование, потом код}} против Agile и канбана?** Не против. SDD не меняет процесс, он задаёт форму входа в него: спека с критериями — это и есть Definition of Ready, без которого задача не попадает в работу.
 
 **Что делать со старыми регламентами?** Инвентаризация и квартальная сверка двух-трёх документов. Не переписать всё сразу — это отдельный проект, который не делается никогда.
 
@@ -216,7 +216,7 @@ I don't write code. My product is decisions other people execute: a request to d
 A spoken spec is the most expensive form. Three cases from my practice, all recognisable:
 
 - **"We need a dashboard for overdue tickets."** Two weeks later the dashboard exists — a single one, with a total across all lines. The cut I needed isn't there, filtering by client is impossible for privacy reasons, and the developer read "overdue" as "SLA breached", while I meant "sitting without a first response". Rework, a second iteration and slightly damaged trust in my requests.
-- **"Write the L3 escalation regulation."** The document came out smooth and ended there: it had no rule for the most common case — the L3 engineer didn't answer for two hours. The shift improvises, each in their own way, and every such case lands back on my desk.
+- **"Write the L3 escalation regulation."** The document came out smooth and ended there: it had no rule for the most common case — the {{L3 | third-line support}} engineer didn't answer for two hours. The shift improvises, each in their own way, and every such case lands back on my desk.
 - **"Make a bot that reminds engineers about stuck tickets."** The bot reminds. A week later the working channel holds forty notifications a day, the channel is muted, and with it all the other alerts. Nobody wrote down when not to remind and how many times to repeat.
 
 In all three cases the work was done. The wording failed.
@@ -276,7 +276,7 @@ A request to development is a separate case, because a second party appears ther
 
 I would not start the adoption with a template in a wiki. The order matters, because each step uses the previous one.
 
-**Step 0. The service constitution.** One page of principles no spec overrides: SLA boundaries, privacy (which client data may go into which channel), tone of voice, who takes which decisions, and the "no silent SLA violations" rule. Without it every spec argues with the previous one, and the argument is settled by the lead's voice each time. The logic of boundaries is unrolled in [Ownership boundaries](/en/blog/support-lead-boundaries/), and the formula of inviolable principles — in the dev series: [five constitutional principles](/en/dev/blog/sdd-03-constitution-five-principles/).
+**Step 0. The service constitution.** One page of principles no spec overrides: {{SLA | Service Level Agreement — the service commitment made to a customer}} boundaries, privacy (which client data may go into which channel), tone of voice, who takes which decisions, and the "no silent SLA violations" rule. Without it every spec argues with the previous one, and the argument is settled by the lead's voice each time. The logic of boundaries is unrolled in [Ownership boundaries](/en/blog/support-lead-boundaries/), and the formula of inviolable principles — in the dev series: [five constitutional principles](/en/dev/blog/sdd-03-constitution-five-principles/).
 
 **Step 1. A pilot on the last rework.** Take the last request that had to be redone and write the spec that should have existed. No risk, half an hour of work — and you see exactly where the paths diverged. Better than any presentation on the value of specifications.
 
@@ -381,7 +381,7 @@ The spec that should have existed: **why** — a weekly conversation about clien
 
 **What about customer requests?** A request is a request, but the spec for it is internal: the client describes the pain, we formulate the behaviour and the acceptance criteria. Sending our internal spec to the client is unnecessary, but showing that we understood the problem is useful.
 
-**SDD versus Agile and kanban?** Not versus. SDD doesn't change the process; it sets the form of entry into it: a spec with criteria is the Definition of Ready, without which a task does not enter the work.
+**{{SDD | spec-driven development — requirements first, code second}} versus Agile and kanban?** Not versus. SDD doesn't change the process; it sets the form of entry into it: a spec with criteria is the Definition of Ready, without which a task does not enter the work.
 
 **What about old regulations?** An inventory and a quarterly convergence pass over two or three documents. Not rewriting everything at once — that is a separate project that never happens.
 
@@ -406,7 +406,7 @@ The measure of a lead's maturity here is simple: how many of their decisions kee
 מפרט בעל פה הוא הצורה היקרה ביותר. שלושה מקרים מהניסיון שלי, כולם מוכרים:
 
 - **"צריך דאשבורד לפניות באיחור".** אחרי שבועיים הדאשבורד קיים — אחד, עם מספר כולל לכל הקווים. החיתוך שהייתי צריך אין בו, סינון לפי לקוח בלתי אפשרי מטעמי פרטיות, ו"באיחור" המפתח הבין כ"הפרת SLA", בעוד אני התכוונתי ל"תקוע בלי תשובה". עיבוד מחדש, איטרציה שנייה וקצת פחות אמון בהזמנות שלי.
-- **"תכתוב נוהל הסלמה ל-L3".** המסמך יצא חלק ובזה נגמר: לא היה בו כלל למקרה הנפוץ ביותר — מהנדס L3 לא ענה שעתיים. המשמרת מאלתרת, כל אחד בדרכו, וכל מקרה כזה חוזר אליי.
+- **"תכתוב נוהל הסלמה ל-L3".** המסמך יצא חלק ובזה נגמר: לא היה בו כלל למקרה הנפוץ ביותר — מהנדס {{L3 | קו תמיכה שלישי}} לא ענה שעתיים. המשמרת מאלתרת, כל אחד בדרכו, וכל מקרה כזה חוזר אליי.
 - **"תעשה בוט שיזכיר למהנדסים על פניות תקועות".** הבוט מזכיר. אחרי שבוע יש בערוץ העבודה ארבעים התראות ביום, הערוץ מושתק, ואיתו שאר ההתראות. אף אחד לא כתב מתי לא כדאי להזכיר ובכמה חזרות.
 
 בכל שלושת המקרים העבודה נעשתה. הניסוח נכשל.
@@ -466,7 +466,7 @@ flowchart TD
 
 לא הייתי מתחיל את היישום מתבנית בוויקי. הסדר חשוב, כי כל צעד נשען על הקודם.
 
-**צעד 0. חוקת השירות.** עמוד אחד של עקרונות שאין מפרט שעוקף אותם: גבולות SLA, פרטיות (אילו נתוני לקוח מותרים באיזה ערוץ), טון הדיבור, מי מקבל אילו החלטות, והכלל "בלי הפרות SLA שקטות". בלעדיה כל מפרט מתווכח עם הקודם, והוויכוח נפתר בכל פעם בקולו של המנהל. ההיגיון של הגבולות מפורק במאמר [גבולות אחריות](/he/blog/support-lead-boundaries/), והנוסחה של עקרונות שאין לעבור עליהם — בסדרת הפיתוח: [חמשת עקרונות החוקה](/he/dev/blog/sdd-03-constitution-five-principles/).
+**צעד 0. חוקת השירות.** עמוד אחד של עקרונות שאין מפרט שעוקף אותם: גבולות {{SLA | Service Level Agreement — הסכם רמת השירות עם הלקוח}}, פרטיות (אילו נתוני לקוח מותרים באיזה ערוץ), טון הדיבור, מי מקבל אילו החלטות, והכלל "בלי הפרות SLA שקטות". בלעדיה כל מפרט מתווכח עם הקודם, והוויכוח נפתר בכל פעם בקולו של המנהל. ההיגיון של הגבולות מפורק במאמר [גבולות אחריות](/he/blog/support-lead-boundaries/), והנוסחה של עקרונות שאין לעבור עליהם — בסדרת הפיתוח: [חמשת עקרונות החוקה](/he/dev/blog/sdd-03-constitution-five-principles/).
 
 **צעד 1. פיילוט על עיבוד מחדש מהעבר.** קחו את הפנייה האחרונה שהיה צריך לעבד מחדש וכתבו את המפרט שהיה צריך להיות. בלי סיכון, חצי שעה של עבודה — ומיד רואים איפה הדרכים נפרדו. זה טוב מכל מצגת על התועלת של מפרטים.
 
@@ -571,7 +571,7 @@ flowchart LR
 
 **מה עם פניות של לקוחות?** פנייה היא פנייה, אבל המפרט שלה פנימי: הלקוח מתאר את הכאב, אנחנו מנסחים את ההתנהגות ואת קריטריוני הקבלה. לשלוח ללקוח את המפרט הפנימי אין צורך, אבל להראות שהבנו את הבעיה — מועיל.
 
-**SDD מול Agile וקנבן?** לא מול. SDD לא משנה את התהליך, הוא קובע את צורת הכניסה אליו: מפרט עם קריטריונים הוא ה-Definition of Ready, שבלעדיו משימה לא נכנסת לעבודה.
+**{{SDD | פיתוח מונחה מפרט — קודם דרישה, אחר כך קוד}} מול Agile וקנבן?** לא מול. SDD לא משנה את התהליך, הוא קובע את צורת הכניסה אליו: מפרט עם קריטריונים הוא ה-Definition of Ready, שבלעדיו משימה לא נכנסת לעבודה.
 
 **מה לעשות עם נהלים ישנים?** מלאי והצלבת רבעון של שניים-שלושה מסמכים. לא לכתוב הכול מחדש בבת אחת — זה פרויקט נפרד שלעולם לא קורה.
 

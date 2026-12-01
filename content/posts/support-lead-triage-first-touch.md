@@ -92,7 +92,7 @@ flowchart TD
 | Средний | Затронут один клиент или одна функция, ущерб умеренный | Первый ответ в рабочие часы |
 | Низкий | Вопрос или косметика, работа идёт по плану | Ответ в порядке очереди |
 
-Цифры в таймерах — предмет договорённости, а не творчества лида. Цель вроде «первый ответ за 30 минут» на критическом уровне означает, что кто-то в это время обязан быть на месте, а L3 обязан ответить по своей части за сопоставимое время. Таймер, который держится только на первой линии, — это обещание, которое первая линия не может выполнить в одиночку.
+Цифры в таймерах — предмет договорённости, а не творчества лида. Цель вроде «первый ответ за 30 минут» на критическом уровне означает, что кто-то в это время обязан быть на месте, а {{L3 | третья линия поддержки}} обязан ответить по своей части за сопоставимое время. Таймер, который держится только на первой линии, — это обещание, которое первая линия не может выполнить в одиночку.
 
 <!-- вилка: своя матрица и таймеры по уровням, согласованные с L3. -->
 
@@ -212,7 +212,7 @@ The matrix reduces an argument about priority to two questions you can answer in
 | Medium | One customer or one function affected, moderate damage | First reply within business hours |
 | Low | A question or cosmetics, work proceeds as planned | Reply in queue order |
 
-The numbers in the timers are a matter of agreement, not of the lead's imagination. A target like "first reply within 30 minutes" at the critical level means someone must be at their desk during that time, and L3 must answer its part within a comparable window. A timer that rests on the first line alone is a promise the first line cannot keep by itself.
+The numbers in the timers are a matter of agreement, not of the lead's imagination. A target like "first reply within 30 minutes" at the critical level means someone must be at their desk during that time, and {{L3 | third-line support}} must answer its part within a comparable window. A timer that rests on the first line alone is a promise the first line cannot keep by itself.
 
 <!-- вилка: своя матрица и таймеры по уровням, согласованные с L3. -->
 
@@ -332,7 +332,7 @@ flowchart TD
 | בינוני | נפגע לקוח אחד או פונקציה אחת, נזק מתון | תגובה ראשונה בשעות העבודה |
 | נמוך | שאלה או קוסמטיקה, העבודה לפי התוכנית | תגובה לפי סדר התור |
 
-המספרים בטיימרים הם עניין של הסכמה, לא של יצירתיות של מנהל התמיכה. יעד כמו "תגובה ראשונה בתוך 30 דקות" ברמה קריטית אומר שמישהו חייב להיות במקום בזמן הזה, ו-L3 חייב לענות על חלקו בזמן דומה. טיימר שנשען רק על הקו הראשון הוא הבטחה שהקו הראשון לא יכול לקיים לבדו.
+המספרים בטיימרים הם עניין של הסכמה, לא של יצירתיות של מנהל התמיכה. יעד כמו "תגובה ראשונה בתוך 30 דקות" ברמה קריטית אומר שמישהו חייב להיות במקום בזמן הזה, ו-{{L3 | קו תמיכה שלישי}} חייב לענות על חלקו בזמן דומה. טיימר שנשען רק על הקו הראשון הוא הבטחה שהקו הראשון לא יכול לקיים לבדו.
 
 <!-- вилка: своя матрица и таймеры по уровням, согласованные с L3. -->
 

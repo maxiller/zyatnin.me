@@ -82,7 +82,7 @@ TDD здесь не догма, а способ проверить, что сп�
 
 ## Что это дало по сравнению с обычным режимом
 
-В обычном режиме я бы сделал так: добавил вызов в диспетчер, проверил руками, закоммитил, через месяц обнаружил, что не работает в трёх из пяти функций. В SDD-режиме я в первую очередь написал тест «единый формат для всех пяти функций» — и когда он был готов, код уже не мог оказаться в трёх из пяти.
+В обычном режиме я бы сделал так: добавил вызов в диспетчер, проверил руками, закоммитил, через месяц обнаружил, что не работает в трёх из пяти функций. В {{SDD | spec-driven development — разработка от спецификации: сначала требование, потом код}}-режиме я в первую очередь написал тест «единый формат для всех пяти функций» — и когда он был готов, код уже не мог оказаться в трёх из пяти.
 
 Отдельно полезны метки `[P]`. Это не декорация: пометка означает, что задачу можно делать параллельно с соседними, потому что у неё нет общих файлов. `T002` и `T003` правят разные документы — значит идут одновременно. А `T010` ждёт все тесты (`T005–T009`), потому что писать реализацию, пока ни один тест не описан, — это ровно старый режим с бумажкой.
 
@@ -165,7 +165,7 @@ Commit `1433449`: 22 files, `+1462/−13`. The whole feature in it — contract 
 
 ## What it gave compared to the usual mode
 
-In the usual mode I would have added the call in the dispatcher, checked by hand, committed, then found a month later that it does not work in three of five functions. In SDD mode I wrote the "single format for all five functions" test first — and once it was ready, the code could no longer end up in three of five.
+In the usual mode I would have added the call in the dispatcher, checked by hand, committed, then found a month later that it does not work in three of five functions. In {{SDD | spec-driven development — requirements first, code second}} mode I wrote the "single format for all five functions" test first — and once it was ready, the code could no longer end up in three of five.
 
 `[P]` markers are useful separately. It is not decoration: the marker means the task can run in parallel with its neighbours because they do not share files. `T002` and `T003` edit different documents, so they run together. `T010` waits for all tests (`T005–T009`), because writing implementation while no test is described is exactly the old mode with a piece of paper.
 
@@ -254,7 +254,7 @@ commit `1433449`: 22 קבצים, `+1462/−13`. כל הפיצ'ר בו — חוז
 
 ## מה זה נתן לעומת המצב הרגיל
 
-במצב הרגיל הייתי מוסיף את הקריאה ב-dispatcher, בודק ביד, עושה commit, ואחרי חודש מגלה שזה לא עובד בשלוש מתוך חמש פונקציות. במצב SDD כתבתי קודם את הטסט "פורמט אחיד לכל חמש הפונקציות" — וברגע שהוא מוכן, הקוד כבר לא יכול היה להיגמר בשלוש מתוך חמש.
+במצב הרגיל הייתי מוסיף את הקריאה ב-dispatcher, בודק ביד, עושה commit, ואחרי חודש מגלה שזה לא עובד בשלוש מתוך חמש פונקציות. במצב {{SDD | פיתוח מונחה מפרט — קודם דרישה, אחר כך קוד}} כתבתי קודם את הטסט "פורמט אחיד לכל חמש הפונקציות" — וברגע שהוא מוכן, הקוד כבר לא יכול היה להיגמר בשלוש מתוך חמש.
 
 סימוני `[P]` שימושיים בפני עצמם. זה לא קישוט: הסימון אומר שאפשר להריץ את המשימה במקביל לשכנות כי אין להן קבצים משותפים. `T002` ו-`T003` עורכים מסמכים שונים, ולכן רצים יחד. `T010` ממתין לכל הטסטים (`T005–T009`), כי לכתוב מימוש לפני שאף טסט לא תואר זה בדיוק המצב הישן עם פיסת נייר.
 

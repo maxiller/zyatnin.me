@@ -56,7 +56,7 @@ await function_done(ctx, ...)
 
 ## Почему это дёшево
 
-Вот тут и окупается весь SDD-цикл. Изменение архитектуры внутри готовой фичи — это не рефакторинг, а пересборка плана:
+Вот тут и окупается весь {{SDD | spec-driven development — разработка от спецификации: сначала требование, потом код}}-цикл. Изменение архитектуры внутри готовой фичи — это не рефакторинг, а пересборка плана:
 
 - меняется `data-model.md` (место эмиссии в описании);
 - меняются тесты, которые проверяли «диспетчер пишет событие»;
@@ -122,7 +122,7 @@ Had I done this in the usual mode, the first instinct would be "bump the version
 
 ## Why this is cheap
 
-This is where the whole SDD cycle pays off. An architecture change inside a finished feature is not refactoring but a plan rebuild:
+This is where the whole {{SDD | spec-driven development — requirements first, code second}} cycle pays off. An architecture change inside a finished feature is not refactoring but a plan rebuild:
 
 - `data-model.md` changes (where the emission point sits);
 - the tests that checked "the dispatcher writes the event" change;
@@ -188,7 +188,7 @@ await function_done(ctx, ...)
 
 ## למה זה זול
 
-כאן משתלם כל מחזור ה-SDD. שינוי ארכיטקטורה בתוך פיצ'ר גמור הוא לא ריפקטורינג אלא בנייה מחדש של התוכנית:
+כאן משתלם כל מחזור ה-{{SDD | פיתוח מונחה מפרט — קודם דרישה, אחר כך קוד}}. שינוי ארכיטקטורה בתוך פיצ'ר גמור הוא לא ריפקטורינג אלא בנייה מחדש של התוכנית:
 
 - משתנה `data-model.md` (איפה נקודת הפליטה);
 - משתנים הטסטים שבדקו "ה-dispatcher כותב אירוע";

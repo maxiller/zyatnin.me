@@ -99,7 +99,7 @@ timeout: <span class="num">600</span></code></pre>
 <p>Блок finally в контекстном менеджере гарантирует удаление контейнера даже при исключениях. Это предотвращает утечку ресурсов — зависшие контейнеры не будут накапливаться после сбоев.</p>
 
 <h2>Интеграция с RQ</h2>
-<p>Универсальная задача для RQ выглядит элементарно — она принимает имя раннера и данные, загружает конфигурацию и запускает соответствующий контейнер. Это позволяет добавлять новые типы задач без изменения кода воркера.</p>
+<p>Универсальная задача для {{RQ | Redis Queue}} выглядит элементарно — она принимает имя раннера и данные, загружает конфигурацию и запускает соответствующий контейнер. Это позволяет добавлять новые типы задач без изменения кода воркера.</p>
 
 <h2>Заключение</h2>
 <p>Универсальный контейнерный диспетчер — элегантное решение для систем с разнородными задачами. YAML-конфигурация, context manager и передача данных через stdin/stdout обеспечивают гибкость, надёжность и полную изоляцию выполнения.</p>
@@ -154,7 +154,7 @@ timeout: <span class="num">60</span></code></pre>
 <p>The finally block in the context manager guarantees container removal even during exceptions. This prevents resource leaks — stuck containers won't accumulate after failures.</p>
 
 <h2>Integration with RQ</h2>
-<p>The universal RQ task is trivial — it accepts a runner name and data, loads the config, and launches the corresponding container. This allows adding new task types without changing worker code.</p>
+<p>The universal {{RQ | Redis Queue}} task is trivial — it accepts a runner name and data, loads the config, and launches the corresponding container. This allows adding new task types without changing worker code.</p>
 
 <h2>Conclusion</h2>
 <p>A universal container dispatcher is an elegant solution for systems with heterogeneous tasks. YAML configuration, context managers, and stdin/stdout data passing provide flexibility, reliability, and complete execution isolation.</p>
@@ -180,7 +180,7 @@ timeout: <span class="num">60</span></code></pre>
 <p>בלוק ה-finally במנהל ההקשר מבטיח הסרת קונטיינר גם במהלך חריגות. זה מונע דליפת משאבים.</p>
 
 <h2>אינטגרציה עם RQ</h2>
-<p>המשימה האוניברסלית ל-RQ היא טריוויאלית — היא מקבלת שם runner ונתונים, טוענת את התצורה ומפעילה את הקונטיינר המתאים.</p>
+<p>המשימה האוניברסלית ל-{{RQ | Redis Queue}} היא טריוויאלית — היא מקבלת שם runner ונתונים, טוענת את התצורה ומפעילה את הקונטיינר המתאים.</p>
 
 <h2>סיכום</h2>
 <p>dispatcher קונטיינרים אוניברסלי הוא פתרון אלגנטי למערכות עם משימות הטרוגניות. תצורת YAML, מנהלי הקשר והעברת נתונים דרך stdin/stdout מספקים גמישות, אמינות ובידוד ביצוע מלא.</p>

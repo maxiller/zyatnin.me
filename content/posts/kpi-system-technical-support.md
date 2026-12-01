@@ -18,10 +18,10 @@ translations:
 <!-- lang:ru -->
 
 <h2>Введение</h2>
-<p>Измерение эффективности команды L3-поддержки — нетривиальная задача. Стандартные метрики (количество закрытых задач, время ответа) не учитывают сложность инцидентов и качество решений. В этой статье я представляю комплексную KPI-систему на основе ITIL-методологии.</p>
+<p>Измерение эффективности команды {{L3 | третья линия поддержки}}-поддержки — нетривиальная задача. Стандартные метрики (количество закрытых задач, время ответа) не учитывают сложность инцидентов и качество решений. В этой статье я представляю комплексную KPI-систему на основе ITIL-методологии.</p>
 
 <h2>Блок A (70%): Взвешенный SLA с коэффициентами сложности</h2>
-<p>Основной блок оценки учитывает приоритет задачи и её сложность. Каждый приоритет имеет свой целевой SLA и вес:</p>
+<p>Основной блок оценки учитывает приоритет задачи и её сложность. Каждый приоритет имеет свой целевой {{SLA | Service Level Agreement — соглашение об уровне сервиса с клиентом}} и вес:</p>
 <ul>
 <li><strong>P1 (Критичный)</strong> — SLA 4 часа, вес 4.0. Полный сбой сервиса.</li>
 <li><strong>P2 (Высокий)</strong> — SLA 8 часов, вес 2.5. Значительное снижение функциональности.</li>
@@ -61,10 +61,10 @@ translations:
 <!-- lang:en -->
 
 <h2>Introduction</h2>
-<p>Measuring L3 support team effectiveness is a non-trivial task. Standard metrics (closed tickets, response time) don't account for incident complexity and solution quality. In this article, I present a comprehensive KPI system based on ITIL methodology.</p>
+<p>Measuring {{L3 | third-line support}} support team effectiveness is a non-trivial task. Standard metrics (closed tickets, response time) don't account for incident complexity and solution quality. In this article, I present a comprehensive KPI system based on ITIL methodology.</p>
 
 <h2>Block A (70%): Weighted SLA with Complexity Coefficients</h2>
-<p>The main evaluation block accounts for task priority and complexity. Each priority has its target SLA and weight:</p>
+<p>The main evaluation block accounts for task priority and complexity. Each priority has its target {{SLA | Service Level Agreement — the service commitment made to a customer}} and weight:</p>
 <ul>
 <li><strong>P1 (Critical)</strong> — SLA 4 hours, weight 4.0. Complete service failure.</li>
 <li><strong>P2 (High)</strong> — SLA 8 hours, weight 2.5. Significant functionality reduction.</li>
@@ -99,10 +99,10 @@ translations:
 <!-- lang:he -->
 
 <h2>מבוא</h2>
-<p>מדידת יעילות צוות תמיכה L3 היא משימה לא טריוויאלית. מדדים סטנדרטיים (כרטיסים שנסגרו, זמן תגובה) לא מתחשבים במורכבות האירועים ובאיכות הפתרונות. במאמר זה אציג מערכת KPI מקיפה המבוססת על מתודולוגיית ITIL.</p>
+<p>מדידת יעילות צוות תמיכה {{L3 | קו תמיכה שלישי}} היא משימה לא טריוויאלית. מדדים סטנדרטיים (כרטיסים שנסגרו, זמן תגובה) לא מתחשבים במורכבות האירועים ובאיכות הפתרונות. במאמר זה אציג מערכת KPI מקיפה המבוססת על מתודולוגיית ITIL.</p>
 
 <h2>בלוק A (70%): SLA משוקלל עם מקדמי מורכבות</h2>
-<p>בלוק ההערכה העיקרי מתחשב בעדיפות המשימה ובמורכבותה. לכל עדיפות יש SLA יעד ומשקל:</p>
+<p>בלוק ההערכה העיקרי מתחשב בעדיפות המשימה ובמורכבותה. לכל עדיפות יש {{SLA | Service Level Agreement — הסכם רמת השירות עם הלקוח}} יעד ומשקל:</p>
 <ul>
 <li><strong>P1 (קריטי)</strong> — SLA 4 שעות, משקל 4.0. כשל שירות מלא.</li>
 <li><strong>P2 (גבוה)</strong> — SLA 8 שעות, משקל 2.5. ירידה משמעותית בפונקציונליות.</li>

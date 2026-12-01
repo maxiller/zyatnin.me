@@ -33,7 +33,7 @@ translations:
 
 **С руководством — ожидания против ресурса.** Руководство ставит цель, исходя из благих пожеланий клиентов, а поддержка знает цену этой цели в часах. Трение не в том, что цель плохая, а в том, что цена обсуждается после обещания. Итог — лид вынужден либо объяснять провал, либо тянуть героизмом.
 
-**С L3 и разработкой — кто держит мяч.** Заявка уходит на третью линию, возвращается с «не воспроизводится», уходит обратно с логами, возвращается с «нужно видео». Пока таких передач три-четыре, всё выглядит как рабочая суета. Когда их десятки, меняется другое: заявка стареет, клиент злится, а формально никто не нарушает сроков, потому что в момент передачи таймер не идёт.
+**С {{L3 | третья линия поддержки}} и разработкой — кто держит мяч.** Заявка уходит на третью линию, возвращается с «не воспроизводится», уходит обратно с логами, возвращается с «нужно видео». Пока таких передач три-четыре, всё выглядит как рабочая суета. Когда их десятки, меняется другое: заявка стареет, клиент злится, а формально никто не нарушает сроков, потому что в момент передачи таймер не идёт.
 
 **С продуктом — язык боли и язык масштаба.** Поддержка приходит с историями конкретных клиентов, продукт отвечает приоритетами квартала. Обе стороны правы, и обе уходят неудовлетворёнными: у поддержки нет аргумента, кроме эмоционального, у продукта нет картины, сколько таких историй на самом деле.
 
@@ -163,7 +163,7 @@ Friction with neighbours is rarely unique. Over a couple of years I collected fo
 
 **With management - expectations against resources.** Management sets a goal that grows out of clients' well-meant wishes, while support knows what that goal costs in hours. The friction isn't that the goal is bad; it's that the cost gets discussed after the promise. The result: the lead either explains a failure or carries it on heroism.
 
-**With L3 and engineering - who holds the ball.** A ticket goes to the third line, comes back as "cannot reproduce", goes back with logs, returns asking for a video. With three or four handovers it looks like normal bustle. With dozens, something else changes: the ticket ages, the client gets angry, and formally nobody misses a deadline, because the timer doesn't run while the ticket is being handed over.
+**With {{L3 | third-line support}} and engineering - who holds the ball.** A ticket goes to the third line, comes back as "cannot reproduce", goes back with logs, returns asking for a video. With three or four handovers it looks like normal bustle. With dozens, something else changes: the ticket ages, the client gets angry, and formally nobody misses a deadline, because the timer doesn't run while the ticket is being handed over.
 
 **With product - the language of pain and the language of scale.** Support arrives with stories about specific clients, product answers with quarterly priorities. Both are right and both leave dissatisfied: support has no argument beyond the emotional one, product has no picture of how many such stories there really are.
 
@@ -293,7 +293,7 @@ And the last thing worth keeping in mind: the matrix is not about distributing b
 
 **עם ההנהלה — ציפיות מול משאבים.** ההנהלה מציבה מטרה שנולדה ממשאלות לב של לקוחות, והתמיכה יודעת מה המטרה הזאת עולה בשעות. החיכוך לא בכך שהמטרה גרועה, אלא בכך שהמחיר נדון אחרי ההבטחה. התוצאה: מנהל התמיכה או מסביר כישלון או סוחב אותו בגבורה.
 
-**עם L3 והפיתוח — מי מחזיק את הכדור.** פנייה עוברת לקו השלישי, חוזרת עם "לא משוחזר", חוזרת עם לוגים, וחוזרת עם בקשה לסרטון. עם שלוש־ארבע העברות זה נראה כמו המולה רגילה. עם עשרות משתנה משהו אחר: הפנייה מזדקנת, הלקוח כועס, ובאופן רשמי אף אחד לא מפר מועדים, כי בזמן ההעברה הטיימר לא רץ.
+**עם {{L3 | קו תמיכה שלישי}} והפיתוח — מי מחזיק את הכדור.** פנייה עוברת לקו השלישי, חוזרת עם "לא משוחזר", חוזרת עם לוגים, וחוזרת עם בקשה לסרטון. עם שלוש־ארבע העברות זה נראה כמו המולה רגילה. עם עשרות משתנה משהו אחר: הפנייה מזדקנת, הלקוח כועס, ובאופן רשמי אף אחד לא מפר מועדים, כי בזמן ההעברה הטיימר לא רץ.
 
 **עם המוצר — שפת הכאב מול שפת הקנה מידה.** התמיכה מגיעה עם סיפורים על לקוחות מסוימים, המוצר עונה בעדיפויות הרבעון. שני הצדדים צודקים ושניהם יוצאים לא מסופקים: לתמיכה אין טיעון מלבד הרגשי, ולמוצר אין תמונה של כמה סיפורים כאלה יש באמת.
 
