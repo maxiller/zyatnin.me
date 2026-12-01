@@ -103,7 +103,7 @@ flowchart TD
 - **Незнание продукта вендора.** Самый частый и самый безопасный компромисс из всех. Условие одно: должно быть где взять правду — база знаний, доступ к известным проблемам, наставник. Без этого источника человек месяц заново разбирается в том, что команда уже знает, и начинает угадывать вместо поиска.
 - **Чужая инфраструктура вместо своей.** Опыт работы только на своём стенде с полным доступом. Компенсируется процедурой и первым месяцем в паре с тем, кто умеет работать в ограничениях.
 - **Клиентский опыт вместо клиентской уверенности.** Человек не вёл переговоры, но писал понятные письма. Разница между «не умеет» и «не пробовал» — обычно в практике и в праве сказать «я не знаю, отвечу через час».
-- **Отсутствие одного пункта из процесса.** KCS (Knowledge-Centered Service — подход, при котором статья базы знаний пишется в момент решения), ITIL-процессы, работа с базой знаний — это навык, который ставится в первые недели, если в команде есть образец. Если образца нет, компромисс недопустим: человек не изобретёт процесс в одиночку.
+- **Отсутствие одного пункта из процесса.** {{KCS | Knowledge-Centered Service — подход, при котором статья базы знаний пишется в момент решения}}, ITIL-процессы, работа с базой знаний — это навык, который ставится в первые недели, если в команде есть образец. Если образца нет, компромисс недопустим: человек не изобретёт процесс в одиночку.
 
 Общее правило: допустимо то, что можно закрыть обучением и наставничеством внутри квартала. Всё, что требует смены типа личности или многолетней привычки, — не обучаемо, и компромисс здесь только по имени.
 
@@ -125,7 +125,7 @@ flowchart TD
 
 **«Наймём сильного технаря и научим говорить с клиентом».** Работает, если обучение — это чья-то задача с часами в календаре. Не работает, когда «научится сам»: инженер начинает избегать клиента, клиент это замечает, лид забирает переписку себе — и возвращается к роли единственного говорящего, от которой пытался уйти.
 
-**«Наймём клиентского человека, технику догонит на месте».** Хуже предыдущей мины, потому что технику нельзя компенсировать энтузиазмом. Месяц-два человек учится, потом начинает отвечать «это в L3». L3 (третья линия поддержки) — это два человека в команде, и один из них через полгода пишет заявление.
+**«Наймём клиентского человека, технику догонит на месте».** Хуже предыдущей мины, потому что технику нельзя компенсировать энтузиазмом. Месяц-два человек учится, потом начинает отвечать «это в L3». {{L3 | третья линия поддержки}} — это два человека в команде, и один из них через полгода пишет заявление.
 
 **«Разделим роль на двух людей».** Разумно на бумаге и опасно в жизни: клиент получает мяч, который перебрасывают между двумя. Пока клиент ждёт, ответственность не принадлежит никому. Разделение работает только с явной передачей: кто отвечает клиенту в конкретном обращении и кто в итоге решает.
 
@@ -248,7 +248,7 @@ An acceptable compromise is one that has an owner and a closing date. Not "we'll
 - **Not knowing the vendor's product.** The most common and the safest compromise of all. One condition: there must be somewhere to get the truth — the knowledge base, access to known issues, a mentor. Without that source a person spends a month re-learning what the team already knows and starts guessing instead of searching.
 - **Someone else's infrastructure instead of your own.** Experience only on your own bench with full access. Compensated by procedure and by pairing with someone who can work within constraints during the first month.
 - **Client experience instead of client confidence.** The person has not run negotiations but writes clearly. The difference between "cannot" and "has not tried" usually comes down to practice and to the right to say "I don't know, I'll answer in an hour".
-- **Missing one process item.** KCS (Knowledge-Centered Service — an approach where the knowledge base article is written at the moment of solving), ITIL processes, knowledge base work — these are skills installed in the first weeks if the team has a model to copy. If there is no model, the compromise is not acceptable: a person will not invent a process alone.
+- **Missing one process item.** {{KCS | Knowledge-Centered Service — an approach where the knowledge base article is written at the moment of solving}}, ITIL processes, knowledge base work — these are skills installed in the first weeks if the team has a model to copy. If there is no model, the compromise is not acceptable: a person will not invent a process alone.
 
 The general rule: acceptable is what can be closed by training and mentoring within a quarter. Anything that requires a change of personality or a habit built over years cannot be taught, and a compromise there exists in name only.
 
@@ -270,7 +270,7 @@ The four mines I have stepped on or seen up close.
 
 **"Let's hire a strong technician and teach them to talk to clients."** It works if the teaching is somebody's task with hours in the calendar. It does not work when it is "they'll learn": the engineer starts avoiding the client, the client notices, the lead takes the correspondence back — and returns to being the only one who speaks, which is the role they were trying to leave.
 
-**"Let's hire a client-facing person, they'll catch up on the technical side."** Worse than the previous mine, because enthusiasm cannot compensate for technique. The person studies for a month or two, then starts answering "that's for L3". L3 (third-line support) is two people in the team, and one of them hands in their notice six months later.
+**"Let's hire a client-facing person, they'll catch up on the technical side."** Worse than the previous mine, because enthusiasm cannot compensate for technique. The person studies for a month or two, then starts answering "that's for L3". {{L3 | third-line support}} is two people in the team, and one of them hands in their notice six months later.
 
 **"Let's split the role between two people."** Reasonable on paper and dangerous in life: the client gets a ball that is tossed between two. While the client waits, responsibility belongs to nobody. Splitting works only with explicit handover: who answers the client on a given ticket and who ultimately decides.
 
@@ -393,7 +393,7 @@ flowchart TD
 - **אי־הכרת המוצר של הספק.** הפשרה הנפוצה והבטוחה מכולן. תנאי אחד: חייב להיות מאיפה לקחת את האמת — בסיס ידע, גישה לבעיות ידועות, מנטור. בלי המקור הזה האדם מבזבז חודש על מה שהצוות כבר יודע ומתחיל לנחש במקום לחפש.
 - **תשתית של אחרים במקום של עצמך.** ניסיון רק על סטנד עם גישה מלאה. מפוצה בנוהל ובחודש ראשון בזוג עם מי שיודע לעבוד באילוצים.
 - **ניסיון לקוח במקום ביטחון מול לקוח.** האדם לא ניהל משא ומתן אבל כתב מיילים ברורים. ההבדל בין «לא יודע» ל«לא ניסה» הוא בדרך כלל תרגול וזכות לומר «אני לא יודע, אענה בעוד שעה».
-- **היעדר סעיף אחד מהתהליך.** KCS (Knowledge-Centered Service — גישה שבה מאמר בסיס הידע נכתב ברגע הפתרון), תהליכי ITIL, עבודה עם בסיס ידע — אלה כישורים שמותקנים בשבועות הראשונים, אם בצוות יש מודל לחיקוי. אם אין מודל, הפשרה אינה מקובלת: אדם לא ימציא תהליך לבד.
+- **היעדר סעיף אחד מהתהליך.** {{KCS | Knowledge-Centered Service — גישה שבה מאמר בסיס הידע נכתב ברגע הפתרון}}, תהליכי ITIL, עבודה עם בסיס ידע — אלה כישורים שמותקנים בשבועות הראשונים, אם בצוות יש מודל לחיקוי. אם אין מודל, הפשרה אינה מקובלת: אדם לא ימציא תהליך לבד.
 
 הכלל הכללי: מקובל הוא מה שאפשר לסגור בלימוד והנחיה בתוך רבעון. כל מה שדורש שינוי אישיות או הרגל של שנים — אי אפשר ללמד, ופשרה שם היא רק בשם.
 
@@ -415,7 +415,7 @@ flowchart TD
 
 **«נגייס טכנאי חזק ונלמד אותו לדבר עם לקוח».** עובד אם ההוראה היא משימה של מישהו עם שעות ביומן. לא עובד כש«הוא ילמד לבד»: המהנדס מתחיל להימנע מהלקוח, הלקוח שם לב, המנהל לוקח את ההתכתבות לעצמו — וחוזר לתפקיד היחיד שמדבר, שממנו ניסה לצאת.
 
-**«נגייס אדם של לקוח, הוא ישלים טכנית במקום».** גרוע מהמוקש הקודם, כי טכנית אי אפשר לפצות בהתלהבות. חודש־חודשיים האדם לומד, ואז מתחיל לענות «זה ל־L3». L3 (קו תמיכה שלישי) הם שני אנשים בצוות, ואחד מהם מגיש מכתב פיטורים כעבור חצי שנה.
+**«נגייס אדם של לקוח, הוא ישלים טכנית במקום».** גרוע מהמוקש הקודם, כי טכנית אי אפשר לפצות בהתלהבות. חודש־חודשיים האדם לומד, ואז מתחיל לענות «זה ל־L3». {{L3 | קו תמיכה שלישי}} הם שני אנשים בצוות, ואחד מהם מגיש מכתב פיטורים כעבור חצי שנה.
 
 **«נחלק את התפקיד בין שני אנשים».** הגיוני על הנייר ומסוכן בחיים: הלקוח מקבל כדור שמעבירים ביניהם. בזמן שהלקוח ממתין, האחריות לא שייכת לאיש. חלוקה עובדת רק עם מסירה מפורשת: מי עונה ללקוח בפנייה מסוימת ומי בסוף מכריע.
 

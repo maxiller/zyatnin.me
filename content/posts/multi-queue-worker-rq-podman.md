@@ -18,7 +18,7 @@ translations:
 <!-- lang:ru -->
 
 <h2>Введение</h2>
-<p>В системах с несколькими источниками задач — Jira, Asterisk, Telegram — возникает потребность в централизованной обработке через единый воркер. RQ (Redis Queue) предоставляет элегантный механизм мульти-очередного прослушивания, который мы комбинируем с контейнерной диспетчеризацией через Podman.</p>
+<p>В системах с несколькими источниками задач — Jira, Asterisk, Telegram — возникает потребность в централизованной обработке через единый воркер. {{RQ | Redis Queue}} предоставляет элегантный механизм мульти-очередного прослушивания, который мы комбинируем с контейнерной диспетчеризацией через Podman.</p>
 
 <h2>Структура конфигурации</h2>
 <p>Вся маршрутизация задач определяется в config.yaml. Каждая очередь сопоставлена с конкретным контейнерным образом и командой:</p>
@@ -91,7 +91,7 @@ self.queues = self.queues[pos+<span class="num">1</span>:] + self.queues[:pos+<s
 <!-- lang:en -->
 
 <h2>Introduction</h2>
-<p>In systems with multiple task sources — Jira, Asterisk, Telegram — there's a need for centralized processing through a single worker. RQ (Redis Queue) provides an elegant multi-queue listening mechanism, which we combine with container dispatching via Podman.</p>
+<p>In systems with multiple task sources — Jira, Asterisk, Telegram — there's a need for centralized processing through a single worker. {{RQ | Redis Queue}} provides an elegant multi-queue listening mechanism, which we combine with container dispatching via Podman.</p>
 
 <h2>Configuration Structure</h2>
 <p>All task routing is defined in config.yaml. Each queue is mapped to a specific container image and command:</p>
@@ -156,7 +156,7 @@ self.queues = self.queues[pos+<span class="num">1</span>:] + self.queues[:pos+<s
 <!-- lang:he -->
 
 <h2>מבוא</h2>
-<p>במערכות עם מקורות משימות מרובים — Jira, Asterisk, Telegram — יש צורך בעיבוד מרכזי דרך עובד יחיד. RQ (Redis Queue) מספק מנגנון אלגנטי של האזנה למספר תורים, שאנחנו משלבים עם שליחת קונטיינרים דרך Podman.</p>
+<p>במערכות עם מקורות משימות מרובים — Jira, Asterisk, Telegram — יש צורך בעיבוד מרכזי דרך עובד יחיד. {{RQ | Redis Queue}} מספק מנגנון אלגנטי של האזנה למספר תורים, שאנחנו משלבים עם שליחת קונטיינרים דרך Podman.</p>
 
 <h2>מבנה התצורה</h2>
 <p>כל ניתוב המשימות מוגדר ב-config.yaml. כל תור ממופה לתמונת קונטיינר ספציפית ופקודה. זה מאפשר גמישות מלאה — שינוי הקונטיינר המעבד דורש רק עדכון קובץ התצורה.</p>

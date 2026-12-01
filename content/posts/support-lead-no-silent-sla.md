@@ -19,7 +19,7 @@ translations:
 
 ## Введение
 
-О первом нарушении SLA (Service Level Agreement — соглашение об уровне сервиса с клиентом) я узнал из письма клиента. Не из отчёта, не из трекера, не от инженера — из письма, в котором было написано «вы обещали ответить вчера». Заявка при этом была в работе, инженер был занят другим, срок истёк спокойно и незаметно.
+О первом нарушении {{SLA | Service Level Agreement — соглашение об уровне сервиса с клиентом}} я узнал из письма клиента. Не из отчёта, не из трекера, не от инженера — из письма, в котором было написано «вы обещали ответить вчера». Заявка при этом была в работе, инженер был занят другим, срок истёк спокойно и незаметно.
 
 Именно это слово — незаметно — и есть проблема. Нарушение срока само по себе неприятно, но объяснимо: случилось, разобрали, поправили. Нарушение, о котором первым узнал клиент, ломает другое: веру в то, что сервис видит свою работу. После такого письма клиент начинает проверять сам, а каждый его вопрос звучит как недоверие.
 
@@ -123,7 +123,7 @@ flowchart TD
 
 ## Introduction
 
-I learned about the first SLA (Service Level Agreement — the service commitment made to a customer) breach from a customer's email. Not from a report, not from the tracker, not from an engineer — from an email that said "you promised to reply yesterday". The ticket was in progress, the engineer was busy with something else, and the deadline had quietly passed.
+I learned about the first {{SLA | Service Level Agreement — the service commitment made to a customer}} breach from a customer's email. Not from a report, not from the tracker, not from an engineer — from an email that said "you promised to reply yesterday". The ticket was in progress, the engineer was busy with something else, and the deadline had quietly passed.
 
 That word — quietly — is the actual problem. A missed deadline is unpleasant but explainable: it happened, we reviewed it, we fixed it. A breach the customer notices first breaks something else: the belief that the service can see its own work. After that email, the customer starts checking for themselves, and every question of theirs sounds like distrust.
 
@@ -227,7 +227,7 @@ The point of all this control isn't zero breaches. Zero breaches only happens wh
 
 ## מבוא
 
-על הפרת ה-SLA (Service Level Agreement — הסכם רמת השירות עם הלקוח) הראשונה שלי נודעתי ממכתב של הלקוח. לא מדוח, לא מהמערכת ולא ממוקדן — ממכתב שבו היה כתוב "הבטחתם לענות אתמול". הפנייה הייתה בעבודה, המוקדן היה עסוק בדבר אחר, והמועד חלף בשקט ובלי ששמנו לב.
+על הפרת ה-{{SLA | Service Level Agreement — הסכם רמת השירות עם הלקוח}} הראשונה שלי נודעתי ממכתב של הלקוח. לא מדוח, לא מהמערכת ולא ממוקדן — ממכתב שבו היה כתוב "הבטחתם לענות אתמול". הפנייה הייתה בעבודה, המוקדן היה עסוק בדבר אחר, והמועד חלף בשקט ובלי ששמנו לב.
 
 דווקא המילה הזאת — בשקט — היא הבעיה. הפרת מועד כשלעצמה לא נעימה אבל מובנת: קרתה, פירקנו, תיקנו. הפרה שהלקוח מגלה ראשון שוברת משהו אחר: את האמון שהשירות רואה את העבודה של עצמו. אחרי מכתב כזה הלקוח מתחיל לבדוק בעצמו, וכל שאלה שלו נשמעת כמו חוסר אמון.
 

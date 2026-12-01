@@ -55,7 +55,7 @@ translations:
 
 Задача — превратить знания в актив и снять одноточечные зависимости в команде.
 
-- База знаний по KCS (Knowledge-Centered Service — подход, в котором статья пишется в момент решения, а не после) и шаблон статьи с владельцем.
+- База знаний по {{KCS | Knowledge-Centered Service — подход, в котором статья пишется в момент решения, а не после}} и шаблон статьи с владельцем.
 - Записи по повторяющимся проблемам: от потока тикетов к списку с владельцами и статусами.
 - Регулярные 1:1, оценка по наблюдаемым фактам, матрица компетенций.
 
@@ -65,7 +65,7 @@ translations:
 
 Задача — вынести часть потока из поддержки и начать говорить с продуктом на языке данных.
 
-- Пилот Shift Left (перенос решения к пользователю через самообслуживание) с честным измерением: сколько обращений не дошло до поддержки.
+- Пилот {{Shift Left | перенос решения к пользователю через самообслуживание}} с честным измерением: сколько обращений не дошло до поддержки.
 - Матрица взаимодействий: кто принимает решения по каким вопросам — с продуктом, разработкой, эксплуатацией.
 - Карточки проблем для продукта с данными, статусом и владельцем на той стороне.
 
@@ -220,7 +220,7 @@ Definition of done for the quarter: the service has numbers, the numbers have de
 
 Break down single points of failure — in knowledge and in the team.
 
-- A knowledge base built on KCS (Knowledge-Centered Service — an approach where the article is written at the moment of solving, not after) and an article template with an owner.
+- A knowledge base built on {{KCS | Knowledge-Centered Service — an approach where the article is written at the moment of solving, not after}} and an article template with an owner.
 - Records for recurring problems: from the ticket stream to a list with owners and statuses.
 - Regular one-on-ones, assessment by observable facts, a competency matrix.
 
@@ -385,7 +385,7 @@ If you need a single sentence out of this text, take this one: numbers first, th
 
 המשימה — להפוך ידע לנכס ולפרק תלות בנקודה בודדת — בידע ובצוות.
 
-- בסיס ידע לפי KCS (Knowledge-Centered Service — גישה שבה המאמר נכתב ברגע הפתרון ולא אחריו) ותבנית מאמר עם בעלים.
+- בסיס ידע לפי {{KCS | Knowledge-Centered Service — גישה שבה המאמר נכתב ברגע הפתרון ולא אחריו}} ותבנית מאמר עם בעלים.
 - רשומות לתקלות חוזרות: מזרימת הפניות לרשימה עם בעלים וסטטוסים.
 - שיחות 1:1 קבועות, הערכה לפי עובדות נצפות, מטריצת יכולות.
 
@@ -395,7 +395,7 @@ If you need a single sentence out of this text, take this one: numbers first, th
 
 להוציא חלק מהזרימה מהתמיכה ולהתחיל לדבר עם המוצר בשפת הנתונים.
 
-- פיילוט Shift Left (קירוב הפתרון למשתמש דרך שירות עצמי) עם מדידה ישרה: כמה פניות לא הגיעו לתמיכה.
+- פיילוט {{Shift Left | קירוב הפתרון למשתמש דרך שירות עצמי}} עם מדידה ישרה: כמה פניות לא הגיעו לתמיכה.
 - מטריצת אינטראקציות: מי מחליט באילו שאלות — מוצר, פיתוח, תפעול.
 - כרטיסי בעיה למוצר עם נתונים, סטטוס ובעלים בצד השני.
 

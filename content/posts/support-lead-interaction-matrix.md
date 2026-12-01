@@ -61,7 +61,7 @@ translations:
 
 Канал и артефакт — не одно и то же, и путать их дорого. Канал — это где разговор происходит: почта, трекер, встреча. Артефакт — это что после него осталось: запись, документ, пункт регламента. Разговор в правильном канале без артефакта так же бесполезен, как документ, о котором никто не знает: через две недели в трекере будут ссылаться на «мы же обсуждали» без единого следа обсуждения.
 
-По форме матрица похожа на RACI (матрица ответственности: кто выполняет, кто отвечает, кого консультируют, кого информируют), но задача у неё уже. RACI распределяет роли внутри одного проекта, а матрица взаимодействий отвечает на вопрос, который в проекте не задаётся: где граница между двумя разными сервисами и кто держит решение на стыке.
+По форме матрица похожа на {{RACI | матрица ответственности: кто выполняет, кто отвечает, кого консультируют, кого информируют}}, но задача у неё уже. RACI распределяет роли внутри одного проекта, а матрица взаимодействий отвечает на вопрос, который в проекте не задаётся: где граница между двумя разными сервисами и кто держит решение на стыке.
 
 Как матрица выглядит в виде обзора:
 
@@ -191,7 +191,7 @@ What matters in the table isn't the list of contours but two things that are usu
 
 Channel and artefact are not the same thing, and confusing them is expensive. The channel is where the conversation happens: email, tracker, meeting. The artefact is what remains after it: a record, a document, a clause in the process. A conversation in the right channel without an artefact is as useless as a document nobody knows about: two weeks later the tracker will refer to "we discussed it" with no trace of the discussion.
 
-In shape the matrix resembles RACI (a responsibility matrix: who performs, who is accountable, who is consulted, who is informed), but its job is narrower. RACI allocates roles inside one project; the interaction matrix answers a question a project never asks: where the boundary between two different services runs, and who holds the decision at the seam.
+In shape the matrix resembles {{RACI | a responsibility matrix: who performs, who is accountable, who is consulted, who is informed}}, but its job is narrower. RACI allocates roles inside one project; the interaction matrix answers a question a project never asks: where the boundary between two different services runs, and who holds the decision at the seam.
 
 What the matrix looks like as an overview:
 
@@ -321,7 +321,7 @@ And the last thing worth keeping in mind: the matrix is not about distributing b
 
 ערוץ ומסמך הם לא אותו דבר, והבלבול ביניהם יקר. הערוץ הוא איפה השיחה קורית: דואר, מערכת, פגישה. המסמך הוא מה שנשאר אחריה: רשומה, מסמך, סעיף בנוהל. שיחה בערוץ הנכון בלי מסמך חסרת תועלת בדיוק כמו מסמך שאיש לא מכיר: בעוד שבועיים במערכת יסתמכו על "הרי דיברנו" בלי עקבות של השיחה.
 
-בצורתה המטריצה דומה ל-RACI (מטריצת אחריות: מי מבצע, מי אחראי, מי מתייעץ ומי מעודכן), אבל התפקיד שלה צר יותר. RACI מחלקת תפקידים בתוך פרויקט אחד, ומטריצת האינטראקציות עונה על שאלה שבפרויקט לא נשאלת: איפה עובר הגבול בין שני שירותים שונים ומי מחזיק בהחלטה בתפר.
+בצורתה המטריצה דומה ל-{{RACI | מטריצת אחריות: מי מבצע, מי אחראי, מי מתייעץ ומי מעודכן}}, אבל התפקיד שלה צר יותר. RACI מחלקת תפקידים בתוך פרויקט אחד, ומטריצת האינטראקציות עונה על שאלה שבפרויקט לא נשאלת: איפה עובר הגבול בין שני שירותים שונים ומי מחזיק בהחלטה בתפר.
 
 כך המטריצה נראית כמבט על:
 

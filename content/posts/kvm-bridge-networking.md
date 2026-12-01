@@ -68,7 +68,7 @@ ip neigh show dev br0
 ip route show</code></pre>
 
 <h2>Устранение проблем с подключением</h2>
-<p>Если VM не получает IP через DHCP: проверьте STP (spanning tree protocol) — для одного моста его можно отключить через <code>nmcli connection modify br0 bridge.stp no</code>. Убедитесь, что firewalld не блокирует bridge-трафик. Проверьте, что net.bridge.bridge-nf-call-iptables установлен в 0.</p>
+<p>Если VM не получает IP через DHCP: проверьте {{STP | spanning tree protocol}} — для одного моста его можно отключить через <code>nmcli connection modify br0 bridge.stp no</code>. Убедитесь, что firewalld не блокирует bridge-трафик. Проверьте, что net.bridge.bridge-nf-call-iptables установлен в 0.</p>
 
 <pre><code><span class="cm"># Отключаем фильтрацию bridge-трафика через iptables</span>
 sysctl net.bridge.bridge-nf-call-iptables=<span class="num">0</span>

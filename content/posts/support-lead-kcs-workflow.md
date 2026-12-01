@@ -23,7 +23,7 @@ translations:
 
 Тогда мне казалось, что дело в дисциплине: инженеры не любят писать, надо напомнить, поставить срок, попросить. Через год я понял, что база знаний была организована вне работы. Документирование стояло рядом с решением обращений — отдельной задачей на потом — и поэтому всегда проигрывало очереди. Как только я перестал делать из знаний отдельную задачу, база начала меняться без напоминаний.
 
-Так работает KCS (Knowledge-Centered Service — подход, в котором база знаний растёт как побочный продукт решения обращений, а не как отдельный проект по написанию статей): знание создаётся, используется и улучшается в том же потоке, где закрываются тикеты. Это не инструмент и не регламент, а способ устроить работу.
+Так работает {{KCS | Knowledge-Centered Service — подход, в котором база знаний растёт как побочный продукт решения обращений, а не как отдельный проект по написанию статей}}: знание создаётся, используется и улучшается в том же потоке, где закрываются тикеты. Это не инструмент и не регламент, а способ устроить работу.
 
 В дорожной карте года знания стоят вторым кварталом, и не раньше: пока нет цифр по потоку, непонятно, какие статьи вообще нужны. Эта статья — про механику этого квартала. Предыдущие шаги блока — стабилизация сервиса: триаж при первом касании, контроль сроков, эскалация в L3.
 
@@ -151,7 +151,7 @@ KCS не заканчивается запуском. Это поток, в ко
 
 Back then I thought it was a matter of discipline: engineers don't like writing, so remind them, set a deadline, ask politely. A year later I understood that the knowledge base had been organised outside the work. Documenting stood next to ticket resolution as a separate task for later, and so it always lost to the queue. The moment I stopped making a separate task out of knowledge, the base started changing without any reminders.
 
-That is how KCS works (Knowledge-Centered Service — an approach in which the knowledge base grows as a by-product of resolving requests rather than as a separate article-writing project): knowledge is created, used and improved in the same flow where tickets get closed. It is not a tool and not a policy but a way of organising the work.
+That is how {{KCS | Knowledge-Centered Service — an approach in which the knowledge base grows as a by-product of resolving requests rather than as a separate article-writing project}} works: knowledge is created, used and improved in the same flow where tickets get closed. It is not a tool and not a policy but a way of organising the work.
 
 In the yearly roadmap knowledge sits in the second quarter, and not earlier: until you have numbers about the flow, you cannot know which articles are needed at all. This article is about the mechanics of that quarter. The earlier steps of the block are about stabilising the service: triage at first touch, deadline control, escalation to L3.
 
@@ -279,7 +279,7 @@ KCS does not end at launch. It is a flow in which an article is not the output o
 
 אז נדמה לי שהעניין במשמעת: מוקדנים לא אוהבים לכתוב, צריך להזכיר, לקבוע מועד, לבקש. כעבור שנה הבנתי שבסיס הידע היה מאורגן מחוץ לעבודה. התיעוד עמד לצד פתרון הפניות כמשימה נפרדת ל"אחר כך", ולכן תמיד הפסיד לתור. ברגע שהפסקתי להפוך את הידע למשימה נפרדת, הבסיס התחיל להשתנות בלי תזכורות.
 
-כך עובד KCS (Knowledge-Centered Service — גישה שבה בסיס הידע גדל כתוצר לוואי של פתרון פניות ולא כפרויקט נפרד של כתיבת מאמרים): הידע נוצר, משמש ומשתפר באותה זרימה שבה נסגרות הפניות. זה לא כלי ולא נוהל, אלא דרך לארגן את העבודה.
+כך עובד {{KCS | Knowledge-Centered Service — גישה שבה בסיס הידע גדל כתוצר לוואי של פתרון פניות ולא כפרויקט נפרד של כתיבת מאמרים}}: הידע נוצר, משמש ומשתפר באותה זרימה שבה נסגרות הפניות. זה לא כלי ולא נוהל, אלא דרך לארגן את העבודה.
 
 במפת הדרכים של השנה הידע נמצא ברבעון השני, ולא לפניו: כל עוד אין מספרים על הזרימה, לא ברור אילו מאמרים בכלל דרושים. המאמר הזה עוסק במכניקה של אותו רבעון. הצעדים הקודמים בבלוק הם ייצוב השירות: מיון במגע ראשון, בקרת זמנים, הסלמה ל-L3.
 

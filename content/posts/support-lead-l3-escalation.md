@@ -61,7 +61,7 @@ mindmap
 
 ## OLA с разработкой
 
-Пакет решает половину проблемы: третья линия получает всё нужное. Вторая половина — время. Здесь начинается то, что в ITIL 4 называется OLA (Operational Level Agreement — внутреннее соглашение об уровне обслуживания между командами, в отличие от SLA с клиентом).
+Пакет решает половину проблемы: третья линия получает всё нужное. Вторая половина — время. Здесь начинается то, что в ITIL 4 называется {{OLA | Operational Level Agreement — внутреннее соглашение об уровне обслуживания между командами, в отличие от SLA с клиентом}}.
 
 OLA отличается от SLA только стороной: обещание даётся не клиенту, а соседней команде. Механика та же: что именно обещаем, в каких единицах измеряется, что происходит при нарушении.
 
@@ -167,7 +167,7 @@ It's worth saying what the package isn't, too. It isn't a forwarded customer ema
 
 ## The OLA with development
 
-The package solves half the problem: the third line gets everything it needs. The other half is time. That's where the ITIL 4 concept of an OLA comes in (Operational Level Agreement — an internal service commitment between teams, as opposed to an SLA with a customer).
+The package solves half the problem: the third line gets everything it needs. The other half is time. That's where the ITIL 4 concept of an {{OLA | Operational Level Agreement — an internal service commitment between teams, as opposed to an SLA with a customer}} comes in.
 
 An OLA differs from an SLA only in the party: the promise is made to a neighbouring team rather than to the customer. The mechanics are the same: what exactly we promise, how it is measured, and what happens when it's broken.
 
@@ -273,7 +273,7 @@ mindmap
 
 ## OLA עם הפיתוח
 
-החבילה פותרת חצי מהבעיה: הקו השלישי מקבל את כל הדרוש. החצי השני הוא הזמן. כאן מתחיל מה שנקרא ב-ITIL 4 בשם OLA (Operational Level Agreement — הסכם פנימי על רמת שירות בין צוותים, להבדיל מ-SLA מול הלקוח).
+החבילה פותרת חצי מהבעיה: הקו השלישי מקבל את כל הדרוש. החצי השני הוא הזמן. כאן מתחיל מה שנקרא ב-ITIL 4 בשם {{OLA | Operational Level Agreement — הסכם פנימי על רמת שירות בין צוותים, להבדיל מ-SLA מול הלקוח}}.
 
 ה-OLA נבדל מה-SLA רק בצד: ההבטחה ניתנת לא לצוות השכן ולא ללקוח. המכניקה זהה: מה בדיוק מבטיחים, באילו יחידות מודדים, ומה קורה כשמפרים.
 

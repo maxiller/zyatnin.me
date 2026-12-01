@@ -78,7 +78,7 @@ flowchart TD
 | Работа со знаниями | Ссылка на статью, вклад в базу знаний | Решение зафиксировано, им сможет воспользоваться другой |
 | Передача и эскалация | Пакет контекста, владелец, что уже проверено | Следующий не переспрашивал ничего |
 
-Отдельно про критерий работы со знаниями: речь не о количестве написанных статей. KCS (Knowledge-Centered Service — подход, в котором статья пишется в момент решения задачи, а не после) в выборке виден иначе: осталась ли в заявке ссылка, по которой следующий человек решит ту же проблему быстрее.
+Отдельно про критерий работы со знаниями: речь не о количестве написанных статей. {{KCS | Knowledge-Centered Service — подход, в котором статья пишется в момент решения задачи, а не после}} в выборке виден иначе: осталась ли в заявке ссылка, по которой следующий человек решит ту же проблему быстрее.
 
 Зачем именно шесть, а не двадцать: каждый критерий должен быть виден в заявке глазами, без дополнительных опросов. Двадцать критериев дают красивую таблицу и никакой оценки — человек не может держать в голове двадцать требований, поэтому любое детальное оценивание сводится к двум-трем критериям, которые в данном месяце кажутся важными.
 
@@ -186,7 +186,7 @@ Every ticket read is scored on six criteria using a 0/1/2 scale. The scale is de
 | Working with knowledge | A link to an article, a contribution to the knowledge base | The solution is recorded so someone else can reuse it |
 | Handover and escalation | A context package, an owner, what's already checked | The next person had nothing to re-ask |
 
-A note on the knowledge criterion: it isn't about how many articles someone wrote. KCS (Knowledge-Centered Service — an approach where the article is written while the problem is being solved, not afterwards) shows up in a sample differently: is there a link in the ticket that lets the next person solve the same problem faster.
+A note on the knowledge criterion: it isn't about how many articles someone wrote. {{KCS | Knowledge-Centered Service — an approach where the article is written while the problem is being solved, not afterwards}} shows up in a sample differently: is there a link in the ticket that lets the next person solve the same problem faster.
 
 Why six and not twenty: each criterion has to be visible in the ticket with your own eyes, without extra surveys. Twenty criteria produce a beautiful table and no assessment at all — nobody holds twenty requirements in their head, so any detailed scoring collapses into the two or three criteria that seem important this month.
 
@@ -294,7 +294,7 @@ flowchart TD
 | עבודה עם ידע | הפניה למאמר, תרומה לבסיס הידע | הפתרון נרשם כך שאדם אחר יוכל להשתמש בו |
 | העברה והסלמה | חבילת הקשר, בעלים, מה כבר נבדק | לאדם הבא לא נשארו שאלות |
 
-הערה על קריטריון העבודה עם ידע: הכוונה אינה לכמה מאמרים נכתבו. KCS (Knowledge-Centered Service — גישה שבה המאמר נכתב בזמן פתרון הבעיה ולא אחריו) נראה בדגימה אחרת: האם נשארה בפנייה הפניה שתאפשר לאדם הבא לפתור את אותה בעיה מהר יותר.
+הערה על קריטריון העבודה עם ידע: הכוונה אינה לכמה מאמרים נכתבו. {{KCS | Knowledge-Centered Service — גישה שבה המאמר נכתב בזמן פתרון הבעיה ולא אחריו}} נראה בדגימה אחרת: האם נשארה בפנייה הפניה שתאפשר לאדם הבא לפתור את אותה בעיה מהר יותר.
 
 למה דווקא שישה ולא עשרים: כל קריטריון חייב להיות נראה בפנייה בעיניים, בלי סקרים נוספים. עשרים קריטריונים נותנים טבלה יפה ובלי הערכה בכלל — אדם לא מחזיק עשרים דרישות בראש, ולכן כל הערכה מפורטת מצטמצמת לשניים־שלושה קריטריונים שנראים חשובים בחודש הזה.
 
