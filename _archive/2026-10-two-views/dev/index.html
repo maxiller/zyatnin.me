@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Developer — Max Zia</title>
+  <meta name="description" content="I build tooling for operations and support: Python automation, RQ/Valkey task queues, Telegram bots, Podman container infrastructure, and GitLab CI/CD.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#131519">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231a1b2e'/><text x='4' y='23' font-family='monospace' font-size='18' font-weight='bold' fill='%230ea5e9'>MZ</text></svg>">
+  <link rel="stylesheet" href="/archive/fonts.css">
+  <link rel="stylesheet" href="dev.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="ide-titlebar">
+    <div class="ide-titlebar__traffic" aria-hidden="true"><span></span><span></span><span></span></div>
+    <span class="ide-titlebar__project">~/zyatnin.me</span>
+
+    <div class="ide-titlebar__spacer"></div>
+
+    <nav class="view-switch" aria-label="Switch site view">
+      <a href="/en/" data-view="leader" title="Developer → Support Leader" aria-label="Switch to the Support Leader view">Leader</a>
+      <span class="view-switch__item active" aria-current="page">Developer</span>
+    </nav>
+
+    <div class="lang-switch">
+      <a href="/ru/dev/" class="" hreflang="ru">RU</a>
+      <a href="/en/dev/" class="active" hreflang="en">EN</a>
+      <a href="/he/dev/" class="" hreflang="he">HE</a>
+    </div>
+
+    <button class="menu-toggle" type="button" data-menu-toggle aria-controls="ide-sidebar" aria-expanded="false" aria-label="Open menu" data-label-open="Open menu" data-label-close="Close menu">
+      <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+    </button>
+  </header>
+
+  <div class="ide-shell">
+    <nav class="ide-sidebar" id="ide-sidebar" data-menu-panel data-menu-open-class="ide-sidebar--open" aria-label="Navigation">
+      <div class="tree">
+        <a class="tree__item tree__item--file tree__item--active" href="/en/dev/">
+          <span class="tree__icon tree__icon--readme" aria-hidden="true"></span>readme.md
+        </a>
+        <a class="tree__item tree__item--file" href="/en/dev/#about">
+          <span class="tree__icon tree__icon--about" aria-hidden="true"></span>about.md
+        </a>
+
+        <a class="tree__item tree__item--folder" href="/en/dev/blog/">
+          <span class="tree__icon tree__icon--folder" aria-hidden="true"></span>blog/
+        </a>
+        <ul class="tree__list">
+          
+          
+          <li>
+            <a class="tree__item tree__item--file "  href="/en/dev/blog/podman-vs-docker/">
+              <span class="tree__icon tree__icon--file" aria-hidden="true"></span>podman-vs-docker.md
+            </a>
+          </li>
+          
+          <li>
+            <a class="tree__item tree__item--file "  href="/en/dev/blog/ephemeral-sidecar-podman-pods/">
+              <span class="tree__icon tree__icon--file" aria-hidden="true"></span>ephemeral-sidecar-podman-pods.md
+            </a>
+          </li>
+          
+          <li>
+            <a class="tree__item tree__item--file "  href="/en/dev/blog/multi-queue-worker-rq-podman/">
+              <span class="tree__icon tree__icon--file" aria-hidden="true"></span>multi-queue-worker-rq-podman.md
+            </a>
+          </li>
+          
+          <li>
+            <a class="tree__item tree__item--file "  href="/en/dev/blog/container-image-consistency/">
+              <span class="tree__icon tree__icon--file" aria-hidden="true"></span>container-image-consistency.md
+            </a>
+          </li>
+          
+          <li>
+            <a class="tree__item tree__item--file "  href="/en/dev/blog/telegram-bot-rq-valkey/">
+              <span class="tree__icon tree__icon--file" aria-hidden="true"></span>telegram-bot-rq-valkey.md
+            </a>
+          </li>
+          
+          <li>
+            <a class="tree__item tree__item--file "  href="/en/dev/blog/universal-container-dispatcher/">
+              <span class="tree__icon tree__icon--file" aria-hidden="true"></span>universal-container-dispatcher.md
+            </a>
+          </li>
+          
+          <li>
+            <a class="tree__item tree__item--file "  href="/en/dev/blog/jira-api-automation/">
+              <span class="tree__icon tree__icon--file" aria-hidden="true"></span>jira-api-automation.md
+            </a>
+          </li>
+          
+          <li>
+            <a class="tree__item tree__item--file "  href="/en/dev/blog/kde-plasma-6-enterprise-hardware/">
+              <span class="tree__icon tree__icon--file" aria-hidden="true"></span>kde-plasma-6-enterprise-hardware.md
+            </a>
+          </li>
+          
+          <li>
+            <a class="tree__item tree__item--file "  href="/en/dev/blog/freebsd-desktop-vs-fedora/">
+              <span class="tree__icon tree__icon--file" aria-hidden="true"></span>freebsd-desktop-vs-fedora.md
+            </a>
+          </li>
+          
+          <li>
+            <a class="tree__item tree__item--file "  href="/en/dev/blog/gitlab-runner-podman-quadlets/">
+              <span class="tree__icon tree__icon--file" aria-hidden="true"></span>gitlab-runner-podman-quadlets.md
+            </a>
+          </li>
+          
+          <li>
+            <a class="tree__item tree__item--file "  href="/en/dev/blog/ssh-tunnels-containers/">
+              <span class="tree__icon tree__icon--file" aria-hidden="true"></span>ssh-tunnels-containers.md
+            </a>
+          </li>
+          
+          <li>
+            <a class="tree__item tree__item--file "  href="/en/dev/blog/kvm-bridge-networking/">
+              <span class="tree__icon tree__icon--file" aria-hidden="true"></span>kvm-bridge-networking.md
+            </a>
+          </li>
+          
+        </ul>
+
+        
+        
+      </div>
+    </nav>
+
+    <div class="ide-main">
+      <nav class="ide-tabs" aria-label="Navigation">
+        
+        
+        
+        <a class="ide-tab ide-tab--active" aria-current="page" href="/en/dev/">readme.md</a>
+        <a class="ide-tab "  href="/en/dev/blog/">blog/</a>
+        
+      </nav>
+
+      <div class="ide-breadcrumbs">
+        <span>~/zyatnin.me</span>
+        
+        
+      </div>
+
+      <main id="main" class="ide-editor">
+        
+<section class="dev-hero">
+  <div class="terminal">
+    <div class="terminal__bar" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="terminal__body">
+      <p class="terminal__line"><span class="terminal__prompt">$</span>podman pod create --name support-stack</p>
+      <p class="terminal__line"><span class="terminal__prompt">$</span>rq worker --with-scheduler tickets asterisk</p>
+      <p class="terminal__line"><span class="terminal__prompt">$</span>systemctl --user enable container-runner.service</p>
+      <p class="terminal__line terminal__line--ok"><span class="terminal__prompt">&gt;</span># all systems go ✓<span class="terminal__cursor" aria-hidden="true"></span></p>
+    </div>
+  </div>
+
+  <p class="dev-hero__greeting">$ whoami</p>
+  <h1 class="dev-hero__title">Python · Containers · Infrastructure</h1>
+  <p class="dev-hero__desc">I build tooling for operations and support: Python automation, RQ/Valkey task queues, Telegram bots, Podman container infrastructure, and GitLab CI/CD.</p>
+
+  
+  <div class="dev-hero__cta">
+    
+    <a href="/en/dev/blog/" class="btn btn--ghost">Browse notes</a>
+  </div>
+</section>
+
+<section id="about" class="dev-section">
+  <header class="dev-section__head">
+    <span class="dev-section__index">[01]</span>
+    <div>
+      <p class="dev-section__label">Engineering</p>
+      <h2 class="dev-section__title">Engineering practice</h2>
+    </div>
+  </header>
+  <div class="dev-about">
+    <p class="dev-about__bio">I write services and utilities that keep support and infrastructure running: multi-queue RQ/Valkey workers, aiogram Telegram bots, Jira API integration daemons, and Podman containers — from quadlet units to CI runners. Daily environment: Fedora Linux and KDE Plasma.</p>
+    <div class="dev-about__side">
+      <h3 class="dev-about__subtitle">Stack</h3>
+      <ul class="dev-stack" role="list">
+        
+        <li class="dev-stack__item">Python</li>
+        
+        <li class="dev-stack__item">Podman</li>
+        
+        <li class="dev-stack__item">RQ/Valkey</li>
+        
+        <li class="dev-stack__item">GitLab CI/CD</li>
+        
+        <li class="dev-stack__item">Telegram API</li>
+        
+        <li class="dev-stack__item">Jira API</li>
+        
+        <li class="dev-stack__item">Fedora Linux</li>
+        
+        <li class="dev-stack__item">KDE Plasma</li>
+        
+        <li class="dev-stack__item">Astra Linux</li>
+        
+        <li class="dev-stack__item">PostgreSQL</li>
+        
+      </ul>
+      <h3 class="dev-about__subtitle">Focus</h3>
+      <ul class="dev-interests" role="list">
+        
+        <li>Container orchestration</li>
+        
+        <li>Task queues &amp; workers</li>
+        
+        <li>VoIP &amp; telephony</li>
+        
+        <li>Network infrastructure</li>
+        
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="dev-section">
+  <header class="dev-section__head">
+    <span class="dev-section__index">[02]</span>
+    <div>
+      <p class="dev-section__label">Blog</p>
+      <h2 class="dev-section__title">Latest Articles</h2>
+    </div>
+  </header>
+  
+  
+  <div class="dev-files">
+    
+    <a href="/en/dev/blog/podman-vs-docker/" class="dev-file fade-in">
+      <span class="dev-file__date mono">2026-W44</span>
+      <span class="dev-file__main">
+        <span class="dev-file__name">Why I prefer Podman over Docker</span>
+        <span class="dev-file__excerpt">Rootless containers without a daemon and pods with an isolated environment: why Podman is my default choice over Docker.</span>
+      </span>
+      <span class="dev-tag">Containerization &amp; Podman</span>
+    </a>
+    
+    <a href="/en/dev/blog/ephemeral-sidecar-podman-pods/" class="dev-file fade-in">
+      <span class="dev-file__date mono">2026-W11</span>
+      <span class="dev-file__main">
+        <span class="dev-file__name">Ephemeral Sidecar Pattern: Managing SSH Tunnels in Podman Pods</span>
+        <span class="dev-file__excerpt">How to dynamically start and stop containers within a Podman pod using Python context managers.</span>
+      </span>
+      <span class="dev-tag">Containerization &amp; Podman</span>
+    </a>
+    
+    <a href="/en/dev/blog/multi-queue-worker-rq-podman/" class="dev-file fade-in">
+      <span class="dev-file__date mono">2026-W11</span>
+      <span class="dev-file__main">
+        <span class="dev-file__name">Building a Multi-Queue Worker with RQ and Podman</span>
+        <span class="dev-file__excerpt">Architecture for a single RQ worker listening to multiple queues and dispatching tasks to different containers.</span>
+      </span>
+      <span class="dev-tag">Containerization &amp; Podman</span>
+    </a>
+    
+  </div>
+  <div class="dev-section__cta">
+    <a href="/en/dev/blog/" class="btn btn--ghost">Blog →</a>
+  </div>
+  
+</section>
+      </main>
+    </div>
+  </div>
+
+  <footer class="ide-statusbar">
+    <div class="ide-statusbar__group">
+      <span class="ide-statusbar__item" aria-hidden="true">⎇ main</span>
+      <span class="ide-statusbar__item" aria-hidden="true">UTF-8</span>
+      <span class="ide-statusbar__item" aria-hidden="true">LF</span>
+      <span class="ide-statusbar__item">Max Zia</span>
+    </div>
+    <div class="ide-statusbar__group">
+      <a class="ide-statusbar__item" href="https://github.com/maxiller" target="_blank" rel="noopener">GitHub</a>
+      <a class="ide-statusbar__item" href="mailto:max@zyatnin.me">max@zyatnin.me</a>
+      <span class="ide-statusbar__item">© 2026</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

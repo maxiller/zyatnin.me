@@ -92,6 +92,16 @@ const articlePaths = new Set();
 // /en/dev/blog/<slug>/. The blog index and the tag pages are not articles.
 const isArticlePath = (urlPath) => /^\/[a-z]{2}\/(?:dev\/)?blog\/[^/]+\/$/.test(urlPath);
 
+// FR-131: archive pages are frozen snapshots and screenshot wrappers of past
+// site versions. A snapshot keeps the internal links of its own era, which the
+// current build is not obliged to serve — that is what makes it a snapshot.
+// The pages are noindex, sit outside the sitemap, feeds and collections
+// (FR-132), so for /archive/ only the internal-link resolution is relaxed;
+// every other check (noindex out of sitemap, JSON-LD parsing, robots.txt,
+// feeds) applies to them in full, and noindex pages still fail if they leak
+// into the sitemap.
+const isArchivePath = (urlPath) => urlPath === "/archive" || urlPath.startsWith("/archive/");
+
 // Every JSON-LD payload of a page, parsed. A template that emits broken JSON is
 // a broken page, so a parse failure is an error and not a skipped check.
 function structuredData(html, ownPath) {
@@ -201,11 +211,14 @@ for (const file of htmlFiles) {
   }
 
   // --- internal links ------------------------------------------------------
-  for (const m of html.matchAll(/href="([^"]+)"/g)) {
-    const href = m[1].split("#")[0].split("?")[0];
-    if (!href || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("data:")) continue;
-    if (!href.startsWith("/")) continue; // relative hrefs are not used by the templates
-    if (!fileForPath(stripHost(href))) errors.push(`${ownPath}: битая ссылка ${href}`);
+  // FR-131: archive pages keep the routes of their era — see isArchivePath.
+  if (!isArchivePath(ownPath)) {
+    for (const m of html.matchAll(/href="([^"]+)"/g)) {
+      const href = m[1].split("#")[0].split("?")[0];
+      if (!href || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("data:")) continue;
+      if (!href.startsWith("/")) continue; // relative hrefs are not used by the templates
+      if (!fileForPath(stripHost(href))) errors.push(`${ownPath}: битая ссылка ${href}`);
+    }
   }
 }
 

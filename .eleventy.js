@@ -16,6 +16,10 @@ module.exports = function(eleventyConfig) {
   // Passthrough assets
   eleventyConfig.addPassthroughCopy("src/assets");
   eleventyConfig.addPassthroughCopy("CNAME");
+  // Archive of past site versions (FR-131): frozen snapshots and screenshot
+  // wrappers are plain files, not templates — copying them without processing
+  // keeps them out of Eleventy collections, the sitemap and the feeds (FR-132).
+  eleventyConfig.addPassthroughCopy({ "_archive": "archive" });
 
   // Content files are data, not templates: the parsed model is rebuilt whenever
   // one of them changes.
