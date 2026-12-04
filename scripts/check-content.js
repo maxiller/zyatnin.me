@@ -10,6 +10,8 @@
    Checks:
    - `ru`, `en`, `he` have identical i18n key trees;
    - every `i18n.<path>` used by a template exists in all three languages;
+     a page without a language context (root redirect, 404) addresses the
+     dictionary by language — `i18n.ru.views.dev` — so the key is `views.dev`;
    - view templates read only their own branch (`leader.*` / `dev.*`) plus the
      shared root keys;
    - every CSS rule is closed and no rule body opens with another selector;
@@ -70,8 +72,12 @@ for (const file of templates) {
   const source = fs.readFileSync(file, "utf8");
   const dev = isDevTemplate(file);
   for (const match of source.matchAll(/i18n\.([A-Za-z0-9_.]+)/g)) {
-    const key = match[1].replace(/\.$/, "");
+    let key = match[1].replace(/\.$/, "");
     if (!key) continue;
+    // A page without a language context reads the dictionary of a named
+    // language: `i18n.ru.views.dev` is the key `views.dev` of `ru.json`.
+    const parts = key.split(".");
+    if (LANGS.includes(parts[0]) && parts.length > 1) key = parts.slice(1).join(".");
     for (const lang of LANGS) {
       if (!hasKey(i18n[lang], key)) errors.push(`${file}: строка i18n.${key} отсутствует в ${lang}.json`);
     }

@@ -2,7 +2,7 @@
 layout: layouts/dev/base.njk
 ---
 
-{#- Страница метки вида «Разработчик»: заметки текущего языка с этой меткой.
+{#- Страница метки вида «Инженер»: заметки текущего языка с этой меткой.
     `entry` — элемент коллекции tagPages_<lang>_dev (см. .eleventy.js). -#}
 {% set tagPages = collections["tagPages_" + i18n.lang + "_dev"] %}
 {% set posts = collections["posts_" + i18n.lang] | byView("dev") | byTag(entry.tag) %}

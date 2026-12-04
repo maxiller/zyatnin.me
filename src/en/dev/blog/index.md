@@ -1,6 +1,6 @@
 ---
 layout: layouts/dev/blog-index.njk
 permalink: /en/dev/blog/
-title: Developer Notes
-description: Notes on containers, automation, and Linux — Developer view
+title: Notes
+description: Notes on containers, automation, and Linux — Engineer view
 ---
