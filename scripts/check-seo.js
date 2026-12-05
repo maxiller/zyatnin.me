@@ -15,7 +15,10 @@
    Plus the article-specific metadata of FR-62, FR-63, FR-69 and FR-126: a post
    page declares `og:type=article` and `article:published_time`, its JSON-LD
    parses to an `Article` whose URL and image agree with the page, and it carries
-   a `BreadcrumbList` ending on its own address. */
+   a `BreadcrumbList` ending on its own address.
+
+   And FR-135: a page that describes the dev view itself must not call it by the
+   name it had before SRS 1.15 — see the retired view names section below. */
 "use strict";
 
 const fs = require("fs");
@@ -222,6 +225,69 @@ for (const file of htmlFiles) {
   }
 }
 
+// --- retired view names (FR-135) -------------------------------------------
+// SRS 1.15 renamed the dev view to «Инженер» / Engineer / מהנדס. A label copied
+// by hand instead of taken from the dictionary (FR-134) can keep the old name —
+// that is how the JS-free root and 404 drifted. The gate is deliberately narrow:
+// it reads only pages that describe the view itself (its home, blog index, tag
+// indexes, and the root/404 that link to it), and only their <title>, meta
+// description and view-switch text. Article and project prose is never read:
+// there «разработчик» / developer / מפתח is a role of a person, and SRS 1.15
+// left those words alone.
+const RETIRED_VIEW_NAME = {
+  ru: /разработчик/iu,
+  en: /\bdeveloper\b/iu,
+  // מפתח is both "developer" and "key"; the scope above is labels, where the
+  // "key" reading does not occur. מפתחות (keys) is deliberately not matched.
+  he: /מפתח(?:ים)?(?![א-ת])/u,
+};
+
+// A page that describes the dev view, not an article or a project inside it.
+const isDevViewPage = (urlPath) =>
+  /^\/(?:ru|en|he)\/dev\/(?:$|blog\/$|tags\/[^/]+\/$|projects\/tags\/[^/]+\/$)/.test(urlPath);
+
+const textOf = (html) =>
+  html.replace(/<[^>]*>/g, " ").replace(/&[a-z]+;/gi, " ").replace(/\s+/g, " ").trim();
+
+function viewLabels(html, labels = []) {
+  const add = (where, value) => {
+    const stripped = value ? textOf(value) : "";
+    if (stripped) labels.push({ where, value: stripped });
+  };
+  add("<title>", (html.match(/<title>([^<]*)<\/title>/i) || [])[1]);
+  add("meta description", (html.match(/<meta\s+name="description"\s+content="([^"]*)"/i) || [])[1]);
+  add("og:title", (html.match(/<meta\s+property="og:title"\s+content="([^"]*)"/i) || [])[1]);
+  add("og:description", (html.match(/<meta\s+property="og:description"\s+content="([^"]*)"/i) || [])[1]);
+  // The view switch prints both view labels, so a rename has to reach it too.
+  const viewSwitch = html.match(/<nav class="view-switch"[\s\S]*?<\/nav>/i);
+  add("переключатель вида", viewSwitch && viewSwitch[0]);
+  // Links to either view's home are the whole body of the JS-free root and 404.
+  for (const m of html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)) {
+    const href = m[1].split("#")[0].split("?")[0];
+    if (!/^\/(?:ru|en|he)\/(?:dev\/)?$/.test(href)) continue;
+    add(`ссылка ${href}`, m[2]);
+  }
+  return labels;
+}
+
+let viewPages = 0;
+for (const file of htmlFiles) {
+  const ownPath = toUrlPath(file);
+  const lang = (ownPath.match(/^\/(ru|en|he)\//) || [])[1];
+  const servicePage = ownPath === "/" || ownPath === "/404.html";
+  if (!servicePage && !(lang && isDevViewPage(ownPath))) continue;
+  viewPages++;
+  for (const { where, value } of viewLabels(fs.readFileSync(file, "utf8"))) {
+    for (const [labelLang, pattern] of Object.entries(RETIRED_VIEW_NAME)) {
+      // A dev page is checked against its own language; the root and 404 mix
+      // all three languages and are checked against every list.
+      if (lang && labelLang !== lang) continue;
+      const hit = value.match(pattern);
+      if (hit) errors.push(`${ownPath}: устаревшее имя вида «${hit[0]}» в ${where} (FR-135)`);
+    }
+  }
+}
+
 // --- covers (FR-63) --------------------------------------------------------
 // Every PNG in the build must belong to a published article: a file left over
 // from a preview build (or from a post that went back to a future date) is
@@ -269,5 +335,5 @@ if (errors.length) {
 console.log(
   `SEO self-check: ok — ${htmlFiles.length} страниц, ${sitemapPaths.size} URL в sitemap, ` +
   `${noindexPaths.size} noindex, ${articlePaths.size} статей с JSON-LD, 6 лент, ` +
-  `все ссылки и метаданные целы.`
+  `${viewPages} страниц вида без устаревших подписей, все ссылки и метаданные целы.`
 );

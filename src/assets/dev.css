@@ -1,5 +1,5 @@
 /* ============================================
-   zyatnin.me — «Developer» view design
+   zyatnin.me — «Engineer» view design
    Dark console IDE inspired by modern editors
    (Zed-like): title bar, file-tree sidebar,
    tabs, breadcrumbs, editor surface, status bar.
@@ -182,7 +182,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .ide-titlebar__spacer { flex: 1; }
 
-/* View switch (developer <-> leader) */
+/* View switch (engineer <-> leader) */
 .view-switch {
   display: flex;
   align-items: center;
