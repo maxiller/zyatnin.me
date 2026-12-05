@@ -157,9 +157,9 @@
     },
     "tags": {
       "page_title": "Notes tagged “{tag}”",
-      "page_desc": "Developer notes tagged “{tag}”: deep dives, practice, and tools",
+      "page_desc": "Engineer notes tagged “{tag}”: deep dives, practice, and tools",
       "project_title": "Projects tagged “{tag}”",
-      "project_desc": "Developer projects tagged “{tag}”"
+      "project_desc": "Engineer projects tagged “{tag}”"
     }
   }
 }
