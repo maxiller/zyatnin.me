@@ -25,7 +25,7 @@ translations:
 
 В [первой статье серии](/ru/dev/blog/site-01-spec-before-code/) речь шла о спецификации как рамке проекта. Это — первое решение, выросшее из рамки: у него есть номер в спецификации, критерий приёмки и явные границы.
 
-<!-- вилка: как отреагировали заказчики и читатели на два вида — замечали ли разделение, спрашивали ли «где техническая часть», пользовался ли кто-то переключателем -->
+Обратную связь по разделению я отдельно не собирал, и это скорее особенность использования: второй вид нужен не для того, чтобы его находили внутри сайта, а чтобы разной аудитории можно было отправить прямую ссылку на её вход — одному человеку на «Лидера», другому на «Инженера».
 
 ## Вид — поле в данных, а не второй сайт
 
@@ -70,7 +70,7 @@ flowchart TD
     D -->|"нет"| F["Главная другого вида"]:::good
 ```
 
-<!-- вилка: почему фолбэк сделан ступенчатым — «индекс блога, потом главная» — и не хватило ли одной главной; был ли для этого конкретный повод -->
+Ступенчатость получилась случайной: она сложилась в реализации, отдельного повода — жалобы или разбора — за ней не было. Порядок «индекс раздела, потом главная» остался потому, что попадает точнее: человек, открывший техническую статью, оказывается среди технических текстов, а не на парадной странице.
 
 Лестница короткая и заканчивается всегда: индексы и главные обоих видов существуют по требованию. Читатель, пришедший на техническую статью, попадает в инженерный блог и видит, что материал есть — просто в другой комнате.
 
@@ -93,7 +93,7 @@ flowchart TD
 - Переключатель вида никогда не бывает точным для глубоких страниц одного вида — он честно уводит на индекс. Это компромисс, а не недоработка: точного ответа на вопрос «где та же мысль в другом виде» не существует.
 - Раздел проектов в «Инженере» скрывается, пока проектов этого вида нет. Пустая витрина хуже её отсутствия.
 
-<!-- вилка: что сломалось в первые дни после разделения — какой конкретный дефект (заглушки, переключатель, шаблоны, ленты) всплыл первым -->
+Заметных поломок после разделения не было: заглушки, переключатель и шаблоны заработали с первого раза. Это не значит, что всё было гладко, — цена решения видна не в авариях, а в количестве мест, которые приходится держать согласованными.
 
 ## До и после в архиве
 
@@ -125,7 +125,7 @@ So there are two views, not one. A view is {{site view | a slice of one site wit
 
 The [first article of the series](/en/dev/blog/site-01-spec-before-code/) was about the spec as the project's frame. This is the first decision that grew out of that frame: it has a number in the spec, an acceptance criterion and explicit boundaries.
 
-<!-- вилка: how clients and readers reacted to the two views — did they notice the split, ask "where is the technical part", did anyone use the switcher -->
+I never collected feedback on the split, and that is more a matter of how the site is used: the second view is not there to be discovered inside the site, it is there so that a different audience can be sent a direct link to its own door — one person to the Leader view, another to the Engineer one.
 
 ## A view is a field in the data, not a second site
 
@@ -170,7 +170,7 @@ flowchart TD
     D -->|"no"| F["Home page of the other view"]:::good
 ```
 
-<!-- вилка: why the fallback is stepped — "blog index, then home page" — and whether one home page would not have been enough; was there a specific reason -->
+The stepped fallback turned out accidental: it came together during implementation, with no complaint or incident behind it. The order — section index first, home page second — stayed because it lands more precisely: someone who opens a technical article ends up among technical texts rather than on the front page.
 
 The ladder is short and always terminates: the index and home pages of both views exist by requirement. A reader who came for a technical article lands in the Engineer blog and sees that the material exists — just in another room.
 
@@ -193,7 +193,7 @@ It was not cheap, and the price is worth naming plainly.
 - The switcher will never be exact for deep pages of one view — it honestly falls back to the index. That is a compromise, not an oversight: there is no exact answer to "where is the same thought in the other view".
 - The projects section in "Engineer" stays hidden while that view has no projects. An empty showcase is worse than none.
 
-<!-- вилка: what broke in the first days after the split — which concrete defect (redirect stubs, the switcher, templates, feeds) surfaced first -->
+Nothing visibly broke after the split: the redirect stubs, the switcher and the templates worked from the start. That does not mean it was effortless — the price of the decision shows up not in outages but in the number of places that have to be kept in agreement.
 
 ## Before and after, in the archive
 
@@ -225,7 +225,7 @@ The snapshots were not rewritten to today's requirements: they keep the addresse
 
 ב[מאמר הראשון בסדרה](/he/dev/blog/site-01-spec-before-code/) דיברתי על המפרט כמסגרת של הפרויקט. זוהי ההחלטה הראשונה שצמחה מהמסגרת: יש לה מספר במפרט, קריטריון קבלה וגבולות ברורים.
 
-<!-- вилка: איך הגיבו לקוחות וקוראים לשתי התצוגות — שמו לב לפיצול, שאלו «איפה החלק הטכני», האם מישהו השתמש במחליף -->
+לא אספתי משוב נפרד על הפיצול, וזה יותר עניין של אופן השימוש: התצוגה השנייה לא נועדה להימצא בתוך האתר, אלא כדי לשלוח לקהל אחר קישור ישיר לפתח שלו — לאחד לתצוגת «מנהל», לאחר לתצוגת «מהנדס».
 
 ## תצוגה היא שדה בנתונים, לא אתר שני
 
@@ -270,7 +270,7 @@ flowchart TD
     D -->|"לא"| F["העמוד הראשי של התצוגה האחרת"]:::good
 ```
 
-<!-- вилка: למה הפולבק מדורג — «אינדקס הבלוג, אחר כך העמוד הראשי» — והאם העמוד הראשי לבדו לא הספיק; האם היה לכך סיבה מסוימת -->
+המדרג התגלה כמקרי: הוא התגבש בזמן המימוש, בלי תקלה או תלונה מאחוריו. הסדר — תחילה אינדקס המדור, אחר כך העמוד הראשי — נשאר משום שהוא נותן פגיעה מדויקת יותר: מי שפתח מאמר טכני מגיע אל טקסטים טכניים ולא אל עמוד הפתיחה.
 
 הסולם קצר ותמיד נגמר: האינדקסים והעמודים הראשיים של שתי התצוגות קיימים לפי דרישה. קורא שהגיע למאמר טכני מגיע לבלוג של «מהנדס» ורואה שהחומר קיים — פשוט בחדר אחר.
 
@@ -293,7 +293,7 @@ flowchart TD
 - המחליף לא יהיה מדויק לעולם בעמודים עמוקים של תצוגה אחת — הוא מוביל בכנות לאינדקס. זו פשרה, לא פספוס: אין תשובה מדויקת לשאלה «איפה אותה מחשבה בתצוגה האחרת».
 - מדור הפרויקטים ב«מהנדס» מוסתר כל עוד אין פרויקטים בתצוגה הזאת. חלון ראווה ריק גרוע מהיעדרו.
 
-<!-- вилка: מה נשבר בימים הראשונים אחרי הפיצול — איזה פגם קונקרטי (דפי הפניה, המחליף, תבניות, פידים) צף ראשון -->
+לא נשבר דבר שנראה לעין אחרי הפיצול: דפי ההפניה, המחליף והתבניות עבדו מההתחלה. זה לא אומר שהכל היה קל — מחיר ההחלטה נראה לא בתקלות אלא במספר המקומות שצריך לשמור מתואמים.
 
 ## לפני ואחרי, בארכיון
 
