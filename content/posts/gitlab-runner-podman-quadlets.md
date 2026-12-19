@@ -3,6 +3,8 @@ slug: gitlab-runner-podman-quadlets
 view: dev
 date: 2025-08-20
 tags: ["podman", "gitlab", "systemd"]
+series: podman-practice
+part: 2
 translations:
   ru:
     title: "GitLab Runner в контейнерах: Podman Quadlets и Systemd"

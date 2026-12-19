@@ -29,23 +29,23 @@ translations:
 
 Проблема в том, что вместе с ней мы усвоили несколько поведений, которые были правильными для покупателя и стали вредными для производителя.
 
-Покупатель не обязан знать, как продукт устроен внутри. Покупатель не отвечает за то, что вендор накосячил. Покупатель может сказать: «Это ваша зона ответственности, разбирайтесь». Покупатель имеет право на позицию «мне нужен результат, а как вы его получите — ваше дело». Всё это абсолютно нормально, когда продукт делал кто-то другой, а ты его купил.
+Покупатель не обязан знать, как продукт устроен внутри. Покупатель не отвечает за то, что вендор накосячил. Покупатель может сказать: «Это ваша зона ответственности, разбирайтесь». Всё это абсолютно нормально, когда продукт делал кто-то другой, а ты его купил.
 
 А потом продукт делаешь ты. И те же самые люди — с той же самой головой.
 
 ## Что происходит на самом деле
 
-Заказчик приходит не с задачей, а с референсом. «Хочу как в SAP, только чтобы у нас». Он не описывает, как устроен его процесс, — он описывает, как выглядел чужой продукт на скриншоте. Он честно считает, что этого достаточно, потому что с покупкой чужого продукта этого действительно хватало: там за него думал вендор. Внутренняя логика решения его никогда не касалась — а теперь касается, но он этого ещё не понял.
+Заказчик приходит не с задачей, а с референсом. «Хочу как в SAP, только чтобы у нас». Он не описывает, как устроен его процесс, — он описывает, как выглядел чужой продукт на скриншоте. Он честно считает, что этого достаточно, потому что с покупкой чужого продукта этого действительно хватало: там за него думал вендор.
 
 Исполнитель приходит не с решением, а с ожиданием требований. Он ждёт, что заказчик «напишет нормальное ТЗ», а заказчик не может — он же никогда не писал. Дальше продуктовая команда делает то, что ей привычно: уточняет у «бизнеса», собирает конференции, оформляет бэклог. Заказчик отвечает на вопросы формально и вскользь, потому что для него это неприятная бюрократия перед настоящей работой. Спецификация получается одновременно подробной и бессмысленной.
 
 Дальше сборка. Каждый спорный вопрос решается не по существу, а по принципу «а как было в старом продукте». Старый продукт становится единственным источником истины, хотя его никто толком не понимал и продолжает не понимать. Если в старом было плохо — воспроизводим плохо, потому что «привыкли». Если в старом было непонятно — воспроизводим непонятно, потому что «наверное, так надо».
 
-В результате получается продукт, за который никто не отвечает. Заказчик считает, что за продукт отвечает исполнитель. Исполнитель считает, что отвечает за реализацию, а за смысл отвечает заказчик. Поддержка считает, что отвечает за приём обращений, а не за то, что продукт неудобен. Разработка считает, что отвечает за задачи в бэклоге, а не за то, что эти задачи не решают проблему.
+В результате получается продукт, за который никто не отвечает. Заказчик считает, что за продукт отвечает исполнитель. Исполнитель считает, что отвечает за реализацию, а за смысл отвечает заказчик. Поддержка считает, что отвечает за приём обращений, а не за то, что продукт неудобен.
 
 ## Три роли, у которых нет владельца
 
-Самое неприятное в этой истории — она выглядит как обычный конфликт заказчика и подрядчика, а на деле это отсутствие владельца у продукта. Причём провал идёт сразу по трём линиям.
+Это выглядит как обычный конфликт заказчика и подрядчика, а на деле у продукта нет владельца — сразу по трём линиям.
 
 ```mermaid
 flowchart TD
@@ -63,19 +63,15 @@ flowchart TD
 
 **Владелец эксплуатации** не назначен тем более. Кто разбирается, когда продукт ведёт себя странно? По договору — исполнитель. По факту — тот, кто первым догадался позвонить. Это значит, что обратная связь от реального использования не доходит до решений по продукту, а любое неудобство превращается в спор о том, чья это вина.
 
-Пока владельца нет, работает принцип «сосед знает лучше». Заказчик ждёт, что исполнитель проявит инициативу. Исполнитель ждёт, что заказчик сформулирует. Оба ждут, что кто-то третий, более опытный, придёт и объяснит, как надо. Третий не приходит, потому что раньше третьим был вендор.
+Пока владельца нет, заказчик ждёт инициативы от исполнителя, исполнитель — формулировок от заказчика, и оба — что придёт кто-то третий и объяснит, как надо. Третий не приходит: раньше третьим был вендор.
 
 ## Как это выглядит в симптомах
 
-Если убрать формулировки, проблема опознаётся по набору повторяющихся признаков.
-
-- **Референс вместо задачи.** Все обсуждения сводятся к тому, как было в чужом продукте, и никто не может ответить, зачем это было нужно и что изменилось в процессе компании с тех пор.
 - **Требования приходят в виде пожеланий.** «Хотелось бы удобно», «чтобы было понятно», «чтобы как у людей» — и ни одного числа, ни одного сценария, ни одного случая, по которому можно проверить, что получилось.
 - **Сроки обсуждаются раньше смысла.** Первое, что фиксируется, — дата демо. К моменту демо не определено, что считается успехом, поэтому успехом объявляется то, что успели показать.
 - **Ошибки не принадлежат никому.** Каждая проблема проходит цепочку «это не мы, это они» и умирает в переписке. Никто не ведёт список проблем, потому что список проблем — это список обязательств.
 - **Поддержка появляется последней.** Про то, как продукт будут эксплуатировать, вспоминают на приёмке. Люди, которые будут жить с продуктом каждый день, не участвовали ни в одном решении.
 - **Внутренний критик выключен.** Любой, кто говорит «мне кажется, это неудобно», слышит в ответ «покажи требования». Через пару месяцев таких людей в команде не остаётся.
-- **Выгорание идёт волнами.** Сначала выгорает исполнитель: он делает много, а смысла не прибавляется. Потом заказчик: он платит и получает разочарование. Потом обе стороны начинают искать виноватого вместо продукта.
 
 ## Почему это дорого обеим сторонам
 
@@ -103,7 +99,7 @@ flowchart TD
 
 Импортозамещение — это не замена одного продукта на другой. Это смена роли: из покупателя в производителя. Покупателю можно не знать, как всё устроено внутри, — производителю нельзя. Покупатель может ждать, что вендор разберётся, — производитель, который ждёт, что разберётся сосед, производит ровно то, что мы видим последние несколько лет.
 
-Пока обе стороны ждут друг от друга, что кто-то другой знает лучше, продукт будет общим и ничьим одновременно. А общий продукт всегда получается плохим — и это не про компетенции, а про то, что за него некому ответить.
+Без владельца продукт остаётся общим и ничьим одновременно — а такой всегда получается плохим, потому что за него некому ответить.
 
 <!-- lang:en -->
 
@@ -119,23 +115,23 @@ For twenty years we bought ready-made. That was rational: the product was alread
 
 The problem is that along with it we absorbed a set of behaviours that were right for a buyer and became harmful for a producer.
 
-A buyer does not have to know how the product works inside. A buyer is not responsible for the vendor's mistakes. A buyer can say: "That is your area, sort it out." A buyer is entitled to the position "I need a result, how you get it is your business." All of that is perfectly normal when someone else built the product and you bought it.
+A buyer does not have to know how the product works inside. A buyer is not responsible for the vendor's mistakes. A buyer can say: "That is your area, sort it out." All of that is perfectly normal when someone else built the product and you bought it.
 
 And then you are the one building it. With exactly the same people and exactly the same heads.
 
 ## What actually happens
 
-The customer arrives not with a task but with a reference. "I want it like SAP, only ours." He does not describe how his own process works — he describes what someone else's product looked like in a screenshot. He honestly believes that is enough, because when you bought someone else's product it really was enough: the vendor did the thinking for you. The internal logic of the solution never concerned him — and now it does, but he has not noticed yet.
+The customer arrives not with a task but with a reference. "I want it like SAP, only ours." He does not describe how his own process works — he describes what someone else's product looked like in a screenshot. He honestly believes that is enough, because when you bought someone else's product it really was enough: the vendor did the thinking for you.
 
 The vendor arrives not with a solution but with an expectation of requirements. He expects the customer to "write a proper spec", and the customer cannot — he has never written one. So the product team does what it is used to: asks "the business", holds conferences, grooms the backlog. The customer answers formally and in passing, because for him this is annoying bureaucracy before the real work. The specification comes out simultaneously detailed and meaningless.
 
 Then comes the build. Every disputed question is settled not on the merits but by "how it was in the old product". The old product becomes the only source of truth, even though nobody understood it properly then and nobody does now. If the old one was bad, we reproduce bad, because "that's what people are used to". If the old one was unclear, we reproduce unclear, because "that's probably how it should be".
 
-The result is a product nobody is accountable for. The customer thinks the vendor is accountable. The vendor thinks he is accountable for delivery, while meaning is the customer's job. Support thinks it is accountable for taking tickets, not for the product being inconvenient. Engineering thinks it is accountable for backlog items, not for those items failing to solve the problem.
+The result is a product nobody is accountable for. The customer thinks the vendor is accountable. The vendor thinks he is accountable for delivery, while meaning is the customer's job. Support thinks it is accountable for taking tickets, not for the product being inconvenient.
 
 ## Three roles, no owner
 
-The nastiest part of this story is that it looks like an ordinary customer–contractor conflict, while in fact it is a product without an owner. And it fails on three lines at once.
+It looks like an ordinary customer–contractor conflict, but in fact the product has no owner — on three lines at once.
 
 ```mermaid
 flowchart TD
@@ -153,19 +149,15 @@ flowchart TD
 
 **The operations owner** is not appointed at all. Who investigates when the product behaves strangely? By contract, the vendor. In practice, whoever thought to call first. That means feedback from real use never reaches product decisions, and every inconvenience turns into an argument about whose fault it is.
 
-While there is no owner, the "the neighbour knows better" principle runs things. The customer waits for the vendor to show initiative. The vendor waits for the customer to formulate. Both wait for some third party, more experienced, to come and explain how it should be done. The third party never comes, because the third party used to be the vendor.
+While there is no owner, the customer waits for the vendor to take the initiative, the vendor waits for the customer to formulate, and both wait for some third party to come and explain how it should be done. The third party never comes: it used to be the vendor.
 
 ## What the symptoms look like
 
-Strip away the wording and the problem is recognisable by a set of recurring signs.
-
-- **A reference instead of a task.** Every discussion comes back to how it was in the foreign product, and nobody can say why it was needed or what has changed in the company's process since.
 - **Requirements arrive as wishes.** "It should be convenient", "it should be clear", "like other companies have it" — and not a single number, scenario or case against which the result could be checked.
 - **Deadlines are discussed before meaning.** The first thing fixed is the demo date. By the demo, success has not been defined, so whatever got shown is declared a success.
 - **Mistakes belong to nobody.** Every problem goes through the chain of "not us, them" and dies in a chat thread. Nobody keeps a problem list, because a problem list is a list of commitments.
 - **Support shows up last.** How the product will be operated comes up at acceptance. The people who will live with it every day took part in none of the decisions.
 - **The internal critic is switched off.** Anyone who says "this feels inconvenient" is answered with "show me the requirement". In a couple of months there are no such people left on the team.
-- **Burnout comes in waves.** First the vendor burns out: he does a lot and it adds no meaning. Then the customer: he pays and gets disappointment. Then both sides start looking for someone to blame instead of a product.
 
 ## Why it costs both sides
 
@@ -193,7 +185,7 @@ In practice that means four things.
 
 Import substitution is not replacing one product with another. It is a change of role: from buyer to producer. A buyer may not know how things work inside — a producer may not. A buyer may wait for the vendor to figure it out — a producer who waits for the neighbour to figure it out produces exactly what we have seen for the past several years.
 
-As long as both sides wait for the other to know better, the product will be shared and ownerless at the same time. And a shared product always turns out bad — not because of competence, but because nobody is there to answer for it.
+Without an owner, the product stays shared and ownerless at the same time — and such a product always turns out bad, because nobody is there to answer for it.
 
 <!-- lang:he -->
 
@@ -209,23 +201,23 @@ As long as both sides wait for the other to know better, the product will be sha
 
 הבעיה היא שיחד איתה ספגנו כמה דפוסי התנהגות שהיו נכונים לקונה והפכו מזיקים ליצרן.
 
-קונה לא חייב לדעת איך המוצר בנוי מבפנים. קונה לא אחראי לכך שהספק פשע. קונה יכול לומר: "זה באחריותכם, תסתדרו". לקונה יש זכות לעמדה "אני צריך תוצאה, ואיך תשיגו אותה — שלכם". כל זה נורמלי לחלוטין כשמישהו אחר יצר את המוצר ואתה קנית אותו.
+קונה לא חייב לדעת איך המוצר בנוי מבפנים. קונה לא אחראי לכך שהספק פשע. קונה יכול לומר: "זה באחריותכם, תסתדרו". כל זה נורמלי לחלוטין כשמישהו אחר יצר את המוצר ואתה קנית אותו.
 
 ואז אתה זה שמייצר את המוצר. ואותם אנשים בדיוק — עם אותו ראש בדיוק.
 
 ## מה באמת קורה
 
-הלקוח מגיע לא עם משימה אלא עם רפרנס. "אני רוצה כמו ב-SAP, רק שלנו". הוא לא מתאר איך בנוי התהליך שלו — הוא מתאר איך נראה המוצר הזר בצילום מסך. הוא באמת חושב שזה מספיק, כי בקניית מוצר זר זה אכן הספיק: מישהו אחר חשב בשבילו. ההיגיון הפנימי של הפתרון מעולם לא עניין אותו — ועכשיו הוא נוגע לו, אבל הוא עוד לא שם לב.
+הלקוח מגיע לא עם משימה אלא עם רפרנס. "אני רוצה כמו ב-SAP, רק שלנו". הוא לא מתאר איך בנוי התהליך שלו — הוא מתאר איך נראה המוצר הזר בצילום מסך. הוא באמת חושב שזה מספיק, כי בקניית מוצר זר זה אכן הספיק: מישהו אחר חשב בשבילו.
 
 המבצע מגיע לא עם פתרון אלא עם ציפייה לדרישות. הוא מצפה שהלקוח "יכתוב אפיון נורמלי", והלקוח לא יכול — הוא מעולם לא כתב כזה. אחר כך צוות המוצר עושה את מה שהוא רגיל: מברר אצל "העסק", מכנס ישיבות, מסדר את הבייקלוג. הלקוח עונה רשמית ובחטף, כי בשבילו זו ביורוקרטיה מעצבנת לפני העבודה האמיתית. האפיון יוצא גם מפורט וגם חסר משמעות.
 
 ואז מגיע הפיתוח. כל שאלה שנויה במחלוקת נפתרת לא לגופה אלא לפי "איך זה היה במוצר הישן". המוצר הישן הופך למקור האמת היחיד, למרות שאף אחד לא הבין אותו אז וגם לא עכשיו. אם בישן היה רע — משחזרים רע, כי "כולם רגילים". אם בישן היה לא ברור — משחזרים לא ברור, כי "כנראה שככה צריך".
 
-התוצאה היא מוצר שאין לו בעלים. הלקוח חושב שבעל המוצר הוא המבצע. המבצע חושב שהוא אחראי על המימוש, ועל המשמעות אחראי הלקוח. התמיכה חושבת שהיא אחראית על קליטת פניות, לא על כך שהמוצר לא נוח. הפיתוח חושב שהוא אחראי על המשימות בבייקלוג, לא על כך שהמשימות האלה לא פותרות את הבעיה.
+התוצאה היא מוצר שאין לו בעלים. הלקוח חושב שבעל המוצר הוא המבצע. המבצע חושב שהוא אחראי על המימוש, ועל המשמעות אחראי הלקוח. התמיכה חושבת שהיא אחראית על קליטת פניות, לא על כך שהמוצר לא נוח.
 
 ## שלושה תפקידים בלי בעלים
 
-הדבר המעצבן ביותר בסיפור הזה הוא שהוא נראה כמו סכסוך רגיל בין לקוח לקבלן, ובפועל מדובר בהיעדר בעלים למוצר. והכשל מתרחש בבת אחת בשלושה מישורים.
+זה נראה כמו סכסוך רגיל בין לקוח לקבלן, אבל בפועל אין למוצר בעלים — בשלושה מישורים בבת אחת.
 
 ```mermaid
 flowchart TD
@@ -243,19 +235,15 @@ flowchart TD
 
 **בעל התפעול** לא ממונה בכלל. מי חוקר כשהמוצר מתנהג מוזר? לפי החוזה — המבצע. בפועל — מי שהראשון חשב להתקשר. כלומר, משוב משימוש אמיתי לא מגיע להחלטות על המוצר, וכל אי-נוחות הופכת לוויכוח על אשמה.
 
-כל עוד אין בעלים, עובד העיקרון "השכן יודע יותר טוב". הלקוח מחכה שהמבצע יראה יוזמה. המבצע מחכה שהלקוח ינסח. שניהם מחכים שמישהו שלישי, מנוסה יותר, יבוא ויסביר איך צריך. השלישי לא מגיע, כי קודם השלישי היה הספק.
+כל עוד אין בעלים, הלקוח מחכה ליוזמה מהמבצע, המבצע מחכה לניסוחים מהלקוח, ושניהם מחכים שמישהו שלישי יבוא ויסביר איך צריך. השלישי לא מגיע: פעם זה היה הספק.
 
 ## איך זה נראה בסימפטומים
 
-אם מורידים את הניסוחים, הבעיה מזוהה לפי סט של סימנים חוזרים.
-
-- **רפרנס במקום משימה.** כל דיון חוזר לשאלה איך זה היה במוצר הזר, ואף אחד לא יכול לומר למה זה היה נחוץ ומה השתנה בתהליך החברה מאז.
 - **דרישות מגיעות כמשאלות.** "שיהיה נוח", "שיהיה ברור", "כמו שיש אצל אחרים" — ולא מספר אחד, לא תרחיש אחד, לא מקרה שדרכו אפשר לבדוק מה יצא.
 - **לוחות זמנים נדונים לפני המשמעות.** הדבר הראשון שנקבע הוא תאריך הדמו. עד הדמו לא הוגדר מה נחשב הצלחה, ולכן הצלחה היא מה שהספיקו להראות.
 - **טעויות לא שייכות לאף אחד.** כל בעיה עוברת את השרשרת "זה לא אנחנו, זה הם" ומתה בהתכתבות. אף אחד לא מנהל רשימת בעיות, כי רשימת בעיות היא רשימת התחייבויות.
 - **התמיכה מגיעה אחרונה.** על איך יתפעלו את המוצר נזכרים בקבלה. האנשים שיחיו עם המוצר כל יום לא השתתפו באף החלטה.
 - **המבקר הפנימי כבוי.** כל מי שאומר "לי זה נראה לא נוח" שומע בתגובה "תראה לי את הדרישה". בעוד כמה חודשים אנשים כאלה כבר לא נשארים בצוות.
-- **שחיקה מגיעה בגלים.** קודם נשחק המבצע: הוא עושה הרבה והמשמעות לא גדלה. אחר כך הלקוח: הוא משלם ומקבל אכזבה. ואז שני הצדדים מתחילים לחפש אשם במקום מוצר.
 
 ## למה זה יקר לשני הצדדים
 
@@ -283,4 +271,4 @@ flowchart TD
 
 החלפת יבוא היא לא החלפת מוצר אחד באחר. זו החלפת תפקיד: מקונה ליצרן. קונה יכול לא לדעת איך הכל בנוי מבפנים — יצרן לא יכול. קונה יכול לחכות שהספק יסתדר — יצרן שמחכה שהשכן יסתדר מייצר בדיוק את מה שאנחנו רואים בשנים האחרונות.
 
-כל עוד שני הצדדים מחכים זה מזה שמישהו אחר יודע יותר טוב, המוצר יהיה משותף ונטול בעלים בו זמנית. ומוצר משותף תמיד יוצא גרוע — וזה לא עניין של כישורים, אלא של העובדה שאין מי שיענה עליו.
+בלי בעלים המוצר נשאר של כולם ושל אף אחד בו זמנית — ומוצר כזה תמיד יוצא גרוע, כי אין מי שיענה עליו.

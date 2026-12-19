@@ -3,6 +3,8 @@ slug: support-lead-kcs-workflow
 view: leader
 date: 2026-11-26
 tags: [knowledge, process]
+series: support-strategy
+part: 9
 translations:
   ru:
     title: "KCS в рабочем потоке: статья пишется в момент решения"
@@ -25,7 +27,7 @@ translations:
 
 Так работает {{KCS | Knowledge-Centered Service — подход, в котором база знаний растёт как побочный продукт решения обращений, а не как отдельный проект по написанию статей}}: знание создаётся, используется и улучшается в том же потоке, где закрываются тикеты. Это не инструмент и не регламент, а способ устроить работу.
 
-В дорожной карте года знания стоят вторым кварталом, и не раньше: пока нет цифр по потоку, непонятно, какие статьи вообще нужны. Эта статья — про механику этого квартала. Предыдущие шаги блока — стабилизация сервиса: триаж при первом касании, контроль сроков, эскалация в {{L3 | третья линия поддержки}}.
+В дорожной карте года знания стоят вторым кварталом, и не раньше: пока нет цифр по потоку, непонятно, какие статьи вообще нужны. Эта статья — про механику этого квартала.
 
 ## База как архив и база как инструмент
 
@@ -36,8 +38,6 @@ translations:
 **База как инструмент.** Статья — рабочий предмет, которым пользуются внутри тикета. Её открывают до решения, по ней проверяют шаги, её правят, когда она не совпала с реальностью. Автор статьи — не «тот, кто умеет писать», а тот, кто только что решил проблему и знает, что именно помогло.
 
 Разница видна в одном вопросе, который инженер задаёт себе, взяв новое обращение: «где посмотреть, было ли это раньше?» Если ответ — «спросить у Сени» или «полистать чат», база работает как архив независимо от того, сколько в ней статей. Если ответ — «поискать в базе», она работает как инструмент, даже если статей в ней немного.
-
-Что происходит с архивом дальше — предсказуемо. Сначала статьи устаревают молча: продукт изменился, статья осталась. Потом команда перестаёт в них верить: один раз поиск выдал нерелевантное, второй раз — устаревшее, третий раз инженер пошёл в чат сразу. Потом новые статьи никто не пишет, потому что писать в свалку бессмысленно. Через год база существует только для отчёта, и её открывают, чтобы поставить галочку.
 
 Развилка в чистом виде выглядит так:
 
@@ -51,13 +51,11 @@ flowchart TD
     D --> E["Следующее похожее обращение решается быстрее"]:::good
 ```
 
-Дальше — что именно означает «в момент решения» на уровне отдельного тикета.
-
 ## Solve Loop внутри тикета
 
 В KCS рабочий цикл обращения называют Solve Loop — цикл решения. Он состоит из четырёх действий, и все четыре происходят внутри одной заявки, а не после неё.
 
-1. **Искать.** Первое действие по обращению — поиск в базе, а не разбор с нуля. Не для отчёта, а чтобы не решать второй раз то, что уже решено.
+1. **Искать.** Первое действие по обращению — поиск в базе, а не разбор с нуля.
 2. **Использовать.** Найденное решение применяется. Если статья помогла — это отмечается прямо в статье или в тикете: без отметки никто не узнает, что она работает.
 3. **Создать или исправить.** Если подходящего не нашлось — создаётся черновик. Если нашлось, но устарело — правится существующая статья. Оба действия занимают минуты, а не часы: это заготовка, а не публикация.
 4. **Связать.** В закрытом тикете остаётся ссылка на статью, которую использовали или создали. Ссылка — не отчётность, а способ найти статью из истории обращений.
@@ -135,13 +133,13 @@ Evolve Loop опирается на сигналы использования, �
 
 Как и любая метрика, эта живёт или умирает от определения. «Закрыто со ссылкой на статью» — не то же самое, что «закрыто по статье». В первом случае достаточно прикрепить ссылку, во втором нужно, чтобы статья действительно дала решение. Поэтому в определении фиксируются две вещи: что считается использованием и как это подтверждается — отметкой полезности, полем в тикете или выборочной проверкой. Без этого метрика измеряет дисциплину заполнения поля, а не зрелость знаний.
 
-Второе — с чем сравнивать. Абсолютное значение доли само по себе ничего не говорит: сервис с большим потоком типовых вопросов и сервис с индивидуальными инцидентами не сравнимы. Смысл появляется в динамике за квартал и в связке с другими показателями точки А — временем до решения, долей повторных обращений, долей эскалаций. Об этом подробно — в статье «Baseline раньше целей».
+Второе — с чем сравнивать. Абсолютное значение доли само по себе ничего не говорит: сервис с большим потоком типовых вопросов и сервис с индивидуальными инцидентами не сравнимы. Смысл появляется в динамике за квартал и в связке с другими показателями точки А — временем до решения, долей повторных обращений, долей эскалаций.
 
 <!-- вилка: динамика доли решений по КБ за квартал — значение на старте, текущее значение, что повлияло. -->
 
 Третье — кто смотрит на цифру и что делает. Метрика без действия остаётся картинкой. В моём ритме она разбирается раз в месяц вместе с сигналами Evolve Loop, и у разбора всегда есть один результат: что именно меняется в базе в следующем месяце — тема, формат, структура или ничего, потому что цифра в норме.
 
-KCS не заканчивается запуском. Это поток, в котором статья — не результат проекта, а рабочий след решения. Следующий шаг блока — превратить черновики в статьи, которые можно переиспользовать: шаблон статьи базы знаний и роль её владельца.
+KCS — это поток, в котором статья — не результат проекта, а рабочий след решения. Следующий шаг блока — превратить черновики в статьи, которые можно переиспользовать: шаблон статьи базы знаний и роль её владельца.
 
 <!-- lang:en -->
 
@@ -153,7 +151,7 @@ Back then I thought it was a matter of discipline: engineers don't like writing,
 
 That is how {{KCS | Knowledge-Centered Service — an approach in which the knowledge base grows as a by-product of resolving requests rather than as a separate article-writing project}} works: knowledge is created, used and improved in the same flow where tickets get closed. It is not a tool and not a policy but a way of organising the work.
 
-In the yearly roadmap knowledge sits in the second quarter, and not earlier: until you have numbers about the flow, you cannot know which articles are needed at all. This article is about the mechanics of that quarter. The earlier steps of the block are about stabilising the service: triage at first touch, deadline control, escalation to {{L3 | third-line support}}.
+In the yearly roadmap knowledge sits in the second quarter, and not earlier: until you have numbers about the flow, you cannot know which articles are needed at all. This article is about the mechanics of that quarter.
 
 ## A base as an archive and a base as a tool
 
@@ -164,8 +162,6 @@ The two models of accumulating knowledge look alike in a report and diverge in d
 **The base as a tool.** The article is a working object used inside the ticket. It is opened before solving, its steps are checked, it is corrected when it does not match reality. The author is not "the one who can write" but the one who has just solved the problem and knows exactly what helped.
 
 The difference shows in a single question an engineer asks when picking up a new request: "where do I look to see whether this happened before?" If the answer is "ask Ben" or "scroll the chat", the base works as an archive no matter how many articles it holds. If the answer is "search the base", it works as a tool even when there are few articles in it.
-
-What happens to an archive next is predictable. First the articles go stale silently: the product changed, the article did not. Then the team stops believing them: one search returned something irrelevant, a second returned something outdated, a third time the engineer went straight to the chat. Then nobody writes new articles, because writing into a dump makes no sense. A year later the base exists only for the report, and people open it to tick a box.
 
 The fork in its pure form looks like this:
 
@@ -179,13 +175,11 @@ flowchart TD
     D --> E["The next similar request is solved faster"]:::good
 ```
 
-Next — what exactly "while solving" means at the level of a single ticket.
-
 ## The Solve Loop inside the ticket
 
 In KCS the working cycle of a request is called the Solve Loop. It consists of four actions, and all four happen inside one ticket rather than after it.
 
-1. **Search.** The first action on a request is a search in the base, not an analysis from scratch. Not for the report, but so that what is already solved is not solved twice.
+1. **Search.** The first action on a request is a search in the base, not an analysis from scratch.
 2. **Use.** The solution found is applied. If the article helped, that is recorded in the article or the ticket: without the record nobody learns that it works.
 3. **Create or fix.** If nothing suitable was found, a draft is created. If something was found but is outdated, the existing article is corrected. Both actions take minutes, not hours: it is a draft, not a publication.
 4. **Link.** The closed ticket keeps a link to the article that was used or created. The link is not bookkeeping but a way to find the article from the history of requests.
@@ -263,13 +257,13 @@ The main measure of a base's health is the share of resolutions from the KB: the
 
 Like any metric, this one lives or dies by its definition. "Closed with a link to an article" is not the same as "closed from an article". In the first case attaching a link is enough; in the second the article has to have actually produced the solution. So the definition fixes two things: what counts as use, and how it is confirmed — by a helpfulness mark, a field in the ticket, or a sample review. Without that the metric measures discipline in filling a field, not the maturity of knowledge.
 
-Second, what to compare against. The absolute value of the share says nothing on its own: a service with a large flow of routine questions and a service with individual incidents are not comparable. Meaning appears in the quarter-on-quarter movement and in combination with the other indicators of point A — time to resolution, the share of repeat requests, the escalation rate. That is covered in detail in "Baseline before goals".
+Second, what to compare against. The absolute value of the share says nothing on its own: a service with a large flow of routine questions and a service with individual incidents are not comparable. Meaning appears in the quarter-on-quarter movement and in combination with the other indicators of point A — time to resolution, the share of repeat requests, the escalation rate.
 
 <!-- вилка: динамика доли решений по КБ за квартал — значение на старте, текущее значение, что повлияло. -->
 
 Third, who looks at the number and what they do about it. A metric without an action stays a picture. In my rhythm it is reviewed once a month together with the Evolve Loop signals, and the review always produces one result: what exactly changes in the base next month — the topic, the format, the structure, or nothing at all, because the number is where it should be.
 
-KCS does not end at launch. It is a flow in which an article is not the output of a project but the working trace of a solution. The next step of the block is to turn drafts into articles that can be reused: a knowledge base article template and the role of its owner.
+KCS is a flow in which an article is not the output of a project but the working trace of a solution. The next step of the block is to turn drafts into articles that can be reused: a knowledge base article template and the role of its owner.
 
 <!-- lang:he -->
 
@@ -281,7 +275,7 @@ KCS does not end at launch. It is a flow in which an article is not the output o
 
 כך עובד {{KCS | Knowledge-Centered Service — גישה שבה בסיס הידע גדל כתוצר לוואי של פתרון פניות ולא כפרויקט נפרד של כתיבת מאמרים}}: הידע נוצר, משמש ומשתפר באותה זרימה שבה נסגרות הפניות. זה לא כלי ולא נוהל, אלא דרך לארגן את העבודה.
 
-במפת הדרכים של השנה הידע נמצא ברבעון השני, ולא לפניו: כל עוד אין מספרים על הזרימה, לא ברור אילו מאמרים בכלל דרושים. המאמר הזה עוסק במכניקה של אותו רבעון. הצעדים הקודמים בבלוק הם ייצוב השירות: מיון במגע ראשון, בקרת זמנים, הסלמה ל-{{L3 | קו תמיכה שלישי}}.
+במפת הדרכים של השנה הידע נמצא ברבעון השני, ולא לפניו: כל עוד אין מספרים על הזרימה, לא ברור אילו מאמרים בכלל דרושים. המאמר הזה עוסק במכניקה של אותו רבעון.
 
 ## בסיס כארכיון ובסיס ככלי
 
@@ -292,8 +286,6 @@ KCS does not end at launch. It is a flow in which an article is not the output o
 **בסיס ככלי.** המאמר הוא חפץ עבודה שמשתמשים בו בתוך הפנייה. פותחים אותו לפני הפתרון, בודקים לפי הצעדים, מתקנים אותו כשהוא לא מתאים למציאות. הכותב הוא לא "זה שיודע לכתוב" אלא זה שזה עתה פתר את הבעיה ויודע בדיוק מה עזר.
 
 ההבדל נראה בשאלה אחת שמוקדן שואל כשהוא לוקח פנייה חדשה: "איפה רואים אם זה כבר היה?" אם התשובה היא "לשאול את דני" או "לגלול בצ'אט", הבסיס עובד כארכיון, לא משנה כמה מאמרים יש בו. אם התשובה היא "לחפש בבסיס", הוא עובד ככלי, גם כשהמאמרים בו מעטים.
-
-מה קורה לארכיון בהמשך — צפוי. קודם המאמרים מתיישנים בשקט: המוצר השתנה, המאמר נשאר. אחר כך הצוות מפסיק להאמין בהם: חיפוש אחד נתן משהו לא רלוונטי, שני נתן משהו מיושן, בשלישי המוקדן הלך ישר לצ'אט. אחר כך אף אחד לא כותב מאמרים חדשים, כי לכתוב לתוך מזבלה חסר טעם. כעבור שנה הבסיס קיים רק בשביל הדוח, ופותחים אותו כדי לסמן וי.
 
 ההסתעפות במלואה נראית כך:
 
@@ -307,13 +299,11 @@ flowchart TD
     D --> E["הפנייה הדומה הבאה נפתרת מהר יותר"]:::good
 ```
 
-המשך — מה בדיוק פירושו "ברגע הפתרון" ברמה של פנייה אחת.
-
 ## Solve Loop בתוך הפנייה
 
 ב-KCS מחזור העבודה של פנייה נקרא Solve Loop — מחזור הפתרון. הוא מורכב מארבע פעולות, וכל הארבע קורות בתוך הפנייה ולא אחריה.
 
-1. **לחפש.** הפעולה הראשונה בפנייה היא חיפוש בבסיס, לא ניתוח מאפס. לא בשביל הדוח, אלא כדי לא לפתור פעמיים את מה שכבר נפתר.
+1. **לחפש.** הפעולה הראשונה בפנייה היא חיפוש בבסיס, לא ניתוח מאפס.
 2. **להשתמש.** הפתרון שנמצא מיושם. אם המאמר עזר — מסמנים זאת במאמר או בפנייה: בלי סימון אף אחד לא ידע שהוא עובד.
 3. **ליצור או לתקן.** אם לא נמצא מתאים — נוצרת טיוטה. אם נמצא אבל מיושן — מתקנים את המאמר הקיים. שתי הפעולות לוקחות דקות ולא שעות: זאת טיוטה, לא פרסום.
 4. **לקשר.** בפנייה הסגורה נשאר קישור למאמר שהשתמשו בו או שנוצר. הקישור הוא לא דיווח אלא דרך למצוא את המאמר מתוך היסטוריית הפניות.
@@ -391,10 +381,10 @@ Evolve Loop נשען על אותות שימוש, לא על דעה על איכו�
 
 כמו כל מדד, גם זה חי או מת לפי ההגדרה. "נסגר עם קישור למאמר" זה לא אותו דבר כמו "נסגר לפי מאמר". במקרה הראשון מספיק לצרף קישור, בשני המאמר צריך באמת לתת את הפתרון. לכן ההגדרה קובעת שני דברים: מה נחשב שימוש ואיך זה מאומת — בסימון "מועיל", בשדה בפנייה או בבדיקת מדגם. בלי זה המדד מודד משמעת במילוי שדה ולא בגרות של ידע.
 
-השני — עם מה להשוות. ערך מוחלט של החלק לא אומר כלום בפני עצמו: שירות עם זרימה גדולה של שאלות שגרתיות ושירות עם תקלות אינדיבידואליות אינם ניתנים להשוואה. המשמעות מופיעה בתנועה בין רבעונים ובשילוב עם שאר מדדי נקודת המוצא — זמן לפתרון, חלק הפניות החוזרות, שיעור ההסלמות. על כך בהרחבה במאמר "בסיס לפני מטרות".
+השני — עם מה להשוות. ערך מוחלט של החלק לא אומר כלום בפני עצמו: שירות עם זרימה גדולה של שאלות שגרתיות ושירות עם תקלות אינדיבידואליות אינם ניתנים להשוואה. המשמעות מופיעה בתנועה בין רבעונים ובשילוב עם שאר מדדי נקודת המוצא — זמן לפתרון, חלק הפניות החוזרות, שיעור ההסלמות.
 
 <!-- вилка: динамика доли решений по КБ за квартал — значение на старте, текущее значение, что повлияло. -->
 
 השלישי — מי מסתכל על המספר ומה הוא עושה איתו. מדד בלי פעולה נשאר תמונה. בקצב שלי הוא נבחן פעם בחודש יחד עם אותות Evolve Loop, ולבחינה תמיד יש תוצאה אחת: מה בדיוק משתנה בבסיס בחודש הבא — הנושא, הפורמט, המבנה, או כלום, כי המספר במקום הנכון.
 
-KCS לא נגמר בהשקה. זאת זרימה שבה המאמר הוא לא תוצר של פרויקט אלא עקב עבודה של פתרון. הצעד הבא בבלוק — להפוך טיוטות למאמרים שאפשר לעשות בהם שימוש חוזר: תבנית מאמר בבסיס הידע והתפקיד של בעליו.
+KCS הוא זרימה שבה המאמר הוא לא תוצר של פרויקט אלא עקב עבודה של פתרון. הצעד הבא בבלוק — להפוך טיוטות למאמרים שאפשר לעשות בהם שימוש חוזר: תבנית מאמר בבסיס הידע והתפקיד של בעליו.

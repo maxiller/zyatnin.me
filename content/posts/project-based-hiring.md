@@ -3,6 +3,8 @@ slug: project-based-hiring
 view: leader
 date: 2026-03-14
 tags: [hiring, team-leadership]
+series: hiring
+part: 1
 translations:
   ru:
     title: "Найм под проект: правильное определение скиллсета и мотивации"

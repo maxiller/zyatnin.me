@@ -3,6 +3,8 @@ slug: sdd-10-empty-event-investigation
 view: dev
 date: 2026-07-24
 tags: ["spec-driven-dev", "containers"]
+series: sdd-live
+part: 10
 translations:
   ru:
     title: "А где мои логи? Прод-расследование пустого события"
@@ -19,31 +21,17 @@ translations:
 
 ## Симптом
 
-Фича в проде. Тестов зелёных — семьсот сорок семь. Контракт поднят, документация обновлена. Включаю TRACE на живом инстансе, прогоняю запрос — и в логах воркера нет ни одного `function_next_payload`.
+Фича в проде, 747 тестов зелёные, контракт поднят. Переключаю уровень логирования в конфиге инстанса на `TRACE` (принцип II: уровень — в конфиге, не в коде), перезапускаю под, шлю боту привычную команду с JQL — и в `journalctl` нет ни одного `function_next_payload`.
 
-Первая мысль любого инженера в этот момент: «код в контейнер не попал».
+Первая мысль: «код в контейнер не попал».
 
-Как включить TRACE: уровень логирования читается из конфига инстанса, а не из кода (принцип II не просто так). Меняю на `TRACE`, перезапускаю под, отправляю в бота привычную команду с JQL-запросом и жду записи в `journalctl`. Записи нет.
+## Расследование
 
-## Шаг 1: а код вообще в контейнере?
+**Контейнер.** Внутри `localhost/worker:dev` хелпер на месте; probe из REPL пишет событие в правильном формате. Проблема не в сборке.
 
-Захожу внутрь `localhost/worker:dev`, смотрю файл с хелпером — на месте. Запускаю probe вручную, эмитируя событие из REPL — запись в логе есть, формат правильный.
+**Каскад.** Дальше ищу не код, а данные. По `root_job_id` одного запроса: задание `search_jql` — одно, дочерних — ноль, событий — ноль. Функция отработала, но ничего не породила.
 
-Вывод: код рабочий, эмиссия рабочая, логгер настроен. Проблема не в сборке.
-
-## Шаг 2: реконструкция каскада
-
-Дальше — искать не код, а данные. Беру `root_job_id` из логов одного запроса и смотрю все задания каскада:
-
-- задание `search_jql` — ровно одно;
-- дочерних заданий — ноль;
-- событий `function_next_payload` — ноль.
-
-Три нуля. Это уже подозрительно: каскад есть, а детей нет. Функция отработала, но ничего не породила.
-
-## Шаг 3: а что ответила Jira?
-
-Смотрю в том же логе ответ Jira на JQL-запрос. Он выглядит так:
+**Jira.** В том же логе — ответ на JQL:
 
 ```text
 event: jira_search_result
@@ -52,49 +40,26 @@ event: jira_search_result
   issues: []
 ```
 
-HTTP 200, ошибки нет, просто ноль задач. Фильтр `59251`, на котором всё это крутится, оказался пуст. Значит, функция честно вернула `next_jobs: []`, и по требованию FR-007 (пустой список — событие не пишется) — событие и не должно было появиться.
-
-Вот как это выглядит целиком:
-
-```mermaid
-flowchart TD
-    A["search_jql · root_job_id 203d3b52"]:::neutral --> B["Jira: HTTP 200, total 0"]:::neutral
-    B --> C["issues: пустой массив"]:::bad
-    C --> D["next_jobs: нет заданий"]:::bad
-    D --> E["function_next_payload не пишется"]:::bad
-    C -.-> F["если issues не пуст → событие есть"]:::good
-```
-
-## Улики
+Фильтр `59251` пуст. Функция честно вернула `next_jobs: []`, а по FR-007 пустой список — нет события.
 
 | Уровень | Что видно | Что значит |
 | --- | --- | --- |
 | Контейнер | хелпер на месте, probe пишет | код свежий |
 | Каскад | 1 задание, 0 детей | функция отработала |
 | Jira | `HTTP 200, total: 0` | данных нет |
-| Спека | FR-007: пустой список — нет записи | поведения совпадает с требованием |
+| Спека | FR-007: пустой список — нет записи | поведение совпадает с требованием |
 
 ## Не баг, а пустые данные
 
-Это самый неприятный класс производственных дефектов: все системы работают правильно, а результат выглядит как поломка. Спека была права, код был прав, логгер был прав — не было данных для события.
+Самый неприятный класс дефектов: всё работает правильно, а выглядит как поломка. Правило: «в логе тишина» не значит «код сломан» — сначала спросите, было ли что логировать. И идите по цепочке от предшественника: ответ внешнего API → построенные задания → эмиссия. Начни я с кода эмиссии — проверил бы больше трёх файлов вместо одной строки в логе Jira.
 
-Урок — сформулирую его как правило: «в логе тишина» не равно «код сломан». Сначала спросите, было ли вообще что логировать. По опыту, в двух случаях из трёх на этой стадии выясняется, что событие писать было не из чего.
-
-И ещё одна деталь, которая сэкономила время: у события всегда есть предшественник. Сначала смотрится ответ внешнего API, потом — построенные из него задания, и только в конце — эмиссия. Если бы я начал с кода эмиссии, то проверил бы больше трёх файлов вместо одной строки в логе Jira.
-
-Второй урок уже про процесс: тест на пустой результат у меня был (тот самый седьмой тест из [поста 8](/ru/dev/blog/sdd-08-tasks-and-tdd/)), но в проде я про него забыл. Спека помнила, а я — нет.
+Обидно другое: тест на пустой результат у меня был (седьмой из [поста 8](/ru/dev/blog/sdd-08-tasks-and-tdd/)). Спека помнила, а я — нет.
 
 ## Про безопасность логов
 
-В этом TRACE`-логе рядом с полезной строкой лежит ещё две вещи: заголовок `Authorization: Bearer …` с токеном Jira и полный payload задач с ключами и описаниями из реальной боевой доски. Показывает это именно TRACE-режим, который включается на десять минут для расследования.
+Рядом с полезной строкой в TRACE-логе лежат заголовок `Authorization: Bearer …` с токеном Jira и полный payload задач с реальной боевой доски. С тех пор правило: сырые TRACE-логи не выкладываются никуда — ни в блог, ни в трекер. В серии всё перефразировано, идентификаторы и ключи вымышленные.
 
-Отсюда правило, которое я добавил себе в культуру после этой фичи: сырые TRACE-логи не выкладываются никуда — ни в блог, ни в issue tracker. В этой серии всё перефразировано, все идентификаторы заданий и ключи вымышленные.
-
-## Осадочек
-
-Расследование закрыто, дефекта нет. Но остался вопрос, который превратит следующую часть в переделку архитектуры: если функция может не породить заданий — должна ли она вообще молчать?
-
-Тогда казалось, что ответ очевиден. Оказалось — нет.
+Дефекта нет, но остался вопрос, который превратит следующую часть в переделку архитектуры: если функция не породила заданий — должна ли она молчать? Тогда ответ казался очевидным.
 
 ---
 
@@ -104,31 +69,17 @@ flowchart TD
 
 ## The symptom
 
-The feature is in production. Green tests: seven hundred and forty-seven. The contract is bumped, the documentation updated. I enable TRACE on a live instance, run a request — and the worker log has not a single `function_next_payload`.
+The feature is in production, 747 tests are green, the contract is bumped. I switch the log level in the instance config to `TRACE` (principle II: the level lives in config, not code), restart the pod, send the bot the usual JQL command — and `journalctl` has not a single `function_next_payload`.
 
-The first thought of any engineer at that moment: "the code did not make it into the container".
+First thought: "the code did not make it into the container".
 
-How to enable TRACE: the log level is read from the instance config, not from the code (principle II for a reason). I switch it to `TRACE`, restart the pod, send the bot the usual command with a JQL query and wait for a record in `journalctl`. No record.
+## The investigation
 
-## Step 1: is the code even in the container?
+**Container.** Inside `localhost/worker:dev` the helper is there; a probe from the REPL writes the event in the right format. The build is fine.
 
-I go inside `localhost/worker:dev` and look at the helper file — it is there. I run a probe manually, emitting an event from the REPL — the record is in the log, the format is right.
+**Cascade.** Next I look not at code but at data. By one request's `root_job_id`: one `search_jql` job, zero children, zero events. The function ran but produced nothing.
 
-Conclusion: the code works, emission works, the logger is configured. The problem is not the build.
-
-## Step 2: reconstructing the cascade
-
-Next — look not at the code but at the data. I take the `root_job_id` from one request's logs and look at every job in the cascade:
-
-- the `search_jql` job — exactly one;
-- child jobs — zero;
-- `function_next_payload` events — zero.
-
-Three zeros. That is already suspicious: there is a cascade but no children. The function ran but produced nothing.
-
-## Step 3: what did Jira answer?
-
-I look at the Jira response to the JQL query in the same log. It looks like this:
+**Jira.** The same log has the JQL response:
 
 ```text
 event: jira_search_result
@@ -137,20 +88,7 @@ event: jira_search_result
   issues: []
 ```
 
-HTTP 200, no error, simply zero tasks. The `59251` filter everything runs on turned out to be empty. So the function honestly returned `next_jobs: []`, and per requirement FR-007 (empty list — no event) there should have been no event.
-
-Here is the whole picture:
-
-```mermaid
-flowchart TD
-    A["search_jql · root_job_id 203d3b52"]:::neutral --> B["Jira: HTTP 200, total 0"]:::neutral
-    B --> C["issues: empty array"]:::bad
-    C --> D["next_jobs: no jobs"]:::bad
-    D --> E["function_next_payload not written"]:::bad
-    C -.-> F["if issues not empty → event exists"]:::good
-```
-
-## Evidence
+Filter `59251` is empty. The function honestly returned `next_jobs: []`, and per FR-007 an empty list means no event.
 
 | Level | What is visible | What it means |
 | --- | --- | --- |
@@ -161,23 +99,15 @@ flowchart TD
 
 ## Not a bug but empty data
 
-This is the nastiest class of production defects: every system works correctly, yet the result looks like a failure. The spec was right, the code was right, the logger was right — there was no data for the event.
+The nastiest class of defects: everything works correctly, yet it looks broken. The rule: "silence in the log" does not mean "the code is broken" — first ask whether there was anything to log. And walk the chain from the predecessor: external API response → jobs built from it → emission. Had I started with the emission code, I would have checked more than three files instead of one line in the Jira log.
 
-I will formulate the lesson as a rule: "silence in the log" is not the same as "the code is broken". First ask whether there was anything to log at all. In my experience, in two cases out of three at this stage it turns out there was nothing to write an event from.
-
-One more detail that saved time: an event always has a predecessor. You look at the external API response first, then at the jobs built from it, and only then at the emission. Had I started with the emission code, I would have checked more than three files instead of one line in the Jira log.
-
-The second lesson is about process: I had a test for the empty result (that seventh test from [post 8](/en/dev/blog/sdd-08-tasks-and-tdd/)), but in production I forgot about it. The spec remembered; I did not.
+What stings is that I had a test for the empty result (the seventh one from [post 8](/en/dev/blog/sdd-08-tasks-and-tdd/)). The spec remembered; I did not.
 
 ## About log security
 
-In this TRACE log, next to the useful line, there are two more things: an `Authorization: Bearer …` header with a Jira token, and the full payload of tasks with keys and descriptions from a real production board. TRACE mode, which gets switched on for ten minutes during an investigation, shows exactly that.
+Next to the useful line, the TRACE log holds an `Authorization: Bearer …` header with a Jira token and the full payload of tasks from a real production board. Since then the rule: raw TRACE logs are never published — not to a blog, not to a tracker. Everything in this series is paraphrased, identifiers and keys are fictional.
 
-Hence a rule I added to my culture after this feature: raw TRACE logs are never published anywhere — not to a blog, not to an issue tracker. In this series everything is paraphrased and all job identifiers and keys are fictional.
-
-The investigation is closed, there is no defect. But a question remained that will turn the next part into an architecture change: if a function can produce no jobs — should it stay silent at all?
-
-Back then the answer seemed obvious. It turned out not to be.
+There is no defect, but a question remained that turns the next part into an architecture change: if a function produced no jobs — should it stay silent? Back then the answer seemed obvious.
 
 ---
 
@@ -187,31 +117,17 @@ Back then the answer seemed obvious. It turned out not to be.
 
 ## הסימפטום
 
-הפיצ'ר בפרודקשן. טסטים ירוקים: שבע מאות ארבעים ושבעה. החוזה עודכן, התיעוד עודכן. מדליק TRACE על instance חי, מריץ בקשה — ובלוג של ה-worker אין אף `function_next_payload` אחד.
+הפיצ'ר בפרודקשן, 747 טסטים ירוקים, החוזה עודכן. אני מעביר את רמת הלוג בקונפיג של ה-instance ל-`TRACE` (עיקרון II: הרמה יושבת בקונפיג, לא בקוד), מפעיל מחדש את הפוד, שולח לבוט את פקודת ה-JQL הרגילה — וב-`journalctl` אין אף `function_next_payload`.
 
-המחשבה הראשונה של כל מהנדס ברגע כזה: "הקוד לא הגיע לקונטיינר".
+מחשבה ראשונה: "הקוד לא הגיע לקונטיינר".
 
-איך מדליקים TRACE: רמת הלוג נקראת מקונפיג ה-instance, לא מהקוד (עקרון II לא סתם). מחליף ל-`TRACE`, מפעיל מחדש את הפוד, שולח לבוט את הפקודה הרגילה עם שאילתת JQL ומחכה לרשומה ב-`journalctl`. אין רשומה.
+## החקירה
 
-## שלב 1: הקוד בכלל בקונטיינר?
+**הקונטיינר.** בתוך `localhost/worker:dev` ה-helper במקום; probe מה-REPL כותב את האירוע בפורמט הנכון. הבנייה תקינה.
 
-נכנס ל-`localhost/worker:dev`, מסתכל על קובץ ה-helper — במקום. מריץ probe ביד, פולט אירוע מה-REPL — הרשומה בלוג, הפורמט נכון.
+**המפל.** מכאן אני מחפש לא בקוד אלא בנתונים. לפי ה-`root_job_id` של בקשה אחת: משימת `search_jql` אחת, אפס ילדים, אפס אירועים. הפונקציה רצה, אבל לא הולידה כלום.
 
-מסקנה: הקוד עובד, הפליטה עובדת, הלוגר מוגדר. הבעיה לא בבנייה.
-
-## שלב 2: שחזור המפל
-
-הלאה — לחפש לא קוד אלא נתונים. לוקח את ה-`root_job_id` מהלוגים של בקשה אחת ומסתכל על כל משימות המפל:
-
-- משימת `search_jql` — בדיוק אחת;
-- משימות ילדים — אפס;
-- אירועי `function_next_payload` — אפס.
-
-שלושה אפסים. זה כבר חשוד: יש מפל אבל אין ילדים. הפונקציה רצה אבל לא הולידה כלום.
-
-## שלב 3: מה ענתה Jira?
-
-מסתכל באותו לוג על תשובת Jira לשאילתת JQL. היא נראית כך:
+**Jira.** באותו לוג — התשובה לשאילתת ה-JQL:
 
 ```text
 event: jira_search_result
@@ -220,20 +136,7 @@ event: jira_search_result
   issues: []
 ```
 
-HTTP 200, אין שגיאה, פשוט אפס משימות. הפילטר `59251` שכל המערכת רצה עליו התברר כריק. כלומר הפונקציה החזירה בכנות `next_jobs: []`, ולפי דרישה FR-007 (רשימה ריקה — אין אירוע) גם לא היה אמור להיווצר אירוע.
-
-הנה התמונה המלאה:
-
-```mermaid
-flowchart TD
-    A["search_jql · root_job_id 203d3b52"]:::neutral --> B["Jira: HTTP 200, total 0"]:::neutral
-    B --> C["issues: מערך ריק"]:::bad
-    C --> D["next_jobs: אין משימות"]:::bad
-    D --> E["function_next_payload לא נכתב"]:::bad
-    C -.-> F["אם issues לא ריק → האירוע קיים"]:::good
-```
-
-## ראיות
+הפילטר `59251` ריק. הפונקציה החזירה ביושר `next_jobs: []`, ולפי FR-007 רשימה ריקה פירושה שאין אירוע.
 
 | רמה | מה רואים | מה זה אומר |
 | --- | --- | --- |
@@ -244,23 +147,15 @@ flowchart TD
 
 ## לא באג אלא נתונים ריקים
 
-זה הסוג המעצבן ביותר של פגמי פרודקשן: כל המערכות עובדות נכון, אבל התוצאה נראית כמו תקלה. המפרט צדק, הקוד צדק, הלוגר צדק — לא היו נתונים לאירוע.
+הסוג המעצבן ביותר של תקלות: הכול עובד נכון, ובכל זאת נראה שבור. הכלל: "שקט בלוג" לא אומר "הקוד שבור" — קודם בודקים אם בכלל היה מה לתעד. והולכים בשרשרת מהחוליה הקודמת: תשובת ה-API החיצוני ← המשימות שנבנו ממנה ← הפליטה. אילו התחלתי מקוד הפליטה, הייתי בודק יותר משלושה קבצים במקום שורה אחת בלוג של Jira.
 
-אנסח את הלקח ככלל: "שקט בלוג" אינו "הקוד שבור". קודם שואלים אם היה בכלל מה לתעד. מניסיון, בשניים מכל שלושה מקרים בשלב הזה מתברר שלא היה ממה לכתוב אירוע.
-
-עוד פרט שחסך זמן: לאירוע תמיד יש קודם. קודם מסתכלים בתשובת ה-API החיצוני, אחר כך במשימות שנבנו ממנה, ורק בסוף בפליטה. אילו התחלתי מקוד הפליטה, הייתי בודק יותר משלושה קבצים במקום שורה אחת בלוג של Jira.
-
-הלקח השני הוא על תהליך: היה לי טסט לתוצאה ריקה (הטסט השביעי מה[פוסט 8](/he/dev/blog/sdd-08-tasks-and-tdd/)), אבל בפרודקשן שכחתי ממנו. המפרט זכר, אני לא.
+מה שצורב: היה לי טסט לתוצאה ריקה (השביעי מ[פוסט 8](/he/dev/blog/sdd-08-tasks-and-tdd/)). המפרט זכר, אני לא.
 
 ## על אבטחת לוגים
 
-בלוג ה-TRACE הזה, ליד השורה השימושית, יש עוד שני דברים: כותרת `Authorization: Bearer …` עם טוקן של Jira, ו-payload מלא של משימות עם מפתחות ותיאורים מלוח ייצור אמיתי. בדיוק את זה מציג מצב TRACE, שמדליקים לעשר דקות לצורך חקירה.
+ליד השורה השימושית, בלוג ה-TRACE יושבים כותרת `Authorization: Bearer …` עם טוקן של Jira ו-payload מלא של משימות מלוח ייצור אמיתי. מאז הכלל: לוגי TRACE גולמיים לא מתפרסמים בשום מקום — לא בבלוג ולא בטרקר. בסדרה הכול מנוסח מחדש, והמזהים והמפתחות בדויים.
 
-מכאן כלל שהוספתי לתרבות שלי אחרי הפיצ'ר הזה: לוגי TRACE גולמיים לא מפורסמים לשום מקום — לא לבלוג ולא ל-issue tracker. בסדרה הזאת הכל מנוסח מחדש, וכל מזהי המשימות והמפתחות בדויים.
-
-החקירה סגורה, אין פגם. אבל נשארה שאלה שתהפוך את החלק הבא לשינוי ארכיטקטורה: אם פונקציה יכולה לא להוליד משימות — האם היא בכלל צריכה לשתוק?
-
-אז התשובה נראתה מובנת מאליה. התברר שהיא לא.
+פגם אין, אבל נשארה שאלה שהופכת את החלק הבא לשינוי ארכיטקטורה: אם פונקציה לא הולידה משימות — האם היא צריכה לשתוק? אז התשובה נראתה מובנת מאליה.
 
 ---
 

@@ -3,6 +3,8 @@ slug: support-lead-year-roadmap
 view: leader
 date: 2026-11-13
 tags: [team-leadership, process]
+series: support-strategy
+part: 4
 translations:
   ru:
     title: "Год лида по кварталам: дорожная карта на 12 месяцев"
@@ -21,7 +23,7 @@ translations:
 
 В первый год на позиции лида поддержки я составил план из девятнадцати инициатив. Через три месяца не осталось ни одной: часть сгорела в операционке, часть потеряла смысл после первых данных, часть я просто забыл. Сервис при этом не стал хуже — он просто не изменился.
 
-В предыдущей статье серии — [«Baseline раньше целей»](/ru/blog/support-lead-baseline-first/) — речь шла о точке А и калибровке целей с руководством. Эта статья о следующем шаге: как из согласованных целей собирается календарь, в котором хватит места и на операционную работу, и на изменения.
+Эта статья продолжает [«Baseline раньше целей»](/ru/blog/support-lead-baseline-first/): как из согласованных целей собирается календарь, в котором хватит места и на операционную работу, и на изменения.
 
 Главная мысль, к которой я пришёл через несколько таких лет: дорожная карта — это не список желаний, а последовательность. Ценность в ней не в том, что в неё входит, а в том, в каком порядке это происходит и что нельзя начать, пока не закончено предыдущее.
 
@@ -30,16 +32,16 @@ translations:
 Инициативы редко проваливаются по отдельности. Они проваливаются вместе, и причины у этого общие.
 
 - **Всё меняется одновременно.** Триаж, база знаний, метрики, найм и Shift Left запускаются в одном месяце — и ни одно из изменений не получает внимания, нужного для запуска.
-- **У изменений нет критерия «готово».** «Внедрить KCS» звучит как задача, но не отвечает на вопрос, когда работу можно считать сделанной. Незакрытая задача живёт годами и переходит из квартала в квартал, занимая место в повестке.
+- **У изменений нет критерия «готово».** «Внедрить KCS» звучит как задача, но не отвечает на вопрос, когда работу можно считать сделанной.
 - **Изменения конкурируют с операционкой.** Очередь не спрашивает, есть ли у вас квартал изменений. Первая же неделя инцидентов съедает время, отведённое на процессы, и дальше план живёт только в презентации.
-- **Команда перестаёт верить в инициативы.** Пятая попытка «начать вести базу знаний» воспринимается как шум, который надо пережить. После этого даже хорошая инициатива требует отдельных усилий на восстановление доверия.
+- **Команда перестаёт верить в инициативы.** Пятая попытка «начать вести базу знаний» воспринимается как шум, который надо пережить.
 - **Нет видимого движения.** Год заканчивается, а в сервисе ничего не поменялось: заявки те же, сроки те же, и объяснить, чем занимался лид, можно только списком проведённых встреч.
 
 Девятнадцать инициатив проигрывают не потому, что они плохие. Они проигрывают без порядка: у каждой по отдельности есть смысл, у набора — нет.
 
 ## Четыре квартала года
 
-Работающий каркас года для лида поддержки — четыре квартала, у каждого своя задача и свой тип результата. Не потому, что такой календарь красивый, а потому, что каждый следующий блок опирается на артефакты предыдущего.
+Работающий каркас года для лида поддержки — четыре квартала, у каждого своя задача и свой тип результата.
 
 ### Первый квартал: измерить и стабилизировать
 
@@ -113,7 +115,7 @@ flowchart TD
 3. **Без Shift Left нет разговора с продуктом.** Пока весь поток уходит в поддержку, у вас нет аргумента для продукта: вы говорите о боли, а не о масштабе.
 4. **Без метрик нет годового отчёта.** Отчёт из ощущений и красивых схем не переживает первого уточняющего вопроса.
 
-Что делать, если квартал провален — общая рекомендация одна: не тащить следующий блок. Соблазн понятен — год идёт, надо догонять. Но каждая часть дорожной карты опирается на предыдущую, и незакрытый пробел превращает следующую инициативу в декорацию. Лучше потратить начало следующего квартала на минимальный результат предыдущего — маленький, но настоящий: одна статья базы знаний с владельцем, один контроль сроков, одна измеренная веха.
+Что делать, если квартал провален — общая рекомендация одна: не тащить следующий блок. Соблазн понятен — год идёт, надо догонять. Но незакрытый пробел превращает следующую инициативу в декорацию. Лучше потратить начало следующего квартала на минимальный результат предыдущего — маленький, но настоящий: одна статья базы знаний с владельцем, один контроль сроков, одна измеренная веха.
 
 ## Ритм и буферы
 
@@ -172,7 +174,7 @@ flowchart TD
 - [Аудит живучести: что сломается, когда вас не будет](/ru/blog/support-lead-resilience-audit/)
 - [Девять ошибок лида поддержки — и годовой отчёт](/ru/blog/support-lead-nine-mistakes/)
 
-Ссылки в списке стоят сразу на всю серию, включая статьи, которые выйдут позже: пока статья не опубликована, её название показывается текстом, а в день выхода та же строка становится ссылкой. Все статьи серии собираются под меткой [team-leadership](/ru/tags/team-leadership/), а список выше остаётся планом серии целиком.
+Все статьи серии собираются под меткой [team-leadership](/ru/tags/team-leadership/), а список выше остаётся планом серии целиком.
 
 ## Что остаётся от такого года
 
@@ -186,7 +188,7 @@ flowchart TD
 
 In my first year as a support lead I wrote a plan of nineteen initiatives. Three months later none of them remained: some burned up in day-to-day operations, some lost their point after the first data, some I simply forgot. The service did not get worse — it just did not change.
 
-The previous article of the series — ["Baseline before goals"](/en/blog/support-lead-baseline-first/) — was about point A and calibrating goals with management. This one is about the next step: how agreed goals become a calendar with room both for operations and for change.
+This article continues ["Baseline before goals"](/en/blog/support-lead-baseline-first/): how agreed goals become a calendar with room both for operations and for change.
 
 The main idea I arrived at after several such years: a roadmap is not a wish list but a sequence. Its value lies not in what it contains but in the order things happen and in what cannot start before the previous step is finished.
 
@@ -195,16 +197,16 @@ The main idea I arrived at after several such years: a roadmap is not a wish lis
 Initiatives rarely fail one by one. They fail together, and the reasons are shared.
 
 - **Everything changes at once.** Triage, the knowledge base, metrics, hiring and shift left launch in the same month — and none of the changes gets the attention a launch requires.
-- **The changes have no definition of done.** "Implement KCS" sounds like a task but does not answer when the work can be called finished. An unclosed task lives for years, moves from quarter to quarter and occupies a place on the agenda.
+- **The changes have no definition of done.** "Implement KCS" sounds like a task but does not answer when the work can be called finished.
 - **Change competes with operations.** The queue does not ask whether you have a quarter of change ahead. The first week of incidents eats the time set aside for processes, and from then on the plan lives only in the presentation.
-- **The team stops believing in initiatives.** The fifth attempt to "finally start the knowledge base" is perceived as noise to be endured. After that even a good initiative needs extra effort to restore trust.
+- **The team stops believing in initiatives.** The fifth attempt to "finally start the knowledge base" is perceived as noise to be endured.
 - **There is no visible movement.** The year ends and nothing in the service has changed: the same tickets, the same times, and the only way to explain what the lead did is a list of meetings held.
 
 Nineteen initiatives lose not because they are bad. They lose without an order: each one makes sense on its own, the set does not.
 
 ## Four quarters of the year
 
-A workable skeleton for a support lead's year is four quarters, each with its own task and its own type of result. Not because such a calendar is pretty, but because every next block rests on the artefacts of the previous one.
+A workable skeleton for a support lead's year is four quarters, each with its own task and its own type of result.
 
 ### First quarter: measure and stabilise
 
@@ -278,7 +280,7 @@ Four concrete dependencies stand behind it:
 3. **No shift left, no conversation with product.** While the whole flow lands in support, you have no argument for product: you speak of pain, not of scale.
 4. **No metrics, no annual report.** A report built from feelings and pretty diagrams does not survive the first clarifying question.
 
-What to do when a quarter fails — the advice is the same: do not drag the next block along. The temptation is understandable — the year is running, you have to catch up. But every part of the roadmap rests on the previous one, and an unclosed gap turns the next initiative into decoration. Spend the beginning of the next quarter on the minimal result of the previous one — small but real: one knowledge base article with an owner, one time-control routine, one measured milestone.
+What to do when a quarter fails — the advice is the same: do not drag the next block along. The temptation is understandable — the year is running, you have to catch up. But an unclosed gap turns the next initiative into decoration. Spend the beginning of the next quarter on the minimal result of the previous one — small but real: one knowledge base article with an owner, one time-control routine, one measured milestone.
 
 ## Rhythm and buffers
 
@@ -337,7 +339,7 @@ This text is the fourth article of the "Support management strategy" series, and
 - [Resilience audit: what breaks when you are gone](/en/blog/support-lead-resilience-audit/)
 - [Nine mistakes of a support lead — and the annual report](/en/blog/support-lead-nine-mistakes/)
 
-The links in the list are already in place for the whole series, including articles that are still to come: until an article is published its title shows as plain text, and on the day it comes out the same line becomes a link. Every article of the series is collected under the [team-leadership](/en/tags/team-leadership/) tag, while the list above stays the full plan of the series.
+Every article of the series is collected under the [team-leadership](/en/tags/team-leadership/) tag, while the list above stays the full plan of the series.
 
 ## What such a year leaves behind
 
@@ -351,7 +353,7 @@ If you need a single sentence out of this text, take this one: numbers first, th
 
 בשנה הראשונה שלי כמנהל תמיכה בניתי תוכנית של תשע־עשרה יוזמות. כעבור שלושה חודשים לא נשארה אף אחת: חלקן נשרפו בעבודה השוטפת, חלקן איבדו משמעות אחרי הנתונים הראשונים, וחלקן פשוט שכחתי. השירות לא נהיה גרוע יותר — הוא פשוט לא השתנה.
 
-המאמר הקודם בסדרה — ["בסיס לפני מטרות"](/he/blog/support-lead-baseline-first/) — עסק בנקודת המוצא ובכיול המטרות עם ההנהלה. המאמר הזה עוסק בצעד הבא: איך מהמטרות המוסכמות נבנה לוח שנה שיש בו מקום גם לעבודה השוטפת וגם לשינויים.
+המאמר הזה ממשיך את ["בסיס לפני מטרות"](/he/blog/support-lead-baseline-first/): איך מהמטרות המוסכמות נבנה לוח שנה שיש בו מקום גם לעבודה השוטפת וגם לשינויים.
 
 הרעיון המרכזי שאליו הגעתי אחרי כמה שנים כאלה: מפת דרכים היא לא רשימת משאלות אלא רצף. הערך שלה לא במה שנכנס אליה אלא בסדר שבו הדברים קורים ובמה שאסור להתחיל לפני שהקודם נגמר.
 
@@ -360,16 +362,16 @@ If you need a single sentence out of this text, take this one: numbers first, th
 יוזמות כמעט לא נופלות אחת־אחת. הן נופלות יחד, והסיבות משותפות.
 
 - **הכל משתנה בבת אחת.** מיון, בסיס ידע, מדדים, גיוס ו-Shift Left יוצאים לדרך באותו חודש — ואף אחד מהשינויים לא מקבל את תשומת הלב שנדרשת להשקה.
-- **לשינויים אין הגדרה של "גמור".** "להטמיע KCS" נשמע כמו משימה אבל לא עונה מתי אפשר לקרוא לעבודה גמורה. משימה לא סגורה חיה שנים, עוברת מרבעון לרבעון ותופסת מקום בסדר היום.
+- **לשינויים אין הגדרה של "גמור".** "להטמיע KCS" נשמע כמו משימה אבל לא עונה מתי אפשר לקרוא לעבודה גמורה.
 - **שינויים מתחרים בעבודה השוטפת.** התור לא שואל אם יש לכם רבעון של שינויים. השבוע הראשון של תקלות אוכל את הזמן שהוקצה לתהליכים, ומכאן והלאה התוכנית חיה רק במצגת.
-- **הצוות מפסיק להאמין ביוזמות.** הניסיון החמישי "סוף סוף להתחיל את בסיס הידע" נתפש כרעש שצריך לעבור. אחרי זה גם יוזמה טובה דורשת מאמץ נוסף להשבת האמון.
+- **הצוות מפסיק להאמין ביוזמות.** הניסיון החמישי "סוף סוף להתחיל את בסיס הידע" נתפש כרעש שצריך לעבור.
 - **אין תנועה נראית לעין.** השנה נגמרת ובדומה: אותן פניות, אותם זמנים, ואת מה שעשה מנהל התמיכה אפשר להסביר רק ברשימת פגישות.
 
 תשע־עשרה יוזמות מפסידות לא מפני שהן גרועות. הן מפסידות בלי סדר: לכל אחת בנפרד יש היגיון, לכלל אין.
 
 ## ארבעה רבעונים בשנה
 
-שלד עובד לשנה של מנהל תמיכה הוא ארבעה רבעונים, שלכל אחד משימה משלו וסוג תוצאה משלו. לא מפני שלוח שנה כזה יפה, אלא מפני שכל בלוק נשען על התוצרים של זה שלפניו.
+שלד עובד לשנה של מנהל תמיכה הוא ארבעה רבעונים, שלכל אחד משימה משלו וסוג תוצאה משלו.
 
 ### הרבעון הראשון: למדוד ולייצב
 
@@ -443,7 +445,7 @@ flowchart TD
 3. **בלי Shift Left אין שיחה עם המוצר.** כל עוד כל הזרימה נופלת על התמיכה, אין לכם טיעון למוצר: אתם מדברים על כאב ולא על קנה מידה.
 4. **בלי מדדים אין דוח שנתי.** דוח מתחושות ומתרשימים יפים לא שורד את שאלת ההבהרה הראשונה.
 
-מה עושים כשהרבעון נכשל — ההמלצה אחת: לא לגרור את הבלוק הבא. הפיתוי מובן — השנה מתקדמת, צריך להדביק. אבל כל חלק במפת הדרכים נשען על הקודם, ופער לא סגור הופך את היוזמה הבאה לקישוט. עדיף להשקיע את תחילת הרבעון הבא בתוצאה המינימלית של הקודם — קטנה אבל אמיתית: מאמר אחד בבסיס הידע עם בעלים, בקרת זמנים אחת, אבן דרך אחת מדודה.
+מה עושים כשהרבעון נכשל — ההמלצה אחת: לא לגרור את הבלוק הבא. הפיתוי מובן — השנה מתקדמת, צריך להדביק. אבל פער לא סגור הופך את היוזמה הבאה לקישוט. עדיף להשקיע את תחילת הרבעון הבא בתוצאה המינימלית של הקודם — קטנה אבל אמיתית: מאמר אחד בבסיס הידע עם בעלים, בקרת זמנים אחת, אבן דרך אחת מדודה.
 
 ## קצב וחוצצים
 
@@ -502,7 +504,7 @@ flowchart TD
 - [ביקורת חוסן: מה יישבר כשלא תהיו](/he/blog/support-lead-resilience-audit/)
 - [תשע טעויות של מנהל תמיכה — והדוח השנתי](/he/blog/support-lead-nine-mistakes/)
 
-הקישורים ברשימה מוצבים כבר עכשיו על כל הסדרה, כולל המאמרים שעוד ייצאו: כל עוד המאמר לא פורסם, שמו מוצג כטקסט, וביום הפרסום אותה שורה הופכת לקישור. כל מאמרי הסדרה נאספים תחת התגית [team-leadership](/he/tags/team-leadership/), והרשימה למעלה נשארת התוכנית המלאה של הסדרה.
+כל מאמרי הסדרה נאספים תחת התגית [team-leadership](/he/tags/team-leadership/), והרשימה למעלה נשארת התוכנית המלאה של הסדרה.
 
 ## מה נשאר משנה כזאת
 

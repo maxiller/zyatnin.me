@@ -3,6 +3,8 @@ slug: atomic-releases-default-backup-plan
 view: dev
 date: 2026-11-09
 tags: ["linux", "desktop"]
+series: linux-desktop
+part: 3
 translations:
   ru:
     title: "Atomic-релизы как бекап-план по умолчанию"
@@ -74,9 +76,9 @@ sudo rpm-ostree pin 0                 # закрепить рабочий deploy
 | Эксперимент с пакетом | Откат по журналу транзакций | Удаление слоя или возврат deployment |
 | Время на возврат | От часа до вечера | Один перезапуск |
 
-Побочный эффект, который я не ожидал: я перестал откладывать обновления «на потом, когда будет время разбираться». Обновление теперь не событие с риском, а обычная операция с известной ценой отката. Обычно ведь как: свежая система — потенциальная проблема, и её отодвигают. Здесь потенциальная проблема ограничена одним перезапуском, и откладывать её незачем.
+Побочный эффект, который я не ожидал: я перестал откладывать обновления «на потом, когда будет время разбираться». Обновление теперь не событие с риском, а обычная операция с известной ценой отката.
 
-Отдельный выигрыш — разделение экспериментов и системы. Всё, что нужно попробовать «по-настоящему», живёт в контейнерах Toolbx или Distrobox, в Flatpak и в проектных окружениях, а не в базовой системе. Рабочий стол при этом остаётся чистым: эксперимент удалили — и от него не осталось хвостов в виде библиотек и зависимостей. А если эксперимент всё-таки задел систему, у вас по-прежнему есть предыдущий deployment.
+Отдельный выигрыш — разделение экспериментов и системы. Всё, что нужно попробовать «по-настоящему», живёт в контейнерах Toolbx или Distrobox, в Flatpak и в проектных окружениях, а не в базовой системе. Рабочий стол при этом остаётся чистым: эксперимент удалили — и от него не осталось хвостов в виде библиотек и зависимостей.
 
 Оговорка, без которой статья была бы нечестной: atomic-релиз защищает систему, а не данные. `/home` — обычная файловая система, и `rm -rf` в ней атомарность не остановит. Домашний каталог, git-репозитории и заметки надо бэкапить отдельно. Atomic снимает риск «сломалась ОС», но не риск «потерялись файлы».
 
@@ -86,10 +88,9 @@ sudo rpm-ostree pin 0                 # закрепить рабочий deploy
 
 1. **Одна версия на всех.** Версия — одно число, а не «у всех по-разному, потому что кто-то обновился в марте». Ответ на вопрос «на какой вы версии?» даёт вывод `rpm-ostree status`, и он же прикладывается к заявке.
 2. **Первая линия поддержки без root.** Инструкция «в меню загрузчика выберите предыдущую запись» работает у любого пользователя: без sudo, без удалённого доступа, без выезда. Это снимает самый дорогой класс обращений — «ноутбук не загружается после обновления».
-3. **Нет половинчатого состояния.** Пакеты не устанавливаются по одному в живую систему: либо новый deployment целиком, либо старый. Класс инцидентов «обновление прервали на середине» исчезает по построению.
-4. **Предсказуемое расследование.** Известны версия, набор слоёв и история deployments. Точка отсчёта «до обновления работало, после нет» получается одной командой, а не археологией по логам.
-5. **Управляемый темп обновлений.** Новый образ можно скачать и не применять; можно проверить его на пилотной машине, а при необходимости вернуть конкретную сборку через `rpm-ostree deploy`, а не «последнюю, какая получится».
-6. **Меньше дрейфа конфигурации.** `/usr` неизменяем, а изменения системы явные — слой пакета или правка в `/etc`. «Кто-то что-то доустановил полгода назад» видно в `rpm-ostree status`, а не обнаруживается при следующем крупном обновлении.
+3. **Предсказуемое расследование.** Известны версия, набор слоёв и история deployments. Точка отсчёта «до обновления работало, после нет» получается одной командой, а не археологией по логам.
+4. **Управляемый темп обновлений.** Новый образ можно скачать и не применять; можно проверить его на пилотной машине, а при необходимости вернуть конкретную сборку через `rpm-ostree deploy`, а не «последнюю, какая получится».
+5. **Меньше дрейфа конфигурации.** `/usr` неизменяем, а изменения системы явные — слой пакета или правка в `/etc`. «Кто-то что-то доустановил полгода назад» видно в `rpm-ostree status`, а не обнаруживается при следующем крупном обновлении.
 
 Как это выглядит при раскатке на парк:
 
@@ -104,9 +105,10 @@ flowchart TD
 ```
 
 У подхода есть цена, и её лучше знать заранее. Каждый добавленный слой приходится пересобирать на каждом обновлении базы, а конфликты слоёв — это реальная работа, а не редкий случай. Сторонние драйверы и модули DKMS нужно проверять на каждой версии. Flatpak обновляется отдельно и в образ не входит. Названия команд и флагов могут меняться от релиза к релизу — устойчива модель, а не синтаксис. Если нужны корпоративные настройки внутри `/usr`, появляется своя сборка образа и отдельный пайплайн; если нет — хватает официального образа плюс управляемых слоёв. И самое главное: решение о модели надо принять до того, как парк разъехался, а не после.
+
 ## Итог
 
-Atomic-релиз не делает систему безотказной. Он делает отказ дешёвым. Предыдущая версия уже лежит на диске и грузится по выбору в меню — значит, любое обновление, любой эксперимент и любая ошибка в настройке стоят одного перезапуска. Пользователь получает право ошибаться без последствий, администратор — предсказуемый парк и первую линию поддержки, которой не нужны права root. Поэтому в моём списке бекап-планов atomic-релиз стоит первым, а не последним.
+Atomic-релиз не делает систему безотказной. Он делает отказ дешёвым. Любое обновление, эксперимент или ошибка в настройке стоят одного перезапуска. Пользователь получает право ошибаться без последствий, администратор — предсказуемый парк и первую линию поддержки, которой не нужны права root. Поэтому в моём списке бекап-планов atomic-релиз стоит первым, а не последним.
 
 <!-- lang:en -->
 
@@ -167,7 +169,9 @@ The difference from a classic distribution shows up in concrete situations:
 | Package experiment | Rollback via the transaction log | Remove the layer or revert the deployment |
 | Time to recover | An hour to an evening | One reboot |
 
-A side effect I did not expect: I stopped postponing updates for “later, when there is time to deal with it”. An update is no longer an event with risk but a routine operation with a known rollback cost. The usual pattern is the opposite: a fresh system is a potential problem, so it gets pushed away. Here the potential problem is bounded by one reboot, so there is no reason to postpone it.
+A side effect I did not expect: I stopped postponing updates for “later, when there is time to deal with it”. An update is no longer an event with risk but a routine operation with a known rollback cost.
+
+A separate benefit is keeping experiments apart from the system. Anything you want to try “for real” lives in Toolbx or Distrobox containers, in Flatpak and in project environments, not in the base system. The desktop stays clean: delete the experiment and it leaves no trail of libraries and dependencies behind.
 
 One caveat, without which the article would be dishonest: an atomic release protects the system, not your data. `/home` is an ordinary filesystem, and atomicity will not stop an `rm -rf` inside it. Your home directory, git repositories and notes need a separate backup. Atomicity removes the “OS broke” risk, not the “files are gone” risk.
 
@@ -177,10 +181,9 @@ For someone running a fleet, the benefit is not the elegance of the idea but few
 
 1. **One version everywhere.** The version is a single number, not “everyone is on something different because someone updated in March”. The answer to “what version are you on?” is `rpm-ostree status`, and it goes straight into the ticket.
 2. **First-line support without root.** “Pick the previous entry in the boot menu” works for any user: no sudo, no remote access, no site visit. That removes the most expensive class of tickets — “the laptop does not boot after an update”.
-3. **No half-updated state.** Packages are not installed one by one into a live system: either the new deployment as a whole or the old one. The “update was interrupted halfway” class of incidents disappears by construction.
-4. **Predictable investigation.** The version, the set of layers and the deployment history are known. The “it worked before the update and not after” baseline comes from one command instead of log archaeology.
-5. **Controlled update pace.** A new image can be downloaded and not applied; it can be tested on a pilot machine, and a specific build can be brought back with `rpm-ostree deploy` rather than “whatever latest turns out to be”.
-6. **Less configuration drift.** `/usr` is immutable, and system changes are explicit — a package layer or an edit in `/etc`. “Someone installed something six months ago” shows up in `rpm-ostree status` instead of surfacing during the next major upgrade.
+3. **Predictable investigation.** The version, the set of layers and the deployment history are known. The “it worked before the update and not after” baseline comes from one command instead of log archaeology.
+4. **Controlled update pace.** A new image can be downloaded and not applied; it can be tested on a pilot machine, and a specific build can be brought back with `rpm-ostree deploy` rather than “whatever latest turns out to be”.
+5. **Less configuration drift.** `/usr` is immutable, and system changes are explicit — a package layer or an edit in `/etc`. “Someone installed something six months ago” shows up in `rpm-ostree status` instead of surfacing during the next major upgrade.
 
 This is what a fleet rollout looks like:
 
@@ -198,7 +201,7 @@ The approach has a cost, and it is better to know it in advance. Every added lay
 
 ## Conclusion
 
-An atomic release does not make a system failure-proof. It makes failure cheap. The previous version is already on disk and boots from a menu entry — so any update, any experiment and any configuration mistake costs one reboot. The user gets room to err without consequences, the administrator gets a predictable fleet and a first line of support that needs no root. That is why, in my list of backup plans, the atomic release sits first rather than last.
+An atomic release does not make a system failure-proof. It makes failure cheap. Any update, experiment or configuration mistake costs one reboot. The user gets room to err without consequences, the administrator gets a predictable fleet and a first line of support that needs no root. That is why, in my list of backup plans, the atomic release sits first rather than last.
 
 <!-- lang:he -->
 
@@ -259,9 +262,9 @@ sudo rpm-ostree pin 0                 # הצמדת פריסה עובדת
 | ניסוי עם חבילה | חזרה לאחור לפי יומן הטרנזקציות | הסרת השכבה או חזרה לפריסה קודמת |
 | זמן התאוששות | משעה ועד ערב | אתחול אחד |
 
-תופעת לוואי שלא ציפיתי לה: הפסקתי לדחות עדכונים ל"אחר כך, כשיהיה זמן להתעסק בזה". עדכון אינו עוד אירוע עם סיכון אלא פעולה שגרתית עם מחיר חזרה ידוע. בדרך כלל זה הפוך: מערכת חדשה היא בעיה פוטנציאלית, ולכן דוחים אותה. כאן הבעיה הפוטנציאלית מוגבלת לאתחול אחד, ואין סיבה לדחות.
+תופעת לוואי שלא ציפיתי לה: הפסקתי לדחות עדכונים ל"אחר כך, כשיהיה זמן להתעסק בזה". עדכון אינו עוד אירוע עם סיכון אלא פעולה שגרתית עם מחיר חזרה ידוע.
 
-רווח נפרד — הפרדה בין ניסויים למערכת. כל מה שצריך לנסות "ברצינות" חי במכולות Toolbx או Distrobox, ב-Flatpak ובסביבות פרויקט, ולא במערכת הבסיס. שולחן העבודה נשאר נקי: מחקתם את הניסוי — ולא נשארו אחריו שאריות של ספריות ותלויות. ואם הניסוי בכל זאת נגע במערכת, עדיין יש לכם פריסה קודמת.
+רווח נפרד — הפרדה בין ניסויים למערכת. כל מה שצריך לנסות "ברצינות" חי במכולות Toolbx או Distrobox, ב-Flatpak ובסביבות פרויקט, ולא במערכת הבסיס. שולחן העבודה נשאר נקי: מחקתם את הניסוי — ולא נשארו אחריו שאריות של ספריות ותלויות.
 
 הסתייגות שבלעדיה המאמר לא יהיה ישר: שחרור אטומי מגן על המערכת, לא על הנתונים. `/home` היא מערכת קבצים רגילה, ואטומיות לא תעצור `rm -rf` בתוכה. תיקיית הבית, מאגרי git וההערות צריכים גיבוי נפרד. אטומיות מסירה את הסיכון "מערכת ההפעלה נשברה", אבל לא את הסיכון "הקבצים אבדו".
 
@@ -271,10 +274,9 @@ sudo rpm-ostree pin 0                 # הצמדת פריסה עובדת
 
 1. **גרסה אחת לכולם.** הגרסה היא מספר אחד, לא "לכל אחד משהו אחר, כי מישהו עדכן במארס". התשובה לשאלה "באיזו גרסה אתה?" היא הפלט של `rpm-ostree status`, והוא מצורף לפנייה.
 2. **קו תמיכה ראשון בלי root.** ההוראה "בחר את הרשומה הקודמת בתפריט האתחול" עובדת אצל כל משתמש: בלי sudo, בלי גישה מרחוק, בלי הגעה פיזית. זה מסיר את מחלקת הפניות היקרה ביותר — "המחשב לא עולה אחרי עדכון".
-3. **אין מצב חצי-מעודכן.** חבילות אינן מותקנות אחת-אחת במערכת חיה: או פריסה חדשה שלמה או הישנה. מחלקת התקלות "העדכון נקטע באמצע" נעלמת מכוח הבנייה.
-4. **חקירה צפויה מראש.** הגרסה, סט השכבות והיסטוריית הפריסות ידועים. נקודת ההתייחסות "לפני העדכון עבד, אחרי לא" מתקבלת בפקודה אחת ולא בארכיאולוגיה של לוגים.
-5. **קצב עדכונים נשלט.** אפשר להוריד תמונה חדשה ולא להחיל אותה; אפשר לבדוק אותה על מכונת פיילוט, ובמידת הצורך להחזיר בנייה מסוימת באמצעות `rpm-ostree deploy` ולא "את האחרונה שיצאה".
-6. **פחות סחיפת תצורה.** `/usr` אינו ניתן לשינוי, והשינויים במערכת מפורשים — שכבת חבילה או עריכה ב-`/etc`. "מישהו התקין משהו לפני חצי שנה" נראה ב-`rpm-ostree status` ולא מתגלה בשדרוג הגדול הבא.
+3. **חקירה צפויה מראש.** הגרסה, סט השכבות והיסטוריית הפריסות ידועים. נקודת ההתייחסות "לפני העדכון עבד, אחרי לא" מתקבלת בפקודה אחת ולא בארכיאולוגיה של לוגים.
+4. **קצב עדכונים נשלט.** אפשר להוריד תמונה חדשה ולא להחיל אותה; אפשר לבדוק אותה על מכונת פיילוט, ובמידת הצורך להחזיר בנייה מסוימת באמצעות `rpm-ostree deploy` ולא "את האחרונה שיצאה".
+5. **פחות סחיפת תצורה.** `/usr` אינו ניתן לשינוי, והשינויים במערכת מפורשים — שכבת חבילה או עריכה ב-`/etc`. "מישהו התקין משהו לפני חצי שנה" נראה ב-`rpm-ostree status` ולא מתגלה בשדרוג הגדול הבא.
 
 כך נראית פריסה במערך:
 
@@ -292,4 +294,4 @@ flowchart TD
 
 ## סיכום
 
-שחרור אטומי לא הופך מערכת לחסינה לתקלות. הוא הופך כשל לזול. הגרסה הקודמת כבר נמצאת בדיסק ועולה מבחירה בתפריט — כלומר כל עדכון, כל ניסוי וכל טעות בתצורה עולים אתחול אחד. המשתמש מקבל זכות לטעות בלי השלכות, ומנהל המערכת מקבל מערך צפוי וקו תמיכה ראשון שלא צריך הרשאות root. לכן ברשימת תוכניות הגיבוי שלי השחרור האטומי נמצא ראשון ולא אחרון.
+שחרור אטומי לא הופך מערכת לחסינה לתקלות. הוא הופך כשל לזול. כל עדכון, ניסוי או טעות בתצורה עולים אתחול אחד. המשתמש מקבל זכות לטעות בלי השלכות, ומנהל המערכת מקבל מערך צפוי וקו תמיכה ראשון שלא צריך הרשאות root. לכן ברשימת תוכניות הגיבוי שלי השחרור האטומי נמצא ראשון ולא אחרון.

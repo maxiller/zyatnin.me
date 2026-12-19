@@ -163,5 +163,17 @@
       "project_title": "Projects tagged “{tag}”",
       "project_desc": "Engineer projects tagged “{tag}”"
     }
+  },
+  "series": {
+    "label": "Series",
+    "part_of": "Part {part} of {total}",
+    "names": {
+      "support-strategy": "Support management strategy",
+      "sdd-live": "Spec-Driven Development on a live project",
+      "site-build": "A personal site on GitHub Pages: SDD, CD and other tricks",
+      "podman-practice": "Containers and queues on Podman",
+      "linux-desktop": "Linux on the desktop",
+      "hiring": "Hiring for support"
+    }
   }
 }

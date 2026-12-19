@@ -3,6 +3,8 @@ slug: sdd-01-constitution-and-specs
 view: dev
 date: 2026-04-10
 tags: ["spec-driven-dev", "ai-agents"]
+series: sdd-live
+part: 1
 translations:
   ru:
     title: "Зачем персональному проекту конституция и спеки"
@@ -27,7 +29,7 @@ translations:
 
 ## Симптом: «агент знает лучше»
 
-Проблема не в том, что агент пишет плохой код. Проблема в том, что он пишет *уверенный* код. Три сценария, которые повторялись с завидной регулярностью:
+Проблема не в том, что агент пишет плохой код. Проблема в том, что он пишет *уверенный* код. Три повторяющихся сценария:
 
 - **Молчаливое изменение контракта.** Прошу добавить поле в событие — получаю заодно переименованное поле в соседнем событии, потому что «так логичнее».
 - **Сломанное логирование.** Логи — это единственный способ понять, что происходит в проде. Агент «оптимизирует» формат записи, и вот уже парсер логов в моих же скриптах ничего не находит.
@@ -45,31 +47,25 @@ translations:
 | Фич распланировано до задач | 1 |
 | Модулей описано спеками | 9 |
 
-Цифры не потому, что я люблю документы. Спеки появились как ответ на конкретную боль: агент без формальных требований каждый раз придумывает систему заново.
+Спеки появились как ответ на конкретную боль: агент без формальных требований каждый раз придумывает систему заново.
 
 ## Что я собираюсь показать в серии
 
-Дальше будет полный spec-driven цикл на одной реальной фиче — от конституции проекта до отладки в проде. А потом — как из этого вырастает спека всего проекта, модуль за модулем.
+Дальше будет полный spec-driven цикл на одной реальной фиче — от конституции проекта до отладки в проде. А потом — как из этого вырастает спека всего проекта, модуль за модулем. Spec-driven development придуман не для агентов, просто с ними он окупается быстрее.
 
-Фича выбрана скучная и маленькая: в TRACE-режиме лог должен включать содержимое payload функций, которые выбирают следующее задание. «Добавить строчку в лог», не иначе. Посмотрим, во что это превратится.
+Фича выбрана скучная и маленькая: в TRACE-режиме лог должен включать содержимое payload функций, которые выбирают следующее задание. «Добавить строчку в лог», не иначе.
 
 А закончится серия вот чем. Спека сказала, что событие будет. Прод показал, что события нет. Оказалось, спека была права, а прод — просто пустой. Но это будет [десятый пост](/ru/dev/blog/sdd-10-empty-event-investigation/), а пока — установка инструмента.
 
-## Кому это может быть интересно
-
-Если у вас есть личный проект, который живёт дольше вашей памяти о нём, и вы пробовали заводить в него LLM-агентов — вы узнаете эти грабли. Если агентов пока нет, серия всё равно полезна: spec-driven development придуман не для агентов, просто с ними он окупается быстрее.
-
 ## Три вопроса, на которые должна отвечать любая фича
 
-Прежде чем перейти к инструментам, стоит зафиксировать, что именно будет проверяться в течение всей серии. Любая фича в проекте должна давать три ответа:
+Прежде чем перейти к инструментам — что будет проверяться всю серию. Любая фича в проекте должна давать три ответа:
 
 1. **Что именно меняется снаружи?** Не «внутри кода стало чище», а конкретное событие, поле, поведение, которое можно наблюдать извне.
 2. **Как это проверить без живого Jira и телефонии?** Если проверка требует боевых данных — вы будете проверять её только в проде, и узнаете о дефекте оттуда же.
 3. **Что будет, если это не работает?** Не «вернём как было», а какой след останется в логах, чтобы починка была поиском, а не гаданием.
 
 Звучит как детский сад, пока не попробуешь ответить на эти три вопроса для «добавить строчку в лог». Ответы занимают несколько страниц — и именно они станут спекой.
-
-Дальше — как поставить speckit в живой проект, не переписывая его с нуля.
 
 ---
 
@@ -87,7 +83,7 @@ Six months ago LLM agents entered that process. That is when the project started
 
 ## The symptom: "the agent knows better"
 
-The problem is not that the agent writes bad code. The problem is that it writes *confident* code. Three scenarios kept repeating:
+The problem is not that the agent writes bad code. The problem is that it writes *confident* code. Three recurring scenarios:
 
 - **Silent contract changes.** I ask to add a field to an event and get a renamed field in a neighbouring event as a bonus, because "it makes more sense that way".
 - **Broken logging.** Logs are the only way to understand what is happening in production. The agent "optimises" the record format, and the log parser in my own scripts finds nothing.
@@ -105,31 +101,25 @@ By the time I started this series, the repository held **11 specs and 305 functi
 | Features planned down to tasks | 1 |
 | Modules described by specs | 9 |
 
-The numbers are not there because I love documents. The specs appeared as an answer to a concrete pain: without formal requirements the agent re-invents the system every time.
+The specs appeared as an answer to a concrete pain: without formal requirements the agent re-invents the system every time.
 
 ## What this series will show
 
-What follows is a full spec-driven cycle on one real feature — from the project constitution to production debugging. And then how a whole-project spec grows out of it, module by module.
+What follows is a full spec-driven cycle on one real feature — from the project constitution to production debugging. And then how a whole-project spec grows out of it, module by module. Spec-driven development was not invented for agents; they just make it pay off faster.
 
-The feature is boring and small: in TRACE mode the log must include the payload of the functions that pick the next job. "Add a line to the log", nothing more. Let's see what it turns into.
+The feature is boring and small: in TRACE mode the log must include the payload of the functions that pick the next job. "Add a line to the log", nothing more.
 
 And here is how the series ends. The spec said the event would be there. Production showed no event. It turned out the spec was right and production was simply empty. But that is [post ten](/en/dev/blog/sdd-10-empty-event-investigation/); for now, installing the tool.
 
-## Who this may be useful for
-
-If you have a personal project that outlives your memory of it, and you have tried bringing LLM agents into it, you will recognise the rake. If you have no agents yet, the series still helps: spec-driven development was not invented for agents, they just make it pay off faster.
-
 ## Three questions any feature must answer
 
-Before we get to tools, it is worth fixing what this series will actually check. Any feature in a project has to answer three questions:
+Before the tools — what this series will check throughout. Any feature in a project has to answer three questions:
 
 1. **What changes on the outside?** Not "the code got cleaner", but a concrete event, field or behaviour observable from outside.
 2. **How do we verify it without live Jira and telephony?** If verification needs production data, you will only verify in production — and learn about defects there too.
 3. **What happens if it does not work?** Not "we roll back", but what trace is left in the logs, so that fixing it is a search rather than a guess.
 
 It sounds trivial until you try answering those three questions for "add a line to the log". The answers take a few pages — and those pages become the spec.
-
-Next up: putting speckit into a live project without rewriting it from scratch.
 
 ---
 
@@ -147,7 +137,7 @@ Next up: putting speckit into a live project without rewriting it from scratch.
 
 ## הסימפטום: "הסוכן יודע טוב יותר"
 
-הבעיה היא לא שהסוכן כותב קוד גרוע. הבעיה היא שהוא כותב קוד *בטוח בעצמו*. שלושה תרחישים חזרו שוב ושוב:
+הבעיה היא לא שהסוכן כותב קוד גרוע. הבעיה היא שהוא כותב קוד *בטוח בעצמו*. שלושה תרחישים חוזרים:
 
 - **שינוי חוזה בשקט.** מבקש להוסיף שדה לאירוע — ומקבל גם שדה שמשונה שם באירוע שכן, כי "ככה יותר הגיוני".
 - **לוגים שבורים.** לוגים הם הדרך היחידה להבין מה קורה בפרודקשן. הסוכן "מייעל" את פורמט הרשומה, ועכשיו הפארסר של הלוגים בסקריפטים שלי לא מוצא כלום.
@@ -165,31 +155,25 @@ Next up: putting speckit into a live project without rewriting it from scratch.
 | פיצ'רים שתוכננו עד משימות | 1 |
 | מודולים שמתוארים במפרט | 9 |
 
-המספרים לא שם בגלל שאני אוהב מסמכים. המפרטים נולדו כתשובה לכאב קונקרטי: בלי דרישות פורמליות הסוכן ממציא את המערכת מחדש בכל פעם.
+המפרטים נולדו כתשובה לכאב קונקרטי: בלי דרישות פורמליות הסוכן ממציא את המערכת מחדש בכל פעם.
 
 ## מה הסדרה תראה
 
-בהמשך יהיה מחזור spec-driven מלא על פיצ'ר אמיתי אחד — מהחוקה של הפרויקט ועד דיבאג בפרודקשן. ואחר כך איך מתוכו גדל המפרט של כל הפרויקט, מודול אחרי מודול.
+בהמשך יהיה מחזור spec-driven מלא על פיצ'ר אמיתי אחד — מהחוקה של הפרויקט ועד דיבאג בפרודקשן. ואחר כך איך מתוכו גדל המפרט של כל הפרויקט, מודול אחרי מודול. spec-driven development לא הומצא בשביל סוכנים, אבל איתם הוא משתלם מהר יותר.
 
-הפיצ'ר נבחר משעמם וקטן: במצב TRACE הלוג צריך לכלול את תוכן ה-payload של הפונקציות שבוחרות את המשימה הבאה. "להוסיף שורה ללוג", לא פחות ולא יותר. נראה למה זה יתפתח.
+הפיצ'ר נבחר משעמם וקטן: במצב TRACE הלוג צריך לכלול את תוכן ה-payload של הפונקציות שבוחרות את המשימה הבאה. "להוסיף שורה ללוג", לא פחות ולא יותר.
 
 ואיך הסדרה נגמרת: המפרט אמר שהאירוע יהיה. הפרודקשן הראה שאין אירוע. מתברר שהמפרט צדק, והפרודקשן פשוט ריק. אבל זה [הפוסט העשירי](/he/dev/blog/sdd-10-empty-event-investigation/); בינתיים — התקנת הכלי.
 
-## למי זה יכול לעניין
-
-אם יש לכם פרויקט אישי שחי יותר מהזיכרון שלכם עליו, ואם ניסיתם להכניס לו סוכני LLM — אתם תזהו את המלכודות. אם עדיין אין סוכנים, הסדרה עדיין מועילה: spec-driven development לא הומצא בשביל סוכנים, אבל איתם הוא משתלם מהר יותר.
-
 ## שלוש שאלות שכל פיצ'ר חייב לענות עליהן
 
-לפני שעוברים לכלים, כדאי לקבוע מה בדיוק הסדרה בודקת. כל פיצ'ר בפרויקט צריך לתת שלוש תשובות:
+לפני הכלים — מה הסדרה בודקת לאורך כל הדרך. כל פיצ'ר בפרויקט צריך לתת שלוש תשובות:
 
 1. **מה משתנה מבחוץ?** לא "הקוד נהיה מסודר יותר", אלא אירוע, שדה או התנהגות שאפשר לראות מבחוץ.
 2. **איך מאמתים בלי Jira וטלפוניה חיה?** אם האימות דורש נתוני ייצור — תאמתו רק בפרודקשן, ושם גם תגלו את התקלות.
 3. **מה יקרה אם זה לא עובד?** לא "נחזיר כמו שהיה", אלא איזה עקבות יישארו בלוגים כדי שהתיקון יהיה חיפוש ולא ניחוש.
 
 נשמע כמו דבר טריוויאלי, עד שמנסים לענות על שלוש השאלות האלה עבור "להוסיף שורה ללוג". התשובות תופסות כמה עמודים — והם הופכים למפרט.
-
-בהמשך — איך מכניסים speckit לפרויקט חי בלי לכתוב אותו מחדש מאפס.
 
 ---
 

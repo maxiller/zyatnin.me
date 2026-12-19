@@ -29,6 +29,9 @@ const FIELDS = [
   "icon",
   "points",
   "cover",
+  "series",
+  "part",
+  "seriesNav",
 ];
 
 module.exports = {

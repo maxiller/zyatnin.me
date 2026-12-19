@@ -1419,3 +1419,13 @@ a.dev-tag--active {
 
   .dev-section { border-block-end: none; }
 }
+
+/* Series block (partials/series-nav.njk) in the IDE frame. */
+.dev-series { margin: 18px 0 0; padding: 12px 16px; border: 1px solid var(--border); border-inline-start: 3px solid var(--purple); background: var(--panel); font-size: 0.9rem; }
+.dev-series__head { margin: 0 0 8px; color: var(--text-dim); }
+.dev-series__label { color: var(--purple); }
+.dev-series__list { margin: 0; padding-inline-start: 1.8em; max-height: 14em; overflow-y: auto; }
+.dev-series__list li { margin: 2px 0; color: var(--text-faint); }
+.dev-series__list a { color: var(--accent); text-decoration: none; }
+.dev-series__list a:hover { text-decoration: underline; }
+.dev-series__list [aria-current] { color: var(--green); }

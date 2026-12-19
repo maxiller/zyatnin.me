@@ -3,6 +3,8 @@ slug: universal-container-dispatcher
 view: dev
 date: 2025-10-27
 tags: ["python", "containers", "automation"]
+series: podman-practice
+part: 3
 translations:
   ru:
     title: "Универсальный контейнерный диспетчер на Python"

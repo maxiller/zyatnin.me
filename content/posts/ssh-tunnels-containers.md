@@ -3,6 +3,8 @@ slug: ssh-tunnels-containers
 view: dev
 date: 2025-07-16
 tags: ["containers", "ssh", "networking"]
+series: podman-practice
+part: 1
 translations:
   ru:
     title: "SSH-туннели в контейнерах: безопасный доступ к удалённым сервисам"

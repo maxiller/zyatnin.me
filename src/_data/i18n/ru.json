@@ -163,5 +163,17 @@
       "project_title": "Проекты с меткой «{tag}»",
       "project_desc": "Проекты инженера с меткой «{tag}»"
     }
+  },
+  "series": {
+    "label": "Серия",
+    "part_of": "Часть {part} из {total}",
+    "names": {
+      "support-strategy": "Стратегия управления поддержкой",
+      "sdd-live": "Spec-Driven Development на живом проекте",
+      "site-build": "Персональный сайт на GitHub Pages: SDD, CD и прочие лайфхаки",
+      "podman-practice": "Контейнеры и очереди на Podman",
+      "linux-desktop": "Linux на рабочем столе",
+      "hiring": "Найм в поддержку"
+    }
   }
 }

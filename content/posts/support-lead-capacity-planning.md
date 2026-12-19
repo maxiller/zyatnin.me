@@ -3,6 +3,8 @@ slug: support-lead-capacity-planning
 view: leader
 date: 2026-12-18
 tags: [team-leadership, support-management, process]
+series: support-strategy
+part: 17
 translations:
   ru:
     title: "Мощность вместо героизма: расчёт потребности в инженерах"
@@ -23,7 +25,7 @@ translations:
 
 Через год я принёс тот же запрос в другом виде: одна страница, несколько чисел, два явных допущения и три варианта решения. Разговор занял пятнадцать минут и закончился решением. Изменился не руководитель и не бюджет — изменился формат: перегрузка превратилась в дефицит часов, который можно проверить, оспорить и закрыть.
 
-Тезис статьи простой: потребность в людях — это формула мощности, а не ощущение перегрузки. В формуле три части: объём работы, среднее время на единицу и доступные часы. Пока она не посчитана, любой разговор о найме — переговоры о доверии к лиду, а не о ресурсах. Доверие — плохой фундамент для штатного расписания.
+Тезис статьи простой: потребность в людях — это формула мощности, а не ощущение перегрузки. Пока она не посчитана, любой разговор о найме — переговоры о доверии к лиду, а не о ресурсах. Доверие — плохой фундамент для штатного расписания.
 
 Считать приходится от измеренной точки А. Без выгрузки из трекера формула собирается из тех же ощущений, только в виде таблицы. Как устроена точка А, я разбирал в статье [«Baseline раньше целей»](/ru/blog/support-lead-baseline-first/); здесь считаем, что она уже есть.
 
@@ -35,7 +37,6 @@ translations:
 - **У неё нет масштаба.** Одинаково звучит у команды из трёх человек и из десяти: тяжёлые недели есть у всех, и руководитель не может отличить норму от аномалии.
 - **Она не проверяется и не оспаривается.** С ощущением можно только согласиться или не согласиться — то есть поверить или не поверить. Проверить нечего, поэтому разговор быстро переходит на личности.
 - **В ней нет альтернатив.** Просьба звучит как «дайте человека», и решение сводится к бинарному выбору: да или нет. Отказ после такой просьбы выглядит как отказ от проблемы, а не как выбор приоритета.
-- **Она обесценивается от повтора.** Каждый месяц одна и та же фраза превращается в фон, а фон не обсуждают.
 - **У неё есть цена для лида.** Один отказ на «мы перегружены» учит не просить, и дальше команда тянет нагрузку молча — пока не начнёт уходить.
 
 Есть и вторая сторона: руководитель, который соглашается на «перегружены» без расчёта, покупает себе проблему. Через месяц появляется человек, а очередь не сокращается — потому что причина была не в количестве людей. После двух таких историй доверие к запросам падает уже у обеих сторон.
@@ -50,8 +51,6 @@ flowchart TD
     Q -->|"на расчёте"| C["Дефицит часов с допущениями"]:::neutral
     C --> D["Решение с альтернативами"]:::good
 ```
-
-Дальше — как устроен расчёт, который делает разговор коротким.
 
 ## Формула мощности
 
@@ -97,8 +96,6 @@ flowchart TD
 
 Отдельно про сезонность. Пик отпусков известен в январе, а перегрузка в июле каждый год выглядит как сюрприз. Календарь доступности на двенадцать месяцев — единственный способ увидеть провал заранее и либо сдвинуть инициативы, либо взять временный ресурс, либо честно предупредить о сроках.
 
-Календарь полезен и без запроса на найм. Видно, в какие месяцы лучше не запускать инициативы, где нужен временный ресурс на проект и когда отпуск лида не обвалит очередь. Половина срывов сроков объясняется не ленью, а тем, что план на год составлялся без календаря.
-
 <!-- вилка: свой календарь доступности — как считаются отпуска, проектные обязательства и потери на переключение, какой коэффициент потерь получился по сверке. -->
 
 ## Нормативы внутри расчёта
@@ -135,7 +132,7 @@ flowchart TD
 
 <!-- вилка: свой расчёт и пример запроса — что было на входе, какие варианты предложены, что выбрало руководство. -->
 
-Формула мощности не делает лида сильнее и не отменяет неприятных разговоров. Она делает другое: превращает нагрузку в предмет управления. Пока дефицит часов не посчитан, единственный доступный инструмент — героизм команды, а он заканчивается. Следующая статья серии — о том, как договориться с соседними командами, чтобы часть этого объёма вообще не доходила до поддержки: [взаимодействия без матрицы](/ru/blog/support-lead-interaction-matrix/) держатся на личных договорённостях и памяти.
+Формула мощности не делает лида сильнее и не отменяет неприятных разговоров. Она делает другое: превращает нагрузку в предмет управления. Следующая статья серии — о том, как договориться с соседними командами, чтобы часть этого объёма вообще не доходила до поддержки: [взаимодействия без матрицы](/ru/blog/support-lead-interaction-matrix/) держатся на личных договорённостях и памяти.
 
 <!-- lang:en -->
 
@@ -145,7 +142,7 @@ My first request for another engineer was written in a tone I thought was persua
 
 A year later I brought the same request in a different shape: one page, a few figures, two explicit assumptions, three options. The conversation took fifteen minutes and ended with a decision. What changed was not the manager and not the budget. The format changed: overload turned into a shortfall of hours that could be checked, challenged and closed.
 
-The point of this article is simple: headcount is a capacity formula, not a feeling of overload. The formula has three parts: the volume of work, the average time per unit, and the hours available. Until it is calculated, every hiring conversation is a negotiation about trust in the lead rather than about resources. Trust is a poor foundation for a staffing plan.
+The point of this article is simple: headcount is a capacity formula, not a feeling of overload. Until it is calculated, every hiring conversation is a negotiation about trust in the lead rather than about resources. Trust is a poor foundation for a staffing plan.
 
 The calculation starts from a measured point A. Without an export from the tracker the formula is assembled from the same feelings, only in a spreadsheet. I went through point A in ["Baseline before goals"](/en/blog/support-lead-baseline-first/); here we assume it exists.
 
@@ -157,7 +154,6 @@ The sentence "we're overloaded" is honest, and that is exactly why it is hard to
 - **It has no scale.** It sounds identical for a team of three and a team of ten: every team has hard weeks, and the manager cannot tell routine from anomaly.
 - **It can't be checked or challenged.** With a feeling you can only agree or disagree - that is, believe or not believe. There is nothing to verify, so the conversation slides towards personalities.
 - **It carries no options.** The ask sounds like "give me a person", and the decision collapses into a binary yes or no. A refusal after such an ask looks like abandoning the problem rather than choosing a priority.
-- **It wears out with repetition.** The same sentence every month becomes background, and background doesn't get discussed.
 - **It costs the lead something.** One refusal of "we're overloaded" teaches you not to ask, and then the team carries the load in silence until people start leaving.
 
 There is a second side to it: a manager who agrees to "overloaded" without numbers is buying themselves a problem. A month later there is a new person and the queue hasn't shrunk, because the cause was never headcount. After two rounds like that, trust in requests drops on both sides.
@@ -172,8 +168,6 @@ flowchart TD
     Q -->|"a calculation"| C["A shortfall of hours with assumptions"]:::neutral
     C --> D["A decision with options"]:::good
 ```
-
-Next, how the calculation that makes the conversation short actually works.
 
 ## The capacity formula
 
@@ -255,7 +249,7 @@ And the last thing that makes a request work: a review date. "We come back to th
 
 <!-- вилка: свой расчёт и пример запроса — что было на входе, какие варианты предложены, что выбрало руководство. -->
 
-The capacity formula doesn't make a lead stronger and doesn't remove difficult conversations. It does something else: it turns load into a subject of management. While the shortfall of hours is uncounted, the only tool available is team heroism, and that runs out. The next article in the series is about agreeing with neighbouring teams so that part of this volume never reaches support at all: [interactions without a matrix](/en/blog/support-lead-interaction-matrix/) rest on personal deals and memory.
+The capacity formula doesn't make a lead stronger and doesn't remove difficult conversations. It does something else: it turns load into a subject of management. The next article in the series is about agreeing with neighbouring teams so that part of this volume never reaches support at all: [interactions without a matrix](/en/blog/support-lead-interaction-matrix/) rest on personal deals and memory.
 
 <!-- lang:he -->
 
@@ -265,7 +259,7 @@ The capacity formula doesn't make a lead stronger and doesn't remove difficult c
 
 שנה אחר כך הבאתי את אותה בקשה בצורה אחרת: עמוד אחד, כמה מספרים, שתי הנחות מפורשות ושלוש אפשרויות. השיחה ארכה חמש עשרה דקות והסתיימה בהחלטה. לא המנהל השתנה ולא התקציב — השתנתה הצורה: עומס יתר הפך למחסור בשעות שאפשר לבדוק, לערער עליו ולסגור.
 
-הטענה של המאמר פשוטה: הצורך באנשים הוא נוסחת כושר נשיאה, לא תחושת עומס. בנוסחה שלושה חלקים: נפח העבודה, זמן הטיפול הממוצע ליחידה והשעות הזמינות. כל עוד היא לא מחושבת, כל שיחה על גיוס היא משא ומתן על האמון במנהל התמיכה ולא על משאבים. אמון הוא יסוד גרוע לתקן כוח אדם.
+הטענה של המאמר פשוטה: הצורך באנשים הוא נוסחת כושר נשיאה, לא תחושת עומס. כל עוד היא לא מחושבת, כל שיחה על גיוס היא משא ומתן על האמון במנהל התמיכה ולא על משאבים. אמון הוא יסוד גרוע לתקן כוח אדם.
 
 החישוב יוצא מנקודת מוצא מדודה. בלי ייצוא מהמערכת הנוסחה נבנית מאותן תחושות, רק בטבלה. את נקודת המוצא פירקתי במאמר ["בסיס לפני מטרות"](/he/blog/support-lead-baseline-first/); כאן מניחים שהיא כבר קיימת.
 
@@ -277,7 +271,6 @@ The capacity formula doesn't make a lead stronger and doesn't remove difficult c
 - **אין לו קנה מידה.** הוא נשמע זהה אצל צוות של שלושה ואצל צוות של עשרה: לכל צוות יש שבועות קשים, וההנהלה לא יכולה להבדיל בין שגרה לחריגה.
 - **אי אפשר לבדוק אותו או לערער עליו.** עם תחושה אפשר רק להסכים או לא להסכים — כלומר להאמין או לא להאמין. אין מה לבדוק, ולכן השיחה גולשת עד מהרה לעניינים אישיים.
 - **אין בו אפשרויות.** הבקשה נשמעת כמו "תנו אדם", וההחלטה מצטמצמת לבחירה בין כן ללא. סירוב אחרי בקשה כזאת נראה כמו נטישת הבעיה ולא כמו בחירת עדיפות.
-- **הוא נשחק מחזרה.** אותו משפט בכל חודש הופך לרקע, ועל רקע לא מדברים.
 - **יש לו מחיר למנהל התמיכה.** סירוב אחד ל"אנחנו בעומס יתר" מלמד לא לבקש, ואז הצוות סוחב את הנפח בשקט — עד שאנשים מתחילים לעזוב.
 
 יש גם צד שני: מנהל שמסכים ל"עומס יתר" בלי חישוב קונה לעצמו בעיה. כעבור חודש יש אדם נוסף והתור לא התקצר, מפני שהסיבה לא היתה מספר האנשים. אחרי שני סבבים כאלה האמון בבקשות יורד אצל שני הצדדים.
@@ -292,8 +285,6 @@ flowchart TD
     Q -->|"על חישוב"| C["מחסור בשעות עם הנחות"]:::neutral
     C --> D["החלטה עם אפשרויות"]:::good
 ```
-
-המשך — איך בנוי החישוב שעושה את השיחה לקצרה.
 
 ## נוסחת כושר הנשיאה
 
@@ -375,4 +366,4 @@ flowchart TD
 
 <!-- вилка: свой расчёт и пример запроса — что было на входе, какие варианты предложены, что выбрало руководство. -->
 
-נוסחת כושר הנשיאה לא הופכת את מנהל התמיכה לחזק יותר ולא מבטלת שיחות לא נעימות. היא עושה משהו אחר: היא הופכת עומס לנושא לניהול. כל עוד המחסור בשעות לא מחושב, הכלי היחיד שעומד לרשותנו הוא גבורה של הצוות, והיא נגמרת. המאמר הבא בסדרה — על איך מסכמים עם צוותים שכנים שחלק מהנפח הזה בכלל לא יגיע לתמיכה: [אינטראקציות בלי מטריצה](/he/blog/support-lead-interaction-matrix/) נשענות על הסדרים אישיים ועל זיכרון.
+נוסחת כושר הנשיאה לא הופכת את מנהל התמיכה לחזק יותר ולא מבטלת שיחות לא נעימות. היא עושה משהו אחר: היא הופכת עומס לנושא לניהול. המאמר הבא בסדרה — על איך מסכמים עם צוותים שכנים שחלק מהנפח הזה בכלל לא יגיע לתמיכה: [אינטראקציות בלי מטריצה](/he/blog/support-lead-interaction-matrix/) נשענות על הסדרים אישיים ועל זיכרון.

@@ -3,6 +3,8 @@ slug: support-lead-nine-mistakes
 view: leader
 date: 2027-01-09
 tags: [team-leadership, support-management]
+series: support-strategy
+part: 25
 translations:
   ru:
     title: "Девять ошибок лида поддержки — и годовой отчёт"
@@ -26,8 +28,6 @@ translations:
 Эта статья закрывает серию, поэтому у неё две задачи. Первая — показать девять ошибок так, чтобы любую из них можно было узнать в собственной неделе. Вторая — довести год до отчёта: разобрать, как выглядит сверка «план/факт», как из неё получается план следующего года и что делать с тем, что не сбылось.
 
 ## Девять ошибок и антидоты
-
-Важная оговорка: это не список чужих грехов. Я совершал каждую из этих ошибок и возвращаюсь к некоторым до сих пор — обычно после того, как сервис меняет масштаб или состав. Формат трёх колонок простой: как ошибка формулируется, как она выглядит на практике и чем лечится.
 
 | Ошибка | Как выглядит на практике | Антидот |
 | --- | --- | --- |
@@ -78,7 +78,6 @@ mindmap
 - **Числа из трекера, а не из памяти.** Отчёт, собранный по воспоминаниям о тяжёлых месяцах, всегда рассказывает более драматичную историю, чем было.
 - **Расхождение объясняется системой, а не людьми.** «Не хватило мощности», «цель была поставлена до измерения», «инициатива не имела критерия готовности» — это объяснения, с которыми можно работать. «Команда не вытянула» — нет.
 - **Несбывшееся в отчёте есть.** Отчёт без провалов читается как отчёт, в котором их спрятали, и обесценивает всё остальное.
-- **У каждого вывода есть адресат.** Изменение попадает в план, в регламент, в запрос ресурса или в отказ от цели — иначе оно остаётся настроением.
 
 <!-- вилка: ваши результаты года — 3–5 показателей с планом и фактом и объяснением расхождения. -->
 
@@ -129,7 +128,7 @@ flowchart TD
 3. **У каждого несбывшегося пункта есть решение, а не статус.** «В работе» — это не решение. Отменить, перенести с условием, признать неверной — это решения.
 4. **Перенос без условия — это отмена.** Если пункт переехал в следующий год, у него есть новый срок и новое условие; без них он переехал не в план, а в привычку.
 
-И последнее правило этого раздела: разбор несбывшегося ведётся без имён. Как только в объяснении появляется конкретный человек, обсуждение перестаёт быть про систему: остальные начинают защищаться, а причины, которые действительно важно было найти, исчезают из разговора. «Не хватило мощности», «не было критерия готовности», «маршрут держался на одном человеке» — это формулировки, с которыми можно работать дальше. Имена в такой разбор не входят ни в каком виде — включая своё.
+И последнее правило этого раздела: разбор несбывшегося ведётся без имён. Как только в объяснении появляется конкретный человек, обсуждение перестаёт быть про систему: остальные начинают защищаться, а причины, которые действительно важно было найти, исчезают из разговора. Имена в такой разбор не входят ни в каком виде — включая своё.
 
 <!-- вилка: 2–3 пункта своего года, которые не сбылись, — что именно решили с каждым. -->
 
@@ -194,8 +193,6 @@ This article closes the series, so it has two jobs. First, to present the nine m
 
 ## Nine mistakes and their antidotes
 
-One caveat: this isn't a list of other people's sins. I've made every one of these mistakes and still return to some of them — usually after the service changes scale or composition. The three-column format is simple: how the mistake is phrased, how it looks in practice, and what cures it.
-
 | Mistake | How it looks in practice | Antidote |
 | --- | --- | --- |
 | A goal before a measurement | The annual plan opens with "raise satisfaction", and there is no baseline | First a tracker export, then a goal with "from", "to", a deadline and an owner |
@@ -245,7 +242,6 @@ The report's structure mirrors the year's: first the base frame (results, bounda
 - **Numbers from the tracker, not from memory.** A report assembled from memories of hard months always tells a more dramatic story than what happened.
 - **A gap is explained by the system, not by people.** "We lacked capacity", "the goal was set before the measurement", "the initiative had no definition of done" are explanations you can work with. "The team didn't deliver" is not.
 - **What didn't happen is in the report.** A report without failures reads as a report where they were hidden, and it devalues everything else in it.
-- **Every conclusion has a destination.** A change lands in the plan, in a process, in a resource request, or in dropping a goal — otherwise it stays a mood.
 
 <!-- вилка: ваши результаты года — 3–5 показателей с планом и фактом и объяснением расхождения. -->
 
@@ -296,7 +292,7 @@ The rules here:
 3. **Every unfulfilled item gets a decision, not a status.** "In progress" isn't a decision. Cancel, carry over with a condition, admit it was wrong — those are decisions.
 4. **Carrying over without a condition is cancelling.** If an item moved to next year, it has a new deadline and a new condition; without them it moved not into the plan but into a habit.
 
-And the last rule of this section: the review of what didn't happen is held without names. The moment a specific person appears in the explanation, the discussion stops being about the system: everyone else starts defending themselves, and the causes that actually mattered disappear from the conversation. "We lacked capacity", "there was no definition of done", "the route rested on one person" are formulations you can keep working with. Names do not belong in such a review in any form — including your own.
+And the last rule of this section: the review of what didn't happen is held without names. The moment a specific person appears in the explanation, the discussion stops being about the system: everyone else starts defending themselves, and the causes that actually mattered disappear from the conversation. Names do not belong in such a review in any form — including your own.
 
 <!-- вилка: 2–3 пункта своего года, которые не сбылись, — что именно решили с каждым. -->
 
@@ -361,8 +357,6 @@ Thank you for reading to the end: a lead's year is built not from methods but fr
 
 ## תשע טעויות והתרופות שלהן
 
-הסתייגות חשובה: זו לא רשימה של חטאי אחרים. עשיתי כל אחת מהן ואני חוזר לחלקן עד היום — בדרך כלל אחרי שהשירות משנה היקף או הרכב. פורמט של שלוש עמודות פשוט: איך הטעות מנוסחת, איך היא נראית בפועל ומה מרפא אותה.
-
 | הטעות | איך היא נראית בפועל | התרופה |
 | --- | --- | --- |
 | מטרה לפני מדידה | התוכנית השנתית נפתחת ב"להעלות שביעות רצון", ואין נקודת התחלה | קודם ייצוא מהמערכת לניהול פניות, אחר כך מטרה עם "מ" ו"עד", מועד ובעלים |
@@ -412,7 +406,6 @@ mindmap
 - **מספרים מהמערכת, לא מהזיכרון.** דוח שנאסף מזכרונות של חודשים קשים תמיד מספר סיפור דרמטי יותר ממה שהיה.
 - **פער מוסבר על ידי המערכת, לא על ידי אנשים.** "לא היה כוח אדם", "המטרה נקבעה לפני המדידה", "ליוזמה לא היה קריטריון סיום" — אלה הסברים שאפשר לעבוד איתם. "הצוות לא עמד בזה" — לא.
 - **מה שלא קרה נמצא בדוח.** דוח בלי כישלונות נקרא כדוח שבו הסתירו אותם, והוא מבטל את כל השאר.
-- **לכל מסקנה יש כתובת.** שינוי נוחת בתוכנית, בנוהל, בפנייה למשאבים או בוויתור על מטרה — אחרת הוא נשאר מצב רוח.
 
 <!-- вилка: ваши результаты года — 3–5 показателей с планом и фактом и объяснением расхождения. -->
 
@@ -463,7 +456,7 @@ flowchart TD
 3. **לכל סעיף שלא התקיים יש החלטה ולא סטטוס.** "בתהליך" אינו החלטה. לבטל, להעביר עם תנאי, להכיר בכך שהמטרה שגויה — אלה החלטות.
 4. **העברה בלי תנאי היא ביטול.** אם סעיף עבר לשנה הבאה, יש לו מועד חדש ותנאי חדש; בלי אלה הוא עבר לא לתוכנית אלא להרגל.
 
-והכלל האחרון של הסעיף: הניתוח של מה שלא קרה מתנהל בלי שמות. ברגע שנכנס הסבר עם אדם מסוים, הדיון מפסיק להיות על המערכת: האחרים מתחילים להתגונן, והסיבות שבאמת היה חשוב למצוא נעלמות מהשיחה. "לא היה די כוח אדם", "לא היה קריטריון סיום", "המסלול נשען על אדם אחד" — אלה נוסחות שאפשר להמשיך לעבוד איתן. שמות לא נכנסים לניתוח כזה בשום צורה — כולל השם שלכם.
+והכלל האחרון של הסעיף: הניתוח של מה שלא קרה מתנהל בלי שמות. ברגע שנכנס הסבר עם אדם מסוים, הדיון מפסיק להיות על המערכת: האחרים מתחילים להתגונן, והסיבות שבאמת היה חשוב למצוא נעלמות מהשיחה. שמות לא נכנסים לניתוח כזה בשום צורה — כולל השם שלכם.
 
 <!-- вилка: 2–3 пункта своего года, которые не сбылись, — что именно решили с каждым. -->
 

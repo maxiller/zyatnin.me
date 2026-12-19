@@ -3,6 +3,8 @@ slug: sdd-04-spec-for-one-log-line
 view: dev
 date: 2026-05-14
 tags: ["spec-driven-dev", "ai-agents"]
+series: sdd-live
+part: 4
 translations:
   ru:
     title: "/speckit.specify: спека на «всего лишь добавить строчку в лог»"
@@ -19,69 +21,42 @@ translations:
 
 ## Задача на одну строчку
 
-Формулировка, с которой всё началось, звучала так: «в TRACE-режиме лог должен включать содержимое payload функций next».
+Формулировка звучала так: «в TRACE-режиме лог должен включать содержимое payload функций next».
 
-Функции в проекте называются `next_*` (по-хорошему — следующие шаги): они смотрят на текущее задание и решают, что запускать дальше. Хочется видеть в логе, какой payload они выбрали. Казалось бы: взять `logger.trace(...)` и вставить в диспетчер — полчаса работы.
+Функции `next_*` смотрят на текущее задание и решают, что запускать дальше. Хочется видеть в логе, какой payload они выбрали. Казалось бы: вставить `logger.trace(...)` в диспетчер — полчаса работы.
 
-`/speckit.specify` на эту формулировку выдал документ на несколько страниц. Спорить с ним я не стал и вот почему.
+`/speckit.specify` выдал на это `specs/002-next-payload-trace/spec.md`: **3 user story** с приоритетами P1–P3, **18 функциональных требований**, edge cases и критерии успеха. Выглядит как раздувание, но почти каждое требование закрывает случай, который «однострочная» реализация сломала бы молча.
 
-## Что реально описала спека
-
-`specs/002-next-payload-trace/spec.md` — это:
-
-- **3 user story** с приоритетами P1–P3;
-- **18 функциональных требований** (FR-001…FR-018);
-- список edge cases;
-- критерии успеха (success criteria).
-
-На первый взгляд это выглядит как раздувание. Но почти каждое требование закрывает конкретный случай, который в «однострочной» реализации был бы сломан молча.
-
-## Требования, которые всплыли на этом этапе
-
-Вот несколько выдержек из спеки — и почему каждая из них неочевидна:
+## Требования, которые всплыли
 
 > **FR-005.** Событие пишется для каждого следующего задания, даже если дедупликация подавляет повторную постановку в очередь.
 
-Дедупликация удаляет дубли заданий до запуска. Если писать событие только для реально поставленных задач, из лога пропадёт информация: функция-то выбрала эти задания, и именно это мы хотим видеть. Лог — про решения функции, а не про то, что выжило после фильтра.
+Лог — про решения функции, а не про то, что выжило после фильтра. Если писать событие только для реально поставленных задач, из лога пропадут задания, которые функция всё-таки выбрала.
 
 > **FR-008.** При уровне логирования INFO или DEBUG событие не пишется и не замедляет горячий путь.
 
-TRACE — самый дорогой уровень: payload сериализуется целиком. В проекте есть инсталляции, где TRACE включён постоянно, и есть те, где он включается на десять минут для расследования. Вторым нельзя платить за первое.
+TRACE сериализует payload целиком. Где-то он включён постоянно, где-то — на десять минут для расследования. Вторым нельзя платить за первое.
 
 > **FR-011.** Payload пишется целиком, без усечения и маскировки.
 
-Соблазн обрезать длинные строки есть всегда — «чтобы лог не разбухал». Но усечённый payload в расследовании бесполезен: по нему не отличить «JQL короткий» от «мы его сами обрезали». Это, кстати, тот самый пункт, который потом задаст вопрос о безопасности — в посте про расследование в проде.
+Усечённый payload в расследовании бесполезен: по нему не отличить «JQL короткий» от «мы его сами обрезали». Этот пункт потом поднимет вопрос безопасности.
 
 > **FR-014.** Событие пишется во всех ветвях выполнения функции: успех, пустой результат, ошибка.
 
-Именно это требование позже окажется самым спорным и приведёт к смене архитектуры ([пост 11](/ru/dev/blog/sdd-11-emission-moves-to-functions/)), а на этапе спеки оно выглядело абсолютно естественным.
+На этапе спеки оно выглядело естественным, а позже станет самым спорным и приведёт к смене архитектуры ([пост 11](/ru/dev/blog/sdd-11-emission-moves-to-functions/)).
 
-## Почему требований так много
+## Почему требований восемнадцать, а не три
 
-Соблазн был написать три штуки: пишем событие, пишем в TRACE, пишем payload. Получилось восемнадцать по простой причине: каждое требование должно быть проверяемым.
-
-Разница между двумя формулировками:
+Соблазн был написать три: пишем событие, пишем в TRACE, пишем payload. Но каждое требование должно быть проверяемым:
 
 - «Лог должен быть информативным» — не проверяется никаким тестом.
 - «Каждая запись события содержит `next_function`, `next_job_id` и `payload`» — проверяется одним assert'ом.
 
-Первое остаётся в голове автора и исчезает при первой же переделке. Второе превращается в тест, а тест — в защиту от регрессии. Именно поэтому в следующей части спека станет не документом, а планом работ.
-
-## Кто читает спеку
-
-Спека пишется не только для агента. У неё три читателя, и у каждого свой сценарий:
-
-- **Агент** читает её на старте работы и возвращается к ней, когда нужно решение по спорному случаю.
-- **Я через полгода** читаю её, чтобы понять, почему код устроен именно так.
-- **Чек-лист требований** читается при каждом ревью: по нему видно, закрыто ли требование тестом.
-
-Когда документ нужен сразу трём разным читателям, ссылки на конкретные разделы и проверяемые формулировки перестают быть бюрократией. Они — единственный способ, чтобы один и тот же текст работал для всех трёх.
+Первое остаётся в голове автора и исчезает при первой переделке. Второе превращается в тест, а тест — в защиту от регрессии. Такая спека нужна сразу трём читателям: агенту в спорном случае, мне через полгода и ревью, где по чек-листу видно, закрыто ли требование тестом.
 
 ## Сколько это заняло
 
-Несколько часов чтения кода и разговора с самим собой в формате «а что будет, если…». Дорого ли? Сравните с ценой расследования из [поста 10](/ru/dev/blog/sdd-10-empty-event-investigation/): искать причину, по которой события нет в проде, дороже, чем заранее решить, когда оно должно быть.
-
-Спека на одну строчку готова. Следующий вопрос — а стоит ли так расписывать остальные девять модулей проекта. Спойлер: я решил, что стоит.
+Несколько часов чтения кода и вопросов себе «а что будет, если…». Сравните с ценой расследования из [поста 10](/ru/dev/blog/sdd-10-empty-event-investigation/): искать, почему события нет в проде, дороже, чем заранее решить, когда оно должно быть.
 
 ---
 
@@ -91,69 +66,42 @@ TRACE — самый дорогой уровень: payload сериализуе
 
 ## A one-line task
 
-The wording it all started with: "in TRACE mode the log must include the payload of the next functions".
+The wording was: "in TRACE mode the log must include the payload of the next functions".
 
-Functions in the project are called `next_*`: they look at the current job and decide what to run next. I want to see in the log which payload they picked. Surely: take `logger.trace(...)`, drop it into the dispatcher, half an hour of work.
+The `next_*` functions look at the current job and decide what to run next. I want to see in the log which payload they picked. Surely: drop `logger.trace(...)` into the dispatcher, half an hour of work.
 
-`/speckit.specify` produced several pages for that wording. I did not argue with it, and here is why.
+`/speckit.specify` answered with `specs/002-next-payload-trace/spec.md`: **3 user stories** with priorities P1–P3, **18 functional requirements**, edge cases and success criteria. It looks inflated, but almost every requirement closes a case that a "one-line" implementation would break silently.
 
-## What the spec actually describes
-
-`specs/002-next-payload-trace/spec.md` is:
-
-- **3 user stories** with priorities P1–P3;
-- **18 functional requirements** (FR-001…FR-018);
-- a list of edge cases;
-- success criteria.
-
-At first glance it looks inflated. But almost every requirement closes a concrete case that a "one-line" implementation would break silently.
-
-## Requirements that surfaced at that stage
-
-Here are a few excerpts from the spec, and why each is non-obvious:
+## Requirements that surfaced
 
 > **FR-005.** The event is written for every next job, even when deduplication suppresses the repeated enqueue.
 
-Deduplication drops duplicates before they run. If the event were written only for jobs actually enqueued, the log would lose information: the function did pick those jobs, and that is exactly what we want to see. The log is about the function's decisions, not about what survived the filter.
+The log is about the function's decisions, not about what survived the filter. If the event were written only for jobs actually enqueued, the log would lose jobs the function did pick.
 
 > **FR-008.** At INFO or DEBUG level the event is not written and does not slow down the hot path.
 
-TRACE is the most expensive level: the payload is serialised in full. Some installations keep TRACE on permanently, others switch it on for ten minutes during an investigation. The latter must not pay for the former.
+TRACE serialises the payload in full. Some installations keep it on permanently, others for ten minutes during an investigation. The latter must not pay for the former.
 
 > **FR-011.** The payload is written in full, without truncation or masking.
 
-There is always a temptation to cut long strings "so the log does not bloat". But a truncated payload is useless during an investigation: you cannot tell "the JQL was short" from "we cut it ourselves". That is also the item that later raises the security question — in the post about production investigation.
+A truncated payload is useless in an investigation: you cannot tell "the JQL was short" from "we cut it ourselves". This item later raises the security question.
 
 > **FR-014.** The event is written in all branches of function execution: success, empty result, error.
 
-This requirement later becomes the most contested one and leads to an architecture change ([post 11](/en/dev/blog/sdd-11-emission-moves-to-functions/)), while at the spec stage it looked perfectly natural.
+At the spec stage it looked natural; later it becomes the most contested requirement and leads to an architecture change ([post 11](/en/dev/blog/sdd-11-emission-moves-to-functions/)).
 
-## Why there are so many requirements
+## Why eighteen requirements, not three
 
-The temptation was to write three: write the event, write in TRACE, write the payload. It ended up as eighteen for a simple reason: every requirement has to be verifiable.
-
-The difference between two wordings:
+The temptation was to write three: write the event, write in TRACE, write the payload. But every requirement has to be verifiable:
 
 - "The log must be informative" — no test can check it.
 - "Every event record contains `next_function`, `next_job_id` and `payload`" — one assert checks it.
 
-The first stays in the author's head and disappears at the first rework. The second becomes a test, and a test becomes protection against regressions. That is exactly why in the next part the spec stops being a document and becomes a work plan.
-
-## Who reads a spec
-
-A spec is not written only for the agent. It has three readers, each with a scenario:
-
-- **The agent** reads it at the start of work and comes back to it when a disputed case needs a decision.
-- **Me in six months** reads it to understand why the code is built this way.
-- **The requirements checklist** is read at every review: it shows whether a requirement is covered by a test.
-
-When a document is needed by three different readers at once, links to specific sections and verifiable wording stop being bureaucracy. They are the only way for the same text to work for all three.
+The first stays in the author's head and disappears at the first rework. The second becomes a test, and a test becomes protection against regressions. Such a spec serves three readers at once: the agent in a disputed case, me in six months, and the review, where the checklist shows whether a requirement is covered by a test.
 
 ## How long it took
 
-A few hours of reading code and talking to myself in the "what if…" format. Expensive? Compare it with the cost of the investigation in [post 10](/en/dev/blog/sdd-10-empty-event-investigation/): finding out why an event is missing in production is more expensive than deciding in advance when it should be there.
-
-The spec for one line is ready. The next question: is it worth describing the other nine project modules this way. Spoiler: I decided it was.
+A few hours of reading code and asking myself "what if…". Compare that with the cost of the investigation in [post 10](/en/dev/blog/sdd-10-empty-event-investigation/): finding out why an event is missing in production costs more than deciding in advance when it should be there.
 
 ---
 
@@ -163,69 +111,42 @@ The spec for one line is ready. The next question: is it worth describing the ot
 
 ## משימה של שורה אחת
 
-הניסוח שממנו הכל התחיל: "במצב TRACE הלוג צריך לכלול את תוכן ה-payload של פונקציות ה-next".
+הניסוח היה: "במצב TRACE הלוג צריך לכלול את תוכן ה-payload של פונקציות ה-next".
 
-הפונקציות בפרויקט נקראות `next_*`: הן מסתכלות על המשימה הנוכחית ומחליטות מה להריץ הלאה. אני רוצה לראות בלוג איזה payload הן בחרו. לכאורה: לקחת `logger.trace(...)`, לדחוף ל-dispatcher, חצי שעה עבודה.
+פונקציות `next_*` מסתכלות על המשימה הנוכחית ומחליטות מה להריץ הלאה. אני רוצה לראות בלוג איזה payload הן בחרו. לכאורה: לדחוף `logger.trace(...)` ל-dispatcher, חצי שעה עבודה.
 
-`/speckit.specify` הפיק על הניסוח הזה כמה עמודים. לא התווכחתי, והנה למה.
+`/speckit.specify` ענה בקובץ `specs/002-next-payload-trace/spec.md`: **3 user stories** עם עדיפויות P1–P3, **18 דרישות פונקציונליות**, edge cases וקריטריוני הצלחה. זה נראה מנופח, אבל כמעט כל דרישה סוגרת מקרה שמימוש "בשורה אחת" היה שובר בשקט.
 
-## מה המפרט באמת מתאר
-
-`specs/002-next-payload-trace/spec.md` הוא:
-
-- **3 user stories** עם עדיפויות P1–P3;
-- **18 דרישות פונקציונליות** (FR-001…FR-018);
-- רשימת edge cases;
-- קריטריוני הצלחה.
-
-במבט ראשון זה נראה מנופח. אבל כמעט כל דרישה סוגרת מקרה קונקרטי שמימוש "בשורה אחת" היה שובר בשקט.
-
-## דרישות שעלו בשלב הזה
-
-הנה כמה קטעים מהמפרט, ולמה כל אחד מהם לא מובן מאליו:
+## דרישות שצצו
 
 > **FR-005.** האירוע נכתב עבור כל משימה הבאה, גם כשה-deduplication מדכא הצבה חוזרת לתור.
 
-Deduplication מסיר כפילויות לפני שהן רצות. אם האירוע היה נכתב רק למשימות שבאמת הוכנסו לתור, הלוג היה מאבד מידע: הפונקציה כן בחרה את המשימות האלה, וזה בדיוק מה שאנחנו רוצים לראות. הלוג הוא על החלטות של הפונקציה, לא על מה שרד את הסינון.
+הלוג עוסק בהחלטות של הפונקציה, לא במה ששרד את הסינון. אם האירוע נכתב רק למשימות שבאמת נכנסו לתור, הלוג מאבד משימות שהפונקציה כן בחרה.
 
 > **FR-008.** ברמת INFO או DEBUG האירוע לא נכתב ולא מאט את ה-hot path.
 
-TRACE היא הרמה היקרה ביותר: ה-payload מסודר במלואו. יש התקנות שבהן TRACE דלוק קבוע, ויש כאלה שמדליקות אותו לעשר דקות בחקירה. השנייה לא צריכה לשלם עבור הראשונה.
+TRACE מסדר את ה-payload במלואו. בהתקנות מסוימות הוא דלוק קבוע, באחרות — לעשר דקות של חקירה. האחרונות לא צריכות לשלם על הראשונות.
 
 > **FR-011.** ה-payload נכתב במלואו, בלי קיצור ובלי מיסוך.
 
-תמיד יש פיתוי לקצץ מחרוזות ארוכות "כדי שהלוג לא יתנפח". אבל payload מקוצץ חסר תועלת בחקירה: אי אפשר להבדיל בין "ה-JQL היה קצר" ל"אנחנו קיצצנו אותו בעצמנו". זה גם הפריט שמעלה אחר כך את שאלת האבטחה — בפוסט על החקירה בפרודקשן.
+payload מקוצץ חסר תועלת בחקירה: אי אפשר להבדיל בין "ה-JQL היה קצר" ל"קיצצנו אותו בעצמנו". הסעיף הזה יעלה אחר כך את שאלת האבטחה.
 
 > **FR-014.** האירוע נכתב בכל ענפי ההרצה של הפונקציה: הצלחה, תוצאה ריקה, שגיאה.
 
-הדרישה הזאת תהיה אחר כך השנויה במחלוקת ביותר ותוביל לשינוי ארכיטקטורה ([פוסט 11](/he/dev/blog/sdd-11-emission-moves-to-functions/)), ובשלב המפרט היא נראתה טבעית לגמרי.
+בשלב המפרט היא נראתה טבעית; אחר כך היא תהיה הדרישה השנויה ביותר במחלוקת ותוביל לשינוי ארכיטקטורה ([פוסט 11](/he/dev/blog/sdd-11-emission-moves-to-functions/)).
 
-## למה כל כך הרבה דרישות
+## למה שמונה-עשרה דרישות ולא שלוש
 
-הפיתוי היה לכתוב שלוש: לכתוב אירוע, לכתוב ב-TRACE, לכתוב payload. יצאו שמונה-עשרה מסיבה פשוטה: כל דרישה צריכה להיות ניתנת לאימות.
-
-ההבדל בין שני ניסוחים:
+הפיתוי היה לכתוב שלוש: לכתוב אירוע, לכתוב ב-TRACE, לכתוב payload. אבל כל דרישה צריכה להיות ניתנת לבדיקה:
 
 - "הלוג צריך להיות אינפורמטיבי" — שום טסט לא בודק את זה.
 - "כל רשומת אירוע מכילה `next_function`, `next_job_id` ו-`payload`" — assert אחד בודק את זה.
 
-הראשון נשאר בראש של הכותב ונעלם בשינוי הראשון. השני הופך לטסט, וטסט הופך להגנה מפני רגרסיות. בדיוק בגלל זה בחלק הבא המפרט מפסיק להיות מסמך והופך לתוכנית עבודה.
-
-## מי קורא מפרט
-
-מפרט לא נכתב רק בשביל הסוכן. יש לו שלושה קוראים, ולכל אחד תרחיש משלו:
-
-- **הסוכן** קורא אותו בתחילת העבודה וחוזר אליו כשצריך החלטה במקרה שנוי במחלוקת.
-- **אני בעוד חצי שנה** קורא אותו כדי להבין למה הקוד בנוי דווקא כך.
-- **צ'ק-ליסט הדרישות** נקרא בכל review: ממנו רואים אם דרישה מכוסה בטסט.
-
-כשמסמך נדרש בבת אחת לשלושה קוראים שונים, קישורים לסעיפים מדויקים וניסוחים שניתנים לאימות מפסיקים להיות ביורוקרטיה. הם הדרך היחידה שאותו טקסט יעבוד עבור שלושתם.
+הראשון נשאר בראש של הכותב ונעלם בשינוי הראשון. השני הופך לטסט, וטסט — להגנה מפני רגרסיות. מפרט כזה משרת שלושה קוראים בבת אחת: את הסוכן במקרה שנוי במחלוקת, אותי בעוד חצי שנה, ואת ה-review, שבו הצ'ק-ליסט מראה אם דרישה מכוסה בטסט.
 
 ## כמה זה לקח
 
-כמה שעות של קריאת קוד ושיחה עם עצמי בפורמט "ומה אם…". יקר? השוו לעלות החקירה ב[פוסט 10](/he/dev/blog/sdd-10-empty-event-investigation/): למצוא למה אין אירוע בפרודקשן יקר יותר מלהחליט מראש מתי הוא אמור להיות.
-
-המפרט לשורה אחת מוכן. השאלה הבאה: האם כדאי לתאר ככה גם את תשעת המודולים האחרים. ספוילר: החלטתי שכן.
+כמה שעות של קריאת קוד ושאלות לעצמי "ומה אם…". השוו לעלות החקירה ב[פוסט 10](/he/dev/blog/sdd-10-empty-event-investigation/): לברר למה אין אירוע בפרודקשן יקר יותר מלהחליט מראש מתי הוא אמור להופיע.
 
 ---
 
