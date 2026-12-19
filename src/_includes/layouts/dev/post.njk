@@ -16,6 +16,7 @@ layout: layouts/dev/base.njk
       </nav>
       {% endif %}
     </header>
+    {% set seriesClass = "dev-series" %}{% include "partials/series-nav.njk" %}
     {% include "partials/article-structured-data.njk" %}
     <div class="dev-article__body">
       {{ content | safe }}

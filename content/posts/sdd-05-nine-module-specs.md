@@ -3,6 +3,8 @@ slug: sdd-05-nine-module-specs
 view: dev
 date: 2026-05-26
 tags: ["spec-driven-dev", "ai-agents"]
+series: sdd-live
+part: 5
 translations:
   ru:
     title: "Спека как единица работы: раскладываем систему на 9 модульных спек"
@@ -19,13 +21,11 @@ translations:
 
 ## Триггер: SRS есть, а толку нет
 
-В проекте давно лежал корпус `docs/SRS/` — документы `SRS-00`…`SRS-09`, по одному на модуль. Хороший корпус, но у него есть свойство: он описывает систему так, как она **задумывалась**, и никто не обновлял его синхронно с кодом. Через год статьи в нём расходятся с реальностью в мелочах, а в мелочах и живут дефекты.
+В проекте давно лежал корпус `docs/SRS/` — `SRS-00`…`SRS-09`, по документу на модуль. Он описывает систему так, как она **задумывалась**, и никто не обновлял его вместе с кодом. Через год он расходится с реальностью в мелочах.
 
-После удачного опыта со спекой на одну строчку появилась гипотеза: если каждая спека модуля ссылается на свой SRS-раздел и на контракты, то SRS перестаёт быть мёртвым документом — он становится источником требований, а спека — его проверяемым уточнением для конкретного модуля.
+Гипотеза после спеки на одну строчку: если каждая спека модуля ссылается на свой SRS-раздел и на контракты, SRS становится источником требований, а спека — его проверяемым уточнением.
 
 ## Что получилось за одну сессию
-
-Девять новых каталогов в `specs/`:
 
 | Модуль | SRS | FR | Артефакты |
 | --- | --- | --- | --- |
@@ -39,35 +39,25 @@ translations:
 | `010-observability-testbed` | SRS-08 | 27 | spec + чек-лист |
 | `011-docs-standard` | SRS-09 | 31 | spec + чек-лист |
 
-Сумма по девяти модулям — **241 требование**. Вместе с уже существующими `001` (46 FR) и `002` (18 FR) получается **305 функциональных требований в 11 спеках**.
+Девять модулей — **241 требование**. Вместе с `001` (46 FR) и `002` (18 FR) — **305 функциональных требований в 11 спеках**.
 
 ## Принципы нарезки
 
-Здесь легко ошибиться, и ошибка дорогая: неправильная граница модуля превращает его в помойку требований.
+**По модулям SRS, а не по слоям.** Слои (база, API, DAO) меняются от задачи к задаче, а модуль с собственными обязанностями стабилен годами: брокер заданий не знает про провайдеров, провайдеры — про cron.
 
-**По модулям SRS, а не по слоям.** Слои (база, API, DAO) меняются от задачи к задаче. Модуль — это часть системы с собственными обязанностями: брокер заданий не знает про провайдеров, провайдеры не знают про cron. Граница модуля стабильна годами, значит и спека живёт долго.
+**Один SRS на модуль.** Спека ссылается на конкретный SRS-раздел, а не на весь корпус: в документе целиком агент не найдёт нужную строчку и начнёт выдумывать.
 
-**Один SRS на модуль.** Каждая спека в разделе «Контекст и источники» ссылается на конкретный SRS-раздел, а не на весь корпус. Ссылка на документ целиком бесполезна: агент не найдёт там нужную строчку и начнёт выдумывать.
-
-**Контракты — арбитр.** Всё, что касается форматов сообщений и событий, не описывается в спеке заново — только ссылкой на `docs/CONTRACTS.md`.
-
-**Смежные фичи ссылаются друг на друга.** `011-docs-standard` описывает каскад обновления документации и поэтому явно связан с остальными десятью. Это не формальность: при изменении любого модуля агент видит, какие документы нужно обновить по цепочке.
+**Контракты — арбитр.** Форматы сообщений и событий в спеке не пересказываются — только ссылка на `docs/CONTRACTS.md`.
 
 ## Честный статус
 
-Важная деталь, которую я не собираюсь прятать: у всех девяти модулей сейчас есть только `spec.md` и `checklists/requirements.md`, у всех стоит `Status: Draft`. Плана (`/speckit.plan`), research и задач (`/speckit.tasks`) нет ни у одного из них.
-
-Это осознанная остановка, а не «всё готово». Смысл волны была в том, чтобы получить карту требований целиком и увидеть противоречия между модулями. Писать планы и задачи для девяти модулей сразу — гарантированно потратить половину впустую: пока не начал работать над модулем, его план устареет раньше, чем понадобится.
+У всех девяти модулей есть только `spec.md` и `checklists/requirements.md` со `Status: Draft`. Ни плана, ни research, ни задач. Это осознанная остановка: волна нужна была, чтобы получить карту требований целиком. План модуля, над которым ещё не начал работать, устареет раньше, чем понадобится.
 
 ## Что даёт корпус
 
-Помимо очевидного «теперь всё описано», есть три практических эффекта:
-
-1. **Любой порядок работы.** Можно взять модуль `006-worker-runtime` и начать с него — требования и границы уже есть.
-2. **Видимые дубли.** Два модуля часто описывают одну и ту же валидацию входящего сообщения. Варианты два: вынести в общий модуль или явно решить, что это два разных контракта. Корпус заставляет сделать выбор.
-3. **Видимые противоречия.** `004-instance-config` и `006-worker-runtime` по-разному отвечали на вопрос «кто знает про инстанс». На практике это вылилось бы в баг, а не в спор о документах.
-
-Дальше — честный разбор задним числом: что в этой волне сработало, а что нет.
+1. **Любой порядок работы.** Можно начать с `006-worker-runtime` — границы уже есть.
+2. **Видимые дубли.** Два модуля описывают одну и ту же валидацию входящего сообщения — корпус заставляет решить, общий это модуль или два разных контракта.
+3. **Видимые противоречия.** `004-instance-config` и `006-worker-runtime` по-разному отвечали, «кто знает про инстанс».
 
 ---
 
@@ -77,13 +67,11 @@ translations:
 
 ## The trigger: SRS exists, but it does not help
 
-The project had long had a `docs/SRS/` corpus — `SRS-00`…`SRS-09`, one per module. A decent corpus, but it has a property: it describes the system the way it was **designed to be**, and nobody kept it in sync with the code. A year later its articles diverge from reality in details, and details are where defects live.
+The project had long had a `docs/SRS/` corpus — `SRS-00`…`SRS-09`, one document per module. It describes the system the way it was **designed to be**, and nobody kept it in sync with the code. A year later it diverges from reality in details.
 
-After the good experience with a spec for one line, a hypothesis appeared: if every module spec references its SRS section and the contracts, then SRS stops being a dead document — it becomes the source of requirements, while the spec is its verifiable refinement for a specific module.
+The hypothesis after the one-line spec: if every module spec references its SRS section and the contracts, SRS becomes the source of requirements and the spec its verifiable refinement.
 
 ## What came out of one session
-
-Nine new directories in `specs/`:
 
 | Module | SRS | FR | Artefacts |
 | --- | --- | --- | --- |
@@ -97,35 +85,25 @@ Nine new directories in `specs/`:
 | `010-observability-testbed` | SRS-08 | 27 | spec + checklist |
 | `011-docs-standard` | SRS-09 | 31 | spec + checklist |
 
-Nine modules add up to **241 requirements**. Together with the existing `001` (46 FR) and `002` (18 FR) that is **305 functional requirements across 11 specs**.
+Nine modules — **241 requirements**. Together with `001` (46 FR) and `002` (18 FR) — **305 functional requirements across 11 specs**.
 
 ## Slicing principles
 
-This is easy to get wrong, and the mistake is expensive: a wrong module boundary turns it into a dump of requirements.
+**By SRS module, not by layer.** Layers (database, API, DAO) change from task to task, while a module with its own responsibilities stays stable for years: the job broker knows nothing about providers, providers know nothing about cron.
 
-**By SRS module, not by layer.** Layers (database, API, DAO) change from task to task. A module is a part of the system with its own responsibilities: the job broker knows nothing about providers, providers know nothing about cron. A module boundary is stable for years, so its spec lives long too.
+**One SRS per module.** A spec references a concrete SRS section, not the whole corpus: in a whole document the agent will not find the right line and will start inventing.
 
-**One SRS per module.** Each spec references a concrete SRS section in its "Context and sources" section, not the whole corpus. A link to a whole document is useless: the agent will not find the right line in it and will start inventing.
-
-**Contracts are the arbiter.** Everything about message and event formats is not re-described in the spec — only referenced via `docs/CONTRACTS.md`.
-
-**Adjacent features reference each other.** `011-docs-standard` describes the documentation update cascade and therefore explicitly links to the other ten. That is not a formality: when any module changes, the agent sees which documents must be updated along the chain.
+**Contracts are the arbiter.** Message and event formats are not retold in the spec — only referenced via `docs/CONTRACTS.md`.
 
 ## The honest status
 
-An important detail I am not going to hide: all nine modules currently have only `spec.md` and `checklists/requirements.md`, all marked `Status: Draft`. None of them has a plan (`/speckit.plan`), research or tasks (`/speckit.tasks`).
-
-That is a deliberate stop, not "everything is done". The point of the wave was to get the full requirements map and see contradictions between modules. Writing plans and tasks for nine modules at once guarantees wasting half of it: until you start working on a module, its plan goes stale before you need it.
+All nine modules have only `spec.md` and `checklists/requirements.md` with `Status: Draft`. No plan, no research, no tasks. That is a deliberate stop: the wave was meant to produce the full requirements map. A plan for a module you have not started on goes stale before you need it.
 
 ## What the corpus buys
 
-Beyond the obvious "now everything is described", there are three practical effects:
-
-1. **Any order of work.** You can take module `006-worker-runtime` and start with it — the requirements and boundaries are already there.
-2. **Visible duplicates.** Two modules often describe the same incoming message validation. Either extract it into a shared module or explicitly decide these are two different contracts. The corpus forces the choice.
-3. **Visible contradictions.** `004-instance-config` and `006-worker-runtime` answered the question "who knows about the instance" differently. In practice that would have become a bug rather than a document dispute.
-
-Next: an honest hindsight review of the wave — what worked and what did not.
+1. **Any order of work.** You can start with `006-worker-runtime` — boundaries are already there.
+2. **Visible duplicates.** Two modules describe the same incoming message validation — the corpus forces a decision: a shared module or two different contracts.
+3. **Visible contradictions.** `004-instance-config` and `006-worker-runtime` answered "who knows about the instance" differently.
 
 ---
 
@@ -135,13 +113,11 @@ Next: an honest hindsight review of the wave — what worked and what did not.
 
 ## הטריגר: SRS קיים, אבל לא עוזר
 
-בפרויקט כבר ישב מזמן קורפוס `docs/SRS/` — מסמכים `SRS-00`…`SRS-09`, אחד לכל מודול. קורפוס טוב, אבל יש לו תכונה: הוא מתאר את המערכת כמו שהיא **תוכננה להיות**, ואף אחד לא עדכן אותו בסנכרון עם הקוד. אחרי שנה הסעיפים בו סותרים את המציאות בפרטים קטנים, ובפרטים קטנים חיים הבאגים.
+בפרויקט ישב מזמן קורפוס `docs/SRS/` — `SRS-00`…`SRS-09`, מסמך לכל מודול. הוא מתאר את המערכת כמו שהיא **תוכננה להיות**, ואף אחד לא עדכן אותו יחד עם הקוד. אחרי שנה הוא סותר את המציאות בפרטים קטנים.
 
-אחרי הניסיון המוצלח עם מפרט לשורה אחת עלתה השערה: אם כל מפרט מודול מפנה לסעיף ה-SRS שלו ולחוזים, אז SRS מפסיק להיות מסמך מת — הוא הופך למקור הדרישות, והמפרט הוא הדיוק הניתן לאימות שלו עבור מודול מסוים.
+ההשערה אחרי המפרט לשורה אחת: אם כל מפרט מודול מפנה לסעיף ה-SRS שלו ולחוזים, ה-SRS הופך למקור הדרישות והמפרט — לדיוק שלו שאפשר לבדוק.
 
 ## מה יצא מסשן אחד
-
-תשע תיקיות חדשות ב-`specs/`:
 
 | מודול | SRS | FR | ארטיפקטים |
 | --- | --- | --- | --- |
@@ -155,35 +131,25 @@ Next: an honest hindsight review of the wave — what worked and what did not.
 | `010-observability-testbed` | SRS-08 | 27 | spec + צ'ק-ליסט |
 | `011-docs-standard` | SRS-09 | 31 | spec + צ'ק-ליסט |
 
-תשעת המודולים מסתכמים ל-**241 דרישות**. יחד עם `001` הקיים (46 FR) ו-`002` (18 FR) מדובר ב-**305 דרישות פונקציונליות ב-11 מפרטים**.
+תשעה מודולים — **241 דרישות**. יחד עם `001` (46 FR) ו-`002` (18 FR) — **305 דרישות פונקציונליות ב-11 מפרטים**.
 
 ## עקרונות החיתוך
 
-כאן קל לטעות, והטעות יקרה: גבול מודול שגוי הופך אותו למזבלה של דרישות.
+**לפי מודול SRS, לא לפי שכבה.** שכבות (מסד נתונים, API, DAO) משתנות ממשימה למשימה, ומודול עם אחריות משלו יציב לשנים: ה-job broker לא יודע על ספקים, והספקים לא יודעים על cron.
 
-**לפי מודול SRS, לא לפי שכבה.** שכבות (מסד נתונים, API, DAO) משתנות ממשימה למשימה. מודול הוא חלק מהמערכת עם אחריות משלו: ה-job broker לא יודע כלום על ספקים, וספקים לא יודעים כלום על cron. גבול מודול יציב לשנים, ולכן גם המפרט שלו חי שנים.
+**SRS אחד לכל מודול.** מפרט מפנה לסעיף SRS מסוים, לא לכל הקורפוס: במסמך שלם הסוכן לא ימצא את השורה הנכונה ויתחיל להמציא.
 
-**SRS אחד לכל מודול.** כל מפרט מפנה בסעיף "הקשר ומקורות" לסעיף SRS קונקרטי, לא לכל הקורפוס. הפניה למסמך שלם חסרת תועלת: הסוכן לא ימצא בו את השורה הנדרשת ויתחיל להמציא.
+**חוזים הם הבורר.** פורמטים של הודעות ואירועים לא מתוארים שוב במפרט — רק הפניה ל-`docs/CONTRACTS.md`.
 
-**חוזים הם הבורר.** כל מה שקשור לפורמטים של הודעות ואירועים לא מתואר מחדש במפרט — רק בהפניה ל-`docs/CONTRACTS.md`.
+## הסטטוס האמיתי
 
-**פיצ'רים סמוכים מפנים זה לזה.** `011-docs-standard` מתאר את מפל עדכון התיעוד ולכן מקושר במפורש לעשרת האחרים. זה לא פורמליות: כשמודול כלשהו משתנה, הסוכן רואה אילו מסמכים צריך לעדכן לאורך השרשרת.
-
-## הסטטוס הכנה
-
-פרט חשוב שאני לא מתכוון להסתיר: לכל תשעת המודולים יש כרגע רק `spec.md` ו-`checklists/requirements.md`, ובכולם מסומן `Status: Draft`. אין לאף אחד מהם plan (`/speckit.plan`), research או tasks (`/speckit.tasks`).
-
-זו עצירה מכוונת, לא "הכל מוכן". המשמעות של הגל היתה לקבל מפת דרישות מלאה ולראות סתירות בין מודולים. לכתוב תוכניות ומשימות לתשעה מודולים בבת אחת מבטיח לבזבז חצי מזה: עד שמתחילים לעבוד על מודול, התוכנית שלו מתיישנת לפני שצריך אותו.
+לכל תשעת המודולים יש רק `spec.md` ו-`checklists/requirements.md` עם `Status: Draft`. אין תוכנית, אין research, אין משימות. זו עצירה מכוונת: הגל נועד לתת מפת דרישות מלאה. תוכנית למודול שעוד לא התחלתי לעבוד עליו תתיישן לפני שתידרש.
 
 ## מה הקורפוס נותן
 
-מעבר ל"עכשיו הכל מתואר", יש שלוש תוצאות מעשיות:
-
-1. **כל סדר עבודה.** אפשר לקחת את מודול `006-worker-runtime` ולהתחיל ממנו — הדרישות והגבולות כבר שם.
-2. **כפילויות גלויות.** שני מודולים מתארים לעתים קרובות את אותה ולידציה של הודעה נכנסת. או שמוציאים אותה למודול משותף, או שמחליטים במפורש שאלה שני חוזים שונים. הקורפוס מכריח לבחור.
-3. **סתירות גלויות.** `004-instance-config` ו-`006-worker-runtime` ענו אחרת על השאלה "מי יודע על ה-instance". בפועל זה היה הופך לבאג, לא לוויכוח על מסמכים.
-
-בהמשך — סקירה כנה בדיעבד של הגל: מה עבד ומה לא.
+1. **כל סדר עבודה.** אפשר להתחיל מ-`006-worker-runtime` — הגבולות כבר שם.
+2. **כפילויות גלויות.** שני מודולים מתארים את אותה ולידציה של הודעה נכנסת — הקורפוס מכריח להחליט: מודול משותף או שני חוזים שונים.
+3. **סתירות גלויות.** `004-instance-config` ו-`006-worker-runtime` ענו אחרת על "מי יודע על ה-instance".
 
 ---
 

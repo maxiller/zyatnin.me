@@ -3,6 +3,8 @@ slug: support-lead-problem-card
 view: leader
 date: 2026-12-31
 tags: [process, product]
+series: support-strategy
+part: 22
 translations:
   ru:
     title: "Карточка проблемы для продукта, которую не закрыть без статуса"
@@ -19,55 +21,21 @@ translations:
 
 ## Введение
 
-Поддержка — единственное место в компании, где видно, что на самом деле ломается у клиента. Продукт смотрит на метрики, аналитику и план релиза; поддержка смотрит на людей, которые не смогли сделать свою работу. Между этими двумя картинами обычно нет канала, и проблема, о которой каждый день пишут в заявках, годами живёт в поддержке как «особенность продукта».
+Поддержка — единственное место в компании, где видно, что на самом деле ломается у клиента. Продукт смотрит на метрики и план релиза, поддержка — на людей, которые не смогли сделать свою работу. Канала между этими картинами обычно нет, и проблема, о которой каждый день пишут в заявках, годами живёт в поддержке как «особенность продукта».
 
-Я убеждён, что лид поддержки владеет самыми честными данными о проблемах клиентов в компании. Вопрос только в том, в каком виде эти данные выходят наружу. Формулировка «у нас много жалоб на выгрузку» не переживает первой встречи с планированием релиза, а карточка проблемы — переживает, потому что в ней есть клиенты, часы и цена обхода.
-
-[Blameless-разбор из прошлой статьи серии](/ru/blog/support-lead-blameless-postmortem/) касался отдельного инцидента: сбой случился, его разобрали, действия получили владельцев. Эта статья о другом классе проблем — тех, что не закрываются одним действием, потому что решение лежит в продукте.
+Формулировка «у нас много жалоб на выгрузку» не переживает первой встречи с планированием релиза, а карточка проблемы — переживает, потому что в ней есть клиенты, часы и цена обхода. [Blameless-разбор](/ru/blog/support-lead-blameless-postmortem/) закрывает отдельный инцидент; здесь речь о проблемах, решение которых лежит в продукте.
 
 ## Почему «у нас проблемы» игнорируется
 
-Список болячек есть в каждой поддержке, и почти всегда он не работает. Дело не в том, что продукт не хочет слышать, а в том, что список не отвечает ни на один вопрос, который задаёт планирование.
+Список болячек есть в каждой поддержке, и почти всегда он не работает: он не отвечает ни на один вопрос, который задаёт планирование.
 
-- **У продукта своя очередь.** Приоритет определяется планом релиза и оценкой спроса, а не количеством сообщений в чате поддержки. Запрос без числа и сегмента проигрывает любой задаче, у которой есть оценка.
-- **Проблема сформулирована как эмоция.** «Клиенты жалуются» не говорит, сколько клиентов, каких и что именно происходит. Продукт не может ни воспроизвести, ни оценить такую формулировку.
-- **Не видна цена бездействия.** Пока поддержка не посчитала, сколько часов уходит на обход, проблема выглядит мелочью на фоне крупных задач.
-- **Нет адресата.** Запрос без владельца на стороне продукта возвращается назад и умирает в переписке.
-- **Нет статуса.** Проблема, которая «в работе», неотличима от проблемы, о которой забыли: через месяц никто не вспомнит, что уже решили.
-- **Нет напоминания.** Сказали один раз — не повторили; через квартал никто не вспомнит ни проблему, ни того, кто её поднимал.
-
-Развилка выглядит так:
-
-```mermaid
-flowchart TD
-    A["Проблема замечена в поддержке"]:::neutral --> F{"В чём она сформулирована?"}:::neutral
-    F -->|"в ощущениях: много жалоб"| S["Список без данных"]:::bad
-    S --> N["Нет приоритета в продукте"]:::bad
-    N --> P["Поддержка платит за обход каждый день"]:::bad
-    F -->|"в фактах: клиенты, часы, обход"| C["Карточка со статусом"]:::neutral
-    C --> R{"Решение продукта"}:::neutral
-    R -->|"принято"| D["Причина устранена"]:::good
-    R -->|"отложено или молчание"| E["Эскалация с ценой обхода"]:::neutral
-```
-
-Разница между ветками не в громкости жалобы, а в готовности приложить к ней числа и адресата. Дальше — из чего состоит эта работа.
+- **Проблема сформулирована как эмоция.** «Клиенты жалуются» не говорит, сколько клиентов, каких и что именно происходит. Такой запрос проигрывает любой задаче, у которой есть оценка.
+- **Не видна цена бездействия.** Пока поддержка не посчитала часы на обход, проблема выглядит мелочью.
+- **Нет адресата и статуса.** Запрос без владельца в продукте умирает в переписке, а через квартал никто не вспомнит, что уже решили.
 
 ## Анатомия карточки
 
-Карточка — это не форма ради формы. Это минимальный набор сведений, при котором чужая боль становится задачей с оценкой. Я держу восемь полей:
-
-```mermaid
-mindmap
-  root((Карточка проблемы))
-    "Проблема в терминах поведения"
-    "Кого задело: заявки и сегменты"
-    "Сколько стоит поддержке"
-    "Обходной путь и его цена"
-    "Условия воспроизведения"
-    "Предложение: варианты и цена"
-    "Ожидаемый эффект"
-    "Владелец и статус"
-```
+Карточка — минимальный набор сведений, при котором чужая боль становится задачей с оценкой:
 
 | Поле | Что в нём | Зачем это продукту |
 | --- | --- | --- |
@@ -80,49 +48,31 @@ mindmap
 | Ожидаемый эффект | Что уйдёт из потока и что перестанет ломаться | Позволяет сравнивать с другими задачами |
 | Владелец и статус | Имя человека в продукте, статус, дата следующего касания | Проблема перестаёт быть бесхозной |
 
-Поля стоит разобрать не по порядку таблицы, а по тем, которые чаще всего заполняют неправильно.
+Чаще всего неправильно заполняют три поля.
 
-**Кого задело.** Это первое, что спрашивает любой руководитель продукта. Ответ «все клиенты страдают» не проверяется и потому не весит ничего; ответ «вот список заявок, вот сегменты, вот повторные обращения» — проверяется и весит много. Важно не преувеличивать: одна раздутая цифра портит доверие ко всей карточке, и следующие пять нормальных карточек будут читать с подозрением.
+**Кого задело.** «Все клиенты страдают» не проверяется и потому не весит ничего; список заявок, сегментов и повторных обращений — проверяется. Одна раздутая цифра портит доверие ко всей карточке и к следующим пяти.
 
-**Цена для поддержки.** Считается не на глаз, а по событиям: сколько обращений в месяц по этой проблеме, сколько времени уходит на обход, сколько из них повторные. Даже грубая оценка по формуле «количество обращений умножить на среднее время обхода» сильнее, чем отсутствие оценки. Это единственный аргумент, который звучит в чужой системе приоритетов: не «клиентам неудобно», а «мы тратим столько-то часов в месяц на работу, которой не должно быть».
+**Цена и обход.** Даже грубая оценка «количество обращений умножить на среднее время обхода» сильнее, чем никакой. Обход показывает, что проблему уже решают руками и что у этого есть цена — время, риск ошибки, зависимость от конкретного инженера. Именно она делает задачу срочной в чужой системе приоритетов.
 
-**Обходной путь.** Поле, которое чаще всего пропускают, а оно самое важное для разговора. Обход показывает две вещи: проблему уже решают руками, и это работает хуже, чем кажется. У обхода есть цена — время, риск ошибки, зависимость от конкретного инженера, — и именно она делает задачу продукта срочной.
+**Предложение.** Поддержка видит сценарий чаще всех и вправе предлагать решение — но как варианты с ценой, а не требование. «Можно поправить валидацию — дёшево; можно переделать форму — дорого, зато закроет ещё две проблемы» даёт продукту выбор.
 
-**Предложение.** Поддержка вправе и должна предлагать решение: она видит сценарий чаще всех. Но предложение — это варианты с ценой, а не требование. «Можно поправить валидацию — это дешево; можно переделать форму — это дорого и закроет ещё две проблемы» даёт продукту выбор, а «сделайте нормально» — только раздражение.
+**Владелец и статус.** Имя человека в продукте превращает карточку из письма в задачу. Не «команда продукта», а инженер или владелец направления, который её взял; статус и дата следующего касания не дают карточке утонуть.
 
-**Владелец и статус.** Имя человека в продукте превращает карточку из письма в задачу. Не «команда продукта», а инженер или владелец направления, который взял карточку. Статус и дата следующего касания нужны, чтобы карточка не тонула.
-
-Три правила, без которых карточка рассыпается: одна карточка — одна проблема (если внутри три причины, не движется ни одна); в карточке нет оценок людей и эмоций, только факты и сценарии; и всё, что записано, можно проверить по трекеру или документации.
+Одна карточка — одна проблема: если внутри три причины, не движется ни одна. В карточке нет оценок людей, и всё записанное проверяется по трекеру.
 
 <!-- вилка: поля своей карточки — как называется, где лежит, что реально заполняется, а что приходится вытаскивать руками. -->
 
 ## Ежеквартальный отчёт топ-причин
 
-Карточки — это единица работы, а отчёт — способ показать их вместе. Раз в квартал я собираю страницу с топ-причинами: его читает тот, кто распределяет приоритеты продукта, и от него зависит, попадут ли эти проблемы в план.
+Раз в квартал я собираю страницу с топ-причинами для того, кто распределяет приоритеты продукта. По каждой причине: карточка и формулировка, масштаб, цена для поддержки, тренд, статус и что просим. Тренд важнее абсолютного числа: медленно растущая проблема через два квартала станет главной.
 
-Формат намеренно короткий: одна страница, без презентации, с таблицей по каждой причине.
-
-- **Номер карточки и формулировка проблемы** — одна строка, в терминах поведения клиента.
-- **Масштаб**: обращения за квартал и число затронутых клиентов.
-- **Цена для поддержки**: часы и доля потока.
-- **Тренд**: растёт, стабильно, снижается. Тренд важнее абсолютного числа: медленно растущая проблема через два квартала станет главной.
-- **Статус и владелец** на стороне продукта.
-- **Что просим**: решение или решение о приоритете, сформулированное как выбор.
-
-Правила отбора в отчёт жёсткие и полезные:
-
-- в отчёт попадают только карточки с данными — иначе это список желаний;
-- сортировка по цене для поддержки, а не по дате появления: цель — расчистить поток, а не вести хронику;
-- в отчёт входит блок «что уже сделано»: принятые и закрытые карточки. Без него встреча превращается в перечень претензий и теряет союзников;
-- отчёт не повторяет резолюции прошлого квартала строка в строку: по каждой прошлой строке нужен статус.
-
-Отчёт лучше готовить под конкретное решение. «Вот двадцать проблем» разбирать никто не будет; «вот пять, из которых две мы просим взять в квартал, по остальным просим решение об отсрочке» — обсуждаемо и заканчивается результатом.
+В отчёт попадают только карточки с данными, сортировка — по цене для поддержки, а блок «что уже сделано» обязателен: без него встреча превращается в перечень претензий и теряет союзников. По каждой строке прошлого квартала нужен статус, а не повтор резолюции. «Вот двадцать проблем» разбирать никто не будет; «вот пять, две просим взять в квартал, по остальным — решение об отсрочке» заканчивается результатом.
 
 <!-- вилка: формат своего отчёта — кому идёт, какой объём, что из него попало в план продукта. -->
 
 ## Статусы и эскалация молчания
 
-Карточка без статуса превращается в письмо в никуда. Поэтому у статуса есть правила, и главное из них: статус ставит продукт, а поддержка отвечает за данные и сроки напоминаний.
+Статус ставит продукт, а поддержка отвечает за данные и сроки напоминаний.
 
 ```mermaid
 flowchart TD
@@ -138,236 +88,128 @@ flowchart TD
     Q -->|"нет"| S
 ```
 
-Что стоит за этой схемой:
+- **Молчание — не статус.** Без ответа в оговорённый срок карточка получает отметку «молчание» с датой: кварталы съедает именно молчание, а не отказы.
+- **Отложено — с датой пересмотра.** Без даты «отложено» — вежливое «никогда». Отказ тоже результат: причина записана, обход становится видимым расходом.
+- **Эскалация — с числами.** После двух кварталов отсрочки разговор идёт на уровень выше — с ценой обхода за период и риском. Как [просить решения, а не сочувствия](/ru/blog/support-lead-ask-for-decisions/), — отдельный навык.
 
-- **Молчание — не статус.** Если ответа нет в оговорённый срок, карточка получает отметку «молчание» с датой. Это не формальность: именно молчание съедает кварталы, а не отказы.
-- **Отложено — не отказ.** У отсрочки есть причина и дата пересмотра. Без даты «отложено» — это вежливое «никогда».
-- **Отклонено — тоже результат.** Причина записывается, поддержка сообщает клиентам и продолжает жить с обходом. Это честнее, чем тишина: обход становится видимым расходом.
-- **Эскалация — с числами.** Если проблема отложена два квартала подряд, разговор идёт на уровень выше — не в формате «продукт нас не слышит», а с ценой обхода за период и риском. [Просить решения, а не сочувствия](/ru/blog/support-lead-ask-for-decisions/), — отдельный навык, и он уже разобран в предыдущей части серии.
-
-Отдельное правило — про то, чего в эскалации быть не должно. Карточки не используются как аргумент в спорах между командами или как способ показать, кто виноват в задержке. Как только карточка становится оружием, продукт начинает защищаться, а не читать данные, и канал закрывается.
+Карточка не должна становиться оружием в споре о том, кто виноват в задержке: тогда продукт начинает защищаться, а не читать данные, и канал закрывается.
 
 <!-- вилка: как у вас устроены статусы — кто их ставит, сколько живёт карточка без ответа, был ли случай эскалации. -->
 
 ## Что меняется, когда карточки работают
 
-Изменения видны не сразу и не только в цифрах — сильнее всего меняются разговоры.
-
-Приоритет продукта перестаёт зависеть от громкости последнего письма. Появляется очередь, у которой есть основания: число клиентов и цена обхода. Спорить о такой очереди можно, но уже предметно — например, о том, какая цена считается выше.
-
-Поддержка перестаёт быть единственным местом, где знают о проблеме. У неё появляется владелец на той стороне, а у лида — способ показать руководству, что происходит с потоком, не пересказывая заявки по одной.
-
-Формируется история. Через год видно, какие проблемы решаются, какие закрываются отказом и что это значит для клиентов. Это самый убедительный аргумент при следующем разговоре о ресурсах: не обещания, а список решений и их последствий.
-
-И меняется поведение инженеров. Когда у проблемы есть номер и статус, инженер первой линии перестаёт чувствовать, что пишет в пустоту: его наблюдения становятся данными. Это, пожалуй, самый дешёвый способ повысить вовлечённость, который я знаю.
+Приоритет продукта перестаёт зависеть от громкости последнего письма: у очереди появляются основания — число клиентов и цена обхода. Поддержка перестаёт быть единственным местом, где знают о проблеме: у неё появляется владелец на той стороне, а у лида — способ показать руководству, что происходит с потоком, не пересказывая заявки по одной. Через год видно, какие проблемы решены, какие закрыты отказом, — это сильнейший аргумент в разговоре о ресурсах. А инженер первой линии перестаёт писать в пустоту: его наблюдения становятся данными с номером и статусом.
 
 <!-- вилка: история одной карточки — от записи до решения продукта: что было в данных, какой аргумент сработал, что изменилось после. -->
 
-Карточка проблемы — не бюрократия, а минимальный формат, при котором боль клиента становится задачей с ценой и владельцем. Следующая статья серии — [«Метрика без действия — это картинка: паспорт метрики»](/ru/blog/support-lead-metric-passport/) — о том, как убедиться, что числа, на которых стоят эти карточки, кто-то действительно использует для решений.
+Чтобы числа, на которых стоят карточки, кто-то действительно использовал для решений, нужен [паспорт метрики](/ru/blog/support-lead-metric-passport/).
 
 <!-- lang:en -->
 
 ## Introduction
 
-Support is the only place in the company where you can see what actually breaks for the client. Product looks at metrics, analytics and the release plan; support looks at people who could not get their work done. There is usually no channel between these two pictures, and a problem that is written about in tickets every day lives in support for years as "a product quirk".
+Support is the only place in a company where you can see what actually breaks for the client. Product looks at metrics and the release plan; support looks at people who could not get their work done. There is usually no channel between these pictures, and a problem that tickets mention every day lives in support for years as "a quirk of the product".
 
-I am convinced that the support lead owns the most honest data about client problems in the company. The only question is the shape in which that data gets out. "We get a lot of complaints about the export" does not survive the first meeting with release planning; a problem card does, because it contains clients, hours and the cost of the workaround.
-
-[The blameless postmortem from the previous article of the series](/en/blog/support-lead-blameless-postmortem/) dealt with a single incident: a failure happened, it was reviewed, the actions got owners. This article is about a different class of problems — the ones no single action closes, because the solution lies in the product.
+"We get a lot of complaints about the export" does not survive the first meeting with release planning; a problem card does, because it has clients, hours and the cost of the workaround. A [blameless postmortem](/en/blog/support-lead-blameless-postmortem/) closes a single incident; this is about problems whose fix lies in the product.
 
 ## Why "we have problems" gets ignored
 
-Every support team has a list of pain points, and almost always the list does not work. Not because product does not want to hear, but because the list answers none of the questions that planning asks.
+Every support team has a list of sore points, and it almost never works: it answers none of the questions planning asks.
 
-- **Product has its own queue.** Priority is set by the release plan and by demand estimates, not by the number of messages in a support chat. A request without a number and a segment loses to any task that has an estimate.
-- **The problem is phrased as an emotion.** "Clients are complaining" does not say how many clients, which ones, or what exactly happens. Product can neither reproduce nor estimate that phrasing.
-- **The cost of inaction is invisible.** Until support has counted how many hours go into the workaround, the problem looks like a trifle next to the big tasks.
-- **There is no addressee.** A request with no owner on the product side comes back and dies in correspondence.
-- **There is no status.** A problem that is "in progress" is indistinguishable from one that was forgotten: a month later nobody will remember what was already decided.
-- **There is no reminder.** Said once, never repeated; a quarter later nobody remembers either the problem or who raised it.
+- **The problem is stated as an emotion.** "Clients are complaining" does not say how many, which ones or what exactly happens. Such a request loses to any task that has an estimate.
+- **The cost of inaction is invisible.** Until support has counted the hours spent on the workaround, the problem looks minor.
+- **No addressee and no status.** A request without an owner in product dies in correspondence, and a quarter later nobody remembers what was decided.
 
-The fork looks like this:
+## Anatomy of the card
 
-```mermaid
-flowchart TD
-    A["A problem is noticed in support"]:::neutral --> F{"How is it phrased?"}:::neutral
-    F -->|"in feelings: lots of complaints"| S["A list without data"]:::bad
-    S --> N["No priority in product"]:::bad
-    N --> P["Support pays for the workaround every day"]:::bad
-    F -->|"in facts: clients, hours, workaround"| C["A card with a status"]:::neutral
-    C --> R{"Product decides"}:::neutral
-    R -->|"accepted"| D["The cause is removed"]:::good
-    R -->|"deferred or silence"| E["Escalation with the cost of the workaround"]:::neutral
-```
-
-The difference between the branches is not the volume of the complaint but the willingness to attach numbers and an addressee to it. What follows is what that work consists of.
-
-## The anatomy of the card
-
-A card is not a form for the sake of a form. It is the minimum set of details at which someone else's pain becomes a task with an estimate. I keep eight fields:
-
-```mermaid
-mindmap
-  root((Problem card))
-    "The problem in behavioural terms"
-    "Who is affected: tickets and segments"
-    "What it costs support"
-    "Workaround and its cost"
-    "Reproduction conditions"
-    "Proposal: options and cost"
-    "Expected effect"
-    "Owner and status"
-```
+A card is the minimum set of facts at which someone else's pain becomes a task with an estimate:
 
 | Field | What goes in it | Why product needs it |
 | --- | --- | --- |
-| The problem in behavioural terms | What the client does and what they get instead of the expected result | Separates a complaint from a scenario that can be reproduced |
-| Who is affected | Tickets, segments, client criticality, frequency | Gives scale and a basis for priority |
-| Cost to support | Hours and the share of the flow, repeat contacts | Shows what inaction costs |
-| Workaround | What engineers do instead of the proper solution, and at what risk | Shows the manual work that can be removed |
+| Problem in terms of behaviour | What the client does and what they get instead of the expected | Separates a complaint from a scenario that can be reproduced |
+| Who is affected | Tickets, segments, client criticality, frequency | Gives scale and grounds for priority |
+| Cost to support | Hours and share of the flow, repeat contacts | Shows what inaction costs |
+| Workaround | What engineers do instead of a proper fix, and at what risk | Shows manual work that can be removed |
 | Reproduction conditions | Environment, version, steps, data set | Saves product weeks of clarification |
-| Proposal | Solution options with the cost of each | Turns the request from "fix it" into a choice |
-| Expected effect | What leaves the flow and what stops breaking | Makes the card comparable with other tasks |
-| Owner and status | The name of the person in product, the status, the date of the next contact | The problem stops being ownerless |
+| Proposal | Solution options with the cost of each | Turns "fix it" into a choice |
+| Expected effect | What leaves the flow and what stops breaking | Allows comparison with other tasks |
+| Owner and status | A named person in product, status, date of next touch | The problem stops being nobody's |
 
-The fields are worth going through not in the order of the table but by the ones that are most often filled in wrongly.
+Three fields are filled in wrong most often.
 
-**Who is affected.** It is the first thing any head of product asks. The answer "all clients are suffering" cannot be checked and therefore weighs nothing; the answer "here is the list of tickets, here are the segments, here are the repeat contacts" can be checked and weighs a lot. The important thing is not to exaggerate: one inflated number ruins trust in the whole card, and the next five sound cards will be read with suspicion.
+**Who is affected.** "All clients are suffering" cannot be checked and so weighs nothing; a list of tickets, segments and repeat contacts can. One inflated number spoils trust in the whole card and in the next five.
 
-**Cost to support.** It is counted from events, not by eye: how many contacts a month about this problem, how much time the workaround takes, how many of them are repeat contacts. Even a rough estimate using the formula "number of contacts multiplied by average workaround time" is stronger than no estimate. This is the only argument that sounds inside someone else's system of priorities: not "clients find it inconvenient" but "we spend this many hours a month on work that should not exist".
+**Cost and workaround.** Even a rough estimate — "number of contacts times average workaround time" — beats none. The workaround shows that the problem is already being solved by hand and that this has a price: time, risk of error, dependence on a particular engineer. That price is what makes the task urgent in someone else's priority system.
 
-**The workaround.** The field that is most often skipped, and the most important one for the conversation. A workaround shows two things: the problem is already being solved by hand, and that works worse than it seems. A workaround has a cost — time, the risk of error, dependence on a particular engineer — and that cost is exactly what makes the product task urgent.
+**Proposal.** Support sees the scenario more often than anyone and has every right to propose a fix — but as options with costs, not a demand. "We can patch the validation — cheap; we can redo the form — expensive, but it closes two more problems" gives product a choice.
 
-**The proposal.** Support has the right and the duty to propose a solution: it sees the scenario more often than anyone. But a proposal is options with a cost, not a demand. "You could fix the validation — that's cheap; you could redo the form — that's expensive and closes two more problems" gives product a choice, while "make it work properly" gives only irritation.
+**Owner and status.** A named person in product turns the card from a letter into a task. Not "the product team" but the engineer or area owner who took it; the status and the date of the next touch keep the card from sinking.
 
-**Owner and status.** The name of a person in product turns the card from a letter into a task. Not "the product team", but an engineer or a domain owner who has taken the card. The status and the date of the next contact exist so the card does not sink.
-
-Three rules without which the card falls apart: one card, one problem (if there are three causes inside, none of them moves); the card contains no judgements about people and no emotions, only facts and scenarios; and everything recorded can be checked against the tracker or the documentation.
+One card, one problem: if there are three causes inside, none of them moves. No judgements of people, and everything written can be checked against the tracker.
 
 <!-- вилка: поля своей карточки — как называется, где лежит, что реально заполняется, а что приходится вытаскивать руками. -->
 
 ## The quarterly report of top causes
 
-Cards are the unit of work; the report is how they are shown together. Once a quarter I put together a page with the top causes: it is read by the person who allocates product priorities, and whether these problems reach the plan depends on it.
+Once a quarter I put together a page of top causes for whoever sets product priorities. For each cause: the card and its wording, scale, cost to support, trend, status and what we ask for. The trend matters more than the absolute number: a slowly growing problem becomes the main one in two quarters.
 
-The format is deliberately short: one page, no presentation, with a table for each cause.
-
-- **The card number and the statement of the problem** — one line, in terms of client behaviour.
-- **Scale**: contacts over the quarter and the number of affected clients.
-- **Cost to support**: hours and the share of the flow.
-- **Trend**: growing, stable, declining. Trend matters more than the absolute number: a slowly growing problem becomes the main one two quarters later.
-- **Status and owner** on the product side.
-- **What we ask for**: a decision or a decision about priority, phrased as a choice.
-
-The rules for what gets into the report are strict and useful:
-
-- only cards with data make it into the report — otherwise it is a wish list;
-- sorting by cost to support, not by date of appearance: the goal is to clear the flow, not to keep a chronicle;
-- the report includes a "what has already been done" block: cards accepted and closed. Without it the meeting turns into a list of grievances and loses allies;
-- the report does not repeat last quarter's resolutions line by line: every previous line needs a status.
-
-It is better to prepare the report for a specific decision. Nobody will work through "here are twenty problems"; "here are five, two of which we ask you to take into the quarter, and for the rest we ask for a decision to defer" is discussable and ends with a result.
+Only cards with data make it into the report, it is sorted by cost to support, and a "what has already been done" block is mandatory: without it the meeting becomes a list of grievances and loses allies. Every line from the previous quarter needs a status, not a repeated resolution. Nobody will go through "here are twenty problems"; "here are five, we ask you to take two this quarter and to decide on deferral for the rest" ends with a result.
 
 <!-- вилка: формат своего отчёта — кому идёт, какой объём, что из него попало в план продукта. -->
 
-## Statuses and the escalation of silence
+## Statuses and escalating silence
 
-A card without a status turns into a letter to nowhere. So the status has rules, and the main one is: product sets the status, support is responsible for the data and the reminder dates.
+Product sets the status; support is responsible for the data and the reminder dates.
 
 ```mermaid
 flowchart TD
-    D["Draft of the card"]:::neutral --> S["Sent to product"]:::neutral
+    D["Card draft"]:::neutral --> S["Sent to product"]:::neutral
     S --> A{"Status received?"}:::neutral
     A -->|"accepted"| W["Work in the product backlog"]:::good
-    A -->|"deferred"| L["The workaround stays, the cost is known"]:::neutral
+    A -->|"deferred"| L["Workaround stays, cost is known"]:::neutral
     L --> Q{"Two quarters passed?"}:::neutral
-    A -->|"rejected"| R["The reason for the refusal is recorded"]:::neutral
-    R --> N["An answer to clients and the workaround"]:::bad
+    A -->|"rejected"| R["Reason for rejection recorded"]:::neutral
+    R --> N["Answer to clients and workaround"]:::bad
     A -->|"silence"| Q
     Q -->|"yes"| E["Escalation with the cost of the workaround"]:::neutral
     Q -->|"no"| S
 ```
 
-What stands behind this scheme:
+- **Silence is not a status.** With no answer by the agreed date, the card is marked "silence" with a date: it is silence that eats quarters, not rejections.
+- **Deferred — with a review date.** Without a date, "deferred" is a polite "never". A rejection is a result too: the reason is recorded and the workaround becomes a visible expense.
+- **Escalation — with numbers.** After two quarters of deferral the conversation goes a level up, with the cost of the workaround over the period and the risk. How to [ask for decisions rather than sympathy](/en/blog/support-lead-ask-for-decisions/) is a separate skill.
 
-- **Silence is not a status.** If there is no answer within the agreed period, the card gets a "silence" mark with a date. This is not a formality: it is silence that eats quarters, not refusals.
-- **Deferred is not a refusal.** A deferral has a reason and a review date. Without a date, "deferred" is a polite "never".
-- **Rejected is a result too.** The reason is recorded, support tells the clients and keeps living with the workaround. That is more honest than silence: the workaround becomes a visible expense.
-- **Escalation — with numbers.** If a problem has been deferred two quarters in a row, the conversation moves a level up — not in the format "product doesn't hear us" but with the cost of the workaround over the period and the risk. [Asking for decisions rather than sympathy](/en/blog/support-lead-ask-for-decisions/) is a separate skill, and it was already covered in the previous part of the series.
-
-A separate rule is about what must not be in an escalation. Cards are not used as an argument in disputes between teams or as a way to show who is to blame for a delay. As soon as a card becomes a weapon, product starts defending itself instead of reading the data, and the channel closes.
+A card must not become a weapon in an argument about who is to blame for a delay: then product starts defending itself instead of reading the data, and the channel closes.
 
 <!-- вилка: как у вас устроены статусы — кто их ставит, сколько живёт карточка без ответа, был ли случай эскалации. -->
 
 ## What changes when cards work
 
-The changes are not immediate and not only in the numbers — the conversations change most of all.
-
-Product priority stops depending on the volume of the last letter. A queue appears that has grounds: the number of clients and the cost of the workaround. Such a queue can still be argued about, but substantively — for instance, about which cost counts as higher.
-
-Support stops being the only place where the problem is known. It gets an owner on the other side, and the lead gets a way to show management what is happening with the flow without retelling tickets one by one.
-
-A history forms. A year later it is visible which problems get solved, which are closed by a refusal and what that means for clients. That is the most convincing argument in the next conversation about resources: not promises but a list of decisions and their consequences.
-
-And the behaviour of engineers changes. When a problem has a number and a status, a first-line engineer stops feeling that they are writing into the void: their observations become data. This is perhaps the cheapest way to raise engagement that I know.
+Product priority stops depending on how loud the last email was: the queue gets grounds — the number of clients and the cost of the workaround. Support stops being the only place that knows about the problem: it gets an owner on the other side, and the lead gets a way to show management what is happening with the flow without retelling tickets one by one. A year later you can see which problems were fixed and which were closed with a refusal, and that is the strongest argument in a conversation about resources. And a first-line engineer stops writing into the void: their observations become data with a number and a status.
 
 <!-- вилка: история одной карточки — от записи до решения продукта: что было в данных, какой аргумент сработал, что изменилось после. -->
 
-A problem card is not bureaucracy but the minimum format at which a client's pain becomes a task with a cost and an owner. The next article of the series — ["A metric without an action is a picture: the metric passport"](/en/blog/support-lead-metric-passport/) — is about making sure that the numbers these cards rest on are actually used by someone to make decisions.
+To make sure the numbers behind the cards are actually used for decisions, you need a [metric passport](/en/blog/support-lead-metric-passport/).
 
 <!-- lang:he -->
 
 ## מבוא
 
-התמיכה היא המקום היחיד בחברה שבו רואים מה באמת נשבר אצל הלקוח. המוצר מסתכל על מדדים, אנליטיקה ותוכנית השחרור; התמיכה מסתכלת על אנשים שלא הצליחו לעשות את העבודה שלהם. בין שתי התמונות האלה בדרך כלל אין ערוץ, ובעיה שכותבים עליה כל יום בפניות חיה שנים בתוך התמיכה כ"מאפיין של המוצר".
+התמיכה היא המקום היחיד בחברה שבו רואים מה באמת נשבר אצל הלקוח. המוצר מסתכל על מדדים ועל תוכנית השחרור, התמיכה — על אנשים שלא הצליחו לעשות את העבודה שלהם. בין שתי התמונות האלה בדרך כלל אין ערוץ, ובעיה שכותבים עליה בפניות כל יום חיה בתמיכה שנים כ"מאפיין של המוצר".
 
-אני משוכנע שלמנהל התמיכה יש את הנתונים הכי ישרים על בעיות של לקוחות בחברה. השאלה היחידה היא באיזו צורה הנתונים האלה יוצאים החוצה. הניסוח "יש לנו הרבה תלונות על הייצוא" לא שורד פגישה ראשונה עם תכנון השחרור, וכרטיס בעיה שורד — כי יש בו לקוחות, שעות ומחיר של מעקף.
-
-[הניתוח blameless מהמאמר הקודם בסדרה](/he/blog/support-lead-blameless-postmortem/) עסק בתקלה בודדת: התקלה קרתה, נותחה, ולפעולות נמצאו בעלים. המאמר הזה עוסק בסוג אחר של בעיות — כאלה שלא נסגרות בפעולה אחת, כי הפתרון נמצא במוצר.
+"יש לנו הרבה תלונות על הייצוא" לא שורד את הפגישה הראשונה עם תכנון השחרור; כרטיס בעיה שורד, כי יש בו לקוחות, שעות ומחיר המעקף. [ניתוח blameless](/he/blog/support-lead-blameless-postmortem/) סוגר תקלה בודדת; כאן מדובר בבעיות שהפתרון שלהן נמצא במוצר.
 
 ## למה מתעלמים מ"יש לנו בעיות"
 
-רשימת הכאבים קיימת בכל תמיכה, וכמעט תמיד היא לא עובדת. הבעיה היא לא שהמוצר לא רוצה לשמוע, אלא שהרשימה לא עונה על אף שאלה שתכנון השחרור שואל.
+בכל תמיכה יש רשימת כאבים, וכמעט תמיד היא לא עובדת: היא לא עונה על אף שאלה שהתכנון שואל.
 
-- **למוצר יש תור משלו.** העדיפות נקבעת לפי תוכנית השחרור והערכת הביקוש, לא לפי מספר ההודעות בצ'אט התמיכה. בקשה בלי מספר ובלי סגמנט מפסידה לכל משימה שיש לה הערכה.
-- **הבעיה מנוסחת כרגש.** "לקוחות מתלוננים" לא אומר כמה לקוחות, אילו, ומה בדיוק קורה. המוצר לא יכול לא לשחזר ולא להעריך ניסוח כזה.
-- **לא רואים את מחיר אי־המעש.** כל עוד התמיכה לא ספרה כמה שעות הולכות על המעקף, הבעיה נראית זוטה לעומת המשימות הגדולות.
-- **אין נמען.** בקשה בלי בעלים בצד המוצר חוזרת חזרה ומתה בהתכתבות.
-- **אין סטטוס.** בעיה ש"בתהליך" אינה ניתנת להבחנה מבעיה שנשכחה: כעבור חודש איש לא יזכור מה כבר הוחלט.
-- **אין תזכורת.** אמרנו פעם אחת — לא חזרנו על זה; כעבור רבעון איש לא יזכור לא את הבעיה ולא מי העלה אותה.
-
-ההסתעפות נראית כך:
-
-```mermaid
-flowchart TD
-    A["הבעיה זוהתה בתמיכה"]:::neutral --> F{"במה היא מנוסחת?"}:::neutral
-    F -->|"ברגשות: הרבה תלונות"| S["רשימה בלי נתונים"]:::bad
-    S --> N["אין עדיפות במוצר"]:::bad
-    N --> P["התמיכה משלמת על המעקף כל יום"]:::bad
-    F -->|"בעובדות: לקוחות, שעות, מעקף"| C["כרטיס עם סטטוס"]:::neutral
-    C --> R{"החלטת המוצר"}:::neutral
-    R -->|"התקבלה"| D["הסיבה טופלה"]:::good
-    R -->|"נדחתה או שתיקה"| E["הסלמה עם מחיר המעקף"]:::neutral
-```
-
-ההבדל בין הענפים הוא לא בעוצמת התלונה אלא בנכונות לצרף לה מספרים ונמען. בהמשך — ממה מורכבת העבודה הזאת.
+- **הבעיה מנוסחת כרגש.** "לקוחות מתלוננים" לא אומר כמה לקוחות, אילו ומה בדיוק קורה. בקשה כזאת מפסידה לכל משימה שיש לה הערכה.
+- **לא רואים את מחיר אי־המעש.** כל עוד התמיכה לא ספרה את השעות שהולכות על המעקף, הבעיה נראית זוטה.
+- **אין נמען ואין סטטוס.** בקשה בלי בעלים במוצר מתה בהתכתבות, וכעבור רבעון איש לא זוכר מה הוחלט.
 
 ## אנטומיה של הכרטיס
 
-הכרטיס הוא לא טופס לשם הטופס. זה סט מינימלי של פרטים שבו כאב של מישהו אחר הופך למשימה עם הערכה. אני מחזיק שמונה שדות:
-
-```mermaid
-mindmap
-  root((כרטיס בעיה))
-    "הבעיה במונחי התנהגות"
-    "מי נפגע: פניות וסגמנטים"
-    "כמה זה עולה לתמיכה"
-    "המעקף ומחירו"
-    "תנאי שחזור"
-    "הצעה: אפשרויות ומחיר"
-    "האפקט הצפוי"
-    "בעלים וסטטוס"
-```
+הכרטיס הוא סט המידע המינימלי שבו כאב של מישהו אחר הופך למשימה עם הערכה:
 
 | שדה | מה בו | למה זה נחוץ למוצר |
 | --- | --- | --- |
@@ -380,49 +222,31 @@ mindmap
 | האפקט הצפוי | מה ייצא מהזרימה ומה יפסיק להישבר | מאפשר להשוות למשימות אחרות |
 | בעלים וסטטוס | שם האדם במוצר, סטטוס, תאריך המגע הבא | הבעיה מפסיקה להיות בלי בעלים |
 
-את השדות שווה לפרק לא לפי סדר הטבלה, אלא לפי אלה שממלאים בהם שגוי הכי הרבה.
+שלושה שדות ממלאים לא נכון לעתים קרובות במיוחד.
 
-**מי נפגע.** זאת השאלה הראשונה שכל מנהל מוצר שואל. התשובה "כל הלקוחות סובלים" אינה ניתנת לבדיקה ולכן לא שוקלת כלום; התשובה "הנה רשימת הפניות, הנה הסגמנטים, הנה הפניות החוזרות" — ניתנת לבדיקה ושוקלת הרבה. חשוב לא להגזים: מספר אחד מנופח הורג את האמון בכל הכרטיס, וחמשת הכרטיסים התקינים הבאים ייקראו בחשדנות.
+**מי נפגע.** "כל הלקוחות סובלים" אי אפשר לבדוק, ולכן זה לא שוקל כלום; רשימת פניות, סגמנטים ופניות חוזרות — אפשר. מספר מנופח אחד הורס את האמון בכל הכרטיס, וגם בחמשת הבאים.
 
-**מחיר לתמיכה.** מחשיבים לא לפי העין אלא לפי אירועים: כמה פניות בחודש על הבעיה הזאת, כמה זמן הולך על המעקף, כמה מהן חוזרות. גם הערכה גסה לפי הנוסחה "מספר הפניות כפול זמן המעקף הממוצע" חזקה יותר מהיעדר הערכה. זה הטיעון היחיד שנשמע בתוך מערכת עדיפויות זרה: לא "ללקוחות לא נוח", אלא "אנחנו מוציאים כל כך הרבה שעות בחודש על עבודה שלא אמורה להתקיים".
+**מחיר ומעקף.** אפילו הערכה גסה — "מספר הפניות כפול הזמן הממוצע של המעקף" — עדיפה על כלום. המעקף מראה שכבר פותרים את הבעיה ידנית ושיש לזה מחיר: זמן, סיכון לטעות, תלות במוקדן מסוים. המחיר הזה הוא מה שהופך את המשימה לדחופה במערכת העדיפויות של מישהו אחר.
 
-**המעקף.** השדה שמדלגים עליו לרוב, והוא החשוב ביותר לשיחה. המעקף מראה שני דברים: את הבעיה כבר פותרים בידיים, וזה עובד פחות טוב ממה שנדמה. למעקף יש מחיר — זמן, סיכון טעות, תלות במוקדן מסוים — והוא בדיוק מה שהופך את משימת המוצר לדחופה.
+**הצעה.** התמיכה רואה את התרחיש יותר מכולם ורשאית להציע פתרון — אבל כאפשרויות עם מחיר, לא כדרישה. "אפשר לתקן את הוולידציה — זול; אפשר לבנות מחדש את הטופס — יקר, אבל זה יסגור עוד שתי בעיות" נותן למוצר בחירה.
 
-**ההצעה.** לתמיכה יש זכות ואף חובה להציע פתרון: היא רואה את התרחיש יותר מכולם. אבל הצעה היא אפשרויות עם מחיר, לא דרישה. "אפשר לתקן את הוולידציה — זה זול; אפשר לבנות מחדש את הטופס — זה יקר וסוגר עוד שתי בעיות" נותן למוצר בחירה, ואילו "תעשו כמו שצריך" נותן רק עצבים.
+**בעלים וסטטוס.** שם של אדם במוצר הופך את הכרטיס ממכתב למשימה. לא "צוות המוצר", אלא המהנדס או בעל התחום שלקח אותו; הסטטוס ותאריך המגע הבא לא נותנים לכרטיס לטבוע.
 
-**בעלים וסטטוס.** שם של אדם במוצר הופך את הכרטיס ממכתב למשימה. לא "צוות המוצר", אלא מוקדן או בעלים של תחום שלקח את הכרטיס. סטטוס ותאריך המגע הבא נחוצים כדי שהכרטיס לא ישקע.
-
-שלושה כללים שבלעדיהם הכרטיס מתפרק: כרטיס אחד — בעיה אחת (אם בפנים שלוש סיבות, אף אחת לא זזה); בכרטיס אין הערכות של אנשים ורגשות, רק עובדות ותרחישים; וכל מה שרשום אפשר לבדוק בטראקר או בתיעוד.
+כרטיס אחד — בעיה אחת: אם יש בו שלוש סיבות, אף אחת לא זזה. אין בו הערכות של אנשים, וכל מה שנכתב ניתן לבדיקה מול הטראקר.
 
 <!-- вилка: поля своей карточки — как называется, где лежит, что реально заполняется, а что приходится вытаскивать руками. -->
 
 ## דוח רבעוני של הסיבות המובילות
 
-כרטיסים הם יחידת העבודה, והדוח הוא הדרך להראות אותם יחד. פעם ברבעון אני מרכיב עמוד עם הסיבות המובילות: קורא אותו מי שמחלק את העדיפויות במוצר, וממנו תלוי אם הבעיות האלה ייכנסו לתוכנית.
+פעם ברבעון אני מכין עמוד של הסיבות המובילות למי שקובע את סדרי העדיפויות של המוצר. לכל סיבה: הכרטיס והניסוח, קנה המידה, המחיר לתמיכה, המגמה, הסטטוס ומה אנחנו מבקשים. המגמה חשובה מהמספר המוחלט: בעיה שגדלה לאט תהפוך בתוך שני רבעונים לעיקרית.
 
-הפורמט קצר במכוון: עמוד אחד, בלי מצגת, עם טבלה לכל סיבה.
-
-- **מספר הכרטיס וניסוח הבעיה** — שורה אחת, במונחי ההתנהגות של הלקוח.
-- **קנה מידה**: פניות ברבעון ומספר הלקוחות שנפגעו.
-- **מחיר לתמיכה**: שעות וחלק הזרימה.
-- **מגמה**: עולה, יציבה, יורדת. המגמה חשובה יותר מהמספר המוחלט: בעיה שגדלה לאט תהפוך בעוד שני רבעים לראשונה.
-- **סטטוס ובעלים** בצד המוצר.
-- **מה אנחנו מבקשים**: פתרון או החלטה על עדיפות, מנוסחת כבחירה.
-
-כללי הסינון לדוח נוקשים ושימושיים:
-
-- לדוח נכנסים רק כרטיסים עם נתונים — אחרת זאת רשימת משאלות;
-- מיון לפי מחיר לתמיכה, לא לפי תאריך ההופעה: המטרה היא לפנות את הזרימה, לא לתעד כרוניקה;
-- לדוח נכנס בלוק "מה כבר נעשה": כרטיסים שהתקבלו ונסגרו. בלעדיו הפגישה הופכת לרשימת תלונות ומאבדת בעלי ברית;
-- הדוח לא חוזר על החלטות הרבעון הקודם שורה בשורה: לכל שורה מהעבר נדרש סטטוס.
-
-עדיף להכין את הדוח לקראת החלטה מסוימת. "הנה עשרים בעיות" לא יפרק אף אחד; "הנה חמש, מתוכן שתיים אנחנו מבקשים לקחת לרבעון, ובשאר אנחנו מבקשים החלטה על דחייה" — נושא לדיון ומסתיים בתוצאה.
+לדוח נכנסים רק כרטיסים עם נתונים, המיון הוא לפי המחיר לתמיכה, ובלוק "מה כבר נעשה" הוא חובה: בלעדיו הפגישה הופכת לרשימת טענות ומאבדת בעלי ברית. לכל שורה מהרבעון הקודם צריך סטטוס, לא חזרה על אותה החלטה. על "הנה עשרים בעיות" אף אחד לא יעבור; "הנה חמש, שתיים אנחנו מבקשים לקחת ברבעון הזה, ועל השאר — החלטה על דחייה" נגמר בתוצאה.
 
 <!-- вилка: формат своего отчёта — кому идёт, какой объём, что из него попало в план продукта. -->
 
 ## סטטוסים והסלמה של שתיקה
 
-כרטיס בלי סטטוס הופך למכתב לשום מקום. לכן לסטטוס יש כללים, והחשוב שבהם: את הסטטוס קובע המוצר, והתמיכה אחראית לנתונים ולמועדי התזכורות.
+את הסטטוס קובע המוצר, והתמיכה אחראית לנתונים ולמועדי התזכורות.
 
 ```mermaid
 flowchart TD
@@ -430,7 +254,7 @@ flowchart TD
     S --> A{"התקבל סטטוס?"}:::neutral
     A -->|"אושר"| W["עבודה בתור העבודה של המוצר"]:::good
     A -->|"נדחה למועד אחר"| L["המעקף נשאר, המחיר ידוע"]:::neutral
-    L --> Q{"עברו שני רבעים?"}:::neutral
+    L --> Q{"עברו שני רבעונים?"}:::neutral
     A -->|"סורב"| R["סיבת הסירוב נרשמת"]:::neutral
     R --> N["מענה ללקוחות ומעקף"]:::bad
     A -->|"שתיקה"| Q
@@ -438,29 +262,18 @@ flowchart TD
     Q -->|"לא"| S
 ```
 
-מה עומד מאחורי התרשים הזה:
+- **שתיקה היא לא סטטוס.** אם אין תשובה במועד שסוכם, הכרטיס מסומן "שתיקה" עם תאריך: את הרבעונים אוכלת דווקא השתיקה, לא הסירובים.
+- **נדחה — עם תאריך לבחינה מחדש.** בלי תאריך, "נדחה" הוא "אף פעם" מנומס. גם סירוב הוא תוצאה: הסיבה נרשמת, והמעקף הופך להוצאה גלויה.
+- **הסלמה — עם מספרים.** אחרי שני רבעונים של דחייה השיחה עולה רמה — עם מחיר המעקף לתקופה והסיכון. איך [לבקש החלטות ולא אמפתיה](/he/blog/support-lead-ask-for-decisions/) — זה כישור נפרד.
 
-- **שתיקה היא לא סטטוס.** אם אין תשובה במועד שסוכם, הכרטיס מקבל סימון "שתיקה" עם תאריך. זה לא פורמליות: דווקא השתיקה אוכלת רבעים, לא הסירובים.
-- **נדחה למועד אחר — לא סירוב.** לדחייה יש סיבה ותאריך בחינה מחדש. בלי תאריך, "נדחה" הוא "אף פעם" מנומס.
-- **סירוב הוא גם תוצאה.** הסיבה נרשמת, התמיכה מודיעה ללקוחות וממשיכה לחיות עם המעקף. זה ישר יותר משתיקה: המעקף הופך להוצאה גלויה.
-- **הסלמה — עם מספרים.** אם הבעיה נדחתה שני רבעים ברצף, השיחה עוברת לרמה גבוהה יותר — לא בנוסח "המוצר לא שומע אותנו", אלא עם מחיר המעקף בתקופה והסיכון. [לבקש החלטות ולא אמפתיה](/he/blog/support-lead-ask-for-decisions/) זה כישור נפרד, והוא כבר נותח בחלק הקודם של הסדרה.
-
-כלל נפרד — על מה שאסור שיהיה בהסלמה. אין להשתמש בכרטיסים כטיעון בוויכוחים בין צוותים או כדרך להראות מי אשם בעיכוב. ברגע שהכרטיס הופך לנשק, המוצר מתחיל להתגונן במקום לקרוא נתונים, והערוץ נסגר.
+אסור שהכרטיס יהפוך לנשק בוויכוח על מי אשם בעיכוב: אז המוצר מתחיל להתגונן במקום לקרוא נתונים, והערוץ נסגר.
 
 <!-- вилка: как у вас устроены статусы — кто их ставит, сколько живёт карточка без ответа, был ли случай эскалации. -->
 
 ## מה משתנה כשהכרטיסים עובדים
 
-את השינויים רואים לא מיד ולא רק במספרים — יותר מכל משתנות השיחות.
-
-עדיפות המוצר מפסיקה להיות תלויה בעוצמה של המכתב האחרון. נוצר תור שיש לו בסיס: מספר הלקוחות ומחיר המעקף. על תור כזה אפשר להתווכח, אבל כבר לעניין — למשל על השאלה איזה מחיר נחשב גבוה יותר.
-
-התמיכה מפסיקה להיות המקום היחיד שיודע על הבעיה. יש לה בעלים בצד השני, ולמנהל התמיכה — דרך להראות להנהלה מה קורה בזרימה, בלי לספר פניות אחת אחת.
-
-נוצרת היסטוריה. כעבור שנה רואים אילו בעיות נפתרות, אילו נסגרות בסירוב ומה זה אומר ללקוחות. זה הטיעון המשכנע ביותר בשיחה הבאה על משאבים: לא הבטחות, אלא רשימת החלטות והשלכותיהן.
-
-וגם ההתנהגות של המוקדנים משתנה. כשבעיה יש מספר וסטטוס, מוקדן בקו הראשון מפסיק להרגיש שהוא כותב לשום מקום: התצפיות שלו הופכות לנתונים. זאת כנראה הדרך הזולה ביותר להעלות מעורבות שאני מכיר.
+העדיפות של המוצר מפסיקה להיות תלויה בכמה רועש היה המייל האחרון: לתור יש בסיס — מספר הלקוחות ומחיר המעקף. התמיכה מפסיקה להיות המקום היחיד שיודע על הבעיה: יש לה בעלים בצד השני, ולמנהל התמיכה יש דרך להראות להנהלה מה קורה בזרימה בלי לספר על הפניות אחת־אחת. אחרי שנה רואים אילו בעיות נפתרו ואילו נסגרו בסירוב, וזה הטיעון החזק ביותר בשיחה על משאבים. והמוקדן בקו הראשון מפסיק לכתוב לחלל: התצפיות שלו הופכות לנתונים עם מספר וסטטוס.
 
 <!-- вилка: история одной карточки — от записи до решения продукта: что было в данных, какой аргумент сработал, что изменилось после. -->
 
-כרטיס בעיה הוא לא ביורוקרטיה אלא פורמט מינימלי שבו כאב של לקוח הופך למשימה עם מחיר ובעלים. המאמר הבא בסדרה — ["מדד בלי פעולה הוא תמונה: דרכון המדד"](/he/blog/support-lead-metric-passport/) — על איך לוודא שהמספרים שעליהם עומדים הכרטיסים האלה באמת משמשים מישהו להחלטות.
+כדי שמישהו באמת ישתמש להחלטות במספרים שעליהם עומדים הכרטיסים, צריך [דרכון מדד](/he/blog/support-lead-metric-passport/).

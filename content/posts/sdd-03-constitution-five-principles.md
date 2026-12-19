@@ -3,6 +3,8 @@ slug: sdd-03-constitution-five-principles
 view: dev
 date: 2026-05-04
 tags: ["spec-driven-dev", "ai-agents"]
+series: sdd-live
+part: 3
 translations:
   ru:
     title: "/speckit.constitution: пять принципов, которые читает и человек, и агент"
@@ -19,25 +21,21 @@ translations:
 
 ## Зачем ещё один документ
 
-К этому моменту у проекта уже были README, `ARCHITECTURE.md` и файл инструкций для агента. Зачем конституция?
+У проекта уже были README, `ARCHITECTURE.md` и файл инструкций для агента. Но это документы **разного жанра**. README описывает проект для новичка, инструкции агенту — как оформлять коммиты. Конституция — нормативный документ: она задаёт правила, которые нельзя нарушить, даже если задача очень просит. А спека описывает одну фичу и не имеет права менять правила игры.
 
-Потому что это документы **разного жанра**. README описывает проект для человека, который зашёл впервые. Инструкции агенту говорят, как оформлять коммиты и не трогать чужие файлы. Конституция — нормативный документ: она задаёт правила, которые нельзя нарушить, даже если задача очень просит.
+## Пять принципов
 
-Разница видна по языку. README может сказать «обычно мы предпочитаем X». Конституция говорит «X — обязательно» и объясняет, что будет, если сделать Y. Спека же описывает одну фичу и не имеет права менять правила игры.
+Конституция лежит в `.specify/memory/`. Заголовки — дословно:
 
-## Что в ней сейчас
+1. **I. Contracts First** — NON-NEGOTIABLE.
+2. **II. Configuration Is Data, Never Code** — конфиг инстанса это данные, а не ветка в коде: один код, много инстансов.
+3. **III. Offline-Testable By Default** — тест не требует сети и живых сервисов: провайдеры подменяются фейками.
+4. **IV. One Pod, Instance-Scoped Names** — имена ресурсов привязаны к инстансу, второй инстанс не перетрёт данные первого.
+5. **V. Durable Jobs, Observable Failures** — NON-NEGOTIABLE: фоновое задание не теряется молча, любое падение оставляет наблюдаемый след.
 
-Конституция лежит в `.specify/memory/` и состоит из пяти принципов. Заголовки — дословно:
+Если задача требует нарушить I или V, правильный ответ — не исключение, а пересмотр задачи.
 
-1. **I. Contracts First** — NON-NEGOTIABLE
-2. **II. Configuration Is Data, Never Code**
-3. **III. Offline-Testable By Default**
-4. **IV. One Pod, Instance-Scoped Names**
-5. **V. Durable Jobs, Observable Failures** — NON-NEGOTIABLE
-
-Два из пяти помечены как незыблемые: если задача требует нарушить I или V, правильный ответ — не «сделать исключение», а пересмотреть задачу.
-
-Вот фрагмент первого принципа:
+Фрагмент первого принципа:
 
 ```text
 ### I. Contracts First (NON-NEGOTIABLE)
@@ -51,43 +49,21 @@ translations:
   недоработкой документации.
 ```
 
-Последняя строчка — самая важная. До конституции было наоборот: если код расходился с `CONTRACTS.md`, я правил документ «по факту». Теперь расхождение — это баг в коде или баг в контракте, третьего не дано.
+Последняя строчка — самая важная. Раньше, если код расходился с `CONTRACTS.md`, я правил документ «по факту». Теперь расхождение — баг в коде или баг в контракте, третьего не дано.
 
 ## Принцип I в жизни
 
-Самый наглядный пример — та самая фича из серии. Добавляем событие `function_next_payload`, которое в TRACE-режиме показывает, что за задания функция выбрала следующими.
+Фича серии — событие `function_next_payload`, которое в TRACE-режиме показывает, какие задания функция выбрала следующими. Порядок строгий: сначала событие описывается в `docs/CONTRACTS.md`, версия контракта поднимается с **v4.11** до **v4.12** (изменение аддитивное — MINOR), и только потом появляется первая строчка кода.
 
-Порядок действий строго такой:
-
-1. В `docs/CONTRACTS.md` описывается новое событие и его поля.
-2. Версия контракта поднимается с **v4.11** до **v4.12** — изменение аддитивное, значит MINOR.
-3. Только после этого появляется первая строчка кода.
-
-Пункт 2 звучит как бюрократия, но он бесплатно решает вопрос совместимости: любой потребитель видит в changelog контракта, что ему ничего не сломали, а просто добавили новое событие, которое можно игнорировать.
+Подъём версии звучит как бюрократия, но бесплатно решает вопрос совместимости: потребитель видит в changelog, что ему ничего не сломали, а лишь добавили событие, которое можно игнорировать.
 
 ## Что изменилось в работе с агентом
 
-Главный эффект — не в коде, а в разговоре. Раньше любая просьба «добавь поле в событие» имела шанс закончиться переписанным соседним событием, потому что агенту показалось логичнее. Сейчас можно остановить работу одной фразой: «это против принципа I».
+Раньше просьба «добавь поле в событие» могла закончиться переписанным соседним событием, потому что агенту так показалось логичнее. Теперь работу останавливает одна фраза: «это против принципа I». А чаще агент, прочитав конституцию в начале сессии, сам спрашивает: «Сначала нужно обновить `docs/CONTRACTS.md` и поднять MINOR-версию — сделать?»
 
-Агент читает конституцию в начале сессии и в конкретном случае сам говорит: «Для этого изменения нужно сначала обновить `docs/CONTRACTS.md` и поднять MINOR-версию — сделать?».
+## Конституция работает, пока она короткая
 
-Отдельно полезны принципы III и V. Третий запрещает решение, которое нельзя проверить локально без живого Jira и телефонии — именно из него выросла любовь к семнадцати тестам на событие, о котором никто не просил. Пятый говорит, что фоновое задание не может потеряться молча: любое падение обязано оставить наблюдаемый след.
-
-Что стоит за остальными тремя — коротко:
-
-- **II. Configuration Is Data, Never Code.** Конфиг инстанса — это данные, а не ветка в коде. Один код — много инстансов, каждый со своим конфигом.
-- **III. Offline-Testable By Default.** Тест не должен требовать сети и живых сервисов: провайдеры подменяются фейками, а не моками «на всякий случай».
-- **IV. One Pod, Instance-Scoped Names.** Всё живёт в одном поде, имена ресурсов привязаны к инстансу. Второй инстанс не может случайно перетереть данные первого.
-
-Эти три не помечены как незыблемые, но проверяются так же строго: расхождение с ними — дефект спеки, а не вопрос вкуса.
-
-## Правило, которое легко недооценить
-
-Конституция работает лишь пока она короткая. Пять принципов читаются за две минуты и запоминаются. Двадцать принципов не читает никто — ни человек, ни агент, — и тогда нормативный документ превращается в декорацию.
-
-Если хочется добавить шестой — сначала попробуйте найти принцип, который он уточняет. Почти всегда это уточнение, а не новый принцип.
-
-Основа есть. Дальше — как на ней выглядит спека одной маленькой фичи, и почему она занимает восемнадцать требований.
+Пять принципов читаются за две минуты и запоминаются. Двадцать не читает никто — ни человек, ни агент, — и нормативный документ превращается в декорацию. Если хочется добавить шестой, сначала поищите принцип, который он уточняет. Почти всегда это уточнение.
 
 ---
 
@@ -97,25 +73,21 @@ translations:
 
 ## Why yet another document
 
-By that point the project already had a README, `ARCHITECTURE.md` and an agent instruction file. Why a constitution?
+The project already had a README, `ARCHITECTURE.md` and an agent instruction file. But these are documents of **different genres**. A README describes the project for a newcomer, agent instructions say how to format commits. A constitution is a normative document: it sets rules that must not be broken even when a task really asks for it. And a spec describes one feature and has no right to change the rules of the game.
 
-Because these are documents of **different genres**. A README describes the project for someone who just walked in. Agent instructions say how to format commits and which files not to touch. A constitution is a normative document: it sets rules that must not be broken even when a task really asks for it.
+## Five principles
 
-The difference shows in the language. A README may say "we usually prefer X". A constitution says "X is mandatory" and explains what happens if you do Y. A spec describes one feature and has no right to change the rules of the game.
+The constitution lives in `.specify/memory/`. The headings verbatim:
 
-## What is in it now
+1. **I. Contracts First** — NON-NEGOTIABLE.
+2. **II. Configuration Is Data, Never Code** — instance config is data, not a branch in the code: one codebase, many instances.
+3. **III. Offline-Testable By Default** — a test needs no network or live services: providers are replaced with fakes.
+4. **IV. One Pod, Instance-Scoped Names** — resource names are bound to the instance, so a second instance cannot overwrite the first one's data.
+5. **V. Durable Jobs, Observable Failures** — NON-NEGOTIABLE: a background job is never lost silently, any crash leaves an observable trace.
 
-The constitution lives in `.specify/memory/` and consists of five principles. The headings verbatim:
+If a task requires breaking I or V, the right answer is to revisit the task, not to make an exception.
 
-1. **I. Contracts First** — NON-NEGOTIABLE
-2. **II. Configuration Is Data, Never Code**
-3. **III. Offline-Testable By Default**
-4. **IV. One Pod, Instance-Scoped Names**
-5. **V. Durable Jobs, Observable Failures** — NON-NEGOTIABLE
-
-Two of the five are marked inviolable: if a task requires breaking I or V, the right answer is to revisit the task, not to make an exception.
-
-Here is a fragment of the first principle:
+A fragment of the first principle:
 
 ```text
 ### I. Contracts First (NON-NEGOTIABLE)
@@ -129,43 +101,21 @@ and only then implemented in code.
   an underdocumented feature.
 ```
 
-The last line matters most. Before the constitution it was the opposite: if code diverged from `CONTRACTS.md`, I edited the document "to match reality". Now a divergence is either a code bug or a contract bug — there is no third option.
+The last line matters most. Before, if code diverged from `CONTRACTS.md`, I edited the document "to match reality". Now a divergence is either a code bug or a contract bug — there is no third option.
 
 ## Principle I in practice
 
-Take the feature of the series. We add a `function_next_payload` event that, in TRACE mode, shows which jobs a function picked next.
+The series feature is a `function_next_payload` event that, in TRACE mode, shows which jobs a function picked next. The order is strict: first the event is described in `docs/CONTRACTS.md`, the contract version goes from **v4.11** to **v4.12** (the change is additive, so MINOR), and only then does the first line of code appear.
 
-The order of operations is strict:
+The version bump sounds bureaucratic, but it answers the compatibility question for free: a consumer sees in the changelog that nothing broke, just a new event was added that can be ignored.
 
-1. `docs/CONTRACTS.md` describes the new event and its fields.
-2. The contract version goes from **v4.11** to **v4.12** — the change is additive, so MINOR.
-3. Only then does the first line of code appear.
+## What changed in working with the agent
 
-Step 2 sounds bureaucratic, but it answers the compatibility question for free: any consumer sees in the contract changelog that nothing broke, and that a new event was added which can be ignored.
+Previously a request to "add a field to an event" could end with a rewritten neighbouring event because it looked more logical to the agent. Now one phrase stops the work: "that is against principle I". More often the agent, having read the constitution at session start, asks on its own: "We need to update `docs/CONTRACTS.md` and bump the MINOR version first — shall I?"
 
-## What changed in working with an agent
+## A constitution works while it is short
 
-The main effect is not in the code but in the conversation. Previously any request to "add a field to an event" could end with a rewritten neighbouring event because it looked more logical to the agent. Now the work can be stopped with one phrase: "that is against principle I".
-
-The agent reads the constitution at session start and says on its own: "For this change we need to update `docs/CONTRACTS.md` and bump the MINOR version first — shall I?"
-
-Principles III and V are valuable too. The third forbids a solution that cannot be verified locally without live Jira and telephony — that is where the love for seventeen tests on an event nobody asked for came from. The fifth says a background job cannot be lost silently: any crash must leave an observable trace.
-
-What the other three are about, briefly:
-
-- **II. Configuration Is Data, Never Code.** Instance config is data, not a branch in the code. One codebase — many instances, each with its own config.
-- **III. Offline-Testable By Default.** A test must not require the network or live services: providers are replaced with fakes, not with mocks "just in case".
-- **IV. One Pod, Instance-Scoped Names.** Everything lives in one pod, resource names are bound to the instance. A second instance cannot overwrite the first one's data by accident.
-
-Those three are not marked inviolable, but they are enforced just as strictly: diverging from them is a spec defect, not a matter of taste.
-
-## The rule that is easy to underestimate
-
-The constitution works only while it is short. Five principles take two minutes to read and you remember them. Twenty principles are read by nobody — neither human nor agent — and then a normative document turns into decoration.
-
-If you want a sixth, first try to find the principle it refines. Most of the time it is a refinement, not a new principle.
-
-The foundation is there. Next: what a spec for one small feature looks like on top of it, and why it takes eighteen requirements.
+Five principles take two minutes to read and you remember them. Twenty are read by nobody — neither human nor agent — and the normative document turns into decoration. If you want a sixth, first look for the principle it refines. It is almost always a refinement.
 
 ---
 
@@ -175,25 +125,21 @@ The foundation is there. Next: what a spec for one small feature looks like on t
 
 ## למה עוד מסמך אחד
 
-עד לנקודה הזו לפרויקט כבר היה README, `ARCHITECTURE.md` וקובץ הוראות לסוכן. אז למה חוקה?
+לפרויקט כבר היו README, `ARCHITECTURE.md` וקובץ הוראות לסוכן. אבל אלה מסמכים מ**ז'אנרים שונים**. README מתאר את הפרויקט למי שחדש בו, ההוראות לסוכן — איך לכתוב commit. החוקה היא מסמך נורמטיבי: היא קובעת כללים שאסור להפר, גם כשהמשימה ממש מבקשת. ומפרט מתאר פיצ'ר אחד ואין לו רשות לשנות את כללי המשחק.
 
-כי אלה מסמכים מ**ז'אנרים שונים**. README מתאר את הפרויקט למי שנכנס בפעם הראשונה. הוראות לסוכן אומרות איך לכתוב commit ואילו קבצים לא לגעת. החוקה היא מסמך נורמטיבי: היא קובעת כללים שאסור להפר, גם כשמשימה ממש מבקשת.
+## חמישה עקרונות
 
-ההבדל ניכר בשפה. README יכול לומר "בדרך כלל אנחנו מעדיפים X". חוקה אומרת "X הוא חובה" ומסבירה מה יקרה אם יעשו Y. מפרט מתאר פיצ'ר אחד ואין לו רשות לשנות את כללי המשחק.
+החוקה יושבת ב-`.specify/memory/`. הכותרות כלשונן:
 
-## מה יש בה עכשיו
+1. **I. Contracts First** — NON-NEGOTIABLE.
+2. **II. Configuration Is Data, Never Code** — קונפיג של instance הוא נתונים, לא ענף בקוד: קוד אחד, הרבה instances.
+3. **III. Offline-Testable By Default** — טסט לא צריך רשת ושירותים חיים: ספקים מוחלפים ב-fakes.
+4. **IV. One Pod, Instance-Scoped Names** — שמות המשאבים קשורים ל-instance, כך ש-instance שני לא ידרוס את הנתונים של הראשון.
+5. **V. Durable Jobs, Observable Failures** — NON-NEGOTIABLE: משימת רקע לא הולכת לאיבוד בשקט, כל קריסה משאירה סימן גלוי.
 
-החוקה יושבת ב-`.specify/memory/` ומורכבת מחמישה עקרונות. הכותרות כלשונן:
+אם משימה דורשת להפר את I או V, התשובה הנכונה היא לחזור למשימה, לא לעשות חריג.
 
-1. **I. Contracts First** — NON-NEGOTIABLE
-2. **II. Configuration Is Data, Never Code**
-3. **III. Offline-Testable By Default**
-4. **IV. One Pod, Instance-Scoped Names**
-5. **V. Durable Jobs, Observable Failures** — NON-NEGOTIABLE
-
-שניים מתוך החמישה מסומנים כבלתי ניתנים להפרה: אם משימה דורשת להפר את I או V, התשובה הנכונה היא לחזור למשימה, לא לעשות חריג.
-
-הנה קטע מהעקרון הראשון:
+קטע מהעיקרון הראשון:
 
 ```text
 ### I. Contracts First (NON-NEGOTIABLE)
@@ -207,43 +153,21 @@ and only then implemented in code.
   an underdocumented feature.
 ```
 
-השורה האחרונה היא החשובה ביותר. לפני החוקה זה היה הפוך: אם הקוד סתר את `CONTRACTS.md`, תיקנתי את המסמך "לפי המציאות". עכשיו סתירה היא או באג בקוד או באג בחוזה — אין אפשרות שלישית.
+השורה האחרונה היא החשובה ביותר. קודם, אם הקוד סתר את `CONTRACTS.md`, תיקנתי את המסמך "לפי המציאות". עכשיו סתירה היא או באג בקוד או באג בחוזה — אין אפשרות שלישית.
 
-## עקרון I בפועל
+## עיקרון I בפועל
 
-קחו את הפיצ'ר של הסדרה. מוסיפים אירוע `function_next_payload` שבמצב TRACE מראה אילו משימות הפונקציה בחרה בהמשך.
+הפיצ'ר של הסדרה הוא אירוע `function_next_payload`, שבמצב TRACE מראה אילו משימות הפונקציה בחרה בהמשך. הסדר קפדני: קודם מתארים את האירוע ב-`docs/CONTRACTS.md`, גרסת החוזה עולה מ-**v4.11** ל-**v4.12** (השינוי אדיטיבי, כלומר MINOR), ורק אז מופיעה שורת הקוד הראשונה.
 
-סדר הפעולות קפדני:
+העלאת הגרסה נשמעת ביורוקרטית, אבל היא פותרת בחינם את שאלת התאימות: הצרכן רואה ב-changelog שכלום לא נשבר, רק נוסף אירוע שאפשר להתעלם ממנו.
 
-1. `docs/CONTRACTS.md` מתאר את האירוע החדש ואת השדות שלו.
-2. גרסת החוזה עולה מ-**v4.11** ל-**v4.12** — השינוי הוא אדיטיבי, כלומר MINOR.
-3. רק אז מופיעה שורת הקוד הראשונה.
+## מה השתנה בעבודה עם הסוכן
 
-שלב 2 נשמע ביורוקרטי, אבל הוא פותר בחינם את שאלת התאימות: כל צרכן רואה ב-changelog של החוזה שכלום לא נשבר, ושאירוע חדש נוסף שאפשר להתעלם ממנו.
+קודם בקשה "תוסיף שדה לאירוע" יכלה להיגמר באירוע שכן משוכתב, כי לסוכן זה נראה הגיוני יותר. היום משפט אחד עוצר את העבודה: "זה נגד עיקרון I". ולרוב הסוכן, שקרא את החוקה בתחילת הסשן, שואל בעצמו: "צריך קודם לעדכן את `docs/CONTRACTS.md` ולהעלות גרסת MINOR — לעשות?"
 
-## מה השתנה בעבודה עם סוכן
+## חוקה עובדת כל עוד היא קצרה
 
-ההשפעה העיקרית היא לא בקוד אלא בשיחה. קודם כל בקשה "תוסיף שדה לאירוע" היתה יכולה להיגמר באירוע שכן משוכתב, כי "ככה יותר הגיוני". היום אפשר לעצור את העבודה במשפט אחד: "זה נגד עקרון I".
-
-הסוכן קורא את החוקה בתחילת הסשן ואומר בעצמו: "בשביל השינוי הזה צריך קודם לעדכן את `docs/CONTRACTS.md` ולהעלות גרסת MINOR — לעשות?"
-
-גם עקרונות III ו-V שימושיים. השלישי אוסר פתרון שאי אפשר לאמת מקומית בלי Jira וטלפוניה חיה — משם צמחה האהבה לשבעה-עשר טסטים לאירוע שאף אחד לא ביקש. החמישי אומר שמשימת רקע לא יכולה ללכת לאיבוד בשקט: כל קריסה חייבת להשאיר סימן גלוי.
-
-מה שלושת האחרים, בקצרה:
-
-- **II. Configuration Is Data, Never Code.** קונפיג של instance הוא נתונים, לא ענף בקוד. קוד אחד — הרבה instances, לכל אחד קונפיג משלו.
-- **III. Offline-Testable By Default.** טסט לא דורש רשת ושירותים חיים: ספקים מוחלפים ב-fakes, לא ב-mocks "ליתר ביטחון".
-- **IV. One Pod, Instance-Scoped Names.** הכל חי בפוד אחד, שמות המשאבים קשורים ל-instance. instance שני לא יכול לדרוס בטעות את הנתונים של הראשון.
-
-שלושת אלה לא מסומנים כבלתי ניתנים להפרה, אבל נאכפים באותה חומרה: סתירה איתם היא פגם במפרט, לא עניין של טעם.
-
-## הכלל שקל להמעיט בערכו
-
-החוקה עובדת רק כשהיא קצרה. חמישה עקרונות נקראים בשתי דקות וזוכרים אותם. עשרים עקרונות לא קורא אף אחד — לא אדם ולא סוכן — ואז מסמך נורמטיבי הופך לקישוט.
-
-אם רוצים עיקרון שישי — קודם כדאי לחפש את העיקרון שהוא מדייק. ברוב המקרים זה דיוק, לא עיקרון חדש.
-
-הבסיס קיים. בהמשך — איך נראה מפרט של פיצ'ר קטן אחד מעליו, ולמה הוא תופס שמונה-עשרה דרישות.
+חמישה עקרונות נקראים בשתי דקות ונזכרים. עשרים לא קורא אף אחד — לא אדם ולא סוכן — והמסמך הנורמטיבי הופך לקישוט. אם בא לכם להוסיף עיקרון שישי, חפשו קודם את העיקרון שהוא מדייק. כמעט תמיד זה דיוק.
 
 ---
 

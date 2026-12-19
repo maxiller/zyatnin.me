@@ -1,0 +1,13 @@
+{#- Series block: name, "part N of M" and the published parts in order. The
+    class prefix comes from the view (`series` / `dev-series`), the data from
+    `seriesNav` that lib/content.js attaches to every part of a series. -#}
+{% if seriesNav %}
+<nav class="{{ seriesClass }}" aria-label="{{ i18n.series.label }}: {{ seriesNav.name }}">
+  <p class="{{ seriesClass }}__head"><span class="{{ seriesClass }}__label">{{ i18n.series.label }}</span> «{{ seriesNav.name }}» · {{ i18n.series.part_of | replace("{part}", part) | replace("{total}", seriesNav.total) }}</p>
+  <ol class="{{ seriesClass }}__list">
+    {% for item in seriesNav.parts %}
+    <li value="{{ item.part }}">{% if item.current %}<span aria-current="page">{{ item.title }}</span>{% else %}<a href="{{ item.url }}">{{ item.title }}</a>{% endif %}</li>
+    {% endfor %}
+  </ol>
+</nav>
+{% endif %}

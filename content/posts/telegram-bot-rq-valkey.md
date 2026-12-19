@@ -3,6 +3,8 @@ slug: telegram-bot-rq-valkey
 view: dev
 date: 2025-11-10
 tags: ["python", "queues", "telegram"]
+series: podman-practice
+part: 4
 translations:
   ru:
     title: "Интеграция Telegram-ботов с очередями задач: aiogram + RQ + Valkey"

@@ -3,6 +3,8 @@ slug: sdd-02-speckit-integration
 view: dev
 date: 2026-04-22
 tags: ["spec-driven-dev", "ai-agents"]
+series: sdd-live
+part: 2
 translations:
   ru:
     title: "Вживляем speckit в существующий проект"
@@ -19,61 +21,33 @@ translations:
 
 ## Почему не переписать с нуля
 
-Первая мысль, когда проект начинает разваливаться, — переписать. Она почти всегда неверная, и вот почему в моём случае:
+Первая мысль, когда проект начинает разваливаться, — переписать. В моём случае это было бы ошибкой: проект **работает в проде** и приносит пользу каждый день, а каждый странный костыль в нём — ответ на реальный инцидент. К тому же rewrite не чинит процесс: при прежних правилах новый проект через полгода развалится так же.
 
-- Проект **работает в проде**. Он приносит пользу каждый день, и время, потраченное на rewrite, — это время без пользы.
-- У него есть **история решений**. Каждый странный костыль — это ответ на реальный инцидент, и переписывание потеряет эту память.
-- Rewrite редко решает проблему процесса. Через полгода новый проект развалится так же, если правила игры прежние.
-
-Spec-driven development как раз про правила, а не про чистый лист. Поэтому я не переписывал проект, а вживил в него инструмент.
+Spec-driven development — про правила, а не про чистый лист. Поэтому я не переписывал проект, а вживил в него инструмент.
 
 ## `specify init` в живой репозиторий
 
-Установка speckit занимает минуту и ничего не ломает: она добавляет в корень каталог `.specify/`.
+Установка speckit занимает минуту и ничего не ломает: она добавляет в корень каталог `.specify/` с конституцией, шаблонами и скриптами.
 
-```text
-.specify/
-├── memory/            # конституция проекта
-├── templates/         # шаблоны spec, plan, tasks
-├── scripts/           # скрипты создания и валидации артефактов
-├── workflows/         # описания команд /speckit.*
-└── feature.json       # указатель на «текущую» фичу
-```
+Каждая фича живёт в своём каталоге `specs/<NNN>-<slug>/` с одним и тем же набором артефактов — спека, чек-лист, план, research, задачи, контракты. Ничего специфического для зелёного поля: это работает и в проекте, которому четыре года.
 
-Идея простая: каждая фича живёт в своём каталоге `specs/<NNN>-<slug>/`, и в нём лежат артефакты одного и того же набора — спека, чек-лист требований, план, research, задачи, контракты. Ничего специфического для зелёного поля: это работает и в проекте, которому четыре года.
+## У проекта уже был источник истины
 
-## Нюанс: у проекта уже был источник истины
+У `uveonbot` уже существовал `docs/CONTRACTS.md` — форматы событий и сообщений между компонентами. Два источника истины через месяц начнут противоречить друг другу, если не назначить главного.
 
-Вот тут началось интересное. У `uveonbot` уже существовал `docs/CONTRACTS.md` — документ, описывающий форматы событий и сообщений между компонентами. Когда появляется второй источник истины, кто-то должен стать главным, иначе через месяц они противоречат друг другу.
-
-Решение было таким: конституция проекта (о ней — следующий пост) объявила контракты арбитром в вопросах внешнего поведения. Спека описывает *что* и *зачем*, контракт — *как это выглядит на проводе*. Спека не может противоречить контракту; чтобы изменить внешнее поведение, сначала меняется контракт.
+Конституция проекта объявила контракты арбитром внешнего поведения. Спека описывает *что* и *зачем*, контракт — *как это выглядит на проводе*. Чтобы изменить внешнее поведение, сначала меняется контракт.
 
 ## Нумерация фич
 
-Порядковые номера в `specs/` не косметика — по ним строятся ссылки и сортировка артефактов:
-
-```text
-specs/
-├── 001-control-plane-config/
-├── 002-next-payload-trace/
-└── ... 003…011
-```
-
-`001` — модуль управления (конфиг отдельных инстансов бота), он же первый модуль, распланированный до задач. `002` — та самая «фича со строчкой в лог», на ней будет построена вся серия.
-
-Номер выдаётся при создании фичи и больше не меняется. Если фича отменяется, её каталог не переиспользуется — номера идут только вперёд. Это скучно и именно поэтому работает: ссылка `002` никогда не начнёт значить что-то другое.
+Номера в `specs/` — не косметика: по ним строятся ссылки и сортировка. `001-control-plane-config` — модуль управления, первый распланированный до задач; `002-next-payload-trace` — та самая «фича со строчкой в лог», на которой построена серия. Номер выдаётся один раз, отменённые каталоги не переиспользуются. Скучно — и поэтому работает.
 
 ## Спеки — тоже артефакты
 
-Самая обидная ошибка в этом месте: воспринимать `specs/` как «документацию рядом». Нет. Спека меняется вместе с кодом и живёт в git по тем же правилам: отдельный коммит, понятное сообщение, ревью диффа.
+Самая обидная ошибка — считать `specs/` «документацией рядом». Спека меняется вместе с кодом и живёт в git по тем же правилам: отдельный коммит, ревью диффа.
 
-К моменту, когда я пишу этот пост, у меня в рабочем дереве лежат девять новых каталогов `specs/003…011` — неотслеживаемые. Содержимое готово, коммита нет. Это не мелочь: пока спека не в git, её нельзя ревьюить, на неё нельзя ссылаться из кода, и при следующем чтении агент её не найдёт в истории.
-
-Поэтому в [пост-мортеме серии](/ru/dev/blog/sdd-12-converge-and-series-postmortem/) коммит этих каталогов стоит отдельным пунктом action items. Spec-driven development ломается не когда плохо пишут спеки, а когда их забывают коммитить.
+Пока я пишу этот пост, девять каталогов `specs/003…011` лежат в рабочем дереве неотслеживаемыми. Такую спеку нельзя ревьюить, на неё нельзя сослаться из кода, агент не найдёт её в истории. Поэтому в [пост-мортеме серии](/ru/dev/blog/sdd-12-converge-and-series-postmortem/) их коммит — отдельный action item. Spec-driven development ломается не когда плохо пишут спеки, а когда их забывают коммитить.
 
 ## Что получилось
-
-Дерево репозитория теперь явно делится на четыре слоя, у каждого из которых своя роль:
 
 | Слой | Отвечает на вопрос |
 | --- | --- |
@@ -82,9 +56,7 @@ specs/
 | `docs/CONTRACTS.md` | Как выглядит внешнее поведение? |
 | код и тесты | Как это работает? |
 
-И самое главное: у агента при каждом запросе есть контекст, который не надо пересказывать заново. Конституция и спека лежат в репозитории, а не в моей голове.
-
-Но спеки без правил — просто документация. Пять правил, которые агент обязан читать перед любым действием, — тема следующего поста.
+У агента при каждом запросе есть контекст, который не надо пересказывать: конституция и спека лежат в репозитории, а не в моей голове.
 
 ---
 
@@ -94,61 +66,33 @@ specs/
 
 ## Why not rewrite from scratch
 
-The first thought when a project starts falling apart is to rewrite it. It is almost always wrong, and here is why in my case:
+The first thought when a project starts falling apart is to rewrite it. In my case that would have been a mistake: the project **runs in production** and delivers value every day, and every strange workaround in it answers a real incident. Besides, a rewrite does not fix the process: with the same rules, the new project falls apart the same way in six months.
 
-- The project **runs in production**. It delivers value every day, and time spent on a rewrite is time without value.
-- It has **decision history**. Every strange workaround is an answer to a real incident, and a rewrite loses that memory.
-- A rewrite rarely fixes the process. Six months later the new project falls apart the same way if the rules of the game are unchanged.
-
-Spec-driven development is about rules, not about a clean slate. So I did not rewrite the project — I grafted a tool into it.
+Spec-driven development is about rules, not a clean slate. So I did not rewrite the project — I grafted a tool into it.
 
 ## `specify init` into a live repository
 
-Installing speckit takes a minute and breaks nothing: it adds a `.specify/` directory to the repository root.
+Installing speckit takes a minute and breaks nothing: it adds a `.specify/` directory with the constitution, templates and scripts.
 
-```text
-.specify/
-├── memory/            # project constitution
-├── templates/         # spec, plan, tasks templates
-├── scripts/           # artefact creation and validation
-├── workflows/         # /speckit.* command descriptions
-└── feature.json       # pointer to the "current" feature
-```
+Every feature lives in its own `specs/<NNN>-<slug>/` directory with the same set of artefacts — spec, checklist, plan, research, tasks, contracts. Nothing greenfield-specific: it works in a four-year-old project.
 
-The idea is simple: every feature lives in its own `specs/<NNN>-<slug>/` directory with the same set of artefacts — spec, requirements checklist, plan, research, tasks, contracts. Nothing greenfield-specific: this works in a project that is four years old.
+## The project already had a source of truth
 
-## The nuance: the project already had a source of truth
+`uveonbot` already had `docs/CONTRACTS.md` — the formats of events and messages between components. Two sources of truth will contradict each other within a month unless one is put in charge.
 
-This is where it got interesting. `uveonbot` already had `docs/CONTRACTS.md` — a document describing the formats of events and messages between components. When a second source of truth appears, one of them must be the authority, otherwise they contradict each other within a month.
-
-The solution: the project constitution (next post) declared contracts the arbiter of external behaviour. The spec describes *what* and *why*, the contract describes *how it looks on the wire*. A spec cannot contradict a contract; to change external behaviour, the contract changes first.
+The project constitution declared contracts the arbiter of external behaviour. The spec describes *what* and *why*, the contract describes *how it looks on the wire*. To change external behaviour, the contract changes first.
 
 ## Feature numbering
 
-The sequence numbers in `specs/` are not cosmetic — links and sorting of artefacts depend on them:
-
-```text
-specs/
-├── 001-control-plane-config/
-├── 002-next-payload-trace/
-└── ... 003…011
-```
-
-`001` is the control module (per-instance bot config), the first module planned down to tasks. `002` is the "one line in the log" feature, and the whole series is built on it.
-
-The number is assigned when the feature is created and never changes. If a feature is cancelled, its directory is not reused — numbers only go forward. That is boring, and that is exactly why it works: `002` will never start meaning something else.
+Numbers in `specs/` are not cosmetic: links and sorting depend on them. `001-control-plane-config` is the control module, the first one planned down to tasks; `002-next-payload-trace` is the "one line in the log" feature the series is built on. A number is assigned once, and cancelled directories are never reused. Boring — and that is why it works.
 
 ## Specs are artefacts too
 
-The most annoying mistake here is treating `specs/` as "documentation on the side". It is not. A spec changes together with the code and lives in git by the same rules: its own commit, a clear message, a reviewed diff.
+The most annoying mistake is treating `specs/` as "documentation on the side". A spec changes together with the code and lives in git by the same rules: its own commit, a reviewed diff.
 
-As I write this post, nine new `specs/003…011` directories sit in my working tree untracked. The content is ready, the commit is not. That is not a detail: until a spec is in git it cannot be reviewed, cannot be referenced from code, and the agent will not find it in history next time.
-
-That is why committing those directories is a separate action item in the [series post-mortem](/en/dev/blog/sdd-12-converge-and-series-postmortem/). Spec-driven development breaks not when specs are written badly, but when they are forgotten in the working tree.
+As I write this post, nine `specs/003…011` directories sit untracked in my working tree. Such a spec cannot be reviewed or referenced from code, and the agent will not find it in history. That is why committing them is a separate action item in the [series post-mortem](/en/dev/blog/sdd-12-converge-and-series-postmortem/). Spec-driven development breaks not when specs are written badly, but when they are forgotten in the working tree.
 
 ## What came out of it
-
-The repository tree now clearly splits into four layers, each with its own role:
 
 | Layer | Answers the question |
 | --- | --- |
@@ -157,9 +101,7 @@ The repository tree now clearly splits into four layers, each with its own role:
 | `docs/CONTRACTS.md` | What does external behaviour look like? |
 | code and tests | How does it actually work? |
 
-And the most important part: the agent has context on every request that does not need re-explaining. The constitution and the spec live in the repository, not in my head.
-
-But specs without rules are just documentation. The five rules the agent must read before acting are the next topic.
+On every request the agent has context that needs no re-explaining: the constitution and the spec live in the repository, not in my head.
 
 ---
 
@@ -169,61 +111,33 @@ But specs without rules are just documentation. The five rules the agent must re
 
 ## למה לא לכתוב מאפס
 
-המחשבה הראשונה כשפרויקט מתחיל להתפרק היא לשכתב אותו. היא כמעט תמיד שגויה, ובמקרה שלי זה כך:
+המחשבה הראשונה כשפרויקט מתחיל להתפרק היא לשכתב אותו. אצלי זו הייתה טעות: הפרויקט **עובד בפרודקשן** ומביא תועלת כל יום, וכל workaround מוזר בו הוא תשובה לאירוע אמיתי. חוץ מזה, שכתוב לא מתקן את התהליך: עם אותם כללים, הפרויקט החדש יתפרק באותה צורה בעוד חצי שנה.
 
-- הפרויקט **עובד בפרודקשן**. הוא מביא תועלת כל יום, וזמן שנשקע בשכתוב הוא זמן בלי תועלת.
-- יש לו **היסטוריית החלטות**. כל workaround מוזר הוא תשובה לאירוע אמיתי, ושכתוב מוחק את הזיכרון הזה.
-- שכתוב כמעט לא פותר את בעיית התהליך. אחרי חצי שנה הפרויקט החדש יתפרק אותו דבר אם כללי המשחק לא השתנו.
-
-Spec-driven development הוא על כללים, לא על דף חלק. לכן לא שכתבתי את הפרויקט — השתלתי בו כלי.
+Spec-driven development עוסק בכללים, לא בדף חלק. לכן לא שכתבתי את הפרויקט — השתלתי בו כלי.
 
 ## `specify init` במאגר חי
 
-התקנת speckit לוקחת דקה ולא שוברת כלום: היא מוסיפה תיקיית `.specify/` לשורש המאגר.
+התקנת speckit לוקחת דקה ולא שוברת כלום: היא מוסיפה תיקיית `.specify/` עם החוקה, תבניות וסקריפטים.
 
-```text
-.specify/
-├── memory/            # חוקת הפרויקט
-├── templates/         # תבניות spec, plan, tasks
-├── scripts/           # יצירה ואימות של ארטיפקטים
-├── workflows/         # תיאורי פקודות /speckit.*
-└── feature.json       # מצביע על הפיצ'ר ה"נוכחי"
-```
+כל פיצ'ר חי בתיקייה משלו `specs/<NNN>-<slug>/` עם אותה קבוצת ארטיפקטים — מפרט, צ'ק-ליסט, תוכנית, research, משימות, חוזים. אין כאן שום דבר ייחודי לפרויקט חדש: זה עובד גם בפרויקט בן ארבע שנים.
 
-הרעיון פשוט: כל פיצ'ר חי בתיקייה משלו `specs/<NNN>-<slug>/` עם אותה קבוצת ארטיפקטים — מפרט, צ'ק-ליסט דרישות, תוכנית, research, משימות, חוזים. אין כאן שום דבר ייחודי לפרויקט חדש: זה עובד גם בפרויקט בן ארבע שנים.
+## כבר היה מקור אמת
 
-## הניואנס: כבר היה מקור אמת אחד
+ל-`uveonbot` כבר היה `docs/CONTRACTS.md` — הפורמטים של אירועים והודעות בין רכיבים. שני מקורות אמת יסתרו זה את זה תוך חודש, אם לא קובעים מי מהם הראשי.
 
-וכאן ניהיה מעניין. ל-`uveonbot` כבר היה `docs/CONTRACTS.md` — מסמך שמתאר את הפורמטים של אירועים והודעות בין רכיבים. כשיש מקור אמת שני, אחד מהם חייב להיות הסמכות, אחרת תוך חודש הם סותרים זה את זה.
-
-הפתרון: חוקת הפרויקט (בפוסט הבא) הכריזה שהחוזים הם הבורר בכל הקשור להתנהגות חיצונית. המפרט מתאר *מה* ו*למה*, החוזה מתאר *איך זה נראה על החוט*. מפרט לא יכול לסתור חוזה; כדי לשנות התנהגות חיצונית — קודם משתנה החוזה.
+חוקת הפרויקט קבעה שהחוזים הם הבורר בכל הנוגע להתנהגות חיצונית. המפרט מתאר *מה* ו*למה*, החוזה — *איך זה נראה על החוט*. כדי לשנות התנהגות חיצונית, קודם משנים את החוזה.
 
 ## מספור פיצ'רים
 
-המספרים ב-`specs/` הם לא קוסמטיקה — עליהם בנויים קישורים ומיון של ארטיפקטים:
-
-```text
-specs/
-├── 001-control-plane-config/
-├── 002-next-payload-trace/
-└── ... 003…011
-```
-
-`001` הוא מודול הבקרה (קונפיג בוט לכל instance), והוא המודול הראשון שתוכנן עד משימות. `002` הוא פיצ'ר "שורה אחת בלוג", ועליו בנויה כל הסדרה.
-
-המספר מוקצה ביצירת הפיצ'ר ולא משתנה יותר. אם פיצ'ר מבוטל, התיקייה שלו לא ממוחזרת — המספרים רק הולכים קדימה. זה משעמם, ובדיוק בגלל זה זה עובד: `002` לעולם לא יתחיל להיות משהו אחר.
+המספרים ב-`specs/` הם לא קוסמטיקה: עליהם נשענים קישורים ומיון. `001-control-plane-config` הוא מודול הבקרה, הראשון שתוכנן עד רמת המשימות; `002-next-payload-trace` הוא פיצ'ר "שורה אחת בלוג" שעליו בנויה הסדרה. מספר מוקצה פעם אחת, ותיקיות של פיצ'רים מבוטלים לא ממוחזרות. משעמם — ולכן זה עובד.
 
 ## מפרטים הם גם ארטיפקטים
 
-הטעות המעצבנת ביותר כאן היא להתייחס ל-`specs/` כ"דוקומנטציה בצד". ממש לא. מפרט משתנה יחד עם הקוד וחי ב-git לפי אותם כללים: commit משלו, הודעה ברורה, diff שעובר review.
+הטעות המעצבנת ביותר היא להתייחס ל-`specs/` כ"דוקומנטציה בצד". מפרט משתנה יחד עם הקוד וחי ב-git לפי אותם כללים: commit משלו, diff שעובר review.
 
-בזמן שאני כותב את הפוסט הזה, תשע תיקיות חדשות `specs/003…011` נמצאות בעץ העבודה שלי בלי להיות במעקב git. התוכן מוכן, ה-commit לא. זה לא פרט קטן: מפרט שלא ב-git לא ניתן ל-review, אי אפשר לקשר אליו מהקוד, והסוכן לא ימצא אותו בהיסטוריה בפעם הבאה.
-
-לכן commit של התיקיות האלה הוא סעיף פעולה נפרד ב[פוסט-מורטם של הסדרה](/he/dev/blog/sdd-12-converge-and-series-postmortem/). Spec-driven development נשבר לא כשכותבים מפרטים גרועים, אלא כששוכחים אותם בעץ העבודה.
+בזמן שאני כותב את הפוסט, תשע תיקיות `specs/003…011` יושבות בעץ העבודה בלי מעקב. מפרט כזה אי אפשר לבדוק ב-review או לקשר אליו מהקוד, והסוכן לא ימצא אותו בהיסטוריה. לכן ה-commit שלהן הוא סעיף פעולה נפרד ב[פוסט-מורטם של הסדרה](/he/dev/blog/sdd-12-converge-and-series-postmortem/). Spec-driven development נשבר לא כשכותבים מפרטים גרועים, אלא כששוכחים אותם בעץ העבודה.
 
 ## מה יצא מזה
-
-עץ המאגר מתחלק עכשיו בבירור לארבעה שכבות, לכל אחת תפקיד:
 
 | שכבה | עונה על השאלה |
 | --- | --- |
@@ -232,9 +146,7 @@ specs/
 | `docs/CONTRACTS.md` | איך נראית ההתנהגות החיצונית? |
 | קוד וטסטים | איך זה באמת עובד? |
 
-והחשוב ביותר: לסוכן יש בכל בקשה הקשר שלא צריך להסביר מחדש. החוקה והמפרט נמצאים במאגר, לא בראש שלי.
-
-אבל מפרטים בלי כללים הם רק דוקומנטציה. חמשת הכללים שהסוכן חייב לקרוא לפני כל פעולה — הנושא הבא.
+בכל בקשה יש לסוכן הקשר שלא צריך להסביר מחדש: החוקה והמפרט נמצאים במאגר, לא בראש שלי.
 
 ---
 

@@ -3,6 +3,8 @@ slug: podman-vs-docker
 view: dev
 date: 2026-01-19
 tags: ["podman", "containers"]
+series: podman-practice
+part: 8
 translations:
   ru:
     title: "Почему я предпочитаю Podman вместо Docker"

@@ -3,6 +3,8 @@ slug: sdd-06-spec-wave-postmortem
 view: dev
 date: 2026-06-05
 tags: ["spec-driven-dev", "ai-agents"]
+series: sdd-live
+part: 6
 translations:
   ru:
     title: "Пост-мортем по волне спек: что я узнал задним числом"
@@ -17,40 +19,21 @@ translations:
 
 <!-- lang:ru -->
 
-## Что было задумано
+## Что было задумано и как делал
 
-Разложить всю систему на спеки так, чтобы: не противоречить `docs/SRS/`, не дублировать схемы из `docs/CONTRACTS.md` и получить артефакт, по которому можно брать в работу любой модуль.
+Разложить систему на спеки так, чтобы не противоречить `docs/SRS/`, не дублировать схемы из `docs/CONTRACTS.md` и получить артефакт, по которому можно брать в работу любой модуль. Порядок: перечитал `001` и `002` как эталон стиля, прочитал весь корпус SRS, `ARCHITECTURE.md` и конституцию, дал каждой спеке раздел «Контекст и источники» со ссылками на **конкретные** разделы и прогнал программную проверку ссылок.
 
-## Как делал
-
-Порядок действий, если кому-то захочется повторить:
-
-1. Перечитал `001` и `002` как эталон стиля — важно, чтобы все спеки выглядели одинаково.
-2. Прочитал весь корпус `docs/SRS/SRS-00…SRS-09`, `ARCHITECTURE.md` и конституцию.
-3. Каждая спека получила раздел «Контекст и источники» со ссылками на **конкретные** разделы SRS и на `CONTRACTS`, а не на документы целиком.
-4. Прогнал программную проверку относительных ссылок.
-
-## Что получилось
-
-Девять спек и девять чек-листов, все обязательные секции на месте. Ссылки проверены программно: **83 относительные ссылки — 0 битых файлов, 0 битых анкоров**.
+Итог: девять спек и девять чек-листов, **83 относительные ссылки — 0 битых файлов, 0 битых анкоров**.
 
 ## Что не сработало
 
-Теперь то, ради чего этот пост и написан.
+**Линтер, который нельзя запустить локально, — иллюзия качества.** `markdownlint` в проекте не установлен, есть только конфиг, а проверка живёт в CI. Мелкие нарушения вокруг заголовков и лишние пустые строки всплывают уже после коммита, когда работу считаешь готовой.
 
-**Линтер, который нельзя запустить локально, — иллюзия качества.** `markdownlint` в проекте не установлен, есть только конфиг `.markdownlint.json`, а проверка живёт в CI. Пока пишешь девять документов подряд, в них регулярно попадают то мелкие нарушения вокруг заголовков, то лишние пустые строки. Ошибка всплывёт в CI, после того как всё уже закоммичено и считаешь работу готовой.
+**Указатель на «текущую» фичу потерял фокус.** `.specify/feature.json` до сих пор указывает на `002`: при пакетном создании спек текущей фичи нет, и агент молча считает текущей старую. Из-за этого команды смотрели не туда.
 
-**Указатель на «текущую» фичу потерял фокус.** `.specify/feature.json` до сих пор указывает на `002`. При пакетном создании спек нет «текущей» фичи, и агент молча продолжает считать текущей старую. Мелочь, но из-за неё команды смотрели не туда.
+**Унаследованный дефект `002` остался.** В его спеке нет раздела `## Out of Scope`. Я записал это в долг, но не тронул: правка старого документа в волне из девяти новых — расширение скоупа.
 
-**Унаследованный дефект `002` остался.** В `specs/002-next-payload-trace/spec.md` нет раздела `## Out of Scope`. Я его нашёл и записал в долг, но не тронул: правка одного старого документа в волне из девяти новых — это расширение скоупа и риск потерять содержательное.
-
-**Два модуля решил “не выделять”.** SIP-телефония и конвертация Markdown→Telegram в отдельные спеки не попали: они полностью покрыты `007` (функции-агенты) и `008` (провайдеры). Решение верное, но «почему не выделили» надо писать явно — иначе читается как пропуск.
-
-**Переходные фазы SRS уехали в Edge Cases.** Например, «мягкое» предупреждение о неизвестном провайдере — это поведение, которое когда-то будет, а сейчас его нет. Спека описывает настоящее, поэтому такие вещи поехали в Edge Cases, чтобы не описывать будущее как факт.
-
-**Версия контракта дрейфует.** Спеки волны цитируют **v4.11**, а фича `002` позже подняла контракт до **v4.12**. Само по себе это не дефект: каждая спека была верна на момент написания. Дефект — в отсутствии привычки сверять ссылки на версию перед публикацией и перед каждым планированием.
-
-## Сводная таблица
+**Версия контракта дрейфует.** Спеки волны цитируют **v4.11**, а `002` позже поднял контракт до **v4.12**. Каждая спека была верна на момент написания; дефект — в отсутствии привычки сверять версию перед публикацией и планированием.
 
 | Что задумано | Что вышло | Что делаем иначе |
 | --- | --- | --- |
@@ -62,9 +45,7 @@ translations:
 
 ## Вывод
 
-Пост-мортем по документам нужен так же, как по инциденту. Самый дорогой дефект в этой волне — не битая ссылка (её нашёл скрипт), а незамеченное противоречие между спеками: его не находит ни один линтер, только чтение.
-
-А теперь возвращаемся к фиче `002` — как спека превращается в план.
+Пост-мортем по документам нужен так же, как по инциденту. Самый дорогой дефект волны — не битая ссылка (её нашёл скрипт), а незамеченное противоречие между спеками: его не находит ни один линтер, только чтение.
 
 ---
 
@@ -72,40 +53,21 @@ translations:
 
 <!-- lang:en -->
 
-## What was planned
+## What was planned and how
 
-Split the whole system into specs such that: we do not contradict `docs/SRS/`, do not duplicate the schemas from `docs/CONTRACTS.md`, and get an artefact you can start any module from.
+Split the system into specs so that they do not contradict `docs/SRS/`, do not duplicate schemas from `docs/CONTRACTS.md`, and give an artefact you can start any module from. The sequence: re-read `001` and `002` as the style reference, read the whole SRS corpus, `ARCHITECTURE.md` and the constitution, gave every spec a "Context and sources" section linking to **specific** sections, and ran a programmatic link check.
 
-## How it was done
-
-A sequence worth repeating if you attempt the same:
-
-1. Re-read `001` and `002` as the style reference — all specs must look the same.
-2. Read the whole `docs/SRS/SRS-00…SRS-09` corpus, `ARCHITECTURE.md` and the constitution.
-3. Every spec got a "Context and sources" section linking to **specific** SRS sections and to `CONTRACTS`, not to whole documents.
-4. Ran a programmatic check of relative links.
-
-## What came out
-
-Nine specs and nine checklists, all mandatory sections present. Links verified programmatically: **83 relative links — 0 broken files, 0 broken anchors**.
+Result: nine specs and nine checklists, **83 relative links — 0 broken files, 0 broken anchors**.
 
 ## What did not work
 
-Now the reason this post exists at all.
+**A linter you cannot run locally is an illusion of quality.** `markdownlint` is not installed in the project; only the config exists, and the check lives in CI. Small issues around headings and stray blank lines surface after the commit, when you consider the work done.
 
-**A linter you cannot run locally is an illusion of quality.** `markdownlint` is not installed in the project; only the `.markdownlint.json` config exists, while the check lives in CI. Writing nine documents in a row, you regularly introduce small issues around headings and stray blank lines. The error surfaces in CI, after everything is committed and you consider the work done.
+**The "current feature" pointer lost focus.** `.specify/feature.json` still points at `002`: with batch spec creation there is no current feature, and the agent silently treats the old one as current. Because of that, commands looked the wrong way.
 
-**The "current feature" pointer lost focus.** `.specify/feature.json` still points at `002`. With batch spec creation there is no "current" feature, and the agent silently keeps treating the old one as current. A small thing, but commands looked the wrong way because of it.
+**An inherited defect in `002` stayed.** Its spec has no `## Out of Scope` section. I recorded it as debt but did not touch it: editing an old document in a wave of nine new ones is scope creep.
 
-**An inherited defect in `002` stayed.** `specs/002-next-payload-trace/spec.md` has no `## Out of Scope` section. I found it and recorded it as debt, but did not touch it: editing one old document in a wave of nine new ones is scope creep and a risk of losing something substantial.
-
-**I decided "not to extract" two modules.** SIP telephony and Markdown→Telegram conversion did not become separate specs: they are fully covered by `007` (agent functions) and `008` (providers). The decision is right, but the "why not extracted" needs to be written explicitly — otherwise it reads as an omission.
-
-**Transitional SRS phases went to Edge Cases.** For example, a "soft" warning about an unknown provider — behaviour that will exist some day and does not exist now. A spec describes the present, so such things went to Edge Cases instead of describing the future as a fact.
-
-**The contract version drifts.** Specs in the wave quote **v4.11**, while feature `002` later bumped the contract to **v4.12**. That is not a defect in itself: each spec was correct when written. The defect is the missing habit of re-checking version references before publication and before every planning session.
-
-## Summary table
+**The contract version drifts.** Specs in the wave quote **v4.11**, while `002` later bumped the contract to **v4.12**. Each spec was correct when written; the defect is the missing habit of re-checking the version before publication and planning.
 
 | What was planned | What came out | What we do differently |
 | --- | --- | --- |
@@ -117,9 +79,7 @@ Now the reason this post exists at all.
 
 ## Conclusion
 
-A post-mortem on documents is as necessary as one on an incident. The most expensive defect in this wave was not a broken link (a script found those) but an unnoticed contradiction between specs: no linter finds that, only reading.
-
-And now back to feature `002` — how a spec turns into a plan.
+A post-mortem on documents is as necessary as one on an incident. The most expensive defect of the wave was not a broken link (a script found those) but an unnoticed contradiction between specs: no linter finds that, only reading.
 
 ---
 
@@ -127,40 +87,21 @@ And now back to feature `002` — how a spec turns into a plan.
 
 <!-- lang:he -->
 
-## מה תוכנן
+## מה תוכנן ואיך
 
-לפרק את כל המערכת למפרטים כך שלא נסתור את `docs/SRS/`, לא נכפיל סכמות מתוך `docs/CONTRACTS.md`, ונקבל ארטיפקט שאפשר להתחיל ממנו כל מודול.
+לפרק את המערכת למפרטים כך שלא יסתרו את `docs/SRS/`, לא יכפילו סכמות מ-`docs/CONTRACTS.md`, וייתנו ארטיפקט שאפשר להתחיל ממנו כל מודול. הסדר: קראתי מחדש את `001` ו-`002` כסטנדרט סגנון, קראתי את כל קורפוס ה-SRS, את `ARCHITECTURE.md` ואת החוקה, נתתי לכל מפרט סעיף "הקשר ומקורות" עם הפניות ל**סעיפים ספציפיים**, והרצתי בדיקת קישורים אוטומטית.
 
-## איך זה נעשה
-
-רצף שכדאי לחזור עליו אם מנסים את אותו דבר:
-
-1. קראתי מחדש את `001` ו-`002` כסטנדרט סגנון — כל המפרטים צריכים להיראות אותו דבר.
-2. קראתי את כל קורפוס `docs/SRS/SRS-00…SRS-09`, את `ARCHITECTURE.md` ואת החוקה.
-3. כל מפרט קיבל סעיף "הקשר ומקורות" עם הפניות ל**סעיפים ספציפיים** ב-SRS ול-`CONTRACTS`, ולא למסמכים שלמים.
-4. הרצתי בדיקה אוטומטית של קישורים יחסיים.
-
-## מה יצא
-
-תשעה מפרטים ותשעה צ'ק-ליסטים, כל הסעיפים החובה במקום. הקישורים נבדקו אוטומטית: **83 קישורים יחסיים — 0 קבצים שבורים, 0 עמודים חסרים**.
+התוצאה: תשעה מפרטים ותשעה צ'ק-ליסטים, **83 קישורים יחסיים — 0 קבצים שבורים, 0 עוגנים שבורים**.
 
 ## מה לא עבד
 
-ועכשיו הסיבה שהפוסט הזה קיים בכלל.
+**לינטר שאי אפשר להריץ מקומית הוא אשליית איכות.** `markdownlint` לא מותקן בפרויקט, יש רק קונפיג, והבדיקה חיה ב-CI. ליקויים קטנים סביב כותרות ושורות ריקות מיותרות צצים אחרי ה-commit, כשכבר נראה שהעבודה גמורה.
 
-**לינטר שאי אפשר להריץ מקומית הוא אשליית איכות.** `markdownlint` לא מותקן בפרויקט, יש רק את הקונפיג `.markdownlint.json`, והבדיקה חיה ב-CI. כשכותבים תשעה מסמכים ברצף, בהם מופיעים מדי פעם ליקויים קטנים סביב כותרות ושורות ריקות מיותרות. השגיאה צפה ב-CI, אחרי שהכל כבר ב-commit ואתה מחשיב את העבודה לגמורה.
+**מצביע "הפיצ'ר הנוכחי" איבד פוקוס.** `.specify/feature.json` עדיין מצביע על `002`: ביצירת מפרטים בכמות אין פיצ'ר נוכחי, והסוכן בשקט ממשיך להתייחס לישן כנוכחי. בגלל זה פקודות הסתכלו לכיוון הלא נכון.
 
-**מצביע "הפיצ'ר הנוכחי" איבד פוקוס.** `.specify/feature.json` עדיין מצביע על `002`. ביצירת מפרטים בכמות אין "פיצ'ר נוכחי", והסוכן בשקט ממשיך להתייחס לישן כאל נוכחי. דבר קטן, אבל בגללו פקודות הסתכלו לכיוון הלא נכון.
+**פגם שעבר בירושה ב-`002` נשאר.** במפרט שלו אין סעיף `## Out of Scope`. רשמתי את זה כחוב ולא נגעתי: עריכת מסמך ישן בתוך גל של תשעה חדשים היא הרחבת סקופ.
 
-**פגם בירושה ב-`002` נשאר.** ב-`specs/002-next-payload-trace/spec.md` אין סעיף `## Out of Scope`. מצאתי ורשמתי כחוב, אבל לא נגעתי: עריכת מסמך ישן אחד בתוך גל של תשעה חדשים היא הרחבת סקופ וסיכון לאבד משהו מהותי.
-
-**החלטתי "לא להוציא" שני מודולים.** טלפוניית SIP והמרת Markdown→Telegram לא הפכו למפרטים נפרדים: הם מכוסים לגמרי ב-`007` (פונקציות סוכן) ו-`008` (ספקים). ההחלטה נכונה, אבל את ה"למה לא הוצא" צריך לכתוב במפורש — אחרת זה נקרא כמו פספוס.
-
-**שלבי מעבר של SRS עברו ל-Edge Cases.** למשל אזהרה "רכה" על ספק לא מוכר — התנהגות שתהיה מתישהו והיום אין. מפרט מתאר את ההווה, ולכן דברים כאלה עברו ל-Edge Cases, במקום לתאר את העתיד כעובדה.
-
-**גרסת החוזה נסחפת.** המפרטים בגל מצטטים **v4.11**, ואילו הפיצ'ר `002` העלה אחר כך את החוזה ל-**v4.12**. זה לא פגם בפני עצמו: כל מפרט היה נכון בזמן הכתיבה. הפגם הוא בהיעדר הרגל לבדוק הפניות לגרסה לפני פרסום ולפני כל תכנון.
-
-## טבלת סיכום
+**גרסת החוזה נסחפת.** המפרטים בגל מצטטים **v4.11**, ואילו `002` העלה אחר כך את החוזה ל-**v4.12**. כל מפרט היה נכון בזמן הכתיבה; הפגם הוא בהיעדר הרגל לבדוק את הגרסה לפני פרסום ותכנון.
 
 | מה תוכנן | מה יצא | מה עושים אחרת |
 | --- | --- | --- |
@@ -172,9 +113,7 @@ And now back to feature `002` — how a spec turns into a plan.
 
 ## מסקנה
 
-פוסט-מורטם על מסמכים נדרש בדיוק כמו פוסט-מורטם על אירוע. הפגם היקר ביותר בגל הזה הוא לא קישור שבור (אותו מצא סקריפט) אלא סתירה שלא שמו לב אליה בין מפרטים: אותה לא מוצא שום לינטר, רק קריאה.
-
-ועכשיו חוזרים לפיצ'ר `002` — איך מפרט הופך לתוכנית.
+פוסט-מורטם על מסמכים נחוץ בדיוק כמו על תקלה. הפגם היקר ביותר בגל הוא לא קישור שבור (אותו מצא סקריפט) אלא סתירה בין מפרטים שאיש לא הבחין בה: אותה לא מוצא שום לינטר, רק קריאה.
 
 ---
 

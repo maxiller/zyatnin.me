@@ -33,17 +33,6 @@ translations:
 
 Именно поэтому идея spec-driven development — сначала спека с критериями приёмки, потом работа — оказалась нужна мне не как инженеру, а как лиду поддержки. В dev-серии я разбирал полный цикл на реальной фиче: [конституцию и спеки](/ru/dev/blog/sdd-01-constitution-and-specs/), [план](/ru/dev/blog/sdd-07-plan-research-contract/), [задачи](/ru/dev/blog/sdd-08-tasks-and-tdd/), приёмку. Здесь — другая сторона того же инструмента: что он даёт человеку, который не пишет код, но ежедневно ставит задачи и принимает результат.
 
-Дальше: из чего состоит спека на языке поддержки, на каких пяти участках она окупается, как внедрить её без бюрократии, как отличить хорошую спеку от красивой и какие вопросы обычно задают, когда слышат «пишите спецификации».
-
-```mermaid
-flowchart TD
-    A["Проблема в сервисе"]:::neutral --> B{"Есть спека с критериями приёмки?"}:::neutral
-    B -->|"нет"| C["Работа началась на словах"]:::bad
-    C --> D["Переделка и спор о том, что просили"]:::bad
-    B -->|"да"| E["Работа и приёмка по критериям"]:::good
-    E --> F["Спека обновляется, а не забывается"]:::good
-```
-
 ## Что такое спека на языке поддержки
 
 Спека — не документ. Это ответ на вопрос «как исполнитель поймёт, что сделал правильно, не спрашивая меня». У неё четыре обязательных блока и два служебных поля.
@@ -88,7 +77,7 @@ flowchart TD
 
 **Шаг 0. Конституция сервиса.** Одна страница принципов, которые не переопределяет ни одна спека: границы {{SLA | Service Level Agreement — соглашение об уровне сервиса с клиентом}}, приватность (какие данные клиента в каком канале допустимы), тон общения, кто какие решения принимает, правило «ни одного тихого нарушения SLA». Без этого каждая спека спорит с предыдущей, и спор каждый раз решается голосом лида. Логика границ разобрана в статье [«Границы ответственности»](/ru/blog/support-lead-boundaries/), а формула неизменяемых принципов — в dev-серии: [пять принципов конституции](/ru/dev/blog/sdd-03-constitution-five-principles/).
 
-**Шаг 1. Пилот на прошлой переделке.** Возьмите последнюю заявку, которую пришлось переделывать, и напишите спеку, которая должна была быть. Никакого риска, полчаса работы — и сразу видно, где именно разошлись. Это лучше любой презентации о пользе спецификаций.
+**Шаг 1. Пилот на прошлой переделке.** Возьмите последнюю заявку, которую пришлось переделывать, и напишите спеку, которая должна была быть. Никакого риска, полчаса работы — и сразу видно, где именно разошлись.
 
 **Шаг 2. Шаблон из четырёх блоков.** Зачем, что, критерии приёмки, что не входит — плюс владелец и дата. Одна страница максимум. Хранится там, где живёт результат: если спека лежит в личной папке, она перестаёт существовать в момент отправки. Обязательное правило — ссылка на спеку в тикете.
 
@@ -146,8 +135,7 @@ flowchart LR
 ### Метрики исхода
 
 - **Переделки.** Сколько работ вернулось с «сделали не то». Считаются по одной причине: это единственная цифра, которая прямо переводится в недели разработки и в доверие.
-- **Мёртвые результаты.** Сколько сделано и не используется: дашборд, которым не открывают, бот, который выключили, регламент, который не читают. Признание честнее, чем защита.
-- **Время до результата.** От проблемы до работающего изменения. Спека обычно сокращает его — не потому, что ускоряет работу, а потому, что убирает вторую итерацию.
+- **Мёртвые результаты.** Сколько сделано и не используется: дашборд, которым не открывают, бот, который выключили, регламент, который не читают.
 - **Находки сверки.** Сколько раз записанное разошлось с реальностью. Если ноль — сверку не проводят, а имитируют.
 
 Плохие метрики для этой задачи: количество спек и объём документов. Как только они становятся целью, спеки растут и перестают читаться. Мерить надо переделки и вопросы, а не страницы.
@@ -158,16 +146,11 @@ flowchart LR
 
 ## Ошибки, которые я совершал
 
-Каждую из этих ошибок я делал сам, некоторые повторно.
-
 1. **Спека после работы.** Формально есть, фактически это описание сделанного. Лечение: если писать лень, писать только критерий приёмки — одна строка, которая уже работает.
 2. **Спека вместо разговора.** Восемь страниц там, где нужны двадцать минут обсуждения. Лечение: сначала разговор, из него — четыре блока, не наоборот.
 3. **Критерий приёмки вида «должно работать».** Его нельзя проверить, значит его нет. Лечение: сценарий и ожидаемый результат, желательно с числом.
 4. **Нет блока «что не входит».** Объём расползается на середине, и виноватым оказывается исполнитель. Лечение: одна строчка, всегда, даже в аварийной спеке.
 5. **Спека без владельца.** Спор о том, что правильно, уезжает к исполнителю, и он решает за заказчика. Лечение: у спеки один владелец-заказчик и один исполнитель, оба названы.
-6. **Спека на всё подряд.** Включая разовые задачи и личные договорённости. Лечение: три веса спеки и честное «здесь хватит одной строки».
-
-Самую дорогую из них стоит разобрать отдельно — она случилась не на мелкой задаче, а на инструменте, который строился три недели.
 
 ### Кейс: отчёт, который был нужен не за этим
 
@@ -179,21 +162,13 @@ flowchart LR
 
 ## Прочие вопросы
 
-**Не превратится ли это в бюрократию?** Превратится, если требовать полную спеку на любую задачу. Сдерживают три веса спеки и одно правило: если согласование занимает больше времени, чем работа, спека не нужна.
-
 **Сколько времени это отнимает?** Пятнадцать-двадцать минут на обычную заявку. Окупается одной переделкой: в моей практике переделка стоит двух недель разработки и примерно недели доверия к постановкам.
-
-**Где хранить?** Там, где живёт результат, и с обязательной ссылкой из тикета. Личная папка — это не хранение, а черновик.
 
 **Кто пишет спеку?** Заказчик, а не исполнитель. Если спеку пишет исполнитель, он решает за заказчика, и это выясняется только на приёмке.
 
 **Что если исполнитель — внешняя команда или подрядчик?** Спека становится контрактом: в ней появляются границы и порядок приёмки, её согласуют письменно, а не «в рабочем порядке».
 
-**Как быть с обращениями клиентов?** Обращение — это заявка, но спека на неё внутренняя: клиент описывает боль, мы формулируем поведение и критерии приёмки. Пересылать клиенту нашу внутреннюю спеку не нужно, а вот показать, что мы поняли проблему, — полезно.
-
 **{{SDD | spec-driven development — разработка от спецификации: сначала требование, потом код}} против Agile и канбана?** Не против. SDD не меняет процесс, он задаёт форму входа в него: спека с критериями — это и есть Definition of Ready, без которого задача не попадает в работу.
-
-**Что делать со старыми регламентами?** Инвентаризация и квартальная сверка двух-трёх документов. Не переписать всё сразу — это отдельный проект, который не делается никогда.
 
 ## Вердикт
 
@@ -222,17 +197,6 @@ A spoken spec is the most expensive form. Three cases from my practice, all reco
 In all three cases the work was done. The wording failed.
 
 That is why the idea of spec-driven development — a spec with acceptance criteria first, work second — turned out to matter to me not as an engineer but as a support lead. In the dev series I went through the full cycle on a real feature: [the constitution and the specs](/en/dev/blog/sdd-01-constitution-and-specs/), [the plan](/en/dev/blog/sdd-07-plan-research-contract/), [the tasks](/en/dev/blog/sdd-08-tasks-and-tdd/), the acceptance. Here is the other side of the same tool: what it gives a person who writes no code but assigns work and accepts results every day.
-
-What follows: what a spec looks like in the language of support, where it pays for itself, how to adopt it without bureaucracy, how to tell a good spec from a pretty one, and the questions people ask when they hear "write specifications".
-
-```mermaid
-flowchart TD
-    A["A problem in the service"]:::neutral --> B{"Is there a spec with acceptance criteria?"}:::neutral
-    B -->|"no"| C["Work started on a verbal request"]:::bad
-    C --> D["Rework and an argument about what was asked"]:::bad
-    B -->|"yes"| E["Work and acceptance against criteria"]:::good
-    E --> F["The spec is updated, not forgotten"]:::good
-```
 
 ## What a spec is in the language of support
 
@@ -278,7 +242,7 @@ I would not start the adoption with a template in a wiki. The order matters, bec
 
 **Step 0. The service constitution.** One page of principles no spec overrides: {{SLA | Service Level Agreement — the service commitment made to a customer}} boundaries, privacy (which client data may go into which channel), tone of voice, who takes which decisions, and the "no silent SLA violations" rule. Without it every spec argues with the previous one, and the argument is settled by the lead's voice each time. The logic of boundaries is unrolled in [Ownership boundaries](/en/blog/support-lead-boundaries/), and the formula of inviolable principles — in the dev series: [five constitutional principles](/en/dev/blog/sdd-03-constitution-five-principles/).
 
-**Step 1. A pilot on the last rework.** Take the last request that had to be redone and write the spec that should have existed. No risk, half an hour of work — and you see exactly where the paths diverged. Better than any presentation on the value of specifications.
+**Step 1. A pilot on the last rework.** Take the last request that had to be redone and write the spec that should have existed. No risk, half an hour of work — and you see exactly where the paths diverged.
 
 **Step 2. A four-block template.** Why, what, acceptance criteria, out of scope — plus owner and date. One page at most. Stored where the result lives: a spec in a personal folder stops existing the moment it is sent. The mandatory rule is a link to the spec from the ticket.
 
@@ -336,8 +300,7 @@ You don't need to count everything. A sample of ten to fifteen requests a month 
 ### Outcome metrics
 
 - **Reworks.** How much work came back as "not what we asked for". Count these for one reason: it is the only figure that translates directly into weeks of development and into trust.
-- **Dead results.** How much was built and is not used: a dashboard nobody opens, a bot that got muted, a regulation nobody reads. Admitting it is cheaper than defending it.
-- **Time to result.** From the problem to a working change. A spec usually shortens it — not because it speeds up the work but because it removes the second iteration.
+- **Dead results.** How much was built and is not used: a dashboard nobody opens, a bot that got muted, a regulation nobody reads.
 - **Convergence findings.** How many times what was written diverged from reality. If it's zero, the convergence pass is being imitated rather than run.
 
 Bad metrics for this task: the number of specs and the volume of documents. The moment they become targets, specs grow and stop being read. Measure reworks and questions, not pages.
@@ -348,16 +311,11 @@ Half the work arrives as a spec from another team: product, development, a vendo
 
 ## Mistakes I have made
 
-I made every one of these myself, some of them repeatedly.
-
 1. **The spec after the work.** Formally it exists; in fact it describes what was done. Cure: if writing is too much effort, write only the acceptance criterion — one line that already works.
 2. **A spec instead of a conversation.** Eight pages where twenty minutes of discussion were needed. Cure: a conversation first, the four blocks out of it, not the other way round.
 3. **An acceptance criterion like "must work".** It cannot be verified, therefore it does not exist. Cure: a scenario and an expected result, preferably with a number.
 4. **No "out of scope" block.** The scope creeps halfway through, and the executor ends up blamed. Cure: one line, always, even in an emergency spec.
 5. **A spec without an owner.** The argument about what is right travels to the executor, who decides for the requester. Cure: a spec has one owning requester and one executor, both named.
-6. **A spec for everything.** Including one-off tasks and personal agreements. Cure: three weights of a spec and an honest "one line is enough here".
-
-The most expensive one deserves its own breakdown — it happened not on a small task but on a tool that took three weeks to build.
 
 ### Case: a report that was needed for something else
 
@@ -369,21 +327,13 @@ The spec that should have existed: **why** — a weekly conversation about clien
 
 ## Other questions
 
-**Won't this turn into bureaucracy?** It will, if a full spec is demanded for every task. Three weights and one rule hold it back: if agreement takes longer than the work, the spec is unnecessary.
-
 **How much time does it take?** Fifteen to twenty minutes for an ordinary request. It pays for itself with one rework: in my practice a rework costs two weeks of development and about a week of trust in my requests.
-
-**Where to store it?** Where the result lives, with a mandatory link from the ticket. A personal folder is not storage but a draft.
 
 **Who writes the spec?** The requester, not the executor. If the executor writes it, they decide for the requester, and that only shows up at acceptance.
 
 **What if the executor is an external team or a contractor?** The spec becomes a contract: it carries boundaries and an acceptance procedure, and it is agreed in writing rather than informally.
 
-**What about customer requests?** A request is a request, but the spec for it is internal: the client describes the pain, we formulate the behaviour and the acceptance criteria. Sending our internal spec to the client is unnecessary, but showing that we understood the problem is useful.
-
 **{{SDD | spec-driven development — requirements first, code second}} versus Agile and kanban?** Not versus. SDD doesn't change the process; it sets the form of entry into it: a spec with criteria is the Definition of Ready, without which a task does not enter the work.
-
-**What about old regulations?** An inventory and a quarterly convergence pass over two or three documents. Not rewriting everything at once — that is a separate project that never happens.
 
 ## Verdict
 
@@ -412,17 +362,6 @@ The measure of a lead's maturity here is simple: how many of their decisions kee
 בכל שלושת המקרים העבודה נעשתה. הניסוח נכשל.
 
 בדיוק משום כך הרעיון של spec-driven development — קודם מפרט עם קריטריוני קבלה, אחר כך עבודה — התגלה כנחוץ לי לא כמהנדס אלא כמנהל תמיכה. בסדרת הפיתוח עברתי את המחזור המלא על פיצ'ר אמיתי: [חוקה ומפרטים](/he/dev/blog/sdd-01-constitution-and-specs/), [תוכנית](/he/dev/blog/sdd-07-plan-research-contract/), [משימות](/he/dev/blog/sdd-08-tasks-and-tdd/), קבלה. כאן — הצד השני של אותו כלי: מה הוא נותן לאדם שלא כותב קוד אבל מדי יום מזמין עבודה ומקבל תוצאות.
-
-ומה הלאה: ממה מורכב מפרט בשפת התמיכה, באיזה חמישה מקומות הוא משתלם, איך מיישמים אותו בלי ביורוקרטיה, איך מבדילים מפרט טוב ממפרט יפה ואילו שאלות שואלים כששומעים "כתבו מפרטים".
-
-```mermaid
-flowchart TD
-    A["בעיה בשירות"]:::neutral --> B{"יש מפרט עם קריטריוני קבלה?"}:::neutral
-    B -->|"לא"| C["העבודה התחילה על סמך מילים"]:::bad
-    C --> D["עיבוד מחדש וויכוח מה בעצם התבקש"]:::bad
-    B -->|"כן"| E["עבודה וקבלה לפי קריטריונים"]:::good
-    E --> F["המפרט מתעדכן ולא נשכח"]:::good
-```
 
 ## מהו מפרט בשפת התמיכה
 
@@ -468,7 +407,7 @@ flowchart TD
 
 **צעד 0. חוקת השירות.** עמוד אחד של עקרונות שאין מפרט שעוקף אותם: גבולות {{SLA | Service Level Agreement — הסכם רמת השירות עם הלקוח}}, פרטיות (אילו נתוני לקוח מותרים באיזה ערוץ), טון הדיבור, מי מקבל אילו החלטות, והכלל "בלי הפרות SLA שקטות". בלעדיה כל מפרט מתווכח עם הקודם, והוויכוח נפתר בכל פעם בקולו של המנהל. ההיגיון של הגבולות מפורק במאמר [גבולות אחריות](/he/blog/support-lead-boundaries/), והנוסחה של עקרונות שאין לעבור עליהם — בסדרת הפיתוח: [חמשת עקרונות החוקה](/he/dev/blog/sdd-03-constitution-five-principles/).
 
-**צעד 1. פיילוט על עיבוד מחדש מהעבר.** קחו את הפנייה האחרונה שהיה צריך לעבד מחדש וכתבו את המפרט שהיה צריך להיות. בלי סיכון, חצי שעה של עבודה — ומיד רואים איפה הדרכים נפרדו. זה טוב מכל מצגת על התועלת של מפרטים.
+**צעד 1. פיילוט על עיבוד מחדש מהעבר.** קחו את הפנייה האחרונה שהיה צריך לעבד מחדש וכתבו את המפרט שהיה צריך להיות. בלי סיכון, חצי שעה של עבודה — ומיד רואים איפה הדרכים נפרדו.
 
 **צעד 2. תבנית של ארבעה חלקים.** למה, מה, קריטריוני קבלה, מה לא נכלל — ועוד בעלים ותאריך. עמוד אחד לכל היותר. נשמרת במקום שבו חי התוצאה: מפרט בתיקייה אישית מפסיק להתקיים ברגע השליחה. כלל מחייב — קישור למפרט מהפנייה.
 
@@ -526,8 +465,7 @@ flowchart LR
 ### מדדי התוצאה
 
 - **עיבודים מחדש.** כמה עבודות חזרו כ"עשו משהו אחר". סופרים אותן מסיבה אחת: זה המספר היחיד שמתרגם ישירות לשבועות פיתוח ולאמון.
-- **תוצאות מתות.** כמה נעשה ואינו בשימוש: דאשבורד שאיש לא פותח, בוט שהושתק, נוהל שאיש לא קורא. הודאה בזה זולה מהגנה על זה.
-- **זמן עד התוצאה.** מהבעיה ועד שינוי שעובד. מפרט בדרך כלל מקצר אותו — לא כי הוא מזרז את העבודה אלא כי הוא מסיר את האיטרציה השנייה.
+- **תוצאות מתות.** כמה נעשה ואינו בשימוש: דאשבורד שאיש לא פותח, בוט שהושתק, נוהל שאיש לא קורא.
 - **ממצאי הצלבה.** כמה פעמים הכתוב סטה מהמציאות. אם אפס — את ההצלבה לא עורכים אלא מחקים.
 
 מדדים גרועים למשימה הזאת: מספר המפרטים ונפח המסמכים. ברגע שהם הופכים למטרה, המפרטים גדלים ומפסיקים להיקרא. צריך למדוד עיבודים מחדש ושאלות, לא עמודים.
@@ -538,16 +476,11 @@ flowchart LR
 
 ## טעויות שאני עצמי עשיתי
 
-כל אחת מהטעויות האלה עברתי בעצמי, חלקן יותר מפעם אחת.
-
 1. **מפרט אחרי העבודה.** פורמלית הוא קיים, בפועל זה תיאור של מה שנעשה. התרופה: אם לכתוב עצלנות — לכתוב רק את קריטריון הקבלה, שורה אחת שכבר עובדת.
 2. **מפרט במקום שיחה.** שמונה עמודים במקום עשרים דקות של דיון. התרופה: קודם שיחה, וממנה ארבעה חלקים — לא להיפך.
 3. **קריטריון קבלה מסוג "צריך לעבוד".** אותו אי אפשר לבדוק, כלומר הוא לא קיים. התרופה: תרחיש ותוצאה צפויה, עדיף עם מספר.
 4. **אין חלק "מה לא נכלל".** ההיקף מתפשט באמצע, ובסוף המבצע אשם. התרופה: שורה אחת, תמיד, אפילו במפרט חירום.
 5. **מפרט בלי בעלים.** הוויכוח מה נכון עובר למבצע, והוא מחליט בשם המזמין. התרופה: למפרט יש מזמין אחד כבעלים ומבצע אחד, ושניהם נקובים בשם.
-6. **מפרט לכל דבר.** כולל משימות חד-פעמיות והסכמות אישיות. התרופה: שלושה משקלים של מפרט והודאה כנה ש"כאן די בשורה אחת".
-
-היקרה מכולן ראויה לפירוק נפרד — היא לא קרתה במשימה קטנה אלא בכלי שנבנה שלושה שבועות.
 
 ### מקרה: דוח שנדרש למשהו אחר
 
@@ -559,21 +492,13 @@ flowchart LR
 
 ## שאלות נוספות
 
-**זה לא יהפוך לביורוקרטיה?** יהפוך, אם ידרשו מפרט מלא לכל משימה. מחזיקים את זה שלושה משקלים וכלל אחד: אם התיאום אורך יותר מהעבודה, המפרט לא נחוץ.
-
 **כמה זמן זה לוקח?** חמש עשרה עד עשרים דקות לפנייה רגילה. זה משתלם בעיבוד מחדש אחד: בניסיון שלי עיבוד כזה עולה שבועיים פיתוח וכשבוע של אמון בהזמנות.
-
-**איפה לאחסן?** במקום שבו חייה התוצאה, ועם קישור חובה מהפנייה. תיקייה אישית היא לא אחסון אלא טיוטה.
 
 **מי כותב את המפרט?** המזמין, לא המבצע. אם המבצע כותב אותו, הוא מחליט בשם המזמין, וזה מתברר רק בקבלה.
 
 **מה אם המבצע הוא צוות חיצוני או ספק?** המפרט הופך לחוזה: מופיעים בו גבולות וסדר קבלה, ומתאמים אותו בכתב ולא "באופן עבודה".
 
-**מה עם פניות של לקוחות?** פנייה היא פנייה, אבל המפרט שלה פנימי: הלקוח מתאר את הכאב, אנחנו מנסחים את ההתנהגות ואת קריטריוני הקבלה. לשלוח ללקוח את המפרט הפנימי אין צורך, אבל להראות שהבנו את הבעיה — מועיל.
-
 **{{SDD | פיתוח מונחה מפרט — קודם דרישה, אחר כך קוד}} מול Agile וקנבן?** לא מול. SDD לא משנה את התהליך, הוא קובע את צורת הכניסה אליו: מפרט עם קריטריונים הוא ה-Definition of Ready, שבלעדיו משימה לא נכנסת לעבודה.
-
-**מה לעשות עם נהלים ישנים?** מלאי והצלבת רבעון של שניים-שלושה מסמכים. לא לכתוב הכול מחדש בבת אחת — זה פרויקט נפרד שלעולם לא קורה.
 
 ## פסיקה
 

@@ -3,6 +3,8 @@ slug: ephemeral-sidecar-podman-pods
 view: dev
 date: 2025-12-22
 tags: ["podman", "containers", "ssh"]
+series: podman-practice
+part: 7
 translations:
   ru:
     title: "Паттерн эфемерных sidecar-контейнеров: управление SSH-туннелями в Podman-подах"

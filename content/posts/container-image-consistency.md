@@ -3,6 +3,8 @@ slug: container-image-consistency
 view: dev
 date: 2025-11-24
 tags: ["containers", "ci-cd"]
+series: podman-practice
+part: 5
 translations:
   ru:
     title: "От разработки до продакшена: консистентность образов контейнеров"

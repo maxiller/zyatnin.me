@@ -49,7 +49,7 @@ flowchart TD
 
 Здесь два факта сразу. Первый: код 127 — это «команда не найдена», то есть отказ окружения, а не ошибка в коде сервиса. Второй: тот же лог у всех трёх последних запусков, значит регрессии от последнего коммита нет — и читать его дифф вообще не нужно. Одна команда сэкономила весь разбор изменений.
 
-Отдельно отмечу: чтобы добраться до лога, пришлось разбираться не с пайплайном, а с доступом к логу — сначала сеть не отдавала архив, потом `gh` не мог записать его в кэш. Это тоже факты, и лечатся они разрешениями, а не правкой workflow. Не путайте препятствие на пути к данным с самими данными.
+Чтобы добраться до лога, пришлось сначала чинить доступ к нему: сеть не отдавала архив, потом `gh` не мог записать его в кэш. Это лечится разрешениями, а не правкой workflow. Не путайте препятствие на пути к данным с самими данными.
 
 ## Правка, которая добывает факт
 
@@ -70,19 +70,7 @@ sudo: a password is required
 
 Я не стал перезапускать «на всякий случай» и назвал слой. Перезапуск всё равно случился — и дал тот же `Connection refused`, что подтвердило: `authorized_keys` здесь ни при чём, и круг на его правке мы не потеряли.
 
-Порядок слоёв, по которому стоит идти сверху вниз:
-
-```mermaid
-flowchart TD
-    A["TCP: адрес и порт"]:::neutral -->|"refused, timed out"| A1["Сеть, sshd, порт"]:::bad
-    A -->|"соединение установлено"| B["sshd: предлагаем ключ"]:::neutral
-    B -->|"Permission denied"| B1["authorized_keys, ключ, пользователь"]:::bad
-    B -->|"аутентификация прошла"| C["Команда на хосте"]:::neutral
-    C -->|"command not found, exit 127"| C1["Окружение раннера или хоста"]:::bad
-    C --> D["Конфиг и креды оператора"]:::neutral
-```
-
-Таблица тех же слоёв — в том виде, в котором удобно сверяться с логом:
+Слои сверху вниз — в том виде, в котором удобно сверяться с логом:
 
 | Строка в логе | Слой | Что проверять |
 | --- | --- | --- |
@@ -100,7 +88,7 @@ flowchart TD
 
 Тонкость, на которой такой шаг обычно и проваливается: GitHub маскирует значения секретов в логах, поэтому `echo "$DEPLOY_HOST"` даст `***`. Печатать надо так, чтобы точное совпадение с секретом не складывалось, — например, с пробелом между символами, — и обязательно добавлять длину в байтах: лишний байт и есть тот самый перевод строки. Для ключа — только размер и первая строка, содержимое в лог не попадает никогда.
 
-Результат: значения чистые, длины ровно по длине адреса и имени пользователя, порт не задан вовсе. Гипотеза «мусор в переменных» закрыта одним запуском. Заодно стало видно, что шаг временный и его не жалко держать до зелёного прогона.
+Результат: значения чистые, длины ровно по длине адреса и имени пользователя, порт не задан вовсе. Гипотеза «мусор в переменных» закрыта одним запуском.
 
 ## Точка наблюдения важнее значения
 
@@ -120,26 +108,25 @@ flowchart TD
 
 Сборку пришлось перевезти с раннера на хост деплоя: раннер — контейнер, менять его образ нельзя, а `podman` нужен. Это архитектурное решение, принятое по ограничению, а не по вкусу, — и оно сразу обесценило часть пайплайна. Шаг `podman pull` падал с `denied`, потому что у PAT не было доступа к только что созданному приватному пакету.
 
-Чинить права было бы лечением симптома: образ после сборки уже лежит на хосте локально, тянуть его из реестра незачем. Шаг удалили, логин оставили — он нужен для откатов на старый тег. Правило простое: перенесли место действия — перечитайте весь список шагов на актуальность. Половина из них могла описывать мир, которого больше нет.
+Чинить права было бы лечением симптома: образ после сборки уже лежит на хосте локально, тянуть его из реестра незачем. Шаг удалили, логин оставили — он нужен для откатов на старый тег. Половина остальных шагов могла описывать мир, которого больше нет.
 
 ## Где остановиться
 
 В конце пайплайн упёрся в отсутствие файла конфигурации на хосте — того самого, где лежат доступы к Jira и мессенджеру для нового сервиса. Здесь важно не «дожать до зелёного», а увидеть границу: конфиг с кредами по дизайну создаёт человек на хосте, в CI его нет и быть не должно.
 
-Падение на этом шаге корректно. Хороший пайплайн в такой ситуации не выдаёт стектрейс, а печатает готовые команды: что создать, чем заполнить, какие права выставить. Всё, что CI не может и не должен делать сам, — это не баг пайплайна, а последний ручной шаг, и он должен быть назван явно.
+Падение на этом шаге корректно. Хороший пайплайн в такой ситуации не выдаёт стектрейс, а печатает готовые команды: что создать, чем заполнить, какие права выставить.
 
 ## Что я вынес
 
 1. Симптом — не задача. Пока причина не подтверждена фактом, правка — ставка.
-2. Первый источник факта — код возврата и строка лога, а не дифф последнего коммита.
-3. Одинаковый лог у нескольких запусков снимает вопрос о регрессии.
-4. Правку, которая проверяет гипотезу, делайте с внятным сообщением при отказе.
-5. Читайте ошибку буквально: `Connection refused` и `Permission denied` — разные слои.
-6. Значения измеряйте, а не обсуждайте: с длиной в байтах и обходом маскирования.
-7. Сравнивайте только одинаковые точки наблюдения — netns с netns, контейнер с контейнером.
-8. Ищите работающий аналог в своём окружении и читайте его комментарии.
-9. После смены места действия перепроверьте остальные шаги на актуальность.
-10. Останавливайтесь там, где начинается то, что CI делать не должен.
+2. Первый источник факта — код возврата и строка лога, а не дифф; одинаковый лог у нескольких запусков снимает вопрос о регрессии.
+3. Правку, которая проверяет гипотезу, делайте с внятным сообщением при отказе.
+4. Читайте ошибку буквально: `Connection refused` и `Permission denied` — разные слои.
+5. Значения измеряйте, а не обсуждайте: с длиной в байтах и обходом маскирования.
+6. Сравнивайте только одинаковые точки наблюдения — netns с netns, контейнер с контейнером.
+7. Ищите работающий аналог в своём окружении и читайте его комментарии.
+8. После смены места действия перепроверьте остальные шаги на актуальность.
+9. Останавливайтесь там, где начинается то, что CI делать не должен.
 
 Подробности про контейнеры и сеть, из которых выросла эта история, — в статьях про [SSH-туннели в контейнерах](/ru/dev/blog/ssh-tunnels-containers/) и [эфемерные sidecar-поды](/ru/dev/blog/ephemeral-sidecar-podman-pods/).
 
@@ -175,7 +162,7 @@ The failure log opens with two commands: `gh run view` shows which step failed, 
 
 Two facts at once. First: exit code 127 means «command not found», so this is an environment failure, not a bug in the service code. Second: the same log appears on all three recent runs, so there is no regression from the last commit — and there is no reason to read its diff at all. One command saved the whole change review.
 
-A side note: to get to the log I had to deal not with the pipeline but with access to the log — first the network refused to serve the archive, then `gh` could not write it to the cache. Those are facts too, and permissions fix them, not edits to the workflow. Do not confuse an obstacle on the way to the data with the data itself.
+To get to the log I first had to fix access to it: the network refused to serve the archive, then `gh` could not write it to the cache. Permissions fix that, not edits to the workflow. Do not confuse an obstacle on the way to the data with the data itself.
 
 ## A fix that produces a fact
 
@@ -196,19 +183,7 @@ The user added the key to `authorized_keys` and asked me to retry. The temptatio
 
 So I did not retry «just in case»; I named the layer. The retry happened anyway — and produced the same `Connection refused`, which confirmed that `authorized_keys` is irrelevant here and we lost no round on fixing it.
 
-The order of layers, top to bottom:
-
-```mermaid
-flowchart TD
-    A["TCP: address and port"]:::neutral -->|"refused, timed out"| A1["Network, sshd, port"]:::bad
-    A -->|"connection established"| B["sshd: offer the key"]:::neutral
-    B -->|"Permission denied"| B1["authorized_keys, key, user"]:::bad
-    B -->|"authentication passed"| C["Command on the host"]:::neutral
-    C -->|"command not found, exit 127"| C1["Runner or host environment"]:::bad
-    C --> D["Operator config and credentials"]:::neutral
-```
-
-The same layers as a table, in the shape you can check against a log:
+The layers, top to bottom, in the shape you can check against a log:
 
 | Line in the log | Layer | What to check |
 | --- | --- | --- |
@@ -226,7 +201,7 @@ Next hypothesis: the repository secrets are dirty — a stray newline, a truncat
 
 The catch where such a step usually fails: GitHub masks secret values in logs, so `echo "$DEPLOY_HOST"` gives `***`. Print them in a way that does not form the exact secret string — for example with a space between characters — and always add the byte length: one byte too many is precisely that newline. For the key, print only the size and the first line; the contents never reach the log.
 
-Result: the values were clean, the lengths matched the address and the user name exactly, the port was not set at all. The «dirty variables» hypothesis closed in one run. It also became clear that the step was temporary and could safely stay until a green run.
+Result: the values were clean, the lengths matched the address and the user name exactly, the port was not set at all. The «dirty variables» hypothesis closed in one run.
 
 ## The vantage point matters more than the value
 
@@ -246,26 +221,25 @@ What was worth reading there was not the shell code but the comments. They said 
 
 The build had to move from the runner to the deploy host: the runner is a container, its image cannot be changed, and `podman` is required. That is an architectural decision forced by a constraint rather than by taste — and it instantly devalued part of the pipeline. The `podman pull` step failed with `denied`, because the PAT had no access to the freshly created private package.
 
-Fixing permissions would have been treating a symptom: after the build the image already sits on the host locally, and there is no reason to pull it from the registry. The step was removed, the login stayed — it is needed for rollbacks to an older tag. The rule is simple: move where the work happens, and re-read every step for relevance. Half of them may describe a world that no longer exists.
+Fixing permissions would have been treating a symptom: after the build the image already sits on the host locally, and there is no reason to pull it from the registry. The step was removed, the login stayed — it is needed for rollbacks to an older tag. Half of the remaining steps may describe a world that no longer exists.
 
 ## Where to stop
 
 In the end the pipeline hit the absence of a configuration file on the host — the one holding the Jira and messenger credentials for the new service. What matters here is not «pushing it to green» but seeing the boundary: by design that credential file is created by a human on the host; it is not in CI and must not be.
 
-Failing at that step is correct. A good pipeline does not dump a stack trace there; it prints ready-made commands: what to create, what to fill in, which permissions to set. Anything CI can neither do nor should do is not a pipeline bug but the last manual step, and it has to be named explicitly.
+Failing at that step is correct. A good pipeline does not dump a stack trace there; it prints ready-made commands: what to create, what to fill in, which permissions to set.
 
 ## What I took away
 
 1. A symptom is not a task. Until the cause is confirmed by a fact, a fix is a bet.
-2. The first source of fact is the exit code and the log line, not the last commit's diff.
-3. The same log across several runs rules out a regression.
-4. A fix that tests a hypothesis should fail with a clear message.
-5. Read the error literally: `Connection refused` and `Permission denied` are different layers.
-6. Measure values instead of debating them: byte length and a way around masking.
-7. Compare only identical vantage points — netns with netns, container with container.
-8. Look for a working analogue in your own environment and read its comments.
-9. After moving where the work happens, re-check the other steps for relevance.
-10. Stop where the things CI must not do begin.
+2. The first source of fact is the exit code and the log line, not the diff; the same log across several runs rules out a regression.
+3. A fix that tests a hypothesis should fail with a clear message.
+4. Read the error literally: `Connection refused` and `Permission denied` are different layers.
+5. Measure values instead of debating them: byte length and a way around masking.
+6. Compare only identical vantage points — netns with netns, container with container.
+7. Look for a working analogue in your own environment and read its comments.
+8. After moving where the work happens, re-check the other steps for relevance.
+9. Stop where the things CI must not do begin.
 
 More on the containers and networking this story grew out of — in the articles on [SSH tunnels in containers](/en/dev/blog/ssh-tunnels-containers/) and [ephemeral sidecar pods](/en/dev/blog/ephemeral-sidecar-podman-pods/).
 
@@ -301,7 +275,7 @@ flowchart TD
 
 שתי עובדות בבת אחת. הראשונה: קוד 127 פירושו «הפקודה לא נמצאה», כלומר כשל סביבה ולא באג בקוד השירות. השנייה: אותו לוג בשלוש ההרצות האחרונות, כלומר אין רגרסיה מהקומיט האחרון — ואין שום צורך לקרוא את ה-diff שלו. פקודה אחת חסכה את כל סקירת השינויים.
 
-הערה בצד: כדי להגיע ללוג הייתי צריך להתמודד לא עם הצינור אלא עם הגישה ללוג — קודם הרשת לא מסרה את הארכיון, אחר כך `gh` לא הצליח לכתוב אותו למטמון. גם אלה עובדות, והן נרפאות בהרשאות ולא בעריכת ה-workflow. אל תבלבלו בין מכשול בדרך לנתונים לבין הנתונים עצמם.
+כדי להגיע ללוג הייתי צריך קודם לתקן את הגישה אליו: הרשת לא מסרה את הארכיון, ואחר כך `gh` לא הצליח לכתוב אותו למטמון. את זה פותרים בהרשאות, לא בעריכת ה-workflow. אל תבלבלו בין מכשול בדרך לנתונים לבין הנתונים עצמם.
 
 ## תיקון שמייצר עובדה
 
@@ -320,21 +294,9 @@ sudo: a password is required
 
 המשתמש הוסיף את המפתח ל-`authorized_keys` וביקש לנסות שוב. הפיתוי להסכים גדול: הרצה חוזרת זולה. אבל בלוג עמד `Connection refused`, וזה דחייה ברמת TCP — לפני ש-sshd בכלל מסתכל על המפתח. מפתח שהמארח לא מקבל נותן שורה אחרת: `Permission denied (publickey)`. שכבות שונות, סיבות שונות, תיקונים שונים.
 
-לא הרצתי שוב «ליתר ביטחון» אלא קראתי לשכבה בשמה. ההרצה החוזרת בכל זאת קרתה — והחזירה את אותו `Connection refused`, מה שאישר ש-`authorized_keys` לא רלוונטי כאן ושאיבדנו סיבוב על תיקונו.
+לא הרצתי שוב «ליתר ביטחון» אלא קראתי לשכבה בשמה. ההרצה החוזרת בכל זאת קרתה — והחזירה את אותו `Connection refused`, מה שאישר ש-`authorized_keys` לא רלוונטי כאן ושלא בזבזנו סיבוב על תיקונו.
 
-סדר השכבות, מלמעלה למטה:
-
-```mermaid
-flowchart TD
-    A["TCP: כתובת ופורט"]:::neutral -->|"refused, timed out"| A1["רשת, sshd, פורט"]:::bad
-    A -->|"החיבור נוצר"| B["sshd: מציעים מפתח"]:::neutral
-    B -->|"Permission denied"| B1["authorized_keys, מפתח, משתמש"]:::bad
-    B -->|"האימות עבר"| C["פקודה על המארח"]:::neutral
-    C -->|"command not found, exit 127"| C1["סביבת הראנר או המארח"]:::bad
-    C --> D["קונפיג ו credentials של המפעיל"]:::neutral
-```
-
-אותן שכבות בטבלה, בצורה שנוח להצליב מול הלוג:
+השכבות מלמעלה למטה, בצורה שנוח להצליב מול הלוג:
 
 | שורה בלוג | שכבה | מה לבדוק |
 | --- | --- | --- |
@@ -352,7 +314,7 @@ flowchart TD
 
 המלכודת שבה שלב כזה בדרך כלל נופל: GitHub מסווה ערכי סודות בלוגים, ולכן `echo "$DEPLOY_HOST"` ייתן `***`. צריך להדפיס כך שהתאמה מדויקת לסוד לא תיווצר — למשל עם רווח בין התווים — ובהכרח להוסיף את האורך בבייטים: בייט עודף הוא בדיוק שורת המעבר ההיא. לגבי המפתח — רק הגודל והשורה הראשונה; התוכן לא מגיע ללוג לעולם.
 
-התוצאה: הערכים נקיים, האורכים בדיוק באורך הכתובת ושם המשתמש, והפורט לא מוגדר בכלל. ההשערה «לכלוך במשתנים» נסגרה בהרצה אחת. בדרך התברר גם שהשלב זמני ואפשר להשאיר אותו עד הרצה ירוקה.
+התוצאה: הערכים נקיים, האורכים בדיוק באורך הכתובת ושם המשתמש, והפורט לא מוגדר בכלל. ההשערה «לכלוך במשתנים» נסגרה בהרצה אחת.
 
 ## נקודת התצפית חשובה יותר מהערך
 
@@ -372,25 +334,24 @@ flowchart TD
 
 את הבנייה היה צריך להעביר מהראנר למארח הדיפלוי: הראנר הוא קונטיינר, אי אפשר לשנות את התמונה שלו, ו-`podman` נדרש. זו החלטה ארכיטקטונית שנכפתה על ידי אילוץ ולא על ידי טעם — והיא מיד הפחיתה מערכם של חלקים בצינור. השלב `podman pull` נפל עם `denied`, כי ל-PAT לא היה גישה לחבילה הפרטית שנוצרה זה עתה.
 
-תיקון הרשאות היה טיפול בסימפטום: אחרי הבנייה התמונה כבר נמצאת על המארח מקומית, ואין סיבה למשוך אותה מהרישום. את השלב הסרנו, את הכניסה השארנו — היא נדרשת לחזרה לגרסה קודמת. הכלל פשוט: העברתם את מקום הפעולה — קיראו מחדש את כל רשימת השלבים לבדיקת רלוונטיות. חצי מהם אולי מתארים עולם שכבר לא קיים.
+תיקון הרשאות היה טיפול בסימפטום: אחרי הבנייה התמונה כבר נמצאת על המארח מקומית, ואין סיבה למשוך אותה מהרישום. את השלב הסרנו, את הכניסה השארנו — היא נדרשת לחזרה לגרסה קודמת. חצי משאר השלבים אולי מתארים עולם שכבר לא קיים.
 
 ## איפה לעצור
 
 בסוף הצינור נתקל בהיעדר קובץ קונפיגורציה על המארח — זה שמחזיק את הגישות ל-Jira ולמסנג'ר של השירות החדש. מה שחשוב כאן הוא לא «לדחוף לירוק» אלא לראות את הגבול: את קובץ הקרדנציאלס, לפי התכנון, יוצר אדם על המארח; הוא לא נמצא ב-CI ואסור שיהיה.
 
-כשל בשלב הזה הוא תקין. צינור טוב לא מפליט שם stack trace אלא מדפיס פקודות מוכנות: מה ליצור, במה למלא, אילו הרשאות לקבוע. כל מה ש-CI לא יכול ולא צריך לעשות — זה לא באג בצינור אלא השלב הידני האחרון, וחייבים לקרוא לו בשם מפורש.
+כשל בשלב הזה הוא תקין. צינור טוב לא מפליט שם stack trace אלא מדפיס פקודות מוכנות: מה ליצור, במה למלא, אילו הרשאות לקבוע.
 
 ## מה לקחתי מזה
 
 1. סימפטום הוא לא משימה. כל עוד הסיבה לא אומתה בעובדה, תיקון הוא הימור.
-2. מקור העובדה הראשון הוא קוד היציאה ושורת הלוג, ולא ה-diff של הקומיט האחרון.
-3. אותו לוג בכמה הרצות שולל רגרסיה.
-4. תיקון שבודק השערה צריך להיכשל עם הודעה ברורה.
-5. קיראו את השגיאה כפשוטה: `Connection refused` ו-`Permission denied` הם שכבות שונות.
-6. ערכים יש למדוד ולא לדון בהם: אורך בבייטים ועקיפת הסיווג.
-7. השוו רק נקודות תצפית זהות — netns מול netns, קונטיינר מול קונטיינר.
-8. חפשו אנלוג עובד בסביבה שלכם וקיראו את ההערות שלו.
-9. אחרי שינוי מקום הפעולה בדקו מחדש את רלוונטיות שאר השלבים.
-10. עצרו במקום שבו מתחיל מה ש-CI לא צריך לעשות.
+2. מקור העובדה הראשון הוא קוד היציאה ושורת הלוג, לא ה-diff; אותו לוג בכמה הרצות שולל רגרסיה.
+3. תיקון שבודק השערה צריך להיכשל עם הודעה ברורה.
+4. קיראו את השגיאה כפשוטה: `Connection refused` ו-`Permission denied` הם שכבות שונות.
+5. ערכים יש למדוד ולא לדון בהם: אורך בבייטים ועקיפת הסיווג.
+6. השוו רק נקודות תצפית זהות — netns מול netns, קונטיינר מול קונטיינר.
+7. חפשו אנלוג עובד בסביבה שלכם וקיראו את ההערות שלו.
+8. אחרי שינוי מקום הפעולה בדקו מחדש את רלוונטיות שאר השלבים.
+9. עצרו במקום שבו מתחיל מה ש-CI לא צריך לעשות.
 
 פרטים נוספים על הקונטיינרים והרשת שמהם צמח הסיפור — במאמרים על [מנהרות SSH בקונטיינרים](/he/dev/blog/ssh-tunnels-containers/) ועל [פודי sidecar אפמרליים](/he/dev/blog/ephemeral-sidecar-podman-pods/).

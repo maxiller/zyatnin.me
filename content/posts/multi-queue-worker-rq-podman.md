@@ -3,6 +3,8 @@ slug: multi-queue-worker-rq-podman
 view: dev
 date: 2025-12-08
 tags: ["python", "queues", "podman"]
+series: podman-practice
+part: 6
 translations:
   ru:
     title: "Мульти-очередной воркер с RQ и Podman"

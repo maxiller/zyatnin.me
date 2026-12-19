@@ -3,6 +3,8 @@ slug: kde-plasma-6-enterprise-hardware
 view: dev
 date: 2025-09-15
 tags: ["linux", "desktop"]
+series: linux-desktop
+part: 2
 translations:
   ru:
     title: "KDE Plasma 6 на корпоративном железе"

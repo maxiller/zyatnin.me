@@ -3,6 +3,8 @@ slug: freebsd-desktop-vs-fedora
 view: dev
 date: 2025-09-08
 tags: ["linux", "desktop"]
+series: linux-desktop
+part: 1
 translations:
   ru:
     title: "FreeBSD как десктопная ОС: может ли она заменить Fedora KDE?"

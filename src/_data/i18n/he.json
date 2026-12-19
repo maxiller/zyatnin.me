@@ -163,5 +163,17 @@
       "project_title": "פרויקטים עם התגית «{tag}»",
       "project_desc": "פרויקטים של מהנדס עם התגית «{tag}»"
     }
+  },
+  "series": {
+    "label": "סדרה",
+    "part_of": "חלק {part} מתוך {total}",
+    "names": {
+      "support-strategy": "אסטרטגיה לניהול תמיכה",
+      "sdd-live": "Spec-Driven Development בפרויקט חי",
+      "site-build": "אתר אישי ב-GitHub Pages: ‏SDD, ‏CD וטריקים נוספים",
+      "podman-practice": "קונטיינרים ותורים ב-Podman",
+      "linux-desktop": "לינוקס בשולחן העבודה",
+      "hiring": "גיוס לתמיכה"
+    }
   }
 }
