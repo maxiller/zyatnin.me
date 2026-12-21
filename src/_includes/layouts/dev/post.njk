@@ -4,7 +4,7 @@ layout: layouts/dev/base.njk
 
 <article class="dev-article">
   <div class="dev-article__inner">
-    <a href="/{{ i18n.lang }}/dev/blog/" class="dev-article__back">cd ../blog/</a>
+    <a href="/{{ i18n.lang }}/blog/dev/" class="dev-article__back">cd ../blog/</a>
     <header class="dev-article__header">
       <h1 class="dev-article__title">{{ title }}</h1>
       <p class="dev-article__meta">{{ date | dateDisplay(i18n.lang) }} · {{ content | readingTime }} {{ i18n.blog.min_read }}</p>

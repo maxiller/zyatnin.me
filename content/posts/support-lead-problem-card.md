@@ -23,7 +23,7 @@ translations:
 
 Поддержка — единственное место в компании, где видно, что на самом деле ломается у клиента. Продукт смотрит на метрики и план релиза, поддержка — на людей, которые не смогли сделать свою работу. Канала между этими картинами обычно нет, и проблема, о которой каждый день пишут в заявках, годами живёт в поддержке как «особенность продукта».
 
-Формулировка «у нас много жалоб на выгрузку» не переживает первой встречи с планированием релиза, а карточка проблемы — переживает, потому что в ней есть клиенты, часы и цена обхода. [Blameless-разбор](/ru/blog/support-lead-blameless-postmortem/) закрывает отдельный инцидент; здесь речь о проблемах, решение которых лежит в продукте.
+Формулировка «у нас много жалоб на выгрузку» не переживает первой встречи с планированием релиза, а карточка проблемы — переживает, потому что в ней есть клиенты, часы и цена обхода. [Blameless-разбор](/ru/blog/lead/support-lead-blameless-postmortem/) закрывает отдельный инцидент; здесь речь о проблемах, решение которых лежит в продукте.
 
 ## Почему «у нас проблемы» игнорируется
 
@@ -90,7 +90,7 @@ flowchart TD
 
 - **Молчание — не статус.** Без ответа в оговорённый срок карточка получает отметку «молчание» с датой: кварталы съедает именно молчание, а не отказы.
 - **Отложено — с датой пересмотра.** Без даты «отложено» — вежливое «никогда». Отказ тоже результат: причина записана, обход становится видимым расходом.
-- **Эскалация — с числами.** После двух кварталов отсрочки разговор идёт на уровень выше — с ценой обхода за период и риском. Как [просить решения, а не сочувствия](/ru/blog/support-lead-ask-for-decisions/), — отдельный навык.
+- **Эскалация — с числами.** После двух кварталов отсрочки разговор идёт на уровень выше — с ценой обхода за период и риском. Как [просить решения, а не сочувствия](/ru/blog/lead/support-lead-ask-for-decisions/), — отдельный навык.
 
 Карточка не должна становиться оружием в споре о том, кто виноват в задержке: тогда продукт начинает защищаться, а не читать данные, и канал закрывается.
 
@@ -102,7 +102,7 @@ flowchart TD
 
 <!-- вилка: история одной карточки — от записи до решения продукта: что было в данных, какой аргумент сработал, что изменилось после. -->
 
-Чтобы числа, на которых стоят карточки, кто-то действительно использовал для решений, нужен [паспорт метрики](/ru/blog/support-lead-metric-passport/).
+Чтобы числа, на которых стоят карточки, кто-то действительно использовал для решений, нужен [паспорт метрики](/ru/blog/lead/support-lead-metric-passport/).
 
 <!-- lang:en -->
 
@@ -110,7 +110,7 @@ flowchart TD
 
 Support is the only place in a company where you can see what actually breaks for the client. Product looks at metrics and the release plan; support looks at people who could not get their work done. There is usually no channel between these pictures, and a problem that tickets mention every day lives in support for years as "a quirk of the product".
 
-"We get a lot of complaints about the export" does not survive the first meeting with release planning; a problem card does, because it has clients, hours and the cost of the workaround. A [blameless postmortem](/en/blog/support-lead-blameless-postmortem/) closes a single incident; this is about problems whose fix lies in the product.
+"We get a lot of complaints about the export" does not survive the first meeting with release planning; a problem card does, because it has clients, hours and the cost of the workaround. A [blameless postmortem](/en/blog/lead/support-lead-blameless-postmortem/) closes a single incident; this is about problems whose fix lies in the product.
 
 ## Why "we have problems" gets ignored
 
@@ -177,7 +177,7 @@ flowchart TD
 
 - **Silence is not a status.** With no answer by the agreed date, the card is marked "silence" with a date: it is silence that eats quarters, not rejections.
 - **Deferred — with a review date.** Without a date, "deferred" is a polite "never". A rejection is a result too: the reason is recorded and the workaround becomes a visible expense.
-- **Escalation — with numbers.** After two quarters of deferral the conversation goes a level up, with the cost of the workaround over the period and the risk. How to [ask for decisions rather than sympathy](/en/blog/support-lead-ask-for-decisions/) is a separate skill.
+- **Escalation — with numbers.** After two quarters of deferral the conversation goes a level up, with the cost of the workaround over the period and the risk. How to [ask for decisions rather than sympathy](/en/blog/lead/support-lead-ask-for-decisions/) is a separate skill.
 
 A card must not become a weapon in an argument about who is to blame for a delay: then product starts defending itself instead of reading the data, and the channel closes.
 
@@ -189,7 +189,7 @@ Product priority stops depending on how loud the last email was: the queue gets 
 
 <!-- вилка: история одной карточки — от записи до решения продукта: что было в данных, какой аргумент сработал, что изменилось после. -->
 
-To make sure the numbers behind the cards are actually used for decisions, you need a [metric passport](/en/blog/support-lead-metric-passport/).
+To make sure the numbers behind the cards are actually used for decisions, you need a [metric passport](/en/blog/lead/support-lead-metric-passport/).
 
 <!-- lang:he -->
 
@@ -197,7 +197,7 @@ To make sure the numbers behind the cards are actually used for decisions, you n
 
 התמיכה היא המקום היחיד בחברה שבו רואים מה באמת נשבר אצל הלקוח. המוצר מסתכל על מדדים ועל תוכנית השחרור, התמיכה — על אנשים שלא הצליחו לעשות את העבודה שלהם. בין שתי התמונות האלה בדרך כלל אין ערוץ, ובעיה שכותבים עליה בפניות כל יום חיה בתמיכה שנים כ"מאפיין של המוצר".
 
-"יש לנו הרבה תלונות על הייצוא" לא שורד את הפגישה הראשונה עם תכנון השחרור; כרטיס בעיה שורד, כי יש בו לקוחות, שעות ומחיר המעקף. [ניתוח blameless](/he/blog/support-lead-blameless-postmortem/) סוגר תקלה בודדת; כאן מדובר בבעיות שהפתרון שלהן נמצא במוצר.
+"יש לנו הרבה תלונות על הייצוא" לא שורד את הפגישה הראשונה עם תכנון השחרור; כרטיס בעיה שורד, כי יש בו לקוחות, שעות ומחיר המעקף. [ניתוח blameless](/he/blog/lead/support-lead-blameless-postmortem/) סוגר תקלה בודדת; כאן מדובר בבעיות שהפתרון שלהן נמצא במוצר.
 
 ## למה מתעלמים מ"יש לנו בעיות"
 
@@ -264,7 +264,7 @@ flowchart TD
 
 - **שתיקה היא לא סטטוס.** אם אין תשובה במועד שסוכם, הכרטיס מסומן "שתיקה" עם תאריך: את הרבעונים אוכלת דווקא השתיקה, לא הסירובים.
 - **נדחה — עם תאריך לבחינה מחדש.** בלי תאריך, "נדחה" הוא "אף פעם" מנומס. גם סירוב הוא תוצאה: הסיבה נרשמת, והמעקף הופך להוצאה גלויה.
-- **הסלמה — עם מספרים.** אחרי שני רבעונים של דחייה השיחה עולה רמה — עם מחיר המעקף לתקופה והסיכון. איך [לבקש החלטות ולא אמפתיה](/he/blog/support-lead-ask-for-decisions/) — זה כישור נפרד.
+- **הסלמה — עם מספרים.** אחרי שני רבעונים של דחייה השיחה עולה רמה — עם מחיר המעקף לתקופה והסיכון. איך [לבקש החלטות ולא אמפתיה](/he/blog/lead/support-lead-ask-for-decisions/) — זה כישור נפרד.
 
 אסור שהכרטיס יהפוך לנשק בוויכוח על מי אשם בעיכוב: אז המוצר מתחיל להתגונן במקום לקרוא נתונים, והערוץ נסגר.
 
@@ -276,4 +276,4 @@ flowchart TD
 
 <!-- вилка: история одной карточки — от записи до решения продукта: что было в данных, какой аргумент сработал, что изменилось после. -->
 
-כדי שמישהו באמת ישתמש להחלטות במספרים שעליהם עומדים הכרטיסים, צריך [דרכון מדד](/he/blog/support-lead-metric-passport/).
+כדי שמישהו באמת ישתמש להחלטות במספרים שעליהם עומדים הכרטיסים, צריך [דרכון מדד](/he/blog/lead/support-lead-metric-passport/).

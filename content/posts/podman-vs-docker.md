@@ -39,7 +39,7 @@ Rootless не решает всё: нужно настроить subuid/subgid, 
 
 Это меняет подход к вспомогательным процессам. В docker-compose sidecar стоит рядом с основным сервисом на хосте: связь через пользовательскую сеть хоста, порты открываются наружу хоста. В Podman sidecar живёт внутри пода: SSH-туннель, локальный прокси, одноразовый воркер — компоненты, невидимые хосту, при этом под является замкнутой средой. В моих задачах это выглядит так: воркер с очередями и эфемерный sidecar-контейнер с SSH-туннелем запускаются и завершаются внутри пода, не трогая сетевую конфигурацию хоста.
 
-Подробнее об этом паттерне — в статьях про [эфемерные sidecar-поды](/ru/blog/ephemeral-sidecar-podman-pods/) и [мультиочередевые воркеры](/ru/blog/multi-queue-worker-rq-podman/).
+Подробнее об этом паттерне — в статьях про [эфемерные sidecar-поды](/ru/blog/dev/ephemeral-sidecar-podman-pods/) и [мультиочередевые воркеры](/ru/blog/dev/multi-queue-worker-rq-podman/).
 
 ## Daemonless и systemd
 
@@ -79,7 +79,7 @@ The second reason is pods. A Podman pod is a group of containers sharing one net
 
 This changes how auxiliary processes are handled. In docker-compose a sidecar sits next to the main service on the host: it communicates through the host's user-defined network, and ports open onto the host itself. In Podman the sidecar lives inside the pod: an SSH tunnel, a local proxy, an ephemeral worker — components invisible to the host, with the pod as a closed environment. In my work this looks like: a queue worker and an ephemeral sidecar container with an SSH tunnel start and die inside the pod without touching the host network configuration.
 
-More on this pattern in the articles on [ephemeral sidecar pods](/en/blog/ephemeral-sidecar-podman-pods/) and [multi-queue workers](/en/blog/multi-queue-worker-rq-podman/).
+More on this pattern in the articles on [ephemeral sidecar pods](/en/blog/dev/ephemeral-sidecar-podman-pods/) and [multi-queue workers](/en/blog/dev/multi-queue-worker-rq-podman/).
 
 ## Daemonless and systemd
 
@@ -119,7 +119,7 @@ Rootless לא פותר הכל: צריך להגדיר subuid/subgid, ולתמונ
 
 זה משנה את הגישה לתהליכי עזר. ב-docker-compose ה-sidecar יושב לצד השירות הראשי על המארח: קישוריות דרך רשת המשתמש של המארח, פורטים נפתחים כלפי חוץ של המארח. ב-Podman ה-sidecar חי בתוך הפוד: מנהרת SSH, פרוקסי מקומי, וורקר חד-פעמי — רכיבים בלתי נראים למארח, כשהפוד הוא סביבה סגורה. אצלי זה נראה כך: וורקר עם תורים וקונטיינר sidecar אפמרלי למנהרת SSH נדלקים ונכבים בתוך הפוד, בלי לגעת בתצורת הרשת של המארח.
 
-עוד על התבנית הזו — במאמרים על [פודי sidecar אפמרליים](/he/blog/ephemeral-sidecar-podman-pods/) ועל [וורקרים רב-תוריים](/he/blog/multi-queue-worker-rq-podman/).
+עוד על התבנית הזו — במאמרים על [פודי sidecar אפמרליים](/he/blog/dev/ephemeral-sidecar-podman-pods/) ועל [וורקרים רב-תוריים](/he/blog/dev/multi-queue-worker-rq-podman/).
 
 ## Daemonless ו-systemd
 

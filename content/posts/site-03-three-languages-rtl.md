@@ -27,7 +27,7 @@ translations:
 
 «Перевести сайт на три языка» описывает работу, но не решение. Решение звучит иначе: у каждой страницы три языковые ветви, у интерфейса — один словарь на три языка, а совпадение между ними проверяет сборка. Это структура, и стоит она дисциплины.
 
-В [первой статье серии](/ru/dev/blog/site-01-spec-before-code/) речь шла о спецификации как рамке проекта, во [второй](/ru/dev/blog/site-02-two-views-one-content/) — о том, как вид стал полем в данных. Три языка — третье решение из той же рамки, и оно тоже начинается с модели данных, а не с перевода.
+В [первой статье серии](/ru/blog/dev/site-01-spec-before-code/) речь шла о спецификации как рамке проекта, во [второй](/ru/blog/dev/site-02-two-views-one-content/) — о том, как вид стал полем в данных. Три языка — третье решение из той же рамки, и оно тоже начинается с модели данных, а не с перевода.
 
 ## Один контент-файл, три ветви
 
@@ -145,7 +145,7 @@ What these languages are meant to deliver is stated briefly: search visibility f
 
 "Translate the site into three languages" describes the work, not the decision. The decision sounds different: every page has three language branches, the interface has one dictionary for three languages, and the build checks that they match. That is a structure, and it costs discipline.
 
-The [first article of the series](/en/dev/blog/site-01-spec-before-code/) was about the spec as the project's frame, the [second](/en/dev/blog/site-02-two-views-one-content/) about how the view became a field in the data. Three languages are the third decision from the same frame, and it also starts with the data model, not with translation.
+The [first article of the series](/en/blog/dev/site-01-spec-before-code/) was about the spec as the project's frame, the [second](/en/blog/dev/site-02-two-views-one-content/) about how the view became a field in the data. Three languages are the third decision from the same frame, and it also starts with the data model, not with translation.
 
 ## One content file, three branches
 
@@ -263,7 +263,7 @@ In return the error is caught at build time, not by the reader: a foreign branch
 
 «לתרגם את האתר לשלוש שפות» מתאר עבודה, לא החלטה. ההחלטה נשמעת אחרת: לכל עמוד שלושה ענפי שפה, לממשק מילון אחד לשלוש שפות, וההתאמה ביניהם נבדקת בבנייה. זה מבנה, והוא עולה במשמעת.
 
-ב[מאמר הראשון בסדרה](/he/dev/blog/site-01-spec-before-code/) דובר במפרט כמסגרת של הפרויקט, וב[שני](/he/dev/blog/site-02-two-views-one-content/) — באיך התצוגה הפכה לשדה בנתונים. שלוש שפות הן ההחלטה השלישית מאותה מסגרת, וגם היא מתחילה במודל הנתונים ולא בתרגום.
+ב[מאמר הראשון בסדרה](/he/blog/dev/site-01-spec-before-code/) דובר במפרט כמסגרת של הפרויקט, וב[שני](/he/blog/dev/site-02-two-views-one-content/) — באיך התצוגה הפכה לשדה בנתונים. שלוש שפות הן ההחלטה השלישית מאותה מסגרת, וגם היא מתחילה במודל הנתונים ולא בתרגום.
 
 ## קובץ תוכן אחד, שלושה ענפים
 

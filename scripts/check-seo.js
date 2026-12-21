@@ -91,9 +91,9 @@ const descriptions = new Map();
 const noindexPaths = new Set();
 const articlePaths = new Set();
 
-// An article is a post page of either view: /en/blog/<slug>/ or
-// /en/dev/blog/<slug>/. The blog index and the tag pages are not articles.
-const isArticlePath = (urlPath) => /^\/[a-z]{2}\/(?:dev\/)?blog\/[^/]+\/$/.test(urlPath);
+// An article is a post page of either blog branch: /en/blog/lead/<slug>/ or
+// /en/blog/dev/<slug>/. The branch index and the tag pages are not articles.
+const isArticlePath = (urlPath) => /^\/[a-z]{2}\/blog\/(?:lead|dev)\/(?!tags\/)[^/]+\/$/.test(urlPath);
 
 // FR-131: archive pages are frozen snapshots and screenshot wrappers of past
 // site versions. A snapshot keeps the internal links of its own era, which the
@@ -131,7 +131,7 @@ for (const file of htmlFiles) {
   const ogImage = (html.match(/<meta\s+property="og:image"\s+content="([^"]+)"/i) || [])[1] || "";
   const ogType = (html.match(/<meta\s+property="og:type"\s+content="([^"]*)"/i) || [])[1] || "";
   const published = (html.match(/<meta\s+property="article:published_time"\s+content="([^"]+)"/i) || [])[1] || "";
-  // A redirect stub keeps the old /{lang}/blog/{slug}/ address, so the path
+  // A redirect stub keeps an old address of a post, so the path
   // alone does not make a page an article: a noindex stub answers there instead
   // (FR-114), and it carries neither Open Graph nor structured data.
   const article = isArticlePath(ownPath) && !noindex;
@@ -244,7 +244,7 @@ const RETIRED_VIEW_NAME = {
 
 // A page that describes the dev view, not an article or a project inside it.
 const isDevViewPage = (urlPath) =>
-  /^\/(?:ru|en|he)\/dev\/(?:$|blog\/$|tags\/[^/]+\/$|projects\/tags\/[^/]+\/$)/.test(urlPath);
+  /^\/(?:ru|en|he)\/(?:blog|projects)\/dev\/(?:$|tags\/[^/]+\/$)/.test(urlPath);
 
 const textOf = (html) =>
   html.replace(/<[^>]*>/g, " ").replace(/&[a-z]+;/gi, " ").replace(/\s+/g, " ").trim();
@@ -264,7 +264,7 @@ function viewLabels(html, labels = []) {
   // Links to either view's home are the whole body of the JS-free root and 404.
   for (const m of html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)) {
     const href = m[1].split("#")[0].split("?")[0];
-    if (!/^\/(?:ru|en|he)\/(?:dev\/)?$/.test(href)) continue;
+    if (!/^\/(?:ru|en|he)\/(?:(?:blog|projects)\/(?:lead|dev)\/)?$/.test(href)) continue;
     add(`ссылка ${href}`, m[2]);
   }
   return labels;

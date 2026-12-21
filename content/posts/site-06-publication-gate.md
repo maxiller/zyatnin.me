@@ -23,7 +23,7 @@ translations:
 
 Когда статью пишут заранее, «опубликовать» перестаёт быть нажатием. Кнопка предполагает человека, который придёт в нужный момент и нажмёт; серия из двенадцати частей с датами выхода такого не выдержит — рано или поздно день наступит, а рука не дойдёт. Значит, решение принимает не человек, а дата, и правило должно быть таким, чтобы его нельзя было забыть применить.
 
-Формулировка простая: статья с `date` в будущем не существует для читателя. Не «скрыта», не «доступна по прямой ссылке», не «есть, но не в индексе» — не существует. Слово «не существует» здесь техническое — и в нём вся суть. В [первой статье серии](/ru/dev/blog/site-01-spec-before-code/) отложенная публикация была одним из двух случаев, где спецификация окупилась сразу; здесь разбираю её устройство, потому что на нём держится план выхода всей серии.
+Формулировка простая: статья с `date` в будущем не существует для читателя. Не «скрыта», не «доступна по прямой ссылке», не «есть, но не в индексе» — не существует. Слово «не существует» здесь техническое — и в нём вся суть. В [первой статье серии](/ru/blog/dev/site-01-spec-before-code/) отложенная публикация была одним из двух случаев, где спецификация окупилась сразу; здесь разбираю её устройство, потому что на нём держится план выхода всей серии.
 
 ## Поверхности, которые пришлось бы учить по одной
 
@@ -153,7 +153,7 @@ flowchart TD
 
 When an article is written ahead of time, "publish" stops being a click. A button assumes a person who shows up at the right moment and presses it; a series of twelve parts with release dates will not survive that — sooner or later the day arrives and nobody gets round to it. So the decision is made not by a person but by the date, and the rule has to be one that cannot be forgotten.
 
-The wording is simple: an article whose `date` is in the future does not exist for the reader. Not "hidden", not "available by direct link", not "there, but not in the index" — it does not exist. "Does not exist" is a technical phrase here, and it carries the whole point. In [the first article of the series](/en/dev/blog/site-01-spec-before-code/) delayed publication was one of the two cases where the spec paid off right away; here I take apart how it works, because the release plan of the whole series rests on it.
+The wording is simple: an article whose `date` is in the future does not exist for the reader. Not "hidden", not "available by direct link", not "there, but not in the index" — it does not exist. "Does not exist" is a technical phrase here, and it carries the whole point. In [the first article of the series](/en/blog/dev/site-01-spec-before-code/) delayed publication was one of the two cases where the spec paid off right away; here I take apart how it works, because the release plan of the whole series rests on it.
 
 ## Surfaces I would have had to teach one by one
 
@@ -283,7 +283,7 @@ The check was right: pages that should not exist did exist, and their canonicals
 
 כשמאמר נכתב מראש, «לפרסם» חדל להיות לחיצה. כפתור מניח אדם שיגיע ברגע הנכון וילחץ; סדרה של שנים־עשר חלקים עם תאריכי יציאה לא תעמוד בזה — מוקדם או מאוחר היום מגיע, והיד לא מגיעה. לכן ההחלטה מתקבלת לא על ידי אדם אלא על ידי התאריך, והכלל חייב להיות כזה שאי אפשר לשכוח להחיל אותו.
 
-הניסוח פשוט: מאמר שה־`date` שלו בעתיד לא קיים בעבור הקורא. לא «מוסתר», לא «זמין בקישור ישיר», לא «קיים, אבל לא באינדקס» — לא קיים. «לא קיים» הוא כאן מונח טכני, ובו כל העיקר. ב[מאמר הראשון בסדרה](/he/dev/blog/site-01-spec-before-code/) פרסום נדחה היה אחד משני המקרים שבהם המפרט השתלם מיד; כאן אני מפרק את אופן פעולתו, כי עליו נשענת תוכנית היציאה של כל הסדרה.
+הניסוח פשוט: מאמר שה־`date` שלו בעתיד לא קיים בעבור הקורא. לא «מוסתר», לא «זמין בקישור ישיר», לא «קיים, אבל לא באינדקס» — לא קיים. «לא קיים» הוא כאן מונח טכני, ובו כל העיקר. ב[מאמר הראשון בסדרה](/he/blog/dev/site-01-spec-before-code/) פרסום נדחה היה אחד משני המקרים שבהם המפרט השתלם מיד; כאן אני מפרק את אופן פעולתו, כי עליו נשענת תוכנית היציאה של כל הסדרה.
 
 ## המשטחים שהיה צריך ללמד אחד אחד
 

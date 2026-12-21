@@ -23,7 +23,7 @@ translations:
 
 Первые полгода встречи один на один у меня были отчётом с человеческим лицом. Я приходил со списком вопросов про задачи, инженер — с готовыми ответами, через полчаса мы расходились, и никто не сказал того, что действительно важно. Ритуал формально был, а работать начал только после того, как я поменял не расписание, а предмет разговора.
 
-Встреча один на один — ритуал про человека. Не про его задачи (они живут в трекере) и не про его оценку (для этого есть наблюдаемые факты), а про то, как ему работается и что мешает. В [ритме руководителя](/ru/blog/support-lead-rhythm-40-percent/) это один из пяти обязательных ритуалов; здесь — как сделать, чтобы этот час не был потерян.
+Встреча один на один — ритуал про человека. Не про его задачи (они живут в трекере) и не про его оценку (для этого есть наблюдаемые факты), а про то, как ему работается и что мешает. В [ритме руководителя](/ru/blog/lead/support-lead-rhythm-40-percent/) это один из пяти обязательных ритуалов; здесь — как сделать, чтобы этот час не был потерян.
 
 ## Два вырожденных формата
 
@@ -91,7 +91,7 @@ translations:
 
 For my first six months, one-on-ones were a status report with a human face. I came in with a list of questions about tasks, the engineer with ready answers, half an hour later we parted, and neither of us had said what actually mattered. Formally the ritual existed; it started working only when I changed what the conversation was about rather than when it happened.
 
-A one-on-one is a ritual about the person. Not about their tasks (those live in the tracker) and not about their assessment (that needs observable facts), but about how the work feels and what gets in the way. In [the lead's rhythm](/en/blog/support-lead-rhythm-40-percent/) it is one of five mandatory rituals; here it's about making sure that hour isn't wasted.
+A one-on-one is a ritual about the person. Not about their tasks (those live in the tracker) and not about their assessment (that needs observable facts), but about how the work feels and what gets in the way. In [the lead's rhythm](/en/blog/lead/support-lead-rhythm-40-percent/) it is one of five mandatory rituals; here it's about making sure that hour isn't wasted.
 
 ## Two degenerate formats
 
@@ -159,7 +159,7 @@ A one-on-one is expensive, but it's the only place where you learn about an obst
 
 בחצי השנה הראשונה שיחותיי אחת־על־אחד היו דוח סטטוס עם פנים אנושיות. באתי עם רשימת שאלות על משימות, המוקדן — עם תשובות מוכנות, כעבור חצי שעה נפרדנו, ואף אחד לא אמר את מה שחשוב באמת. פורמלית הטקס התקיים; הוא התחיל לעבוד רק אחרי ששיניתי לא את התדירות אלא על מה מדברים.
 
-שיחה אחת־על־אחד היא טקס על האדם. לא על המשימות שלו (אלה חיות במערכת) ולא על ההערכה שלו (לכך דרושות עובדות נצפות), אלא על איך מתנהלת העבודה שלו ומה מפריע. ב[קצב של מנהל התמיכה](/he/blog/support-lead-rhythm-40-percent/) זה אחד מחמישה טקסים מחייבים; כאן — איך לעשות שהשעה הזאת לא תלך לאיבוד.
+שיחה אחת־על־אחד היא טקס על האדם. לא על המשימות שלו (אלה חיות במערכת) ולא על ההערכה שלו (לכך דרושות עובדות נצפות), אלא על איך מתנהלת העבודה שלו ומה מפריע. ב[קצב של מנהל התמיכה](/he/blog/lead/support-lead-rhythm-40-percent/) זה אחד מחמישה טקסים מחייבים; כאן — איך לעשות שהשעה הזאת לא תלך לאיבוד.
 
 ## שני פורמטים מנוונים
 

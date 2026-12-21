@@ -25,7 +25,7 @@ translations:
 
 Задач немного, но они неустранимы: у сайта больше двухсот адресов на трёх языках и в двух видах, и любая правка контента касается части из них. Ручной список такой длины, который никто не обновляет, — это не поисковая оптимизация, а медленно растущий разрыв между сайтом и тем, что о нём известно машинам.
 
-{{SEO | search engine optimization — оптимизация сайта под поисковые системы и превью в соцсетях}} на этом сайте перестало быть отдельным этапом работы. Всё, что читают роботы, я вывожу из тех же данных, из которых собираются страницы, а расхождение ловит сборка. Про то, как из одного поля в данных выросли два вида сайта, была [вторая статья серии](/ru/dev/blog/site-02-two-views-one-content/); здесь та же мысль доходит до поисковой выдачи.
+{{SEO | search engine optimization — оптимизация сайта под поисковые системы и превью в соцсетях}} на этом сайте перестало быть отдельным этапом работы. Всё, что читают роботы, я вывожу из тех же данных, из которых собираются страницы, а расхождение ловит сборка. Про то, как из одного поля в данных выросли два вида сайта, была [вторая статья серии](/ru/blog/dev/site-02-two-views-one-content/); здесь та же мысль доходит до поисковой выдачи.
 
 ## Один источник, шесть артефактов
 
@@ -133,7 +133,7 @@ For a long time I ran SEO as a to-do list. Edit an article title — remember th
 
 There are not many tasks, but they never go away: the site has more than two hundred addresses in three languages and two views, and any content edit touches some of them. A hand-kept list that long, which nobody updates, is not search optimisation but a slowly widening gap between the site and what machines know about it.
 
-{{SEO | search engine optimization — tuning a site for search engines and for social-network previews}} has stopped being a separate stage of work on this site. Everything robots read I derive from the same data the pages are built from, and the build catches any divergence. How two views of the site grew out of a single data field was covered in the [second article of the series](/en/dev/blog/site-02-two-views-one-content/); here the same idea reaches search results.
+{{SEO | search engine optimization — tuning a site for search engines and for social-network previews}} has stopped being a separate stage of work on this site. Everything robots read I derive from the same data the pages are built from, and the build catches any divergence. How two views of the site grew out of a single data field was covered in the [second article of the series](/en/blog/dev/site-02-two-views-one-content/); here the same idea reaches search results.
 
 ## One source, six artifacts
 
@@ -241,7 +241,7 @@ The next article in the series is about covers, which are also built from data: 
 
 המשימות מעטות, אבל אי אפשר להיפטר מהן: באתר יותר ממאתיים כתובות בשלוש שפות ובשתי תצוגות, וכל עריכת תוכן נוגעת בחלק מהן. רשימה ידנית באורך כזה, שאיש לא מעדכן, היא לא אופטימיזציה למנועי חיפוש אלא פער הולך וגדל בין האתר לבין מה שמכונות יודעות עליו.
 
-{{SEO | search engine optimization — אופטימיזציה של האתר למנועי חיפוש ולתצוגות מקדימות ברשתות חברתיות}} חדל להיות שלב עבודה נפרד באתר הזה. כל מה שרובוטים קוראים אני גוזר מאותם נתונים שמהם נבנים העמודים, וסטייה נתפסת בבנייה. על כך שמשדה אחד בנתונים צמחו שתי תצוגות של האתר סיפר [המאמר השני בסדרה](/he/dev/blog/site-02-two-views-one-content/); כאן אותו רעיון מגיע לתוצאות החיפוש.
+{{SEO | search engine optimization — אופטימיזציה של האתר למנועי חיפוש ולתצוגות מקדימות ברשתות חברתיות}} חדל להיות שלב עבודה נפרד באתר הזה. כל מה שרובוטים קוראים אני גוזר מאותם נתונים שמהם נבנים העמודים, וסטייה נתפסת בבנייה. על כך שמשדה אחד בנתונים צמחו שתי תצוגות של האתר סיפר [המאמר השני בסדרה](/he/blog/dev/site-02-two-views-one-content/); כאן אותו רעיון מגיע לתוצאות החיפוש.
 
 ## מקור אחד, שישה תוצרים
 

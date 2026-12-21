@@ -43,7 +43,7 @@ TRACE сериализует payload целиком. Где-то он включ
 
 > **FR-014.** Событие пишется во всех ветвях выполнения функции: успех, пустой результат, ошибка.
 
-На этапе спеки оно выглядело естественным, а позже станет самым спорным и приведёт к смене архитектуры ([пост 11](/ru/dev/blog/sdd-11-emission-moves-to-functions/)).
+На этапе спеки оно выглядело естественным, а позже станет самым спорным и приведёт к смене архитектуры ([пост 11](/ru/blog/dev/sdd-11-emission-moves-to-functions/)).
 
 ## Почему требований восемнадцать, а не три
 
@@ -56,11 +56,11 @@ TRACE сериализует payload целиком. Где-то он включ
 
 ## Сколько это заняло
 
-Несколько часов чтения кода и вопросов себе «а что будет, если…». Сравните с ценой расследования из [поста 10](/ru/dev/blog/sdd-10-empty-event-investigation/): искать, почему события нет в проде, дороже, чем заранее решить, когда оно должно быть.
+Несколько часов чтения кода и вопросов себе «а что будет, если…». Сравните с ценой расследования из [поста 10](/ru/blog/dev/sdd-10-empty-event-investigation/): искать, почему события нет в проде, дороже, чем заранее решить, когда оно должно быть.
 
 ---
 
-[← Пост 3: конституция](/ru/dev/blog/sdd-03-constitution-five-principles/) · [Пост 5: девять модульных спек →](/ru/dev/blog/sdd-05-nine-module-specs/)
+[← Пост 3: конституция](/ru/blog/dev/sdd-03-constitution-five-principles/) · [Пост 5: девять модульных спек →](/ru/blog/dev/sdd-05-nine-module-specs/)
 
 <!-- lang:en -->
 
@@ -88,7 +88,7 @@ A truncated payload is useless in an investigation: you cannot tell "the JQL was
 
 > **FR-014.** The event is written in all branches of function execution: success, empty result, error.
 
-At the spec stage it looked natural; later it becomes the most contested requirement and leads to an architecture change ([post 11](/en/dev/blog/sdd-11-emission-moves-to-functions/)).
+At the spec stage it looked natural; later it becomes the most contested requirement and leads to an architecture change ([post 11](/en/blog/dev/sdd-11-emission-moves-to-functions/)).
 
 ## Why eighteen requirements, not three
 
@@ -101,11 +101,11 @@ The first stays in the author's head and disappears at the first rework. The sec
 
 ## How long it took
 
-A few hours of reading code and asking myself "what if…". Compare that with the cost of the investigation in [post 10](/en/dev/blog/sdd-10-empty-event-investigation/): finding out why an event is missing in production costs more than deciding in advance when it should be there.
+A few hours of reading code and asking myself "what if…". Compare that with the cost of the investigation in [post 10](/en/blog/dev/sdd-10-empty-event-investigation/): finding out why an event is missing in production costs more than deciding in advance when it should be there.
 
 ---
 
-[← Post 3: the constitution](/en/dev/blog/sdd-03-constitution-five-principles/) · [Post 5: nine module specs →](/en/dev/blog/sdd-05-nine-module-specs/)
+[← Post 3: the constitution](/en/blog/dev/sdd-03-constitution-five-principles/) · [Post 5: nine module specs →](/en/blog/dev/sdd-05-nine-module-specs/)
 
 <!-- lang:he -->
 
@@ -133,7 +133,7 @@ payload מקוצץ חסר תועלת בחקירה: אי אפשר להבדיל ב
 
 > **FR-014.** האירוע נכתב בכל ענפי ההרצה של הפונקציה: הצלחה, תוצאה ריקה, שגיאה.
 
-בשלב המפרט היא נראתה טבעית; אחר כך היא תהיה הדרישה השנויה ביותר במחלוקת ותוביל לשינוי ארכיטקטורה ([פוסט 11](/he/dev/blog/sdd-11-emission-moves-to-functions/)).
+בשלב המפרט היא נראתה טבעית; אחר כך היא תהיה הדרישה השנויה ביותר במחלוקת ותוביל לשינוי ארכיטקטורה ([פוסט 11](/he/blog/dev/sdd-11-emission-moves-to-functions/)).
 
 ## למה שמונה-עשרה דרישות ולא שלוש
 
@@ -146,8 +146,8 @@ payload מקוצץ חסר תועלת בחקירה: אי אפשר להבדיל ב
 
 ## כמה זה לקח
 
-כמה שעות של קריאת קוד ושאלות לעצמי "ומה אם…". השוו לעלות החקירה ב[פוסט 10](/he/dev/blog/sdd-10-empty-event-investigation/): לברר למה אין אירוע בפרודקשן יקר יותר מלהחליט מראש מתי הוא אמור להופיע.
+כמה שעות של קריאת קוד ושאלות לעצמי "ומה אם…". השוו לעלות החקירה ב[פוסט 10](/he/blog/dev/sdd-10-empty-event-investigation/): לברר למה אין אירוע בפרודקשן יקר יותר מלהחליט מראש מתי הוא אמור להופיע.
 
 ---
 
-[← פוסט 3: החוקה](/he/dev/blog/sdd-03-constitution-five-principles/) · [פוסט 5: תשעה מפרטי מודול →](/he/dev/blog/sdd-05-nine-module-specs/)
+[← פוסט 3: החוקה](/he/blog/dev/sdd-03-constitution-five-principles/) · [פוסט 5: תשעה מפרטי מודול →](/he/blog/dev/sdd-05-nine-module-specs/)

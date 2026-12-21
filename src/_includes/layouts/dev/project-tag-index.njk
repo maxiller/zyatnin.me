@@ -13,7 +13,7 @@ layout: layouts/dev/base.njk
 </header>
 
 <div class="dev-page">
-  <a href="/{{ i18n.lang }}/dev/#projects" class="dev-article__back">cd ~/{{ i18n.projects.label | lower }}</a>
+  <a href="/{{ i18n.lang }}/projects/dev/#projects" class="dev-article__back">cd ~/{{ i18n.projects.label | lower }}</a>
   {% include "partials/dev/tag-bar.njk" %}
   {% set projects = collections["projects_" + i18n.lang] | byView("dev") | byTag(entry.tag) %}
   {% include "partials/dev/project-list.njk" %}

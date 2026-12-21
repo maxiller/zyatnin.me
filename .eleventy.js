@@ -96,40 +96,35 @@ eleventyConfig.addFilter("altUrl", (pages, url, targetLang) => {
 });
 
 // switchLangUrl: language-switcher target. The same page when its translation
-// exists, otherwise that language's section index and finally its home page,
-// so the switcher never links to a missing page (FR-07).
+// exists, otherwise that language's section index and finally its landing
+// page, so the switcher never links to a missing page (FR-07).
 eleventyConfig.addFilter("switchLangUrl", (pages, url, targetLang) => {
   if (typeof url !== "string") return `/${targetLang}/`;
   const m = url.match(/^\/(ru|en|he)\//);
   const rest = m ? url.slice(m[0].length) : "";
   const target = `/${targetLang}/${rest}`;
   if (Array.isArray(pages) && pages.some(p => p && p.url === target)) return target;
-  if (rest.startsWith("dev/blog/")) return `/${targetLang}/dev/blog/`;
-  if (rest.startsWith("blog/")) return `/${targetLang}/blog/`;
-  if (rest.startsWith("dev/")) return `/${targetLang}/dev/`;
+  const section = rest.match(/^(blog|projects)\/(lead|dev)\//);
+  if (section) return `/${targetLang}/${section[0]}`;
   return `/${targetLang}/`;
 });
 
 // switchViewUrl: URL of the same page in the other view ("leader" <-> "dev").
-  // A target page "exists" only when it carries that view's content (its `view`
-  // front matter matches), so redirect stubs and index pages never confuse it.
-  // Falls back to the other view's blog index or home when the exact page
-  // has no content there, so the switcher never links to a 404.
+  // Views are the branches of a section: /{lang}/blog/lead/… <-> /{lang}/blog/dev/…
+  // and the same under /projects/. A target page "exists" only when it carries
+  // that view's content (its `view` front matter matches), so redirect stubs
+  // and index pages never confuse it. Falls back to the other branch's index,
+  // so the switcher never links to a 404.
   eleventyConfig.addFilter("switchViewUrl", (pages, url, lang, targetView) => {
-    if (typeof url !== "string") return "/";
-    const langPrefix = `/${lang}/`;
-    const devPrefix = `${langPrefix}dev/`;
-    const isDev = url.startsWith(devPrefix);
-    const rest = isDev ? url.slice(devPrefix.length) : url.slice(langPrefix.length);
-    const base = targetView === "dev" ? devPrefix : langPrefix;
-    const target = base + rest;
+    const branch = targetView === "dev" ? "dev" : "lead";
+    if (typeof url !== "string") return `/${lang}/blog/${branch}/`;
+    const m = url.match(/^\/(?:ru|en|he)\/(blog|projects)\/(?:lead|dev)\/(.*)$/);
+    if (!m) return `/${lang}/blog/${branch}/`;
+    const base = `/${lang}/${m[1]}/${branch}/`;
+    const target = base + m[2];
     const exists = Array.isArray(pages) &&
       pages.some(p => p && p.url === target && p.data && p.data.view === targetView);
-    if (exists) return target;
-    // Index pages of both views always exist; deep pages fall back.
-    if (rest === "" || rest === "blog/") return target;
-    if (rest.startsWith("blog/")) return `${base}blog/`;
-    return base;
+    return exists ? target : base;
   });
 
   // ISO 8601 date (YYYY-MM-DD) for sitemap <lastmod>

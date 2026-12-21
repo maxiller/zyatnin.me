@@ -21,13 +21,13 @@ translations:
 
 ## Никаких исключений
 
-После [поста 10](/ru/dev/blog/sdd-10-empty-event-investigation/) остался вопрос: делать ли исключения для терминальных и пустых случаев? «Терминальные ветки не логируем, зачем шуметь» звучало соблазнительно, но это ровно тот тип исключения, из которого потом растёт необъяснимое поведение.
+После [поста 10](/ru/blog/dev/sdd-10-empty-event-investigation/) остался вопрос: делать ли исключения для терминальных и пустых случаев? «Терминальные ветки не логируем, зачем шуметь» звучало соблазнительно, но это ровно тот тип исключения, из которого потом растёт необъяснимое поведение.
 
 Решение: **никаких исключений**. Функция выбрала следующее задание — событие пишется всегда. «Пусто» и «не вызвали» — разные ситуации, и лог должен их различать.
 
 ## Эмиссия переезжает в функции
 
-План ([пост 7](/ru/dev/blog/sdd-07-plan-research-contract/)) выбрал диспетчер: он знает про каскад. Но про следующий шаг диспетчер знает только то, что ему сообщили, а полный payload формирует функция. Пришлось бы тащить payload через границу слоёв.
+План ([пост 7](/ru/blog/dev/sdd-07-plan-research-contract/)) выбрал диспетчер: он знает про каскад. Но про следующий шаг диспетчер знает только то, что ему сообщили, а полный payload формирует функция. Пришлось бы тащить payload через границу слоёв.
 
 Поэтому в `uveon/functions/base.py` появился хелпер, а его вызов — в каждой из пяти функций перед сообщением о завершении:
 
@@ -58,19 +58,19 @@ await function_done(ctx, ...)
 
 ---
 
-[← Пост 10: пустое событие в проде](/ru/dev/blog/sdd-10-empty-event-investigation/) · [Пост 12: `/speckit.converge` →](/ru/dev/blog/sdd-12-converge-and-series-postmortem/)
+[← Пост 10: пустое событие в проде](/ru/blog/dev/sdd-10-empty-event-investigation/) · [Пост 12: `/speckit.converge` →](/ru/blog/dev/sdd-12-converge-and-series-postmortem/)
 
 <!-- lang:en -->
 
 ## No exceptions
 
-After [post 10](/en/dev/blog/sdd-10-empty-event-investigation/) a question remained: should there be exceptions for terminal and empty cases? "We do not log terminal branches, why the noise" sounded tempting, but it is exactly the kind of exception that later grows into inexplicable behaviour.
+After [post 10](/en/blog/dev/sdd-10-empty-event-investigation/) a question remained: should there be exceptions for terminal and empty cases? "We do not log terminal branches, why the noise" sounded tempting, but it is exactly the kind of exception that later grows into inexplicable behaviour.
 
 The decision: **no exceptions**. If a function picked the next job, the event is always written. "Empty" and "not called" are different situations, and the log must tell them apart.
 
 ## Emission moves into the functions
 
-The plan ([post 7](/en/dev/blog/sdd-07-plan-research-contract/)) chose the dispatcher: it knows about the cascade. But the dispatcher knows about the next step only what it was told, while the full payload is built by the function. The payload would have to be dragged across a layer boundary.
+The plan ([post 7](/en/blog/dev/sdd-07-plan-research-contract/)) chose the dispatcher: it knows about the cascade. But the dispatcher knows about the next step only what it was told, while the full payload is built by the function. The payload would have to be dragged across a layer boundary.
 
 So a helper appeared in `uveon/functions/base.py`, and its call went into each of the five functions before reporting completion:
 
@@ -101,19 +101,19 @@ One round against the plan and one extra test run. Knowing this, I would have pu
 
 ---
 
-[← Post 10: an empty event in production](/en/dev/blog/sdd-10-empty-event-investigation/) · [Post 12: `/speckit.converge` →](/en/dev/blog/sdd-12-converge-and-series-postmortem/)
+[← Post 10: an empty event in production](/en/blog/dev/sdd-10-empty-event-investigation/) · [Post 12: `/speckit.converge` →](/en/blog/dev/sdd-12-converge-and-series-postmortem/)
 
 <!-- lang:he -->
 
 ## בלי חריגים
 
-אחרי [פוסט 10](/he/dev/blog/sdd-10-empty-event-investigation/) נשארה שאלה: האם לעשות חריגים למקרים טרמינליים וריקים? "ענפים טרמינליים לא מתעדים, למה לרעוש" נשמע מפתה, אבל זה בדיוק סוג החריג שממנו צומחת אחר כך התנהגות שאי אפשר להסביר.
+אחרי [פוסט 10](/he/blog/dev/sdd-10-empty-event-investigation/) נשארה שאלה: האם לעשות חריגים למקרים טרמינליים וריקים? "ענפים טרמינליים לא מתעדים, למה לרעוש" נשמע מפתה, אבל זה בדיוק סוג החריג שממנו צומחת אחר כך התנהגות שאי אפשר להסביר.
 
 ההחלטה: **בלי חריגים**. פונקציה בחרה את המשימה הבאה — האירוע נכתב תמיד. "ריק" ו"לא נקרא" הם מצבים שונים, והלוג חייב להבדיל ביניהם.
 
 ## הפליטה עוברת לפונקציות
 
-התוכנית ([פוסט 7](/he/dev/blog/sdd-07-plan-research-contract/)) בחרה ב-dispatcher: הוא מכיר את המפל. אבל על הצעד הבא ה-dispatcher יודע רק מה שסיפרו לו, ואת ה-payload המלא בונה הפונקציה. היה צריך לגרור את ה-payload דרך גבול בין שכבות.
+התוכנית ([פוסט 7](/he/blog/dev/sdd-07-plan-research-contract/)) בחרה ב-dispatcher: הוא מכיר את המפל. אבל על הצעד הבא ה-dispatcher יודע רק מה שסיפרו לו, ואת ה-payload המלא בונה הפונקציה. היה צריך לגרור את ה-payload דרך גבול בין שכבות.
 
 לכן ב-`uveon/functions/base.py` נוסף helper, והקריאה אליו נכנסה לכל אחת מחמש הפונקציות, לפני הדיווח על סיום:
 
@@ -144,4 +144,4 @@ await function_done(ctx, ...)
 
 ---
 
-[← פוסט 10: אירוע ריק בפרודקשן](/he/dev/blog/sdd-10-empty-event-investigation/) · [פוסט 12: `/speckit.converge` →](/he/dev/blog/sdd-12-converge-and-series-postmortem/)
+[← פוסט 10: אירוע ריק בפרודקשן](/he/blog/dev/sdd-10-empty-event-investigation/) · [פוסט 12: `/speckit.converge` →](/he/blog/dev/sdd-12-converge-and-series-postmortem/)

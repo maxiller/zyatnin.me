@@ -5,7 +5,8 @@
   "nav": {
     "about": "About",
     "projects": "Projects",
-    "blog": "Blog"
+    "blog": "Blog",
+    "home": "Home"
   },
   "views": {
     "leader": "Leader",
@@ -176,5 +177,181 @@
       "linux-desktop": "Linux on the desktop",
       "hiring": "Hiring for support"
     }
+  },
+  "landing": {
+    "title": "A turnkey website you never have to rescue",
+    "description": "Turnkey websites and web services for small businesses: hosted on your own server and domain, with backups, monitoring and support.",
+    "nav": {
+      "problem": "Problem",
+      "promise": "Promise",
+      "included": "What's included",
+      "segments": "Who it's for",
+      "process": "How we work",
+      "contact": "Contact"
+    },
+    "cta": "Discuss a project",
+    "hero": {
+      "kicker": "Websites and web services for small business",
+      "title": "A turnkey website you never have to rescue",
+      "lead": "I build the site, host it on your server and your domain, and set up backups and monitoring. If something breaks, I fix it.",
+      "cta_demo": "Get a free demo",
+      "cta_promise": "What I promise",
+      "art_label": "A website window on the client's own server, protected, with monitoring and a backup",
+      "art_domain": "https://your-domain.com",
+      "art_button": "Get a quote",
+      "art_server": "Your server",
+      "art_backup": "Backup",
+      "art_monitoring": "Monitoring",
+      "art_ok": "all systems up"
+    },
+    "problem": {
+      "kicker": "Problem",
+      "title": "What a business owner is really afraid of",
+      "items": [
+        {
+          "title": "The contractor vanished",
+          "text": "The site, hosting and domain logins left with them. Every small change turns into a quest."
+        },
+        {
+          "title": "The site went down over the weekend",
+          "text": "Nobody noticed, leads went nowhere, and customers were the ones who reported it."
+        },
+        {
+          "title": "The data is gone",
+          "text": "Hosting was paid from someone else's card, the domain expired, and there were no backups."
+        }
+      ]
+    },
+    "statement": {
+      "kicker": "The difference",
+      "title": "Most people sell a website on launch day. I sell peace of mind after it.",
+      "text": "The value is not how the site looks on launch day, but what happens to it a year later."
+    },
+    "promise": {
+      "kicker": "Three promises",
+      "title": "What I promise and how I prove it",
+      "proof": "Proof",
+      "items": [
+        {
+          "tag": "Everything is yours",
+          "title": "Server, domain and billing account in your name",
+          "text": "I only hold access, which you can revoke at any time.",
+          "proof": "A service passport: what lives where and how to cut off my access"
+        },
+        {
+          "tag": "Nothing lost, nothing down",
+          "title": "Backups, monitoring, updates",
+          "text": "Backups with tested restores, outage alerts, regular security updates.",
+          "proof": "A monthly report on uptime, backups and updates"
+        },
+        {
+          "tag": "Someone to fix it",
+          "title": "Support with a clear response time",
+          "text": "Small changes are part of support; outages are handled by an agreed procedure.",
+          "proof": "Support tiers and the outage procedure written into the contract"
+        }
+      ]
+    },
+    "included": {
+      "kicker": "What's included",
+      "title": "Turnkey means more than a website",
+      "items": [
+        "A site or service built for the job: price calculator, lead forms, booking, client area",
+        "Hosting on your server and your domain",
+        "HTTPS and basic server hardening",
+        "Automatic backups with tested restores",
+        "Uptime monitoring with alerts",
+        "An owner's guide and a service passport",
+        "All access handed over in your name",
+        "Monthly support with small improvements"
+      ]
+    },
+    "segments": {
+      "kicker": "Who it's for",
+      "title": "One promise, different jobs",
+      "items": [
+        {
+          "title": "Renovation and custom furniture",
+          "text": "A price calculator: clients see a ballpark and leave a request, which lands in your Telegram right away."
+        },
+        {
+          "title": "Online schools and clubs",
+          "text": "One client area instead of five group chats: schedule, materials and payments on your server."
+        },
+        {
+          "title": "Craftspeople and independent specialists",
+          "text": "Online booking with reminders that runs without you and won't disappear with the contractor."
+        },
+        {
+          "title": "A business with an orphaned website",
+          "text": "I take the site over from the old contractor, move it to your account, set up backups and document everything."
+        }
+      ]
+    },
+    "process": {
+      "kicker": "How we work",
+      "title": "From the first message to calm support",
+      "items": [
+        {
+          "title": "Conversation",
+          "text": "We find where leads and time get lost, and talk budget"
+        },
+        {
+          "title": "Demo",
+          "text": "A free draft on your data, reviewed on your phone"
+        },
+        {
+          "title": "Contract",
+          "text": "Scope, stages, cost and acceptance criteria"
+        },
+        {
+          "title": "Build",
+          "text": "Every screen checked, deployed to your server"
+        },
+        {
+          "title": "Handover",
+          "text": "Access, documentation and a guide"
+        },
+        {
+          "title": "Support",
+          "text": "Monitoring, backups, improvements and a report"
+        }
+      ]
+    },
+    "honest": {
+      "kicker": "Honestly",
+      "title": "What I don't promise",
+      "items": [
+        {
+          "title": "“Cheap and done tonight”",
+          "text": "Site builders exist for that. I build things that keep working for years and never need rescuing."
+        },
+        {
+          "title": "“Made with AI” as the main selling point",
+          "text": "AI is my production tool. You get a tested, deployed and documented service."
+        },
+        {
+          "title": "24/7 support by default",
+          "text": "Response time depends on the support tier and is fixed in the contract, with no promises that can't be kept."
+        }
+      ]
+    },
+    "more": {
+      "kicker": "Who builds it",
+      "title": "An engineer who ran support as a service",
+      "text": "For years I have built customer support and infrastructure: processes, SLAs, automation, containers. I write about how I work in the blog.",
+      "blog_lead": "Blog: support leadership",
+      "blog_dev": "Blog: engineering notes",
+      "projects": "Projects"
+    },
+    "contact": {
+      "kicker": "Next step",
+      "title": "I'll show you how it will look for you",
+      "lead": "Message me on Telegram: we'll discuss the job and the budget, and I'll sketch a free demo on your data and show it to you right on your phone.",
+      "telegram": "Telegram",
+      "email": "Email",
+      "write": "Message"
+    },
+    "top": "Back to top"
   }
 }

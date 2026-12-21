@@ -214,7 +214,7 @@ function expectedSources() {
           dateLabel: formatDate(data.date, lang),
           viewLabel: i18n[lang].views[data.view],
           tagLabels: (data.tags || []).map((tag) => i18n[lang].tags.names[tag]),
-          path: `/${lang}/${data.view === "dev" ? "dev/" : ""}blog/${data.slug}/`,
+          path: `/${lang}/blog/${data.view === "dev" ? "dev" : "lead"}/${data.slug}/`,
         })
       );
     }

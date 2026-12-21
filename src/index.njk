@@ -27,10 +27,7 @@ eleventyExcludeFromCollections: true
         }
         return 'en';
       }
-      function pickView() {
-        try { return localStorage.getItem('zyatnin-view') === 'dev' ? 'dev/' : ''; } catch (e) { return ''; }
-      }
-      redirect('/' + pickLanguage() + '/' + pickView());
+      redirect('/' + pickLanguage() + '/');
     })();
   </script>
 </head>
@@ -39,11 +36,6 @@ eleventyExcludeFromCollections: true
     <a href="/ru/">Русский</a> ·
     <a href="/en/">English</a> ·
     <a href="/he/">עברית</a>
-  </p>
-  <p>
-    <a href="/ru/dev/">Русский — {{ i18n.ru.views.dev }}</a> ·
-    <a href="/en/dev/">English — {{ i18n.en.views.dev }}</a> ·
-    <a href="/he/dev/">עברית — {{ i18n.he.views.dev }}</a>
   </p>
 </body>
 </html>

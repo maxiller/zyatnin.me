@@ -23,7 +23,7 @@ translations:
 
 В первый рабочий день на позиции лида поддержки у меня было два документа: список ожиданий от руководства и уверенность, что я знаю, как их выполнить. Через месяц выяснилось, что половина ожиданий измерялась не тем, чем я думал, а вторая половина не измерялась никак. Цифры, которые я называл на планёрках, были суммой чужих впечатлений.
 
-[«Границы ответственности»](/ru/blog/support-lead-boundaries/) освобождают время лида от чужих решений. Эта статья — о том, на что его потратить в первые недели. Тезис простой и неприятный: цель, поставленная до измерения, — это гипотеза, которая выдаёт себя за план.
+[«Границы ответственности»](/ru/blog/lead/support-lead-boundaries/) освобождают время лида от чужих решений. Эта статья — о том, на что его потратить в первые недели. Тезис простой и неприятный: цель, поставленная до измерения, — это гипотеза, которая выдаёт себя за план.
 
 ## Цели в день старта — типовая ошибка
 
@@ -106,7 +106,7 @@ Baseline даёт три вещи важнее самой цифры:
 
 ## Итог первых двух месяцев
 
-Старт удался, если выгрузка обновляется по одному правилу и у каждого показателя записано определение, узкое место подтверждено данными, а не авторитетом, и цели года имеют числа «от» и «до», срок и владельца. Точка А — способ перестать спорить о том, что происходит, и начать спорить о том, что делать. Следующий шаг — [дорожная карта на двенадцать месяцев](/ru/blog/support-lead-year-roadmap/).
+Старт удался, если выгрузка обновляется по одному правилу и у каждого показателя записано определение, узкое место подтверждено данными, а не авторитетом, и цели года имеют числа «от» и «до», срок и владельца. Точка А — способ перестать спорить о том, что происходит, и начать спорить о том, что делать. Следующий шаг — [дорожная карта на двенадцать месяцев](/ru/blog/lead/support-lead-year-roadmap/).
 
 <!-- lang:en -->
 
@@ -114,7 +114,7 @@ Baseline даёт три вещи важнее самой цифры:
 
 On my first day as a support lead I had two documents: a list of management's expectations and the confidence that I knew how to meet them. A month later it turned out that half of the expectations were measured by something other than I thought, and the other half weren't measured at all. The numbers I quoted at stand-ups weren't the state of the service but a sum of other people's impressions.
 
-["Ownership boundaries"](/en/blog/support-lead-boundaries/) frees the lead's time from other people's decisions. This article is about what to spend it on in the first weeks. The thesis is simple and uncomfortable: a goal set before measurement is a hypothesis posing as a plan.
+["Ownership boundaries"](/en/blog/lead/support-lead-boundaries/) frees the lead's time from other people's decisions. This article is about what to spend it on in the first weeks. The thesis is simple and uncomfortable: a goal set before measurement is a hypothesis posing as a plan.
 
 ## Goals on day one are the standard mistake
 
@@ -197,7 +197,7 @@ If a manager insists on a goal unreachable with the current resources, arguing w
 
 ## The outcome of the first two months
 
-The start succeeded if the export is updated by one rule and every indicator has a written definition, the bottleneck is backed by data rather than authority, and the year's goals have from and to numbers, a deadline and an owner. Point A is a way to stop arguing about what is happening and start arguing about what to do. The next step is a [twelve-month roadmap](/en/blog/support-lead-year-roadmap/).
+The start succeeded if the export is updated by one rule and every indicator has a written definition, the bottleneck is backed by data rather than authority, and the year's goals have from and to numbers, a deadline and an owner. Point A is a way to stop arguing about what is happening and start arguing about what to do. The next step is a [twelve-month roadmap](/en/blog/lead/support-lead-year-roadmap/).
 
 <!-- lang:he -->
 
@@ -205,7 +205,7 @@ The start succeeded if the export is updated by one rule and every indicator has
 
 ביום העבודה הראשון שלי כמנהל תמיכה היו לי שני מסמכים: רשימת הציפיות של ההנהלה, והביטחון שאני יודע איך למלא אותן. כעבור חודש התברר שחצי מהציפיות נמדדו במשהו אחר ממה שחשבתי, והחצי השני לא נמדד בכלל. המספרים שציטטתי בישיבות היו סכום של רשמים של אחרים.
 
-["גבולות אחריות"](/he/blog/support-lead-boundaries/) משחררים את הזמן של מנהל התמיכה מהחלטות של אחרים. המאמר הזה עוסק במה לעשות איתו בשבועות הראשונים. הטענה פשוטה ולא נוחה: מטרה שנקבעה לפני המדידה היא השערה שמתיימרת להיות תוכנית.
+["גבולות אחריות"](/he/blog/lead/support-lead-boundaries/) משחררים את הזמן של מנהל התמיכה מהחלטות של אחרים. המאמר הזה עוסק במה לעשות איתו בשבועות הראשונים. הטענה פשוטה ולא נוחה: מטרה שנקבעה לפני המדידה היא השערה שמתיימרת להיות תוכנית.
 
 ## מטרות ביום הראשון — הטעות השגרתית
 
@@ -288,4 +288,4 @@ flowchart TD
 
 ## מה נשאר אחרי החודשיים הראשונים
 
-ההתחלה הצליחה אם הדיווח מתעדכן לפי כלל אחד ולכל מדד יש הגדרה כתובה, הצוואר מבוסס על נתונים ולא על סמכות, ולמטרות השנה יש מספרי מוצא ויעד, מועד ובעלים. נקודת המוצא היא דרך להפסיק להתווכח על מה קורה ולהתחיל להתווכח על מה לעשות. הצעד הבא — [מפת דרכים לשנים עשר חודש](/he/blog/support-lead-year-roadmap/).
+ההתחלה הצליחה אם הדיווח מתעדכן לפי כלל אחד ולכל מדד יש הגדרה כתובה, הצוואר מבוסס על נתונים ולא על סמכות, ולמטרות השנה יש מספרי מוצא ויעד, מועד ובעלים. נקודת המוצא היא דרך להפסיק להתווכח על מה קורה ולהתחיל להתווכח על מה לעשות. הצעד הבא — [מפת דרכים לשנים עשר חודש](/he/blog/lead/support-lead-year-roadmap/).

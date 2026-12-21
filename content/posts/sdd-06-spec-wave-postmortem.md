@@ -49,7 +49,7 @@ translations:
 
 ---
 
-[← Пост 5: девять модульных спек](/ru/dev/blog/sdd-05-nine-module-specs/) · [Пост 7: `/speckit.plan` →](/ru/dev/blog/sdd-07-plan-research-contract/)
+[← Пост 5: девять модульных спек](/ru/blog/dev/sdd-05-nine-module-specs/) · [Пост 7: `/speckit.plan` →](/ru/blog/dev/sdd-07-plan-research-contract/)
 
 <!-- lang:en -->
 
@@ -83,7 +83,7 @@ A post-mortem on documents is as necessary as one on an incident. The most expen
 
 ---
 
-[← Post 5: nine module specs](/en/dev/blog/sdd-05-nine-module-specs/) · [Post 7: `/speckit.plan` →](/en/dev/blog/sdd-07-plan-research-contract/)
+[← Post 5: nine module specs](/en/blog/dev/sdd-05-nine-module-specs/) · [Post 7: `/speckit.plan` →](/en/blog/dev/sdd-07-plan-research-contract/)
 
 <!-- lang:he -->
 
@@ -117,4 +117,4 @@ A post-mortem on documents is as necessary as one on an incident. The most expen
 
 ---
 
-[← פוסט 5: תשעה מפרטי מודול](/he/dev/blog/sdd-05-nine-module-specs/) · [פוסט 7: `/speckit.plan` →](/he/dev/blog/sdd-07-plan-research-contract/)
+[← פוסט 5: תשעה מפרטי מודול](/he/blog/dev/sdd-05-nine-module-specs/) · [פוסט 7: `/speckit.plan` →](/he/blog/dev/sdd-07-plan-research-contract/)

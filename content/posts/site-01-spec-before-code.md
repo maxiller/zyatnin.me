@@ -123,7 +123,7 @@ flowchart TD
 
 ## Песочница для SDD-фреймворков
 
-Сайт оказался удобным полигоном для побочной задачи: посмотреть на известные SDD-фреймворки не в чужой статье, а в своём репозитории. Полный spec-driven цикл на одной реальной фиче я уже проходил в [отдельной серии](/ru/dev/blog/sdd-01-constitution-and-specs/) — от конституции проекта до отладки, — и здесь проверял уже не подход, а инструменты вокруг него. Проект маленький, цена ошибки — один неудачный коммит, а записанные требования есть с чем сверять.
+Сайт оказался удобным полигоном для побочной задачи: посмотреть на известные SDD-фреймворки не в чужой статье, а в своём репозитории. Полный spec-driven цикл на одной реальной фиче я уже проходил в [отдельной серии](/ru/blog/dev/sdd-01-constitution-and-specs/) — от конституции проекта до отладки, — и здесь проверял уже не подход, а инструменты вокруг него. Проект маленький, цена ошибки — один неудачный коммит, а записанные требования есть с чем сверять.
 
 Первый заход — SpecKit, набор соглашений и команд для работы по спецификациям, второй — OpenSpec, на нём я и остановился.
 
@@ -265,7 +265,7 @@ The requirement came out like this: the author writes an ordinary link; while th
 
 ## A sandbox for SDD frameworks
 
-The site turned out to be a convenient proving ground for a side task: to look at well-known SDD frameworks not in somebody else's article but in my own repository. I had already been through a full spec-driven cycle on one real feature in [a separate series](/en/dev/blog/sdd-01-constitution-and-specs/) — from the project constitution to debugging — and here I was testing not the approach but the tools around it. The project is small, a mistake costs one bad commit, and the written requirements give something to compare against.
+The site turned out to be a convenient proving ground for a side task: to look at well-known SDD frameworks not in somebody else's article but in my own repository. I had already been through a full spec-driven cycle on one real feature in [a separate series](/en/blog/dev/sdd-01-constitution-and-specs/) — from the project constitution to debugging — and here I was testing not the approach but the tools around it. The project is small, a mistake costs one bad commit, and the written requirements give something to compare against.
 
 The first attempt was SpecKit, a set of conventions and commands for working by specifications; the second was OpenSpec, and that is where I stopped.
 
@@ -407,7 +407,7 @@ flowchart TD
 
 ## ארגז חול לפריימוורקים של SDD
 
-האתר התברר כמגרש ניסויים נוח למשימה צדדית: להסתכל על פריימוורקים מוכרים של SDD לא במאמר של מישהו אחר אלא במאגר שלי. מחזור spec-driven מלא על פיצ'ר אמיתי אחד כבר עברתי ב[סדרה נפרדת](/he/dev/blog/sdd-01-constitution-and-specs/) — מחוקת הפרויקט ועד דיבאג — וכאן בדקתי לא את הגישה אלא את הכלים סביבה. הפרויקט קטן, טעות עולה קומיט אחד, והדרישות הכתובות נותנות מול מה להשוות.
+האתר התברר כמגרש ניסויים נוח למשימה צדדית: להסתכל על פריימוורקים מוכרים של SDD לא במאמר של מישהו אחר אלא במאגר שלי. מחזור spec-driven מלא על פיצ'ר אמיתי אחד כבר עברתי ב[סדרה נפרדת](/he/blog/dev/sdd-01-constitution-and-specs/) — מחוקת הפרויקט ועד דיבאג — וכאן בדקתי לא את הגישה אלא את הכלים סביבה. הפרויקט קטן, טעות עולה קומיט אחד, והדרישות הכתובות נותנות מול מה להשוות.
 
 הניסיון הראשון — SpecKit, סט של מוסכמות ופקודות לעבודה לפי מפרטים; השני — OpenSpec, ובו עצרתי.
 

@@ -43,7 +43,7 @@ translations:
 
 Метки и название вида берутся из словаря интерфейса: подпись существует в одном месте на язык, поэтому обложка не может показать подпись, которой на странице уже нет.
 
-Единственное место, где значения скопированы, — палитра. SVG не умеет читать CSS-переменные, поэтому цвета видов выписаны в `scripts/make-covers.js` из тех же файлов стилей. Копию надо править вместе с токенами; о том, откуда взялись две палитры, — во [второй статье серии](/ru/dev/blog/site-02-two-views-one-content/). Цена терпимая: палитра меняется редко, а обложка в старом цвете видна сразу.
+Единственное место, где значения скопированы, — палитра. SVG не умеет читать CSS-переменные, поэтому цвета видов выписаны в `scripts/make-covers.js` из тех же файлов стилей. Копию надо править вместе с токенами; о том, откуда взялись две палитры, — во [второй статье серии](/ru/blog/dev/site-02-two-views-one-content/). Цена терпимая: палитра меняется редко, а обложка в старом цвете видна сразу.
 
 ## Две стадии: исходник и артефакт
 
@@ -150,7 +150,7 @@ The thesis is dull: a cover is as much a derivative of content as a page is. So 
 
 Tags and the view name come from the interface dictionary: a label exists in one place per language, so a cover cannot show a label that the page no longer has.
 
-The one place where values are copied is the palette. SVG cannot read CSS variables, so the view colours are copied into `scripts/make-covers.js` from the same style files. The copy has to be edited together with the tokens; where the two palettes came from is covered in the [second article of the series](/en/dev/blog/site-02-two-views-one-content/). The price is tolerable: the palette changes rarely, and a cover in an old colour is noticed at once.
+The one place where values are copied is the palette. SVG cannot read CSS variables, so the view colours are copied into `scripts/make-covers.js` from the same style files. The copy has to be edited together with the tokens; where the two palettes came from is covered in the [second article of the series](/en/blog/dev/site-02-two-views-one-content/). The price is tolerable: the palette changes rarely, and a cover in an old colour is noticed at once.
 
 ## Two stages: source and artifact
 
@@ -257,7 +257,7 @@ In return, at the time of writing, there are 132 PNGs weighing 5.6 MB in total a
 
 התוויות ושם התצוגה נלקחים ממילון הממשק: כיתוב קיים במקום אחד לכל שפה, ולכן הכרטיס לא יכול להציג כיתוב שכבר אין בעמוד.
 
-המקום היחיד שבו ערכים מועתקים הוא ערכת הצבעים. ‏SVG לא יודע לקרוא משתני CSS, ולכן צבעי התצוגות הועתקו אל `scripts/make-covers.js` מאותם קבצי עיצוב. את ההעתק צריך לעדכן יחד עם האסימונים; מאיפה באו שתי הערכות — ב[מאמר השני בסדרה](/he/dev/blog/site-02-two-views-one-content/). המחיר נסבל: הערכה משתנה לעיתים רחוקות, וכרטיס בצבע ישן בולט מיד.
+המקום היחיד שבו ערכים מועתקים הוא ערכת הצבעים. ‏SVG לא יודע לקרוא משתני CSS, ולכן צבעי התצוגות הועתקו אל `scripts/make-covers.js` מאותם קבצי עיצוב. את ההעתק צריך לעדכן יחד עם האסימונים; מאיפה באו שתי הערכות — ב[מאמר השני בסדרה](/he/blog/dev/site-02-two-views-one-content/). המחיר נסבל: הערכה משתנה לעיתים רחוקות, וכרטיס בצבע ישן בולט מיד.
 
 ## שני שלבים: מקור וארטיפקט
 

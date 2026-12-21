@@ -10,7 +10,7 @@
 {%- set ldImage = "https://" + site.domain + (cover or "/assets/og-image.png") -%}
 {%- set ldPublished = date | isoDateTime -%}
 {%- set ldModified = updated | default(date) | isoDateTime -%}
-{%- set ldBlogIndex = "/" + i18n.lang + "/" + ("dev/" if view == "dev" else "") + "blog/" -%}
+{%- set ldBlogIndex = "/" + i18n.lang + "/blog/" + ("dev/" if view == "dev" else "lead/") -%}
 {%- set ldArticle = {
   "@context": "https://schema.org",
   "@type": "Article",

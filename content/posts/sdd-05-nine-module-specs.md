@@ -61,7 +61,7 @@ translations:
 
 ---
 
-[← Пост 4: спека на одну строчку](/ru/dev/blog/sdd-04-spec-for-one-log-line/) · [Пост 6: пост-мортем по волне →](/ru/dev/blog/sdd-06-spec-wave-postmortem/)
+[← Пост 4: спека на одну строчку](/ru/blog/dev/sdd-04-spec-for-one-log-line/) · [Пост 6: пост-мортем по волне →](/ru/blog/dev/sdd-06-spec-wave-postmortem/)
 
 <!-- lang:en -->
 
@@ -107,7 +107,7 @@ All nine modules have only `spec.md` and `checklists/requirements.md` with `Stat
 
 ---
 
-[← Post 4: a spec for one line](/en/dev/blog/sdd-04-spec-for-one-log-line/) · [Post 6: post-mortem on the wave →](/en/dev/blog/sdd-06-spec-wave-postmortem/)
+[← Post 4: a spec for one line](/en/blog/dev/sdd-04-spec-for-one-log-line/) · [Post 6: post-mortem on the wave →](/en/blog/dev/sdd-06-spec-wave-postmortem/)
 
 <!-- lang:he -->
 
@@ -153,4 +153,4 @@ All nine modules have only `spec.md` and `checklists/requirements.md` with `Stat
 
 ---
 
-[← פוסט 4: מפרט לשורה אחת](/he/dev/blog/sdd-04-spec-for-one-log-line/) · [פוסט 6: פוסט-מורטם על הגל →](/he/dev/blog/sdd-06-spec-wave-postmortem/)
+[← פוסט 4: מפרט לשורה אחת](/he/blog/dev/sdd-04-spec-for-one-log-line/) · [פוסט 6: פוסט-מורטם על הגל →](/he/blog/dev/sdd-06-spec-wave-postmortem/)

@@ -87,7 +87,7 @@ flowchart TD
 
 <!-- вилка: пример, когда статус изменил решение руководства — что было в письме, какое решение принято, к какому сроку. -->
 
-Статус нужен, чтобы руководство узнавало о проблеме раньше, чем она станет инцидентом, и решало, пока это ещё дёшево. Как просить эти решения — в следующей статье: [эскалация и запрос ресурсов по схеме, а не по эмоциям](/ru/blog/support-lead-ask-for-decisions/).
+Статус нужен, чтобы руководство узнавало о проблеме раньше, чем она станет инцидентом, и решало, пока это ещё дёшево. Как просить эти решения — в следующей статье: [эскалация и запрос ресурсов по схеме, а не по эмоциям](/ru/blog/lead/support-lead-ask-for-decisions/).
 
 <!-- lang:en -->
 
@@ -159,7 +159,7 @@ The review goes out before the meeting; otherwise the first twenty minutes go to
 
 <!-- вилка: пример, когда статус изменил решение руководства — что было в письме, какое решение принято, к какому сроку. -->
 
-A status exists so management learns about a problem before it becomes an incident, and decides while it's still cheap. How to ask for those decisions is the next article: [escalation and resource requests by a template, not by emotion](/en/blog/support-lead-ask-for-decisions/).
+A status exists so management learns about a problem before it becomes an incident, and decides while it's still cheap. How to ask for those decisions is the next article: [escalation and resource requests by a template, not by emotion](/en/blog/lead/support-lead-ask-for-decisions/).
 
 <!-- lang:he -->
 
@@ -231,4 +231,4 @@ flowchart TD
 
 <!-- вилка: пример, когда статус изменил решение руководства — что было в письме, какое решение принято, к какому сроку. -->
 
-סטטוס קיים כדי שההנהלה תדע על בעיה לפני שהיא הופכת לתקלה, ותחליט כל עוד זה עוד זול. איך לבקש את ההחלטות האלה — במאמר הבא: [הסלמה ובקשת משאבים לפי תבנית ולא לפי רגשות](/he/blog/support-lead-ask-for-decisions/).
+סטטוס קיים כדי שההנהלה תדע על בעיה לפני שהיא הופכת לתקלה, ותחליט כל עוד זה עוד זול. איך לבקש את ההחלטות האלה — במאמר הבא: [הסלמה ובקשת משאבים לפי תבנית ולא לפי רגשות](/he/blog/lead/support-lead-ask-for-decisions/).

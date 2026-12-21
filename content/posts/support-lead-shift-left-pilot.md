@@ -23,7 +23,7 @@ translations:
 
 Однажды я собрал портал самообслуживания: аккуратные статьи, красивый поиск, ссылка в письмах. Через квартал обращений меньше не стало — порталом пользовались те же три инженера, которые и без него знали, что делать.
 
-С тех пор я считаю, что самообслуживание не про портал. Оно про то, чтобы клиент закрыл свой вопрос без нас, а мы могли доказать это цифрами. В терминах ITIL 4 это {{Shift Left | перенос решения к пользователю через самообслуживание}}: сценарий, не требующий нашей экспертизы, уходит из очереди к клиенту. Пилот на трёх-пяти сценариях с честным измерением полезнее большого портала без метрик. В [дорожной карте года](/ru/blog/support-lead-year-roadmap/) он стоит третьим кварталом — после базы знаний и до разговора с продуктом.
+С тех пор я считаю, что самообслуживание не про портал. Оно про то, чтобы клиент закрыл свой вопрос без нас, а мы могли доказать это цифрами. В терминах ITIL 4 это {{Shift Left | перенос решения к пользователю через самообслуживание}}: сценарий, не требующий нашей экспертизы, уходит из очереди к клиенту. Пилот на трёх-пяти сценариях с честным измерением полезнее большого портала без метрик. В [дорожной карте года](/ru/blog/lead/support-lead-year-roadmap/) он стоит третьим кварталом — после базы знаний и до разговора с продуктом.
 
 ## Почему «просто напишите инструкции» не работает
 
@@ -100,7 +100,7 @@ Shift Left не отменяет поддержку, а переносит её 
 
 At one point I built a self-service portal: tidy articles, a pretty search, a link in the emails. A quarter later there were no fewer requests — the portal was used by the same three engineers who knew what to do without it anyway.
 
-Since then I believe self-service is not about a portal. It is about the client closing their question without us, and us being able to prove that with numbers. In ITIL 4 terms this is {{shift left | moving the resolution to the user through self-service}}: a scenario that does not need our expertise moves out of the queue to the client. A pilot on three to five scenarios with honest measurement is more useful than a large portal without metrics. In the [yearly roadmap](/en/blog/support-lead-year-roadmap/) it sits in the third quarter — after the knowledge base and before the conversation with product.
+Since then I believe self-service is not about a portal. It is about the client closing their question without us, and us being able to prove that with numbers. In ITIL 4 terms this is {{shift left | moving the resolution to the user through self-service}}: a scenario that does not need our expertise moves out of the queue to the client. A pilot on three to five scenarios with honest measurement is more useful than a large portal without metrics. In the [yearly roadmap](/en/blog/lead/support-lead-year-roadmap/) it sits in the third quarter — after the knowledge base and before the conversation with product.
 
 ## Why "just write instructions" does not work
 
@@ -177,7 +177,7 @@ Shift left does not cancel support; it moves support to where it is needed. A cl
 
 בשלב מסוים בניתי פורטל שירות עצמי: מאמרים מסודרים, חיפוש נעים, קישור במכתבים. כעבור רבעון הפניות לא התמעטו — השתמשו בפורטל אותם שלושה מוקדנים שידעו מה לעשות גם בלעדיו.
 
-מאז אני חושב ששירות עצמי הוא לא עניין של פורטל. הוא עניין של כך שהלקוח יסגור את השאלה שלו בלעדינו, ושנוכל להוכיח את זה במספרים. במונחי ITIL 4 זה {{Shift Left | קירוב הפתרון למשתמש דרך שירות עצמי}}: תרחיש שלא דורש את המומחיות שלנו יוצא מהתור אל הלקוח. פיילוט על שלושה עד חמישה תרחישים עם מדידה ישרה מועיל יותר מפורטל גדול בלי מדדים. ב[מפת הדרכים של השנה](/he/blog/support-lead-year-roadmap/) הוא נמצא ברבעון השלישי — אחרי בסיס הידע ולפני השיחה עם המוצר.
+מאז אני חושב ששירות עצמי הוא לא עניין של פורטל. הוא עניין של כך שהלקוח יסגור את השאלה שלו בלעדינו, ושנוכל להוכיח את זה במספרים. במונחי ITIL 4 זה {{Shift Left | קירוב הפתרון למשתמש דרך שירות עצמי}}: תרחיש שלא דורש את המומחיות שלנו יוצא מהתור אל הלקוח. פיילוט על שלושה עד חמישה תרחישים עם מדידה ישרה מועיל יותר מפורטל גדול בלי מדדים. ב[מפת הדרכים של השנה](/he/blog/lead/support-lead-year-roadmap/) הוא נמצא ברבעון השלישי — אחרי בסיס הידע ולפני השיחה עם המוצר.
 
 ## למה "פשוט לכתוב הוראות" לא עובד
 

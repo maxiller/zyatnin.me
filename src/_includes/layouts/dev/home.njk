@@ -22,7 +22,7 @@ layout: layouts/dev/base.njk
     {% if devProjects | length > 0 %}
     <a href="#projects" class="btn btn--primary">{{ i18n.dev.hero.cta_projects }}</a>
     {% endif %}
-    <a href="/{{ i18n.lang }}/dev/blog/" class="btn btn--ghost">{{ i18n.dev.hero.cta_blog }}</a>
+    <a href="/{{ i18n.lang }}/blog/dev/" class="btn btn--ghost">{{ i18n.dev.hero.cta_blog }}</a>
   </div>
 </section>
 
@@ -89,7 +89,7 @@ layout: layouts/dev/base.njk
     {% endfor %}
   </div>
   <div class="dev-section__cta">
-    <a href="/{{ i18n.lang }}/dev/blog/" class="btn btn--ghost">{{ i18n.nav.blog }} →</a>
+    <a href="/{{ i18n.lang }}/blog/dev/" class="btn btn--ghost">{{ i18n.nav.blog }} →</a>
   </div>
   {% else %}
   <p class="dev-empty">{{ i18n.blog.empty }}</p>

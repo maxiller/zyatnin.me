@@ -9,9 +9,11 @@ const i18n = {
 };
 
 const langs = ["ru", "en", "he"];
+// Feed addresses predate the landing page and stay where subscribers found
+// them; `home` is the blog branch the feed describes.
 const views = [
-  { id: "leader", dir: "" },
-  { id: "dev", dir: "dev/" }
+  { id: "leader", dir: "", home: "blog/lead/" },
+  { id: "dev", dir: "dev/", home: "blog/dev/" }
 ];
 
 module.exports = langs.flatMap((lang) =>
@@ -19,6 +21,7 @@ module.exports = langs.flatMap((lang) =>
     lang,
     view: view.id,
     path: `/${lang}/${view.dir}`,
+    home: `/${lang}/${view.home}`,
     title: `${i18n[lang].name} — ${i18n[lang].views[view.id]}`,
     author: i18n[lang].name
   }))

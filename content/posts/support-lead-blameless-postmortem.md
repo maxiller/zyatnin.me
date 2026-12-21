@@ -25,7 +25,7 @@ translations:
 
 Поэтому я держусь правила: на разборе обсуждают решения и условия, в которых они принимались, а не людей. Такой разбор называют blameless — разбор без обвинений. Его цель — организационная причина: отсутствующий регламент, неоднозначный признак в мониторинге, нехватка прав, пропущенная проверка перед изменением. «Без имён» относится к прошлому, а не к будущему: у каждого действия после разбора есть владелец и срок.
 
-В [«Годе лида по кварталам»](/ru/blog/support-lead-year-roadmap/) разборы стоят в четвёртом квартале — как способ замкнуть цикл, а не как ритуал отчётности.
+В [«Годе лида по кварталам»](/ru/blog/lead/support-lead-year-roadmap/) разборы стоят в четвёртом квартале — как способ замкнуть цикл, а не как ритуал отчётности.
 
 ## Почему поиск виноватого не предотвращает повтор
 
@@ -103,7 +103,7 @@ flowchart TD
 
 <!-- вилка: как вы ведёте действия после разборов — где они лежат, как проверяется статус, что было с первым разбором. -->
 
-Разбор без имён не делает команду мягче — он делает её быстрее: люди приходят с фактами, а не с защитной версией событий. Что делать с причинами, которые нельзя исправить внутри поддержки, — в [«Карточке проблемы для продукта»](/ru/blog/support-lead-problem-card/).
+Разбор без имён не делает команду мягче — он делает её быстрее: люди приходят с фактами, а не с защитной версией событий. Что делать с причинами, которые нельзя исправить внутри поддержки, — в [«Карточке проблемы для продукта»](/ru/blog/lead/support-lead-problem-card/).
 
 <!-- lang:en -->
 
@@ -113,7 +113,7 @@ An incident review that opens with "who did this" delivers something predictable
 
 So I keep to a rule: a review discusses decisions and the conditions they were made in, not people. That kind of review is called blameless. Its goal is the organisational cause: a missing procedure, an ambiguous signal in monitoring, a lack of access rights, a check skipped before a change. "Without names" applies to the past, not the future: every action after the review has an owner and a date.
 
-In ["A support lead's year by quarters"](/en/blog/support-lead-year-roadmap/) reviews sit in the fourth quarter, as a way to close the loop rather than as a reporting ritual.
+In ["A support lead's year by quarters"](/en/blog/lead/support-lead-year-roadmap/) reviews sit in the fourth quarter, as a way to close the loop rather than as a reporting ritual.
 
 ## Why finding someone to blame does not prevent a repeat
 
@@ -191,7 +191,7 @@ The common problem with a review is not the quality of conclusions but that deci
 
 <!-- вилка: как вы ведёте действия после разборов — где они лежат, как проверяется статус, что было с первым разбором. -->
 
-A review without names does not make a team softer — it makes it faster: people arrive with facts instead of a defensive version of events. What to do with causes that cannot be fixed inside support is in ["A problem card for product"](/en/blog/support-lead-problem-card/).
+A review without names does not make a team softer — it makes it faster: people arrive with facts instead of a defensive version of events. What to do with causes that cannot be fixed inside support is in ["A problem card for product"](/en/blog/lead/support-lead-problem-card/).
 
 <!-- lang:he -->
 
@@ -201,7 +201,7 @@ A review without names does not make a team softer — it makes it faster: peopl
 
 לכן אני מחזיק בכלל: בניתוח דנים בהחלטות ובתנאים שבהם הן התקבלו, לא באנשים. ניתוח כזה נקרא blameless — ניתוח בלי האשמות. המטרה שלו היא הסיבה הארגונית: נוהל חסר, סימן לא חד־משמעי בניטור, חוסר הרשאות, בדיקה שהוחמצה לפני שינוי. "בלי שמות" מתייחס לעבר, לא לעתיד: לכל פעולה אחרי הניתוח יש בעלים ומועד.
 
-ב["שנה של מנהל תמיכה לפי רבעונים"](/he/blog/support-lead-year-roadmap/) הניתוחים עומדים ברבעון הרביעי — כדרך לסגור מעגל, לא כטקס דיווח.
+ב["שנה של מנהל תמיכה לפי רבעונים"](/he/blog/lead/support-lead-year-roadmap/) הניתוחים עומדים ברבעון הרביעי — כדרך לסגור מעגל, לא כטקס דיווח.
 
 ## למה חיפוש האשם לא מונע חזרה
 
@@ -279,4 +279,4 @@ flowchart TD
 
 <!-- вилка: как вы ведёте действия после разборов — где они лежат, как проверяется статус, что было с первым разбором. -->
 
-ניתוח בלי שמות לא עושה את הצוות רך יותר — הוא עושה אותו מהיר יותר: אנשים מגיעים עם עובדות ולא עם גרסה מגוננת. מה עושים עם סיבות שאי אפשר לתקן בתוך התמיכה — ב["כרטיס בעיה למוצר"](/he/blog/support-lead-problem-card/).
+ניתוח בלי שמות לא עושה את הצוות רך יותר — הוא עושה אותו מהיר יותר: אנשים מגיעים עם עובדות ולא עם גרסה מגוננת. מה עושים עם סיבות שאי אפשר לתקן בתוך התמיכה — ב["כרטיס בעיה למוצר"](/he/blog/lead/support-lead-problem-card/).

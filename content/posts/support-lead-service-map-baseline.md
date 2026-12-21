@@ -23,7 +23,7 @@ translations:
 
 Первый месяц в роли лида поддержки я потратил на регламенты. В регламентах жил аккуратный сервис — заявка приходит в трекер, попадает в правильную очередь, инженер отвечает в срок. В жизни жил другой: половина обращений начиналась в чате с фразы «а можно вопрос», часть запросов не доходила до трекера, а сроки, которые все считали выполненными, считались по определению, которого никто не помнил.
 
-Этот разрыв — не признак плохой команды, а нормальное состояние системы, которую никто не описывал целиком. Проблема начинается, когда лид приходит с планом улучшений, а плана некуда приложить. Эта статья — о шаге, который предшествует [«Baseline раньше целей»](/ru/blog/support-lead-baseline-first/) и [«Году лида по кварталам»](/ru/blog/support-lead-year-roadmap/): как за первые недели получить описание сервиса и его точку А без времени, данных и согласия на большие изменения.
+Этот разрыв — не признак плохой команды, а нормальное состояние системы, которую никто не описывал целиком. Проблема начинается, когда лид приходит с планом улучшений, а плана некуда приложить. Эта статья — о шаге, который предшествует [«Baseline раньше целей»](/ru/blog/lead/support-lead-baseline-first/) и [«Году лида по кварталам»](/ru/blog/lead/support-lead-year-roadmap/): как за первые недели получить описание сервиса и его точку А без времени, данных и согласия на большие изменения.
 
 Диагностика первого месяца отвечает на два вопроса: что видит клиент на пути к решению и сколько он на каждом шаге ждёт на самом деле. Первый ответ даёт карта сервиса, второй — замер фактической реакции.
 
@@ -57,7 +57,7 @@ translations:
 
 ## Baseline из трекера
 
-Полный список полей выгрузки — в статье [«Baseline раньше целей»](/ru/blog/support-lead-baseline-first/). В первый месяц достаточно четырёх разрезов:
+Полный список полей выгрузки — в статье [«Baseline раньше целей»](/ru/blog/lead/support-lead-baseline-first/). В первый месяц достаточно четырёх разрезов:
 
 | Разрез | Вопрос, на который отвечает | Что делать с ответом |
 | --- | --- | --- |
@@ -96,7 +96,7 @@ flowchart TD
 
 К концу месяца у лида четыре артефакта, и ни один не требует бюджета: карта сервиса на одну страницу, таблица фактической реакции, минимальный baseline и перечень рисков. Они отвечают на вопрос любого руководителя «что происходит в сервисе» не впечатлением, а описанием.
 
-Следующий шаг — чтобы каждое обращение попадало в свой маршрут с первого касания, а не после двух передач и одного возврата. Об этом — [«Триаж при первом касании: категория, критичность, маршрут»](/ru/blog/support-lead-triage-first-touch/). Хорошая диагностика заканчивается фразой «теперь понятно, что делать первым». Если её нет, вы описали сервис, но не посмотрели на него глазами клиента.
+Следующий шаг — чтобы каждое обращение попадало в свой маршрут с первого касания, а не после двух передач и одного возврата. Об этом — [«Триаж при первом касании: категория, критичность, маршрут»](/ru/blog/lead/support-lead-triage-first-touch/). Хорошая диагностика заканчивается фразой «теперь понятно, что делать первым». Если её нет, вы описали сервис, но не посмотрели на него глазами клиента.
 
 <!-- lang:en -->
 
@@ -104,7 +104,7 @@ flowchart TD
 
 I spent my first month as a support lead on processes. The processes described a tidy service — a ticket arrives in the tracker, lands in the right queue, an engineer answers on time. Real life held another: half the requests started in chat with "quick question," some never reached the tracker, and the deadlines everyone considered met were counted by a definition nobody remembered.
 
-This gap isn't a sign of a bad team but the normal state of a system no one ever described as a whole. The trouble starts when the lead arrives with an improvement plan and there's nothing to apply it to. This article is about the step that precedes ["Baseline before goals"](/en/blog/support-lead-baseline-first/) and ["A support lead's year by quarters"](/en/blog/support-lead-year-roadmap/): how to get a description of the service and its point A in the first weeks, with no time, no data and no approval for big changes.
+This gap isn't a sign of a bad team but the normal state of a system no one ever described as a whole. The trouble starts when the lead arrives with an improvement plan and there's nothing to apply it to. This article is about the step that precedes ["Baseline before goals"](/en/blog/lead/support-lead-baseline-first/) and ["A support lead's year by quarters"](/en/blog/lead/support-lead-year-roadmap/): how to get a description of the service and its point A in the first weeks, with no time, no data and no approval for big changes.
 
 The first month's diagnosis answers two questions: what the customer sees on the way to a solution, and how long they actually wait at each step. The service map answers the first; measuring the actual response answers the second.
 
@@ -138,7 +138,7 @@ The output is a small table per route: median and p90 for first response and res
 
 ## Baseline from the tracker
 
-The full field list is in ["Baseline before goals"](/en/blog/support-lead-baseline-first/). In the first month four cuts are enough:
+The full field list is in ["Baseline before goals"](/en/blog/lead/support-lead-baseline-first/). In the first month four cuts are enough:
 
 | Cut | The question it answers | What to do with the answer |
 | --- | --- | --- |
@@ -177,7 +177,7 @@ flowchart TD
 
 By the end of the month the lead has four artifacts, none of which needs a budget: a one-page service map, an actual-response table, a minimal baseline and a risk list. They answer any manager's question "what is going on in the service" with a description rather than an impression.
 
-The next step is for every request to land on its route at the first touch, not after two handoffs and a return. That's ["Triage at first touch: category, priority, route"](/en/blog/support-lead-triage-first-touch/). A good diagnosis ends with "now it's clear what to do first." If it doesn't, you've described the service but haven't looked at it through the customer's eyes.
+The next step is for every request to land on its route at the first touch, not after two handoffs and a return. That's ["Triage at first touch: category, priority, route"](/en/blog/lead/support-lead-triage-first-touch/). A good diagnosis ends with "now it's clear what to do first." If it doesn't, you've described the service but haven't looked at it through the customer's eyes.
 
 <!-- lang:he -->
 
@@ -185,7 +185,7 @@ The next step is for every request to land on its route at the first touch, not 
 
 את החודש הראשון בתפקיד מנהל תמיכה ביליתי על נהלים. בנהלים חי שירות מסודר — פנייה מגיעה למערכת, נופלת לתור הנכון, מוקדן עונה בזמן. במציאות חי שירות אחר: חצי מהפניות התחילו בצ'אט במשפט "אפשר שאלה", חלק מהבקשות לא הגיעו למערכת, והמועדים שכולם חשבו שנענו נספרו לפי הגדרה שאיש לא זכר.
 
-הפער הזה אינו סימן לצוות גרוע, אלא מצב תקין של מערכת שאיש לא תיאר בשלמותה. הבעיה מתחילה כשמנהל התמיכה מגיע עם תוכנית שיפור ואין להיכן להחיל אותה. המאמר הזה עוסק בצעד שקודם ל־["בסיס לפני מטרות"](/he/blog/support-lead-baseline-first/) ול־["שנה של מנהל תמיכה לפי רבעונים"](/he/blog/support-lead-year-roadmap/): איך להשיג בשבועות הראשונים תיאור של השירות ואת נקודת המוצא שלו, בלי זמן, בלי נתונים ובלי אישור לשינויים גדולים.
+הפער הזה אינו סימן לצוות גרוע, אלא מצב תקין של מערכת שאיש לא תיאר בשלמותה. הבעיה מתחילה כשמנהל התמיכה מגיע עם תוכנית שיפור ואין להיכן להחיל אותה. המאמר הזה עוסק בצעד שקודם ל־["בסיס לפני מטרות"](/he/blog/lead/support-lead-baseline-first/) ול־["שנה של מנהל תמיכה לפי רבעונים"](/he/blog/lead/support-lead-year-roadmap/): איך להשיג בשבועות הראשונים תיאור של השירות ואת נקודת המוצא שלו, בלי זמן, בלי נתונים ובלי אישור לשינויים גדולים.
 
 אבחון החודש הראשון עונה על שתי שאלות: מה הלקוח רואה בדרך לפתרון, וכמה הוא באמת ממתין בכל שלב. על הראשונה עונה מפת השירות, ועל השנייה — מדידת התגובה בפועל.
 
@@ -219,7 +219,7 @@ The next step is for every request to land on its route at the first touch, not 
 
 ## בסיס מהמערכת
 
-רשימת השדות המלאה נמצאת במאמר ["בסיס לפני מטרות"](/he/blog/support-lead-baseline-first/). בחודש הראשון מספיקים ארבעה חתכים:
+רשימת השדות המלאה נמצאת במאמר ["בסיס לפני מטרות"](/he/blog/lead/support-lead-baseline-first/). בחודש הראשון מספיקים ארבעה חתכים:
 
 | חתך | השאלה שהוא עונה עליה | מה עושים עם התשובה |
 | --- | --- | --- |
@@ -258,4 +258,4 @@ flowchart TD
 
 בסוף החודש יש למנהל התמיכה ארבעה תוצרים, ואף אחד מהם לא דורש תקציב: מפת שירות בעמוד אחד, טבלת תגובה בפועל, בסיס מינימלי ורשימת סיכונים. הם עונים על השאלה של כל ממונה "מה קורה בשירות" בתיאור ולא ברושם.
 
-הצעד הבא — שכל פנייה תיפול למסלול שלה כבר במגע הראשון, ולא אחרי שתי העברות וחזרה אחת. על כך במאמר ["מיון במגע ראשון: קטגוריה, דחיפות, מסלול"](/he/blog/support-lead-triage-first-touch/). אבחון טוב נגמר במשפט "עכשיו ברור מה עושים קודם". אם המשפט הזה חסר, תיארתם את השירות אבל לא הסתכלתם עליו בעיני הלקוח.
+הצעד הבא — שכל פנייה תיפול למסלול שלה כבר במגע הראשון, ולא אחרי שתי העברות וחזרה אחת. על כך במאמר ["מיון במגע ראשון: קטגוריה, דחיפות, מסלול"](/he/blog/lead/support-lead-triage-first-touch/). אבחון טוב נגמר במשפט "עכשיו ברור מה עושים קודם". אם המשפט הזה חסר, תיארתם את השירות אבל לא הסתכלתם עליו בעיני הלקוח.
