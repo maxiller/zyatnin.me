@@ -107,7 +107,7 @@ flowchart TD
     E --> G["Индекс блога, главная, страницы меток, ленты, sitemap"]:::good
 ```
 
-{{Маршрут | адрес страницы на сайте, например `/ru/dev/blog/moya-statya/`}} собирает `lib/content.js` из вида и `slug`: в словаре `VIEW_DIRS` виду «Лидер» соответствует пустая строка, виду «Инженер» — `dev/`. Макет выбирает `src/content-page.11tydata.js` из вида и типа записи. Подробнее — во [второй статье серии](/ru/dev/blog/site-02-two-views-one-content/); здесь важен итог: раз вид и адрес выводятся из одного поля, страница с видом «Лидер» и адресом «Инженера» невыразима. Не «запрещена проверкой», а именно невыразима — для неё нет записи.
+{{Маршрут | адрес страницы на сайте, например `/ru/dev/blog/moya-statya/`}} собирает `lib/content.js` из вида и `slug`: в словаре `VIEW_DIRS` виду «Лидер» соответствует пустая строка, виду «Инженер» — `dev/`. Макет выбирает `src/content-page.11tydata.js` из вида и типа записи. Подробнее — во [второй статье серии](/ru/blog/dev/site-02-two-views-one-content/); здесь важен итог: раз вид и адрес выводятся из одного поля, страница с видом «Лидер» и адресом «Инженера» невыразима. Не «запрещена проверкой», а именно невыразима — для неё нет записи.
 
 Страницы пишет один шаблон `src/content-page.njk`: он один раз обходит модель контента, и каждая запись модели — это одна страница одного языка. Коллекции `posts_<lang>`, `projects_<lang>` и `tagPages_<lang>_<view>` собираются из той же модели. Ни один список страниц не перечислен руками, поэтому новая статья не требует правки шаблонов, а переименование вида не требует правки контента.
 
@@ -236,7 +236,7 @@ flowchart TD
     E --> G["Blog index, home page, tag pages, feeds, sitemap"]:::good
 ```
 
-The {{route | the address of a page on the site, for example `/en/dev/blog/my-article/`}} is assembled by `lib/content.js` from the view and the `slug`: in the `VIEW_DIRS` map the "Leader" view corresponds to an empty string and the "Engineer" view to `dev/`. The layout is chosen by `src/content-page.11tydata.js` from the view and the entry type. More in [the second article of the series](/en/dev/blog/site-02-two-views-one-content/); what matters here is the outcome: since the view and the address are derived from one field, a page with the "Leader" view and an "Engineer" address cannot be expressed. Not "forbidden by a check" but genuinely inexpressible — there is no entry for it.
+The {{route | the address of a page on the site, for example `/en/dev/blog/my-article/`}} is assembled by `lib/content.js` from the view and the `slug`: in the `VIEW_DIRS` map the "Leader" view corresponds to an empty string and the "Engineer" view to `dev/`. The layout is chosen by `src/content-page.11tydata.js` from the view and the entry type. More in [the second article of the series](/en/blog/dev/site-02-two-views-one-content/); what matters here is the outcome: since the view and the address are derived from one field, a page with the "Leader" view and an "Engineer" address cannot be expressed. Not "forbidden by a check" but genuinely inexpressible — there is no entry for it.
 
 The pages are written by a single template, `src/content-page.njk`: it walks the content model once, and every entry of the model is one page in one language. The collections `posts_<lang>`, `projects_<lang>` and `tagPages_<lang>_<view>` are built from the same model. No list of pages is spelled out by hand, so a new article requires no template edits, and renaming a view requires no content edits.
 
@@ -365,7 +365,7 @@ flowchart TD
     E --> G["אינדקס הבלוג, עמוד הבית, עמודי תגיות, פידים, sitemap"]:::good
 ```
 
-את ה{{מסלול | כתובת של עמוד באתר, למשל `/he/dev/blog/ha-maamar-sheli/`}} מרכיב `lib/content.js` מהתצוגה ומה-`slug`: במילון `VIEW_DIRS` לתצוגה «מנהל» מתאימה מחרוזת ריקה, ולתצוגה «מהנדס» — `dev/`. את המבנה בוחר `src/content-page.11tydata.js` לפי התצוגה וסוג הרשומה. פירוט נוסף — ב[מאמר השני בסדרה](/he/dev/blog/site-02-two-views-one-content/); כאן חשובה התוצאה: מכיוון שהתצוגה והכתובת נגזרות משדה אחד, עמוד עם תצוגת «מנהל» וכתובת של «מהנדס» אי אפשר לבטא. לא «אסור לפי בדיקה», אלא ממש בלתי ניתן לביטוי — אין לו רשומה.
+את ה{{מסלול | כתובת של עמוד באתר, למשל `/he/dev/blog/ha-maamar-sheli/`}} מרכיב `lib/content.js` מהתצוגה ומה-`slug`: במילון `VIEW_DIRS` לתצוגה «מנהל» מתאימה מחרוזת ריקה, ולתצוגה «מהנדס» — `dev/`. את המבנה בוחר `src/content-page.11tydata.js` לפי התצוגה וסוג הרשומה. פירוט נוסף — ב[מאמר השני בסדרה](/he/blog/dev/site-02-two-views-one-content/); כאן חשובה התוצאה: מכיוון שהתצוגה והכתובת נגזרות משדה אחד, עמוד עם תצוגת «מנהל» וכתובת של «מהנדס» אי אפשר לבטא. לא «אסור לפי בדיקה», אלא ממש בלתי ניתן לביטוי — אין לו רשומה.
 
 את העמודים כותבת תבנית אחת, `src/content-page.njk`: היא עוברת פעם אחת על מודל התוכן, וכל רשומה במודל היא עמוד אחד בשפה אחת. האוספים `posts_<lang>`, ‏`projects_<lang>` ו-`tagPages_<lang>_<view>` נבנים מאותו מודל. אף רשימת עמודים לא מופיעה ידנית, ולכן מאמר חדש לא דורש עריכת תבניות, ושינוי שם של תצוגה לא דורש עריכת תוכן.
 

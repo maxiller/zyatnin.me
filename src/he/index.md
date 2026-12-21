@@ -1,6 +1,4 @@
 ---
-layout: layouts/home.njk
+layout: layouts/landing.njk
 permalink: /he/
-eleventyNavigation:
-  key: home-he
 ---

@@ -23,7 +23,7 @@ translations:
 
 Первые недели на позиции лида поддержки я помню одной картинкой: день съеден чужими решениями. Инженер приходит согласовать приоритет, разработчик — уточнить, кто скажет клиенту о переносе, руководитель — спросить, почему зависла заявка. К вечеру работу, ради которой существует лид, я не сделал.
 
-Причина — у роли нет зафиксированных границ. Решения без владельца стекаются к самому доступному человеку, а в поддержке это лид. Он становится единственным диспетчером, и его отпуск останавливает сервис. Чем работа лида отличается от диспетчерской, я разобрал в статье [«Пять результатов работы лида поддержки»](/ru/blog/support-lead-five-results/). Здесь — механика, которая защищает это различие: три списка из моего годового плана: что я решаю сам, что делегирую и от чего отказываюсь.
+Причина — у роли нет зафиксированных границ. Решения без владельца стекаются к самому доступному человеку, а в поддержке это лид. Он становится единственным диспетчером, и его отпуск останавливает сервис. Чем работа лида отличается от диспетчерской, я разобрал в статье [«Пять результатов работы лида поддержки»](/ru/blog/lead/support-lead-five-results/). Здесь — механика, которая защищает это различие: три списка из моего годового плана: что я решаю сам, что делегирую и от чего отказываюсь.
 
 ```mermaid
 flowchart TD
@@ -87,7 +87,7 @@ flowchart TD
 - **Единственный диспетчер.** Тикеты маршрутизируются триажем и матрицей, а не мной.
 - **Обязательный согласующий.** У типовых операций — регламент вместо моей подписи; нетиповые — в списке «решаю сам».
 
-Третья, менее очевидная — **самый компетентный эксперт по каждому продукту**. Если глубже всех экспертиза у вас, ваш отпуск — инцидент. Критичная экспертиза должна быть минимум у двоих; это работа с [матрицей компетенций](/ru/blog/support-lead-competency-matrix/).
+Третья, менее очевидная — **самый компетентный эксперт по каждому продукту**. Если глубже всех экспертиза у вас, ваш отпуск — инцидент. Критичная экспертиза должна быть минимум у двоих; это работа с [матрицей компетенций](/ru/blog/lead/support-lead-competency-matrix/).
 
 Отказ не выглядит достижением и со стороны похож на «лид расслабился». Но контроль не теряется, а переезжает из головы в систему: регламенты, триаж, владельцы решений. Команде об отказе говорят прямым текстом — что перестаёте делать, с какой даты, кто подстраховывает. Молчаливый отказ читается как обида. Первые недели — не время доказывать твёрдость: если инженер застрял в спорном случае, лучше один раз решить вместе и обсудить это на разборе, чем заставлять сервис ждать. Заранее договоритесь, какие события легитимно возвращают функцию к вам: отказ с условиями возврата — управляемое решение, а не догма.
 
@@ -99,7 +99,7 @@ flowchart TD
 
 Форма — страница текста или таблица в три колонки плюс квартальная ревизия: какие пункты переехали между списками, где границы оказались размытыми, какие решения стали типовыми и заслуживают регламента вместо вашего согласования. Ревизия без переездов значит, что списки живут только на бумаге.
 
-Границы нужны до того, как мерить baseline и договариваться о целях: пока половина времени уходит на чужие решения, измерения врут. Об этом — [следующая статья серии](/ru/blog/support-lead-baseline-first/). Границы — не про то, чтобы делать меньше, а про то, чтобы ценность лида была там, где её не создаст никто другой.
+Границы нужны до того, как мерить baseline и договариваться о целях: пока половина времени уходит на чужие решения, измерения врут. Об этом — [следующая статья серии](/ru/blog/lead/support-lead-baseline-first/). Границы — не про то, чтобы делать меньше, а про то, чтобы ценность лида была там, где её не создаст никто другой.
 
 <!-- lang:en -->
 
@@ -107,7 +107,7 @@ flowchart TD
 
 I remember my first weeks as a support lead as a single picture: the day eaten by other people's decisions. An engineer comes to agree a priority, a developer asks who will tell the client about a delay, a manager asks why a request is stuck. By evening I haven't done the work the lead exists for.
 
-The cause is that the role has no fixed boundaries. Decisions without an owner flow to the most available person, and in support that's the lead. The lead becomes the single dispatcher, and their vacation stops the service. I covered what separates a lead from a dispatcher in ["The five results of a support lead"](/en/blog/support-lead-five-results/). Here is the mechanism that protects that distinction: three lists from my annual plan: what I decide myself, what I delegate, and what I walk away from.
+The cause is that the role has no fixed boundaries. Decisions without an owner flow to the most available person, and in support that's the lead. The lead becomes the single dispatcher, and their vacation stops the service. I covered what separates a lead from a dispatcher in ["The five results of a support lead"](/en/blog/lead/support-lead-five-results/). Here is the mechanism that protects that distinction: three lists from my annual plan: what I decide myself, what I delegate, and what I walk away from.
 
 ```mermaid
 flowchart TD
@@ -171,7 +171,7 @@ The hardest list: leaving a role that gave a sense of control. The annual plan n
 - **The single dispatcher.** Tickets are routed by triage and the matrix, not by me.
 - **The mandatory approver.** Routine operations follow a process instead of my signature; non-routine ones are on the "decide myself" list.
 
-A third, less obvious one is **the deepest expert on every product**. If the deepest expertise is yours, your vacation is an incident. Critical expertise must sit with at least two people; that's work with the [competency matrix](/en/blog/support-lead-competency-matrix/).
+A third, less obvious one is **the deepest expert on every product**. If the deepest expertise is yours, your vacation is an incident. Critical expertise must sit with at least two people; that's work with the [competency matrix](/en/blog/lead/support-lead-competency-matrix/).
 
 Walking away doesn't look like an achievement and from outside resembles "the lead got lazy." But control isn't lost — it moves from your head into the system: processes, triage, decision owners. Tell the team plainly what you stop doing, from what date, and who backs them up. Silently stopping reads as resentment. The first weeks aren't the time to prove firmness: if an engineer is stuck on a disputed case, better to decide it together once and discuss it at the review than to make the service wait. Agree in advance which events legitimately return the function to you: walking away with return conditions is a managed decision, not dogma.
 
@@ -183,7 +183,7 @@ The lists work when they're written down and agreed with management. It's not bu
 
 The form is a page of text or a three-column table plus a quarterly review: which items moved between lists, where boundaries proved blurry, which decisions became routine and deserve a process instead of your approval. A review with no moves means the lists exist only on paper.
 
-Boundaries come before measuring the baseline and negotiating goals: while half your time goes to other people's decisions, the measurements lie. That's the [next article in the series](/en/blog/support-lead-baseline-first/). Boundaries aren't about doing less; they're about putting the lead's value where no one else can create it.
+Boundaries come before measuring the baseline and negotiating goals: while half your time goes to other people's decisions, the measurements lie. That's the [next article in the series](/en/blog/lead/support-lead-baseline-first/). Boundaries aren't about doing less; they're about putting the lead's value where no one else can create it.
 
 <!-- lang:he -->
 
@@ -191,7 +191,7 @@ Boundaries come before measuring the baseline and negotiating goals: while half 
 
 את השבועות הראשונים שלי כמנהל תמיכה אני זוכר כתמונה אחת: היום נבלע בהחלטות של אחרים. מהנדס בא לתאם עדיפות, מפתח שואל מי יבשר ללקוח על דחייה, מנהל שואל למה פנייה תקועה. בערב מתברר שאת העבודה שבשבילה קיים מנהל התמיכה לא עשיתי.
 
-הסיבה: לתפקיד אין גבולות מוגדרים. החלטות בלי בעלים זורמות לאדם הכי זמין, ובתמיכה זה המנהל. הוא הופך למנתב היחיד, והחופשה שלו עוצרת את השירות. מה מבדיל מנהל ממנתב פירקתי במאמר ["חמשת התוצרים של מנהל תמיכה"](/he/blog/support-lead-five-results/). כאן — המנגנון ששומר על ההבדל הזה: שלוש רשימות מהתוכנית השנתית שלי: מה אני מחליט בעצמי, מה אני מאציל וממה אני פורש.
+הסיבה: לתפקיד אין גבולות מוגדרים. החלטות בלי בעלים זורמות לאדם הכי זמין, ובתמיכה זה המנהל. הוא הופך למנתב היחיד, והחופשה שלו עוצרת את השירות. מה מבדיל מנהל ממנתב פירקתי במאמר ["חמשת התוצרים של מנהל תמיכה"](/he/blog/lead/support-lead-five-results/). כאן — המנגנון ששומר על ההבדל הזה: שלוש רשימות מהתוכנית השנתית שלי: מה אני מחליט בעצמי, מה אני מאציל וממה אני פורש.
 
 ```mermaid
 flowchart TD
@@ -255,7 +255,7 @@ flowchart TD
 - **המנתב היחיד.** פניות מנותבות דרך טריאז' ומטריצה, לא דרכי.
 - **המאשר בחובה.** לפעולות שגרתיות יש נוהל במקום החתימה שלי; חריגות — ברשימת "מחליט בעצמו".
 
-השלישי, פחות מובן מאליו — **המומחה הכי עמוק בכל מוצר**. אם המומחיות העמוקה ביותר אצלכם, החופשה שלכם היא תקלה. מומחיות קריטית צריכה להיות לפחות אצל שניים; זו עבודה עם [מטריצת כשרים](/he/blog/support-lead-competency-matrix/).
+השלישי, פחות מובן מאליו — **המומחה הכי עמוק בכל מוצר**. אם המומחיות העמוקה ביותר אצלכם, החופשה שלכם היא תקלה. מומחיות קריטית צריכה להיות לפחות אצל שניים; זו עבודה עם [מטריצת כשרים](/he/blog/lead/support-lead-competency-matrix/).
 
 פרישה לא נראית כהישג, ומבחוץ זה נראה כאילו המנהל התעצל. אבל השליטה לא אובדת — היא עוברת מהראש למערכת: נהלים, טריאז', בעלי החלטות. אמרו לצוות במפורש מה אתם מפסיקים לעשות, מאיזה תאריך ומי מגבה. הפסקה שקטה נקראת כעלבון. השבועות הראשונים הם לא הזמן להוכיח נחישות: אם מהנדס נתקע במקרה שנוי במחלוקת, עדיף להחליט יחד פעם אחת ולדון בזה בסקירה מאשר לגרום לשירות לחכות. סכמו מראש אילו אירועים מחזירים את הפונקציה אליכם באופן לגיטימי: פרישה עם תנאי חזרה היא החלטה מנוהלת, לא דוגמה.
 
@@ -267,4 +267,4 @@ flowchart TD
 
 הצורה: עמוד טקסט או טבלה בשלוש עמודות, ועוד סקירה רבעונית — אילו סעיפים עברו בין הרשימות, איפה הגבולות התבררו כמטושטשים, אילו החלטות הפכו לשגרתיות וראויות לנוהל במקום האישור שלכם. סקירה בלי מעברים אומרת שהרשימות קיימות רק על הנייר.
 
-גבולות באים לפני מדידת baseline ותיאום מטרות: כל עוד חצי מהזמן הולך להחלטות של אחרים, המדידות משקרות. על זה — [המאמר הבא בסדרה](/he/blog/support-lead-baseline-first/). גבולות הם לא לעשות פחות, אלא לרכז את הערך של המנהל במקום שבו אף אחד אחר לא ייצור אותו.
+גבולות באים לפני מדידת baseline ותיאום מטרות: כל עוד חצי מהזמן הולך להחלטות של אחרים, המדידות משקרות. על זה — [המאמר הבא בסדרה](/he/blog/lead/support-lead-baseline-first/). גבולות הם לא לעשות פחות, אלא לרכז את הערך של המנהל במקום שבו אף אחד אחר לא ייצור אותו.

@@ -81,7 +81,7 @@ flowchart TD
 
 ## Мост в продукт
 
-Запись живёт в поддержке, а решение лежит в продукте; без моста запись превращается в вечный обходной путь. Мост собирается из того, что уже есть в записи: причина, масштаб, обход. Из этого получается карточка для продукта — о ней в статье [«Карточка проблемы для продукта, которую не закрыть без статуса»](/ru/blog/support-lead-problem-card/).
+Запись живёт в поддержке, а решение лежит в продукте; без моста запись превращается в вечный обходной путь. Мост собирается из того, что уже есть в записи: причина, масштаб, обход. Из этого получается карточка для продукта — о ней в статье [«Карточка проблемы для продукта, которую не закрыть без статуса»](/ru/blog/lead/support-lead-problem-card/).
 
 Ключевое правило: запись не закрывается по факту «мы отправили». Она закрывается, когда у неё есть внешний статус — принято в работу, отклонено с причиной, запланировано на версию. Отсутствие статуса — тоже статус, и его надо называть вслух на разборе.
 
@@ -153,7 +153,7 @@ The owner is better taken from support than from product: they know the clients 
 
 ## A bridge into product
 
-The record lives in support while the solution lives in product; without a bridge the record turns into a permanent workaround. The bridge is built from what the record already holds: cause, scale, workaround. That becomes a card for product — covered in ["A problem card for product that won't close without a status"](/en/blog/support-lead-problem-card/).
+The record lives in support while the solution lives in product; without a bridge the record turns into a permanent workaround. The bridge is built from what the record already holds: cause, scale, workaround. That becomes a card for product — covered in ["A problem card for product that won't close without a status"](/en/blog/lead/support-lead-problem-card/).
 
 The key rule: a record doesn't close on "we sent it". It closes when it has an external status — accepted for work, rejected with a reason, scheduled for a version. No status is also a status, and it has to be said out loud at the review.
 
@@ -225,7 +225,7 @@ flowchart TD
 
 ## גשר למוצר
 
-הרשומה חיה בתמיכה והפתרון נמצא במוצר; בלי גשר הרשומה הופכת למעקף נצחי. הגשר נבנה ממה שכבר יש ברשומה: סיבה, היקף, מעקף. מזה נוצר כרטיס למוצר — עליו במאמר ["כרטיס בעיה למוצר שאי אפשר לסגור בלי סטטוס"](/he/blog/support-lead-problem-card/).
+הרשומה חיה בתמיכה והפתרון נמצא במוצר; בלי גשר הרשומה הופכת למעקף נצחי. הגשר נבנה ממה שכבר יש ברשומה: סיבה, היקף, מעקף. מזה נוצר כרטיס למוצר — עליו במאמר ["כרטיס בעיה למוצר שאי אפשר לסגור בלי סטטוס"](/he/blog/lead/support-lead-problem-card/).
 
 הכלל המרכזי: רשומה לא נסגרת על "שלחנו". היא נסגרת כשיש לה סטטוס חיצוני — התקבל לעבודה, נדחה עם סיבה, תוכנן לגרסה. גם היעדר סטטוס הוא סטטוס, וצריך לומר אותו בקול בניתוח.
 

@@ -23,7 +23,7 @@ translations:
 
 Дашборд есть у каждой поддержки, и почти у каждой он не меняет ни одного решения: цифры обновляются, а на планёрке всё равно звучит «вроде справляемся».
 
-Я пришёл к простому критерию: у метрики должно быть действие, которое наступает после выхода за порог. Если на вопрос «что мы делаем, если значение ушло за границу» ответа нет, это не метрика, а иллюстрация. В [«Baseline раньше целей»](/ru/blog/support-lead-baseline-first/) речь шла о том, как числа превращаются в цели; здесь — как они превращаются в действия.
+Я пришёл к простому критерию: у метрики должно быть действие, которое наступает после выхода за порог. Если на вопрос «что мы делаем, если значение ушло за границу» ответа нет, это не метрика, а иллюстрация. В [«Baseline раньше целей»](/ru/blog/lead/support-lead-baseline-first/) речь шла о том, как числа превращаются в цели; здесь — как они превращаются в действия.
 
 ## Музей метрик
 
@@ -98,7 +98,7 @@ flowchart TD
 
 <!-- вилка: свои паспорта трёх–пяти метрик и текущие значения — что стало действием в первый квартал. -->
 
-Живая метрика меняет не отчёт, а поведение. Какие из этих механизмов переживут ваш отпуск, проверяет [аудит живучести](/ru/blog/support-lead-resilience-audit/).
+Живая метрика меняет не отчёт, а поведение. Какие из этих механизмов переживут ваш отпуск, проверяет [аудит живучести](/ru/blog/lead/support-lead-resilience-audit/).
 
 <!-- lang:en -->
 
@@ -106,7 +106,7 @@ flowchart TD
 
 Every support team has a dashboard, and almost every one of them changes no decisions: the numbers update, and at the stand-up people still say "we seem to be coping".
 
-I arrived at a simple criterion: a metric must have an action that follows when it crosses a threshold. If there is no answer to "what do we do when the value goes out of bounds", it is not a metric but an illustration. ["Baseline before goals"](/en/blog/support-lead-baseline-first/) was about how numbers become goals; this one is about how they become actions.
+I arrived at a simple criterion: a metric must have an action that follows when it crosses a threshold. If there is no answer to "what do we do when the value goes out of bounds", it is not a metric but an illustration. ["Baseline before goals"](/en/blog/lead/support-lead-baseline-first/) was about how numbers become goals; this one is about how they become actions.
 
 ## The metric museum
 
@@ -181,7 +181,7 @@ Three one-page passports, a point A measured by the same rules, thresholds agree
 
 <!-- вилка: свои паспорта трёх–пяти метрик и текущие значения — что стало действием в первый квартал. -->
 
-A live metric changes behaviour, not the report. Which of these mechanisms will survive your vacation is what a [resilience audit](/en/blog/support-lead-resilience-audit/) checks.
+A live metric changes behaviour, not the report. Which of these mechanisms will survive your vacation is what a [resilience audit](/en/blog/lead/support-lead-resilience-audit/) checks.
 
 <!-- lang:he -->
 
@@ -189,7 +189,7 @@ A live metric changes behaviour, not the report. Which of these mechanisms will 
 
 לכל תמיכה יש דאשבורד, וכמעט אצל כולן הוא לא משנה אף החלטה: המספרים מתעדכנים, ובישיבת הבוקר עדיין אומרים "נראה שאנחנו מסתדרים".
 
-הגעתי לקריטריון פשוט: למדד צריכה להיות פעולה שמגיעה אחרי חריגה מהסף. אם לשאלה "מה עושים כשהערך חרג מהגבול" אין תשובה, זה לא מדד אלא איור. ב["בסיס לפני מטרות"](/he/blog/support-lead-baseline-first/) דובר על איך מספרים הופכים למטרות; כאן — איך הם הופכים לפעולות.
+הגעתי לקריטריון פשוט: למדד צריכה להיות פעולה שמגיעה אחרי חריגה מהסף. אם לשאלה "מה עושים כשהערך חרג מהגבול" אין תשובה, זה לא מדד אלא איור. ב["בסיס לפני מטרות"](/he/blog/lead/support-lead-baseline-first/) דובר על איך מספרים הופכים למטרות; כאן — איך הם הופכים לפעולות.
 
 ## מוזיאון המדדים
 
@@ -264,4 +264,4 @@ flowchart TD
 
 <!-- вилка: свои паспорта трёх–пяти метрик и текущие значения — что стало действием в первый квартал. -->
 
-מדד חי משנה התנהגות, לא דוח. אילו מהמנגנונים האלה ישרדו את החופשה שלכם — את זה בודקת [ביקורת עמידות](/he/blog/support-lead-resilience-audit/).
+מדד חי משנה התנהגות, לא דוח. אילו מהמנגנונים האלה ישרדו את החופשה שלכם — את זה בודקת [ביקורת עמידות](/he/blog/lead/support-lead-resilience-audit/).

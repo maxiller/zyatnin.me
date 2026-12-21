@@ -1,6 +1,4 @@
 ---
-layout: layouts/home.njk
+layout: layouts/landing.njk
 permalink: /ru/
-eleventyNavigation:
-  key: home-ru
 ---

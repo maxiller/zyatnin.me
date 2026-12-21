@@ -50,7 +50,7 @@ flowchart TD
     O --> P["Слот остаётся у ритуала"]:::good
 ```
 
-Утечка происходит не тогда, когда вы решили не проводить ритуал, а раньше — когда слот занял входящий без владельца. Лечится она не силой воли, а [границами ответственности](/ru/blog/support-lead-boundaries/): решение с владельцем и регламентом не обязано проходить через лида.
+Утечка происходит не тогда, когда вы решили не проводить ритуал, а раньше — когда слот занял входящий без владельца. Лечится она не силой воли, а [границами ответственности](/ru/blog/lead/support-lead-boundaries/): решение с владельцем и регламентом не обязано проходить через лида.
 
 ## Минимальный ритм руководителя
 
@@ -64,7 +64,7 @@ flowchart TD
 | QA-выборка | Каждую неделю | Качество обсуждается по впечатлениям и памяти |
 | Статус руководству | Регулярно, в согласованной форме | Ресурс просят в момент аварии, и его не дают |
 
-Обзор очереди — это взгляд на отклонения, а не разбор заявок. Разбор недели — единственное место, где решения становятся системными. Как устроены [встречи один на один](/ru/blog/support-lead-one-on-one/) и [QA-выборка](/ru/blog/support-lead-facts-based-assessment/), разобрано в отдельных статьях серии.
+Обзор очереди — это взгляд на отклонения, а не разбор заявок. Разбор недели — единственное место, где решения становятся системными. Как устроены [встречи один на один](/ru/blog/lead/support-lead-one-on-one/) и [QA-выборка](/ru/blog/lead/support-lead-facts-based-assessment/), разобрано в отдельных статьях серии.
 
 Почему пять, а не пятнадцать: у ритуала есть владелец и результат, который видно снаружи. Собрание, после которого ничего не изменилось, — привычка, и пятнадцать ритуалов гарантируют, что половина будет именно такой.
 
@@ -138,7 +138,7 @@ flowchart TD
     O --> P["The slot stays with the ritual"]:::good
 ```
 
-The leak doesn't happen when you decide to skip a ritual; it happens earlier, when the slot was taken by an incoming item with no owner. Willpower isn't the fix — [ownership boundaries](/en/blog/support-lead-boundaries/) are: a decision with an owner and a process doesn't have to pass through the lead.
+The leak doesn't happen when you decide to skip a ritual; it happens earlier, when the slot was taken by an incoming item with no owner. Willpower isn't the fix — [ownership boundaries](/en/blog/lead/support-lead-boundaries/) are: a decision with an owner and a process doesn't have to pass through the lead.
 
 ## The lead's minimum rhythm
 
@@ -152,7 +152,7 @@ The minimum set is five rituals, and each answers a question nobody else would a
 | QA sampling | Every week | Quality is discussed from impressions and memory |
 | Status to management | Regularly, in an agreed format | Resources are requested mid-incident, and not granted |
 
-The queue review is a look at deviations, not ticket work. The weekly review is the only place where decisions become systemic. How [one-on-ones](/en/blog/support-lead-one-on-one/) and [QA sampling](/en/blog/support-lead-facts-based-assessment/) work is covered in separate articles of the series.
+The queue review is a look at deviations, not ticket work. The weekly review is the only place where decisions become systemic. How [one-on-ones](/en/blog/lead/support-lead-one-on-one/) and [QA sampling](/en/blog/lead/support-lead-facts-based-assessment/) work is covered in separate articles of the series.
 
 Why five and not fifteen: a ritual has an owner and a result visible from outside. A meeting after which nothing changed is a habit, and fifteen rituals guarantee half of them will be exactly that.
 
@@ -226,7 +226,7 @@ flowchart TD
     O --> P["החלון נשאר לטקס"]:::good
 ```
 
-הדליפה לא קורית כשהחלטתם לוותר על טקס, אלא קודם — כשאת החלון תפס משהו נכנס שאין לו בעלים. התיקון אינו כוח רצון אלא [גבולות אחריות](/he/blog/support-lead-boundaries/): החלטה שיש לה בעלים ונוהל לא חייבת לעבור דרך מנהל התמיכה.
+הדליפה לא קורית כשהחלטתם לוותר על טקס, אלא קודם — כשאת החלון תפס משהו נכנס שאין לו בעלים. התיקון אינו כוח רצון אלא [גבולות אחריות](/he/blog/lead/support-lead-boundaries/): החלטה שיש לה בעלים ונוהל לא חייבת לעבור דרך מנהל התמיכה.
 
 ## הקצב המינימלי של מנהל התמיכה
 
@@ -240,7 +240,7 @@ flowchart TD
 | דגימת QA | כל שבוע | מדברים על איכות לפי רשמים וזיכרון |
 | סטטוס להנהלה | באופן קבוע, בפורמט מוסכם | מבקשים משאבים באמצע תקלה, ולא מקבלים |
 
-סקירת התור היא מבט על חריגות, לא עבודה על פניות. סיכום השבוע הוא המקום היחיד שבו החלטות הופכות למערכתיות. איך בנויות [השיחות האחת־על־אחד](/he/blog/support-lead-one-on-one/) ו[דגימת ה־QA](/he/blog/support-lead-facts-based-assessment/) — במאמרים נפרדים בסדרה.
+סקירת התור היא מבט על חריגות, לא עבודה על פניות. סיכום השבוע הוא המקום היחיד שבו החלטות הופכות למערכתיות. איך בנויות [השיחות האחת־על־אחד](/he/blog/lead/support-lead-one-on-one/) ו[דגימת ה־QA](/he/blog/lead/support-lead-facts-based-assessment/) — במאמרים נפרדים בסדרה.
 
 למה חמישה ולא חמישה־עשר: לטקס יש בעלים ותוצאה שנראית מבחוץ. פגישה שאחריה שום דבר לא השתנה היא הרגל, וחמישה־עשר טקסים מבטיחים שחצי מהם יהיו בדיוק כאלה.
 

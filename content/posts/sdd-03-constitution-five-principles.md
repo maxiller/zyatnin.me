@@ -67,7 +67,7 @@ translations:
 
 ---
 
-[← Пост 2: вживляем speckit](/ru/dev/blog/sdd-02-speckit-integration/) · [Пост 4: `/speckit.specify` →](/ru/dev/blog/sdd-04-spec-for-one-log-line/)
+[← Пост 2: вживляем speckit](/ru/blog/dev/sdd-02-speckit-integration/) · [Пост 4: `/speckit.specify` →](/ru/blog/dev/sdd-04-spec-for-one-log-line/)
 
 <!-- lang:en -->
 
@@ -119,7 +119,7 @@ Five principles take two minutes to read and you remember them. Twenty are read 
 
 ---
 
-[← Post 2: plugging speckit in](/en/dev/blog/sdd-02-speckit-integration/) · [Post 4: `/speckit.specify` →](/en/dev/blog/sdd-04-spec-for-one-log-line/)
+[← Post 2: plugging speckit in](/en/blog/dev/sdd-02-speckit-integration/) · [Post 4: `/speckit.specify` →](/en/blog/dev/sdd-04-spec-for-one-log-line/)
 
 <!-- lang:he -->
 
@@ -171,4 +171,4 @@ and only then implemented in code.
 
 ---
 
-[← פוסט 2: הכנסת speckit](/he/dev/blog/sdd-02-speckit-integration/) · [פוסט 4: `/speckit.specify` →](/he/dev/blog/sdd-04-spec-for-one-log-line/)
+[← פוסט 2: הכנסת speckit](/he/blog/dev/sdd-02-speckit-integration/) · [פוסט 4: `/speckit.specify` →](/he/blog/dev/sdd-04-spec-for-one-log-line/)

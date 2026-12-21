@@ -21,7 +21,7 @@ translations:
 
 ## Ситуация, которую создала сама серия
 
-Серия статей о сборке этого сайта пишется заранее. Двенадцать частей лежат в репозитории и выходят по одной каждые четыре дня: [первая](/ru/dev/blog/site-01-spec-before-code/) — 12 января, десятая, которую вы читаете, — 17 февраля. Пока S-10 выходит, S-11 и S-12 уже написаны и ждут своей даты.
+Серия статей о сборке этого сайта пишется заранее. Двенадцать частей лежат в репозитории и выходят по одной каждые четыре дня: [первая](/ru/blog/dev/site-01-spec-before-code/) — 12 января, десятая, которую вы читаете, — 17 февраля. Пока S-10 выходит, S-11 и S-12 уже написаны и ждут своей даты.
 
 И тут выясняется, что текст ждать не хочет. В статье про ссылки хочется сослаться на статью про SEO, в статье про SEO — на статью про обложки. Ссылка — не украшение и не авторская привычка: она заменяет абзац «об этом как-нибудь потом» конкретным адресом. Читателю, который пришёл из поисковика в середину серии, ссылка говорит, что продолжение уже написано, а не обещано.
 
@@ -29,7 +29,7 @@ translations:
 
 Причём упала она на проверке внутренних ссылок, и проверка работала правильно: такого адреса в сборке не было. Неправильной была ситуация. В контенте ссылка есть, страницы нет, и виноват в этом не опечатка, а календарь.
 
-К тому времени в репозитории уже была одна статья, которая из-за этого не собиралась, — [«Spec-driven development в работе лида поддержки»](/ru/blog/sdd-in-support-management/). В ней стояли три ссылки на части серии, выходящие в декабре и январе, — по три в каждом из трёх языков, девять мест в тексте. Чтобы статья собралась, ссылки сняли. Когда у этих частей появились контент-файлы, они вернулись одной правкой, и в диффе снова девять строк: те же три ссылки в трёх языковых ветвях. Именно поэтому получилось требование, а не обходной путь в тексте.
+К тому времени в репозитории уже была одна статья, которая из-за этого не собиралась, — [«Spec-driven development в работе лида поддержки»](/ru/blog/lead/sdd-in-support-management/). В ней стояли три ссылки на части серии, выходящие в декабре и январе, — по три в каждом из трёх языков, девять мест в тексте. Чтобы статья собралась, ссылки сняли. Когда у этих частей появились контент-файлы, они вернулись одной правкой, и в диффе снова девять строк: те же три ссылки в трёх языковых ветвях. Именно поэтому получилось требование, а не обходной путь в тексте.
 
 ## Два требования, которые столкнулись
 
@@ -43,7 +43,7 @@ translations:
 
 Третье требование не отменяет первые два, а разводит их по разным вопросам. Шлюз публикации отвечает на вопрос «что увидит читатель». Проверка ссылок — на вопрос «существует ли такой адрес в контенте». Пока оба вопроса задавались на одном шаге, ответы конфликтовали.
 
-Здесь была красная линия, и я обозначил её сразу: проверку ослаблять нельзя. Соблазн понятный — научить проверку не ругаться на ссылки, цель которых не нашлась. Две строки кода, и сборка зелёная. Но тогда опечатка вроде `/ru/dev/blog/site-11-linki/` перестала бы ловиться, а правило «ссылка на будущее разрешена» превратилось бы в правило «внутренние ссылки не проверяются». Это уже не решение, а отключение проверки.
+Здесь была красная линия, и я обозначил её сразу: проверку ослаблять нельзя. Соблазн понятный — научить проверку не ругаться на ссылки, цель которых не нашлась. Две строки кода, и сборка зелёная. Но тогда опечатка вроде `/ru/blog/dev/site-11-linki/` перестала бы ловиться, а правило «ссылка на будущее разрешена» превратилось бы в правило «внутренние ссылки не проверяются». Это уже не решение, а отключение проверки.
 
 ## Где была ошибка
 
@@ -69,7 +69,7 @@ flowchart TD
 
 Первый проход — {{дескрипторы | разобранное описание страницы: метаданные, переводы, тела по языкам и признак публикации, но ещё без URL для шаблона и без готового HTML}}. Это разбор и валидация всех контент-файлов, включая те, что не пройдут шлюз: `slug`, вид, метки, три языковые ветви, тела по языкам, признак публикации. Дескриптор ещё не страница, но он знает всё, что нужно, чтобы ответить на вопрос «такой адрес в контенте есть».
 
-Второй шаг — два набора {{маршрутов | адресов страниц сайта, например `/ru/dev/blog/moya-statya/`}}. Набор `known` собирает всё, что задаёт контент: каждая страница каждого языка обоих видов плюс страницы меток. Набор `published` — только то, что эта сборка действительно пишет. Наборы строятся по всему контенту сразу, а не по одной статье, поэтому ссылка из S-10 на S-11 проверяется независимо от того, какая статья рендерится первой.
+Второй шаг — два набора {{маршрутов | адресов страниц сайта, например `/ru/blog/dev/moya-statya/`}}. Набор `known` собирает всё, что задаёт контент: каждая страница каждого языка обоих видов плюс страницы меток. Набор `published` — только то, что эта сборка действительно пишет. Наборы строятся по всему контенту сразу, а не по одной статье, поэтому ссылка из S-10 на S-11 проверяется независимо от того, какая статья рендерится первой.
 
 Третий шаг — рендер тел. Только здесь дескрипторы становятся страницами, и только здесь вызывается markdown. Порядок стал жёстким: сначала весь контент, потом рендер.
 
@@ -125,13 +125,13 @@ flowchart TD
 
 Требование звучит как поблажка автору, а на деле разводит две проверки по их собственным вопросам. Шлюз публикации отвечает за читателя: отложенной статьи для него нет. Проверка ссылок отвечает за контент: адрес, которого не задаёт ни один файл, — опечатка, и сборка обязана упасть. Пока оба ответа вычислялись на одном шаге, они мешали друг другу; после разделения на два прохода и два набора маршрутов каждый занимается своим делом.
 
-Мне это решение нравится не тем, что удобное, а тем, что его цена видна. Появился лишний проход и требование к порядку — и взамен исчез целый класс правок «снять ссылку, а через месяц поставить обратно». Пример — в этом тексте: адрес `/ru/dev/blog/site-11-agent-in-editorial-flow/` пока стоит обычным текстом и живой ссылкой станет в том коммите, где появится файл одиннадцатой части, без правки самой статьи.
+Мне это решение нравится не тем, что удобное, а тем, что его цена видна. Появился лишний проход и требование к порядку — и взамен исчез целый класс правок «снять ссылку, а через месяц поставить обратно». Пример — в этом тексте: адрес `/ru/blog/dev/site-11-agent-in-editorial-flow/` пока стоит обычным текстом и живой ссылкой станет в том коммите, где появится файл одиннадцатой части, без правки самой статьи.
 
 <!-- lang:en -->
 
 ## A situation the series created for itself
 
-The series about building this site is written in advance. All twelve parts sit in the repository and come out one every four days: [the first](/en/dev/blog/site-01-spec-before-code/) on 12 January, the tenth, the one you are reading, on 17 February. While S-10 goes out, S-11 and S-12 are already written and waiting for their dates.
+The series about building this site is written in advance. All twelve parts sit in the repository and come out one every four days: [the first](/en/blog/dev/site-01-spec-before-code/) on 12 January, the tenth, the one you are reading, on 17 February. While S-10 goes out, S-11 and S-12 are already written and waiting for their dates.
 
 And here it turns out that the text does not want to wait. In the article about links I want to point to the article about SEO, and in the SEO article to the one about covers. A link is not decoration or an author's habit: it replaces a paragraph of "more on that some other time" with a concrete address. For a reader who came from a search engine into the middle of the series, a link says that the continuation is already written, not promised.
 
@@ -139,7 +139,7 @@ I put in an ordinary link. The build failed.
 
 It failed on the internal link check, and the check was right: there was no such address in the build. The situation was what was wrong. The content has a link, the page does not exist, and the culprit is not a typo but the calendar.
 
-By then the repository already had one article that would not build because of this — [«Spec-driven development in a support lead's work»](/en/blog/sdd-in-support-management/). It had three links to parts of the series coming out in December and January — three in each of the three languages, nine places in the text. To make the article build, the links were removed. When those parts got their content files, the links came back in a single edit, and the diff again showed nine lines: the same three links in three language branches. That is why the result was a requirement and not a workaround in the text.
+By then the repository already had one article that would not build because of this — [«Spec-driven development in a support lead's work»](/en/blog/lead/sdd-in-support-management/). It had three links to parts of the series coming out in December and January — three in each of the three languages, nine places in the text. To make the article build, the links were removed. When those parts got their content files, the links came back in a single edit, and the diff again showed nine lines: the same three links in three language branches. That is why the result was a requirement and not a workaround in the text.
 
 ## Two requirements that collided
 
@@ -153,7 +153,7 @@ It was not the author against the tool but two requirements, each of them correc
 
 The third requirement does not cancel the first two; it separates them by the question each one answers. The publication gate answers "what will the reader see". The link check answers "does such an address exist in the content". As long as both questions were asked at the same step, the answers conflicted.
 
-There was a red line here, and I drew it at once: the check must not be weakened. The temptation is understandable — teach the check to stay quiet about links whose target was not found. Two lines of code, and the build is green. But then a typo like `/en/dev/blog/site-11-linki/` would stop being caught, and the rule "a link to the future is allowed" would turn into the rule "internal links are not checked". That is no longer a solution but switching the check off.
+There was a red line here, and I drew it at once: the check must not be weakened. The temptation is understandable — teach the check to stay quiet about links whose target was not found. Two lines of code, and the build is green. But then a typo like `/en/blog/dev/site-11-linki/` would stop being caught, and the rule "a link to the future is allowed" would turn into the rule "internal links are not checked". That is no longer a solution but switching the check off.
 
 ## Where the mistake was
 
@@ -179,7 +179,7 @@ flowchart TD
 
 The first pass produces {{descriptors | a parsed description of a page: metadata, translations, bodies by language and the publication flag, but still without a URL for the template and without ready HTML}}. This is parsing and validation of all content files, including those that will not pass the gate: `slug`, view, tags, three language branches, bodies by language, the publication flag. A descriptor is not yet a page, but it knows everything needed to answer the question "such an address exists in the content".
 
-The second step builds two sets of {{routes | addresses of site pages, for example `/en/dev/blog/my-article/`}}. The `known` set collects everything the content defines: every page in every language of both views, plus tag pages. The `published` set holds only what this build actually writes. The sets are built over all the content at once, not per article, so a link from S-10 to S-11 is checked regardless of which article is rendered first.
+The second step builds two sets of {{routes | addresses of site pages, for example `/en/blog/dev/my-article/`}}. The `known` set collects everything the content defines: every page in every language of both views, plus tag pages. The `published` set holds only what this build actually writes. The sets are built over all the content at once, not per article, so a link from S-10 to S-11 is checked regardless of which article is rendered first.
 
 The third step renders the bodies. Only here do descriptors become pages, and only here is markdown invoked. The order became strict: all the content first, rendering after.
 
@@ -235,13 +235,13 @@ In return the series stopped depending on release order. You can link to a futur
 
 The requirement sounds like a concession to the author, but in fact it separates two checks by their own questions. The publication gate answers for the reader: for them a postponed article does not exist. The link check answers for the content: an address that no file defines is a typo, and the build must fail. While both answers were computed at the same step, they got in each other's way; after splitting into two passes and two route sets, each does its own job.
 
-I like this solution not because it is convenient but because its price is visible. An extra pass and an order requirement appeared — and in return a whole class of edits, "remove the link and put it back in a month", disappeared. An example is in this very text: the link to the [eleventh part](/en/dev/blog/site-11-agent-in-editorial-flow/) is written as ordinary markup and works because the target file is in the repository, with no edit to the article itself.
+I like this solution not because it is convenient but because its price is visible. An extra pass and an order requirement appeared — and in return a whole class of edits, "remove the link and put it back in a month", disappeared. An example is in this very text: the link to the [eleventh part](/en/blog/dev/site-11-agent-in-editorial-flow/) is written as ordinary markup and works because the target file is in the repository, with no edit to the article itself.
 
 <!-- lang:he -->
 
 ## מצב שהסדרה יצרה לעצמה
 
-הסדרה על בניית האתר הזה נכתבת מראש. שנים־עשר החלקים מונחים במאגר ויוצאים אחד לארבעה ימים: [הראשון](/he/dev/blog/site-01-spec-before-code/) ב־12 בינואר, העשירי, זה שאתם קוראים, ב־17 בפברואר. בזמן ש־S-10 יוצא, S-11 ו־S-12 כבר כתובים וממתינים לתאריך שלהם.
+הסדרה על בניית האתר הזה נכתבת מראש. שנים־עשר החלקים מונחים במאגר ויוצאים אחד לארבעה ימים: [הראשון](/he/blog/dev/site-01-spec-before-code/) ב־12 בינואר, העשירי, זה שאתם קוראים, ב־17 בפברואר. בזמן ש־S-10 יוצא, S-11 ו־S-12 כבר כתובים וממתינים לתאריך שלהם.
 
 ואז מתברר שהטקסט לא רוצה לחכות. במאמר על קישורים רוצים להפנות למאמר על SEO, ובמאמר על SEO — למאמר על העטיפות. קישור הוא לא קישוט ולא הרגל של כותב: הוא מחליף פסקה של «על זה בהזדמנות אחרת» בכתובת מוחשית. לקורא שהגיע ממנוע חיפוש לאמצע הסדרה הקישור אומר שההמשך כבר כתוב, לא רק מובטח.
 
@@ -249,7 +249,7 @@ I like this solution not because it is convenient but because its price is visib
 
 היא נפלה בבדיקת הקישורים הפנימיים, והבדיקה צדקה: כתובת כזו לא הייתה בבנייה. המצב היה שגוי. בתוכן יש קישור, העמוד לא קיים, והאשם אינו שגיאת הקלדה אלא לוח השנה.
 
-כבר אז היה במאגר מאמר אחד שבגלל זה לא נבנה — [«Spec-driven development בעבודת מנהל תמיכה»](/he/blog/sdd-in-support-management/). היו בו שלושה קישורים לחלקי הסדרה שיוצאים בדצמבר ובינואר — שלושה בכל אחת משלוש השפות, תשעה מקומות בטקסט. כדי שהמאמר ייבנה, הקישורים הוסרו. כשלחלקים האלה נוצרו קובצי תוכן, הקישורים חזרו בעריכה אחת, וב־diff שוב תשע שורות: אותם שלושה קישורים בשלושת ענפי השפה. בגלל זה נולדה דרישה ולא עקיפה בתוך הטקסט.
+כבר אז היה במאגר מאמר אחד שבגלל זה לא נבנה — [«Spec-driven development בעבודת מנהל תמיכה»](/he/blog/lead/sdd-in-support-management/). היו בו שלושה קישורים לחלקי הסדרה שיוצאים בדצמבר ובינואר — שלושה בכל אחת משלוש השפות, תשעה מקומות בטקסט. כדי שהמאמר ייבנה, הקישורים הוסרו. כשלחלקים האלה נוצרו קובצי תוכן, הקישורים חזרו בעריכה אחת, וב־diff שוב תשע שורות: אותם שלושה קישורים בשלושת ענפי השפה. בגלל זה נולדה דרישה ולא עקיפה בתוך הטקסט.
 
 ## שתי דרישות שהתנגשו
 
@@ -263,7 +263,7 @@ I like this solution not because it is convenient but because its price is visib
 
 הדרישה השלישית לא מבטלת את שתי הראשונות, אלא מפרידה ביניהן לפי השאלה שכל אחת עונה עליה. שער הפרסום עונה על «מה יראה הקורא». בדיקת הקישורים עונה על «האם כתובת כזו קיימת בתוכן». כל עוד שתי השאלות נשאלו באותו שלב, התשובות התנגשו.
 
-כאן היה קו אדום, וסימנתי אותו מיד: אסור להחליש את הבדיקה. הפיתוי מובן — ללמד את הבדיקה לא להתלונן על קישורים שהיעד שלהם לא נמצא. שתי שורות קוד, והבנייה ירוקה. אבל אז שגיאת הקלדה כמו `/he/dev/blog/site-11-linki/` תפסיק להיתפס, והכלל «מותר לקשר לעתיד» יהפוך לכלל «קישורים פנימיים לא נבדקים». זה כבר לא פתרון אלא כיבוי של הבדיקה.
+כאן היה קו אדום, וסימנתי אותו מיד: אסור להחליש את הבדיקה. הפיתוי מובן — ללמד את הבדיקה לא להתלונן על קישורים שהיעד שלהם לא נמצא. שתי שורות קוד, והבנייה ירוקה. אבל אז שגיאת הקלדה כמו `/he/blog/dev/site-11-linki/` תפסיק להיתפס, והכלל «מותר לקשר לעתיד» יהפוך לכלל «קישורים פנימיים לא נבדקים». זה כבר לא פתרון אלא כיבוי של הבדיקה.
 
 ## איפה הייתה הטעות
 
@@ -289,7 +289,7 @@ flowchart TD
 
 המעבר הראשון מפיק {{מתארים | תיאור מפוענח של עמוד: מטא־נתונים, תרגומים, גופים לפי שפה וסימן פרסום, אבל עדיין בלי URL לתבנית ובלי HTML מוכן}}. זה פענוח ואימות של כל קובצי התוכן, כולל אלה שלא יעברו את השער: `slug`, תצוגה, תגיות, שלושה ענפי שפה, גופים לפי שפה, סימן פרסום. מתאר הוא עדיין לא עמוד, אבל הוא יודע כל מה שדרוש כדי לענות על השאלה «כתובת כזו קיימת בתוכן».
 
-השלב השני בונה שתי קבוצות של {{מסלולים | כתובות של עמודי האתר, למשל `/he/dev/blog/ha-maamar-sheli/`}}. הקבוצה `known` אוספת את כל מה שהתוכן מגדיר: כל עמוד בכל שפה בשתי התצוגות, ובנוסף עמודי תגיות. הקבוצה `published` — רק מה שהבנייה הזו אכן כותבת. הקבוצות נבנות על כל התוכן בבת אחת, לא לפי מאמר, ולכן קישור מ־S-10 ל־S-11 נבדק בלי קשר לאיזה מאמר מרונדר ראשון.
+השלב השני בונה שתי קבוצות של {{מסלולים | כתובות של עמודי האתר, למשל `/he/blog/dev/ha-maamar-sheli/`}}. הקבוצה `known` אוספת את כל מה שהתוכן מגדיר: כל עמוד בכל שפה בשתי התצוגות, ובנוסף עמודי תגיות. הקבוצה `published` — רק מה שהבנייה הזו אכן כותבת. הקבוצות נבנות על כל התוכן בבת אחת, לא לפי מאמר, ולכן קישור מ־S-10 ל־S-11 נבדק בלי קשר לאיזה מאמר מרונדר ראשון.
 
 השלב השלישי הוא רינדור הגופים. רק כאן המתארים הופכים לעמודים, ורק כאן נקרא markdown. הסדר הפך נוקשה: קודם כל התוכן, ואחר כך הרינדור.
 
@@ -345,4 +345,4 @@ flowchart TD
 
 הדרישה נשמעת כהקלה לכותב, ובפועל היא מפרידה בין שתי בדיקות לפי השאלות שלהן. שער הפרסום אחראי כלפי הקורא: מאמר מושהה לא קיים עבורו. בדיקת הקישורים אחראית כלפי התוכן: כתובת שאף קובץ לא מגדיר היא שגיאת הקלדה, והבנייה חייבת ליפול. כל עוד שתי התשובות חושבו באותו שלב, הן הפריעו זו לזו; אחרי הפיצול לשני מעברים ולשתי קבוצות מסלולים כל אחת עושה את שלה.
 
-ההחלטה הזו מוצאת חן בעיניי לא בגלל שהיא נוחה, אלא בגלל שמחירה גלוי. נוסף מעבר מיותר ודרישה לסדר — ובתמורה נעלם סוג שלם של עריכות, «להסיר את הקישור ולהחזיר אותו בעוד חודש». דוגמה בטקסט הזה עצמו: הכתובת `/he/dev/blog/site-11-agent-in-editorial-flow/` עומדת בינתיים כטקסט רגיל, ותהפוך לקישור חי בקומיט שבו יופיע הקובץ של החלק האחד־עשר, בלי עריכה של המאמר עצמו.
+ההחלטה הזו מוצאת חן בעיניי לא בגלל שהיא נוחה, אלא בגלל שמחירה גלוי. נוסף מעבר מיותר ודרישה לסדר — ובתמורה נעלם סוג שלם של עריכות, «להסיר את הקישור ולהחזיר אותו בעוד חודש». דוגמה בטקסט הזה עצמו: הכתובת `/he/blog/dev/site-11-agent-in-editorial-flow/` עומדת בינתיים כטקסט רגיל, ותהפוך לקישור חי בקומיט שבו יופיע הקובץ של החלק האחד־עשר, בלי עריכה של המאמר עצמו.

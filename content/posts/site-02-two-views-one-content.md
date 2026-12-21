@@ -24,7 +24,7 @@ translations:
 
 Мне одинаково интересно управление поддержкой и то, почему контейнер не стартует. Заказчик редко разносторонен в том же смысле: тому, кто ищет руководителя поддержки, нужны процессы, SLA и цифры, тому, кто ищет инженера, — конфигурация, скрипты и разбор отказов. Один смешанный поток не говорит ни на том, ни на другом языке — он говорит на языке автора.
 
-Поэтому видов два. Вид — это {{вид сайта | часть одного сайта со своей схемой, макетом, префиксом URL и разделом навигации; у каждой записи ровно один вид}}. «Лидер поддержки» — парадная дверь, моё основное направление; у инженерной части отдельный вход, `/{lang}/dev/…`. Второй вид нужен не для того, чтобы его находили внутри сайта, а чтобы разной аудитории можно было отправить прямую ссылку на её вход. Это первое решение, выросшее из [спецификации как рамки проекта](/ru/dev/blog/site-01-spec-before-code/): у него есть номер, критерий приёмки и границы.
+Поэтому видов два. Вид — это {{вид сайта | часть одного сайта со своей схемой, макетом, префиксом URL и разделом навигации; у каждой записи ровно один вид}}. «Лидер поддержки» — парадная дверь, моё основное направление; у инженерной части отдельный вход, `/{lang}/dev/…`. Второй вид нужен не для того, чтобы его находили внутри сайта, а чтобы разной аудитории можно было отправить прямую ссылку на её вход. Это первое решение, выросшее из [спецификации как рамки проекта](/ru/blog/dev/site-01-spec-before-code/): у него есть номер, критерий приёмки и границы.
 
 ## Вид — поле в данных, а не второй сайт
 
@@ -96,7 +96,7 @@ flowchart TD
 
 Managing a support organisation and finding out why a container will not start interest me equally. Clients are rarely versatile in the same way: someone looking for a support lead needs processes, SLAs and numbers, someone looking for an engineer needs configuration, scripts and failure analysis. One mixed feed speaks neither language — it speaks the author's.
 
-So there are two views. A view is {{site view | a slice of one site with its own palette, layout, URL prefix and navigation section; every entry belongs to exactly one view}}. "Support Leader" is the front door, my main direction; the engineering side has its own entrance, `/{lang}/dev/…`. The second view is not there to be discovered inside the site — it is there so that each audience can be sent a direct link to its own door. It is the first decision that grew out of [the spec as the project's frame](/en/dev/blog/site-01-spec-before-code/): it has a number, an acceptance criterion and boundaries.
+So there are two views. A view is {{site view | a slice of one site with its own palette, layout, URL prefix and navigation section; every entry belongs to exactly one view}}. "Support Leader" is the front door, my main direction; the engineering side has its own entrance, `/{lang}/dev/…`. The second view is not there to be discovered inside the site — it is there so that each audience can be sent a direct link to its own door. It is the first decision that grew out of [the spec as the project's frame](/en/blog/dev/site-01-spec-before-code/): it has a number, an acceptance criterion and boundaries.
 
 ## A view is a field in the data, not a second site
 
@@ -168,7 +168,7 @@ A view is a field in the data, not a second site: the URL and layout derive from
 
 ניהול תמיכה ושאלת «למה הקונטיינר לא עולה» מעניינים אותי באותה מידה. הלקוח לרוב לא רב־תחומי באותו מובן: מי שמחפש מנהל תמיכה צריך תהליכים, SLA ומספרים, ומי שמחפש מהנדס — קונפיגורציה, סקריפטים וניתוח תקלות. זרם אחד מעורב לא מדבר באף אחת מהשפות האלה — הוא מדבר בשפת הכותב.
 
-לכן יש שתי תצוגות. תצוגה היא {{תצוגת האתר | חלק מאתר אחד עם ערכה, מבנה, תחילית URL ומדור ניווט משלו; כל רשומה שייכת לתצוגה אחת בדיוק}}. «מנהל תמיכה» היא הדלת הראשית, הכיוון העיקרי שלי; לחלק ההנדסי יש כניסה משלו, `/{lang}/dev/…`. התצוגה השנייה לא נועדה להימצא בתוך האתר, אלא כדי שאפשר יהיה לשלוח לכל קהל קישור ישיר לדלת שלו. זו ההחלטה הראשונה שצמחה מ[המפרט כמסגרת של הפרויקט](/he/dev/blog/site-01-spec-before-code/): יש לה מספר, קריטריון קבלה וגבולות.
+לכן יש שתי תצוגות. תצוגה היא {{תצוגת האתר | חלק מאתר אחד עם ערכה, מבנה, תחילית URL ומדור ניווט משלו; כל רשומה שייכת לתצוגה אחת בדיוק}}. «מנהל תמיכה» היא הדלת הראשית, הכיוון העיקרי שלי; לחלק ההנדסי יש כניסה משלו, `/{lang}/dev/…`. התצוגה השנייה לא נועדה להימצא בתוך האתר, אלא כדי שאפשר יהיה לשלוח לכל קהל קישור ישיר לדלת שלו. זו ההחלטה הראשונה שצמחה מ[המפרט כמסגרת של הפרויקט](/he/blog/dev/site-01-spec-before-code/): יש לה מספר, קריטריון קבלה וגבולות.
 
 ## תצוגה היא שדה בנתונים, לא אתר שני
 

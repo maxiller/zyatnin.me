@@ -57,7 +57,7 @@
 
   <header class="ide-titlebar">
     <div class="ide-titlebar__traffic" aria-hidden="true"><span></span><span></span><span></span></div>
-    <span class="ide-titlebar__project">~/{{ site.domain }}</span>
+    <a class="ide-titlebar__project" href="/{{ i18n.lang }}/">~/{{ site.domain }}</a>
 
     <div class="ide-titlebar__spacer"></div>
 
@@ -81,14 +81,14 @@
   <div class="ide-shell">
     <nav class="ide-sidebar" id="ide-sidebar" data-menu-panel data-menu-open-class="ide-sidebar--open" aria-label="{{ i18n.a11y.navigation }}">
       <div class="tree">
-        <a class="tree__item tree__item--file {% if page.url == '/' + i18n.lang + '/dev/' %}tree__item--active{% endif %}" href="/{{ i18n.lang }}/dev/">
+        <a class="tree__item tree__item--file {% if page.url == '/' + i18n.lang + '/projects/dev/' %}tree__item--active{% endif %}" href="/{{ i18n.lang }}/projects/dev/">
           <span class="tree__icon tree__icon--readme" aria-hidden="true"></span>readme.md
         </a>
-        <a class="tree__item tree__item--file" href="/{{ i18n.lang }}/dev/#about">
+        <a class="tree__item tree__item--file" href="/{{ i18n.lang }}/projects/dev/#about">
           <span class="tree__icon tree__icon--about" aria-hidden="true"></span>about.md
         </a>
 
-        <a class="tree__item tree__item--folder" href="/{{ i18n.lang }}/dev/blog/">
+        <a class="tree__item tree__item--folder" href="/{{ i18n.lang }}/blog/dev/">
           <span class="tree__icon tree__icon--folder" aria-hidden="true"></span>blog/
         </a>
         <ul class="tree__list">
@@ -104,7 +104,7 @@
 
         {% set devProjects = collections["projects_" + i18n.lang] | byView("dev") %}
         {% if devProjects | length > 0 %}
-        <a class="tree__item tree__item--folder" href="/{{ i18n.lang }}/dev/#projects">
+        <a class="tree__item tree__item--folder" href="/{{ i18n.lang }}/projects/dev/#projects">
           <span class="tree__icon tree__icon--folder" aria-hidden="true"></span>projects/
         </a>
         <ul class="tree__list">
@@ -122,8 +122,8 @@
 
     <div class="ide-main">
       <nav class="ide-tabs" aria-label="{{ i18n.a11y.navigation }}">
-        {% set devHome = '/' + i18n.lang + '/dev/' %}
-        {% set devBlog = devHome + 'blog/' %}
+        {% set devHome = '/' + i18n.lang + '/projects/dev/' %}
+        {% set devBlog = '/' + i18n.lang + '/blog/dev/' %}
         {#- Тип страницы решает активную вкладку и хлебные крошки: проект —
             поле `order`, статья — `slug`, страница метки — alias `entry`
             пагинации, индекс блога — URL. -#}

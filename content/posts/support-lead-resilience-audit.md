@@ -23,7 +23,7 @@ translations:
 
 У лида поддержки есть один честный тест на то, чем он на самом деле управляет: уйти и посмотреть, что останется. Не «справятся ли ребята» — они почти всегда справляются, — а с какой скоростью сервис начнёт терять заявки, обещания и контекст.
 
-Эту проверку я называю аудитом живучести: поиск точек отказа до того, как отказ случится — в отпуске, на больничном, в день увольнения или в день, когда лёг трекер. Живучесть — свойство системы, а не характера людей: пока знание, маршрут и решение живут в одном человеке, сервис работает на его присутствии, а не на регламенте. Если [паспорт метрики](/ru/blog/support-lead-metric-passport/) проверяет, что у цифры есть действие, то аудит — что действие выполнится без вас.
+Эту проверку я называю аудитом живучести: поиск точек отказа до того, как отказ случится — в отпуске, на больничном, в день увольнения или в день, когда лёг трекер. Живучесть — свойство системы, а не характера людей: пока знание, маршрут и решение живут в одном человеке, сервис работает на его присутствии, а не на регламенте. Если [паспорт метрики](/ru/blog/lead/support-lead-metric-passport/) проверяет, что у цифры есть действие, то аудит — что действие выполнится без вас.
 
 ## Три сценария провала
 
@@ -58,7 +58,7 @@ flowchart TD
 
 ## Проверка нормативов расчётом
 
-Норматив проверяется расчётом из статьи [«Мощность вместо героизма»](/ru/blog/support-lead-capacity-planning/): поток за период, умноженный на среднее время обработки, делённый на доступные часы команды. Аудит добавляет один вопрос: сходится ли расчёт, если вычесть одного человека?
+Норматив проверяется расчётом из статьи [«Мощность вместо героизма»](/ru/blog/lead/support-lead-capacity-planning/): поток за период, умноженный на среднее время обработки, делённый на доступные часы команды. Аудит добавляет один вопрос: сходится ли расчёт, если вычесть одного человека?
 
 1. **Минус ключевой инженер.** Если норматив не выполняется даже на бумаге, героизм не выполнит его и в жизни.
 2. **Минус лид.** Если поток сходится только при вашем участии, маршрутизация и споры о критичности не переданы — вы отказались от этих ролей только в документе.
@@ -97,7 +97,7 @@ flowchart TD
 
 <!-- вилка: результаты вашего аудита — какие точки риска нашли, что закрыли, что осталось открытым. -->
 
-Живучесть доказывает один факт: сервис работает, когда вас нет, и никто не выясняет по ходу дела, где лежит нужный доступ. С этого факта стоит начинать [годовой отчёт](/ru/blog/support-lead-nine-mistakes/).
+Живучесть доказывает один факт: сервис работает, когда вас нет, и никто не выясняет по ходу дела, где лежит нужный доступ. С этого факта стоит начинать [годовой отчёт](/ru/blog/lead/support-lead-nine-mistakes/).
 
 <!-- lang:en -->
 
@@ -105,7 +105,7 @@ flowchart TD
 
 A support lead has one honest test of what they actually manage: leave and see what remains. Not "will the team cope" — they almost always do — but how fast the service starts losing tickets, promises and context.
 
-I call this check a resilience audit: finding failure points before they fail — on vacation, on sick leave, on the day someone resigns, or on the day the tracker goes down. Resilience is a property of the system, not of people's character: while knowledge, routing and decisions live in one person, the service runs on their presence, not on the process. If the [metric passport](/en/blog/support-lead-metric-passport/) checks that a number has an action, the audit checks that the action happens without you.
+I call this check a resilience audit: finding failure points before they fail — on vacation, on sick leave, on the day someone resigns, or on the day the tracker goes down. Resilience is a property of the system, not of people's character: while knowledge, routing and decisions live in one person, the service runs on their presence, not on the process. If the [metric passport](/en/blog/lead/support-lead-metric-passport/) checks that a number has an action, the audit checks that the action happens without you.
 
 ## Three failure scenarios
 
@@ -140,7 +140,7 @@ Round-the-clock pickup is a different shift model and different headcount; promi
 
 ## Checking norms with a calculation
 
-The norm is checked with the calculation from ["Capacity instead of heroism"](/en/blog/support-lead-capacity-planning/): flow volume over a period, times average handling time, divided by the team's available hours. The audit adds one question: does it still balance if you subtract one person?
+The norm is checked with the calculation from ["Capacity instead of heroism"](/en/blog/lead/support-lead-capacity-planning/): flow volume over a period, times average handling time, divided by the team's available hours. The audit adds one question: does it still balance if you subtract one person?
 
 1. **Minus a key engineer.** If the norm fails even on paper, no heroism will meet it in real life.
 2. **Minus the lead.** If the flow balances only with you in it, routing and severity disputes have not been handed over — you gave up those roles only on paper.
@@ -179,7 +179,7 @@ The main trap is theatre: play out the scenario, conclude that "on the whole eve
 
 <!-- вилка: результаты вашего аудита — какие точки риска нашли, что закрыли, что осталось открытым. -->
 
-One fact proves resilience: the service works when you are not there, and nobody has to figure out on the fly where the needed access lives. That fact is where the [annual report](/en/blog/support-lead-nine-mistakes/) should start.
+One fact proves resilience: the service works when you are not there, and nobody has to figure out on the fly where the needed access lives. That fact is where the [annual report](/en/blog/lead/support-lead-nine-mistakes/) should start.
 
 <!-- lang:he -->
 
@@ -187,7 +187,7 @@ One fact proves resilience: the service works when you are not there, and nobody
 
 למנהל תמיכה יש מבחן כן אחד למה שהוא באמת מנהל: ללכת ולראות מה נשאר. לא "האם הצוות יסתדר" — כמעט תמיד הוא מסתדר — אלא באיזו מהירות השירות יתחיל לאבד פניות, הבטחות והקשר.
 
-לבדיקה הזאת אני קורא ביקורת עמידות: איתור נקודות כשל לפני שהן נכשלות — בחופשה, ביום מחלה, ביום עזיבה או ביום שמערכת הפניות נפלה. עמידות היא תכונה של המערכת, לא של אופי האנשים: כל עוד הידע, הניתוב וההחלטה חיים באדם אחד, השירות עובד על הנוכחות שלו ולא על הנוהל. אם [דרכון המדד](/he/blog/support-lead-metric-passport/) בודק שלמספר יש פעולה, הביקורת בודקת שהפעולה תתבצע גם בלעדיכם.
+לבדיקה הזאת אני קורא ביקורת עמידות: איתור נקודות כשל לפני שהן נכשלות — בחופשה, ביום מחלה, ביום עזיבה או ביום שמערכת הפניות נפלה. עמידות היא תכונה של המערכת, לא של אופי האנשים: כל עוד הידע, הניתוב וההחלטה חיים באדם אחד, השירות עובד על הנוכחות שלו ולא על הנוהל. אם [דרכון המדד](/he/blog/lead/support-lead-metric-passport/) בודק שלמספר יש פעולה, הביקורת בודקת שהפעולה תתבצע גם בלעדיכם.
 
 ## שלושה תרחישי כשל
 
@@ -222,7 +222,7 @@ flowchart TD
 
 ## בדיקת התקנים בחישוב
 
-התקן נבדק בחישוב מהמאמר ["כוח במקום גבורה"](/he/blog/support-lead-capacity-planning/): היקף הזרימה בתקופה, כפול זמן הטיפול הממוצע, חלקי השעות הזמינות של הצוות. הביקורת מוסיפה שאלה אחת: האם החישוב עדיין מסתדר אם מחסירים אדם אחד?
+התקן נבדק בחישוב מהמאמר ["כוח במקום גבורה"](/he/blog/lead/support-lead-capacity-planning/): היקף הזרימה בתקופה, כפול זמן הטיפול הממוצע, חלקי השעות הזמינות של הצוות. הביקורת מוסיפה שאלה אחת: האם החישוב עדיין מסתדר אם מחסירים אדם אחד?
 
 1. **פחות מוקדן מרכזי.** אם התקן לא מתקיים אפילו על הנייר, שום גבורה לא תקיים אותו במציאות.
 2. **פחות המנהל.** אם הזרימה מסתדרת רק כשאתם בפנים, הניתוב והוויכוחים על חומרה לא הועברו — ויתרתם על התפקידים האלה רק במסמך.
@@ -261,4 +261,4 @@ flowchart TD
 
 <!-- вилка: результаты вашего аудита — какие точки риска нашли, что закрыли, что осталось открытым. -->
 
-עמידות מוכיחה עובדה אחת: השירות עובד כשאתם לא שם, ואף אחד לא מברר תוך כדי איפה נמצאת הגישה הדרושה. מהעובדה הזאת כדאי להתחיל את [הדוח השנתי](/he/blog/support-lead-nine-mistakes/).
+עמידות מוכיחה עובדה אחת: השירות עובד כשאתם לא שם, ואף אחד לא מברר תוך כדי איפה נמצאת הגישה הדרושה. מהעובדה הזאת כדאי להתחיל את [הדוח השנתי](/he/blog/lead/support-lead-nine-mistakes/).

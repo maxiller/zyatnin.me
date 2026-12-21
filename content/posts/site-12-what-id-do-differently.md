@@ -88,7 +88,7 @@ mindmap
 
 ## Спецификация без проверок деградирует
 
-В [первой статье серии](/ru/dev/blog/site-01-spec-before-code/) я написал, что требование с проверкой перестаёт быть обещанием. Год спустя я добавил бы к этому только одно: проверка — вторая реализация того же правила, и это не бесплатно.
+В [первой статье серии](/ru/blog/dev/site-01-spec-before-code/) я написал, что требование с проверкой перестаёт быть обещанием. Год спустя я добавил бы к этому только одно: проверка — вторая реализация того же правила, и это не бесплатно.
 
 Правило «описание статьи от сорока до двухсот символов» записано дважды: словами в спецификации и кодом в валидаторе. Вторая запись стоит строк кода и требует, чтобы её меняли вместе с первой; заметных поломок не было, но правила меняются редко. Правило, которое живёт только словами, держится на честном слове автора; правило с проверкой — на сборке. Пока проверки нет, требование деградирует — не потому, что кто-то его нарушает, а потому, что его просто перестают замечать.
 
@@ -229,7 +229,7 @@ A caveat without which the conclusion would be wrong: covers are needed for SEO.
 
 ## A spec without checks degrades
 
-In [the first article of the series](/en/dev/blog/site-01-spec-before-code/) I wrote that a requirement with a check stops being a promise. A year later I would add only one thing: a check is a second implementation of the same rule, and it is not free.
+In [the first article of the series](/en/blog/dev/site-01-spec-before-code/) I wrote that a requirement with a check stops being a promise. A year later I would add only one thing: a check is a second implementation of the same rule, and it is not free.
 
 The rule "an article description is forty to two hundred characters" is written twice: in words in the spec and in code in the validator. The second record costs lines of code and has to be changed together with the first; there were no noticeable breakages, but the rules change rarely. A rule that lives only in words rests on the author's word of honour; a rule with a check rests on the build. While there is no check, the requirement degrades — not because someone breaks it, but because it simply stops being noticed.
 
@@ -370,7 +370,7 @@ mindmap
 
 ## מפרט בלי בדיקות מידרדר
 
-ב[מאמר הראשון בסדרה](/he/dev/blog/site-01-spec-before-code/) כתבתי שדרישה עם בדיקה חדלה להיות הבטחה. שנה אחר כך הייתי מוסיף לכך רק דבר אחד: בדיקה היא מימוש שני של אותו כלל, וזה לא בחינם.
+ב[מאמר הראשון בסדרה](/he/blog/dev/site-01-spec-before-code/) כתבתי שדרישה עם בדיקה חדלה להיות הבטחה. שנה אחר כך הייתי מוסיף לכך רק דבר אחד: בדיקה היא מימוש שני של אותו כלל, וזה לא בחינם.
 
 הכלל «תיאור מאמר באורך ארבעים עד מאתיים תווים» כתוב פעמיים: במילים במפרט ובקוד במאמת. הרשומה השנייה עולה שורות קוד ודורשת לשנות אותה יחד עם הראשונה; תקלות בולטות לא היו, אבל הכללים משתנים לעיתים רחוקות. כלל שחי רק במילים נשען על דברו של הכותב; כלל עם בדיקה נשען על הבנייה. כל עוד אין בדיקה, הדרישה מידרדרת — לא כי מישהו מפר אותה, אלא כי פשוט חדלים להבחין בה.
 

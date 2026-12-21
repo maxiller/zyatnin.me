@@ -25,7 +25,7 @@ translations:
 
 В первые месяцы на позиции лида я занимался триажем, не называя его так: открывал тикет, думал «это к Саше», перекладывал — а приоритет оставлял тот, что был при создании. То есть никакой. Через месяц очередь жила своей жизнью: тикеты на интеграцию висели рядом с просьбой поменять подпись в письме, а самое критичное всплывало не потому, что оно критичное, а потому, что клиент позвонил.
 
-[«Карта сервиса и Точка А»](/ru/blog/support-lead-service-map-baseline/) показывает маршруты. Триаж превращает их в управляемый поток. Тезис: триаж — единственный вход в сервис, и порядок решений в нём не произвольный. Сначала критичность, потом классификация.
+[«Карта сервиса и Точка А»](/ru/blog/lead/support-lead-service-map-baseline/) показывает маршруты. Триаж превращает их в управляемый поток. Тезис: триаж — единственный вход в сервис, и порядок решений в нём не произвольный. Сначала критичность, потом классификация.
 
 ## Что происходит без триажа
 
@@ -35,7 +35,7 @@ translations:
 - **Критичное тонет в общем потоке.** Инцидент, затрагивающий всех клиентов, лежит в одной куче с косметическими правками.
 - **Третья линия перегружена лишним.** Она получает всё подряд, включая вопросы с ответом в документации: разработка тонет в поддержке, поддержка ждёт разработку.
 - **Нет данных.** Нельзя ответить, сколько было инцидентов и где реально болит: категории пустые или «прочее».
-- **Лид снова диспетчер** — ровно та роль, от которой мы отказывались в статье [«Границы ответственности»](/ru/blog/support-lead-boundaries/).
+- **Лид снова диспетчер** — ровно та роль, от которой мы отказывались в статье [«Границы ответственности»](/ru/blog/lead/support-lead-boundaries/).
 
 <!-- вилка: пример недели без триажа — что именно происходило с очередью и чем это закончилось. -->
 
@@ -102,7 +102,7 @@ flowchart TD
 - **Триажит самый свободный.** Обычно новичок, который не знает признаков аварии. А ошибка здесь стоит дороже всего.
 - **Триаж на одном человеке.** Пока решения принимает один инженер или тем более лид, поток останавливается вместе с его отпуском.
 
-Триаж не делает сервис быстрым сам по себе — он делает его предсказуемым: у каждого обращения есть приоритет, владелец и срок. Следующий вопрос — кто следит, чтобы сроки не истекали тихо. Об этом — [«Ни одного тихого нарушения SLA: еженедельный контроль очереди»](/ru/blog/support-lead-no-silent-sla/).
+Триаж не делает сервис быстрым сам по себе — он делает его предсказуемым: у каждого обращения есть приоритет, владелец и срок. Следующий вопрос — кто следит, чтобы сроки не истекали тихо. Об этом — [«Ни одного тихого нарушения SLA: еженедельный контроль очереди»](/ru/blog/lead/support-lead-no-silent-sla/).
 
 <!-- lang:en -->
 
@@ -112,7 +112,7 @@ Triage is three decisions made at the first touch of a request: how critical it 
 
 In my first months as a lead I did triage without calling it that: open a ticket, think "this is for Sasha," pass it on — and leave the priority as it was at creation. That is, none. A month later the queue lived its own life: integration tickets sat next to a request to change an email signature, and the most critical thing surfaced not because it was critical but because the customer called.
 
-["Service map and point A"](/en/blog/support-lead-service-map-baseline/) shows the routes. Triage turns them into a managed flow. The thesis: triage is the single entry into the service, and the order of decisions inside it isn't arbitrary. Priority first, classification second.
+["Service map and point A"](/en/blog/lead/support-lead-service-map-baseline/) shows the routes. Triage turns them into a managed flow. The thesis: triage is the single entry into the service, and the order of decisions inside it isn't arbitrary. Priority first, classification second.
 
 ## What happens without triage
 
@@ -122,7 +122,7 @@ Without triage the flow is managed by loudness: whoever wrote loudest is first i
 - **The critical drowns in the general flow.** An incident affecting all customers sits in the same pile as cosmetic fixes.
 - **The third line is flooded with noise.** It gets everything, including questions answered in the documentation: development drowns in support, support waits for development.
 - **No data.** You can't say how many incidents there were or where it really hurts: categories are empty or "other."
-- **The lead is a dispatcher again** — exactly the role we walked away from in ["Ownership boundaries"](/en/blog/support-lead-boundaries/).
+- **The lead is a dispatcher again** — exactly the role we walked away from in ["Ownership boundaries"](/en/blog/lead/support-lead-boundaries/).
 
 <!-- вилка: пример недели без триажа — что именно происходило с очередью и чем это закончилось. -->
 
@@ -189,7 +189,7 @@ Triage doesn't decide who's right; it decides who's first. If the first line can
 - **Whoever is free does triage.** Usually a newcomer who doesn't know the signs of an outage. Yet a mistake here costs the most.
 - **Triage rests on one person.** While one engineer — let alone the lead — makes the calls, the flow stops when they go on vacation.
 
-Triage doesn't make a service fast by itself — it makes it predictable: every request has a priority, an owner and a deadline. The next question is who watches that deadlines don't expire quietly. That's ["Not one silent SLA breach: weekly queue control"](/en/blog/support-lead-no-silent-sla/).
+Triage doesn't make a service fast by itself — it makes it predictable: every request has a priority, an owner and a deadline. The next question is who watches that deadlines don't expire quietly. That's ["Not one silent SLA breach: weekly queue control"](/en/blog/lead/support-lead-no-silent-sla/).
 
 <!-- lang:he -->
 
@@ -199,7 +199,7 @@ Triage doesn't make a service fast by itself — it makes it predictable: every 
 
 בחודשים הראשונים בתפקיד מנהל תמיכה עסקתי במיון בלי לקרוא לזה כך: פתחתי פנייה, חשבתי "זה של סשה", העברתי — והשארתי את הדחיפות כפי שהייתה ביצירה. כלומר, אין. כעבור חודש התור חי חיים משל עצמו: פניות אינטגרציה תלו ליד בקשה להחליף חתימה במכתב, והדבר הקריטי צף לא מפני שהוא קריטי אלא מפני שהלקוח התקשר.
 
-["מפת השירות ונקודת המוצא"](/he/blog/support-lead-service-map-baseline/) מראה את המסלולים. המיון הופך אותם לזרימה מנוהלת. הטענה: מיון הוא הכניסה היחידה לשירות, וסדר ההחלטות בתוכו אינו מקרי. קודם דחיפות, אחר כך סיווג.
+["מפת השירות ונקודת המוצא"](/he/blog/lead/support-lead-service-map-baseline/) מראה את המסלולים. המיון הופך אותם לזרימה מנוהלת. הטענה: מיון הוא הכניסה היחידה לשירות, וסדר ההחלטות בתוכו אינו מקרי. קודם דחיפות, אחר כך סיווג.
 
 ## מה קורה בלי מיון
 
@@ -209,7 +209,7 @@ Triage doesn't make a service fast by itself — it makes it predictable: every 
 - **הקריטי שוקע בזרימה הכללית.** תקלה שנוגעת בכל הלקוחות שוכבת באותה ערימה עם תיקוני קוסמטיקה.
 - **הקו השלישי מוצף בדברים מיותרים.** הוא מקבל הכל, כולל שאלות שהתשובה עליהן בתיעוד: הפיתוח טובע בתמיכה, והתמיכה ממתינה לפיתוח.
 - **אין נתונים.** אי אפשר לומר כמה תקלות היו ואיפה באמת כואב: הקטגוריות ריקות או "אחר".
-- **מנהל התמיכה שוב מנתב** — בדיוק התפקיד שממנו פרשנו במאמר ["גבולות אחריות"](/he/blog/support-lead-boundaries/).
+- **מנהל התמיכה שוב מנתב** — בדיוק התפקיד שממנו פרשנו במאמר ["גבולות אחריות"](/he/blog/lead/support-lead-boundaries/).
 
 <!-- вилка: пример недели без триажа — что именно происходило с очередью и чем это закончилось. -->
 
@@ -276,4 +276,4 @@ flowchart TD
 - **ממיין מי שפנוי.** בדרך כלל עובד חדש שלא מכיר סימני תקלה. ודווקא כאן טעות עולה הכי ביוקר.
 - **המיון תלוי באדם אחד.** כל עוד מוקדן אחד, ובוודאי מנהל התמיכה, מקבל את ההחלטות, הזרימה נעצרת יחד עם החופשה שלו.
 
-המיון לא עושה את השירות למהיר בעצמו — הוא עושה אותו לצפוי: לכל פנייה יש עדיפות, בעלים ומועד. השאלה הבאה היא מי עוקב שהמועדים לא יפוגו בשקט. על כך במאמר ["בלי הפרת SLA שקטה: בקרת תור שבועית"](/he/blog/support-lead-no-silent-sla/).
+המיון לא עושה את השירות למהיר בעצמו — הוא עושה אותו לצפוי: לכל פנייה יש עדיפות, בעלים ומועד. השאלה הבאה היא מי עוקב שהמועדים לא יפוגו בשקט. על כך במאמר ["בלי הפרת SLA שקטה: בקרת תור שבועית"](/he/blog/lead/support-lead-no-silent-sla/).

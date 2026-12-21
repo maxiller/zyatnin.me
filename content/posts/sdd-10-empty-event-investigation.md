@@ -53,7 +53,7 @@ event: jira_search_result
 
 Самый неприятный класс дефектов: всё работает правильно, а выглядит как поломка. Правило: «в логе тишина» не значит «код сломан» — сначала спросите, было ли что логировать. И идите по цепочке от предшественника: ответ внешнего API → построенные задания → эмиссия. Начни я с кода эмиссии — проверил бы больше трёх файлов вместо одной строки в логе Jira.
 
-Обидно другое: тест на пустой результат у меня был (седьмой из [поста 8](/ru/dev/blog/sdd-08-tasks-and-tdd/)). Спека помнила, а я — нет.
+Обидно другое: тест на пустой результат у меня был (седьмой из [поста 8](/ru/blog/dev/sdd-08-tasks-and-tdd/)). Спека помнила, а я — нет.
 
 ## Про безопасность логов
 
@@ -63,7 +63,7 @@ event: jira_search_result
 
 ---
 
-[← Пост 9: `/speckit.analyze`](/ru/dev/blog/sdd-09-analyze-findings/) · [Пост 11: эмиссия переезжает в функции →](/ru/dev/blog/sdd-11-emission-moves-to-functions/)
+[← Пост 9: `/speckit.analyze`](/ru/blog/dev/sdd-09-analyze-findings/) · [Пост 11: эмиссия переезжает в функции →](/ru/blog/dev/sdd-11-emission-moves-to-functions/)
 
 <!-- lang:en -->
 
@@ -101,7 +101,7 @@ Filter `59251` is empty. The function honestly returned `next_jobs: []`, and per
 
 The nastiest class of defects: everything works correctly, yet it looks broken. The rule: "silence in the log" does not mean "the code is broken" — first ask whether there was anything to log. And walk the chain from the predecessor: external API response → jobs built from it → emission. Had I started with the emission code, I would have checked more than three files instead of one line in the Jira log.
 
-What stings is that I had a test for the empty result (the seventh one from [post 8](/en/dev/blog/sdd-08-tasks-and-tdd/)). The spec remembered; I did not.
+What stings is that I had a test for the empty result (the seventh one from [post 8](/en/blog/dev/sdd-08-tasks-and-tdd/)). The spec remembered; I did not.
 
 ## About log security
 
@@ -111,7 +111,7 @@ There is no defect, but a question remained that turns the next part into an arc
 
 ---
 
-[← Post 9: `/speckit.analyze`](/en/dev/blog/sdd-09-analyze-findings/) · [Post 11: emission moves into the functions →](/en/dev/blog/sdd-11-emission-moves-to-functions/)
+[← Post 9: `/speckit.analyze`](/en/blog/dev/sdd-09-analyze-findings/) · [Post 11: emission moves into the functions →](/en/blog/dev/sdd-11-emission-moves-to-functions/)
 
 <!-- lang:he -->
 
@@ -149,7 +149,7 @@ event: jira_search_result
 
 הסוג המעצבן ביותר של תקלות: הכול עובד נכון, ובכל זאת נראה שבור. הכלל: "שקט בלוג" לא אומר "הקוד שבור" — קודם בודקים אם בכלל היה מה לתעד. והולכים בשרשרת מהחוליה הקודמת: תשובת ה-API החיצוני ← המשימות שנבנו ממנה ← הפליטה. אילו התחלתי מקוד הפליטה, הייתי בודק יותר משלושה קבצים במקום שורה אחת בלוג של Jira.
 
-מה שצורב: היה לי טסט לתוצאה ריקה (השביעי מ[פוסט 8](/he/dev/blog/sdd-08-tasks-and-tdd/)). המפרט זכר, אני לא.
+מה שצורב: היה לי טסט לתוצאה ריקה (השביעי מ[פוסט 8](/he/blog/dev/sdd-08-tasks-and-tdd/)). המפרט זכר, אני לא.
 
 ## על אבטחת לוגים
 
@@ -159,4 +159,4 @@ event: jira_search_result
 
 ---
 
-[← פוסט 9: `/speckit.analyze`](/he/dev/blog/sdd-09-analyze-findings/) · [פוסט 11: הפליטה עוברת לפונקציות →](/he/dev/blog/sdd-11-emission-moves-to-functions/)
+[← פוסט 9: `/speckit.analyze`](/he/blog/dev/sdd-09-analyze-findings/) · [פוסט 11: הפליטה עוברת לפונקציות →](/he/blog/dev/sdd-11-emission-moves-to-functions/)

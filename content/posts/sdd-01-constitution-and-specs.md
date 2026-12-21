@@ -55,7 +55,7 @@ translations:
 
 Фича выбрана скучная и маленькая: в TRACE-режиме лог должен включать содержимое payload функций, которые выбирают следующее задание. «Добавить строчку в лог», не иначе.
 
-А закончится серия вот чем. Спека сказала, что событие будет. Прод показал, что события нет. Оказалось, спека была права, а прод — просто пустой. Но это будет [десятый пост](/ru/dev/blog/sdd-10-empty-event-investigation/), а пока — установка инструмента.
+А закончится серия вот чем. Спека сказала, что событие будет. Прод показал, что события нет. Оказалось, спека была права, а прод — просто пустой. Но это будет [десятый пост](/ru/blog/dev/sdd-10-empty-event-investigation/), а пока — установка инструмента.
 
 ## Три вопроса, на которые должна отвечать любая фича
 
@@ -69,7 +69,7 @@ translations:
 
 ---
 
-[Пост 2: вживляем speckit в существующий проект →](/ru/dev/blog/sdd-02-speckit-integration/)
+[Пост 2: вживляем speckit в существующий проект →](/ru/blog/dev/sdd-02-speckit-integration/)
 
 <!-- lang:en -->
 
@@ -109,7 +109,7 @@ What follows is a full spec-driven cycle on one real feature — from the projec
 
 The feature is boring and small: in TRACE mode the log must include the payload of the functions that pick the next job. "Add a line to the log", nothing more.
 
-And here is how the series ends. The spec said the event would be there. Production showed no event. It turned out the spec was right and production was simply empty. But that is [post ten](/en/dev/blog/sdd-10-empty-event-investigation/); for now, installing the tool.
+And here is how the series ends. The spec said the event would be there. Production showed no event. It turned out the spec was right and production was simply empty. But that is [post ten](/en/blog/dev/sdd-10-empty-event-investigation/); for now, installing the tool.
 
 ## Three questions any feature must answer
 
@@ -123,7 +123,7 @@ It sounds trivial until you try answering those three questions for "add a line 
 
 ---
 
-[Post 2: plugging speckit into an existing project →](/en/dev/blog/sdd-02-speckit-integration/)
+[Post 2: plugging speckit into an existing project →](/en/blog/dev/sdd-02-speckit-integration/)
 
 <!-- lang:he -->
 
@@ -163,7 +163,7 @@ It sounds trivial until you try answering those three questions for "add a line 
 
 הפיצ'ר נבחר משעמם וקטן: במצב TRACE הלוג צריך לכלול את תוכן ה-payload של הפונקציות שבוחרות את המשימה הבאה. "להוסיף שורה ללוג", לא פחות ולא יותר.
 
-ואיך הסדרה נגמרת: המפרט אמר שהאירוע יהיה. הפרודקשן הראה שאין אירוע. מתברר שהמפרט צדק, והפרודקשן פשוט ריק. אבל זה [הפוסט העשירי](/he/dev/blog/sdd-10-empty-event-investigation/); בינתיים — התקנת הכלי.
+ואיך הסדרה נגמרת: המפרט אמר שהאירוע יהיה. הפרודקשן הראה שאין אירוע. מתברר שהמפרט צדק, והפרודקשן פשוט ריק. אבל זה [הפוסט העשירי](/he/blog/dev/sdd-10-empty-event-investigation/); בינתיים — התקנת הכלי.
 
 ## שלוש שאלות שכל פיצ'ר חייב לענות עליהן
 
@@ -177,4 +177,4 @@ It sounds trivial until you try answering those three questions for "add a line 
 
 ---
 
-[פוסט 2: משתילים את speckit בפרויקט קיים →](/he/dev/blog/sdd-02-speckit-integration/)
+[פוסט 2: משתילים את speckit בפרויקט קיים →](/he/blog/dev/sdd-02-speckit-integration/)

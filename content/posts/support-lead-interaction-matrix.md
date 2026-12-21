@@ -23,7 +23,7 @@ translations:
 
 Больше всего времени у меня уходило не на заявки, а на выяснение отношений с соседними командами. Разработка ждала от поддержки воспроизведения бага, поддержка ждала исправления, продукт ждал от всех оценки сроков, руководство ждало от меня объяснений, почему всё буксует. Каждый был по-своему прав, и никто не был виноват.
 
-Причина — в молчаливом допущении, что смежные команды читают мысли: что всем очевидно, кто решает о переносе релиза, куда идёт заявка без бага, чей ответ ждёт клиент. Ничего из этого не очевидно. Матрица взаимодействий заменяет чтение мыслей: кто решает какие вопросы, через какой канал и какой артефакт остаётся после. Это часть внешнего контура годового плана из статьи [«Год лида по кварталам»](/ru/blog/support-lead-year-roadmap/); здесь — механика.
+Причина — в молчаливом допущении, что смежные команды читают мысли: что всем очевидно, кто решает о переносе релиза, куда идёт заявка без бага, чей ответ ждёт клиент. Ничего из этого не очевидно. Матрица взаимодействий заменяет чтение мыслей: кто решает какие вопросы, через какой канал и какой артефакт остаётся после. Это часть внешнего контура годового плана из статьи [«Год лида по кварталам»](/ru/blog/lead/support-lead-year-roadmap/); здесь — механика.
 
 ## Типовые трения
 
@@ -107,7 +107,7 @@ flowchart TD
 
 Most of my time went not to tickets but to sorting out relations with neighbouring teams. Engineering waited for support to reproduce a bug, support waited for the fix, product waited for everyone to estimate dates, management waited for me to explain why it was all stuck. Each side was right in its own way and nobody was to blame.
 
-The cause is a silent assumption that neighbouring teams read minds: that it's obvious who decides on a release delay, where a ticket goes when no bug is found, whose answer the client is waiting for. None of it is obvious. The interaction matrix replaces mind-reading: who decides on which questions, through which channel, and what artefact is left behind. It belongs to the outer contour of the annual plan from ["A support lead's year by quarters"](/en/blog/support-lead-year-roadmap/); here it's the mechanics.
+The cause is a silent assumption that neighbouring teams read minds: that it's obvious who decides on a release delay, where a ticket goes when no bug is found, whose answer the client is waiting for. None of it is obvious. The interaction matrix replaces mind-reading: who decides on which questions, through which channel, and what artefact is left behind. It belongs to the outer contour of the annual plan from ["A support lead's year by quarters"](/en/blog/lead/support-lead-year-roadmap/); here it's the mechanics.
 
 ## Typical friction
 
@@ -191,7 +191,7 @@ The matrix won't replace trust or conversations, but it removes the worst conver
 
 רוב הזמן שלי הלך לא לפניות, אלא לבירורים עם צוותים שכנים. הפיתוח חיכה שהתמיכה תשחזר באג, התמיכה חיכתה לתיקון, המוצר חיכה שכולם יעריכו מועדים, וההנהלה חיכתה שאסביר למה הכל תקוע. כל אחד צדק בדרכו, ואף אחד לא היה אשם.
 
-הסיבה היא הנחה שקטה שצוותים שכנים קוראים מחשבות: שברור מי מחליט על דחיית גרסה, לאן הולכת פנייה שלא נמצא בה באג, ולתשובה של מי הלקוח מחכה. שום דבר מזה לא ברור. מטריצת אינטראקציות מחליפה את קריאת המחשבות: מי מחליט באילו שאלות, באיזה ערוץ, ואיזה תוצר נשאר אחרי. היא חלק מהמעגל החיצוני של התוכנית השנתית מהמאמר ["שנה של מנהל תמיכה לפי רבעונים"](/he/blog/support-lead-year-roadmap/); כאן — המכניקה.
+הסיבה היא הנחה שקטה שצוותים שכנים קוראים מחשבות: שברור מי מחליט על דחיית גרסה, לאן הולכת פנייה שלא נמצא בה באג, ולתשובה של מי הלקוח מחכה. שום דבר מזה לא ברור. מטריצת אינטראקציות מחליפה את קריאת המחשבות: מי מחליט באילו שאלות, באיזה ערוץ, ואיזה תוצר נשאר אחרי. היא חלק מהמעגל החיצוני של התוכנית השנתית מהמאמר ["שנה של מנהל תמיכה לפי רבעונים"](/he/blog/lead/support-lead-year-roadmap/); כאן — המכניקה.
 
 ## חיכוכים שגרתיים
 

@@ -51,7 +51,7 @@ Analyze равнодушен к автору. Он не помнит, как я 
 
 ---
 
-[← Пост 8: задачи и TDD](/ru/dev/blog/sdd-08-tasks-and-tdd/) · [Пост 10: где мои логи? →](/ru/dev/blog/sdd-10-empty-event-investigation/)
+[← Пост 8: задачи и TDD](/ru/blog/dev/sdd-08-tasks-and-tdd/) · [Пост 10: где мои логи? →](/ru/blog/dev/sdd-10-empty-event-investigation/)
 
 <!-- lang:en -->
 
@@ -87,7 +87,7 @@ It checks documents, not how code behaves. An empty Jira filter and code working
 
 ---
 
-[← Post 8: tasks and TDD](/en/dev/blog/sdd-08-tasks-and-tdd/) · [Post 10: where are my logs? →](/en/dev/blog/sdd-10-empty-event-investigation/)
+[← Post 8: tasks and TDD](/en/blog/dev/sdd-08-tasks-and-tdd/) · [Post 10: where are my logs? →](/en/blog/dev/sdd-10-empty-event-investigation/)
 
 <!-- lang:he -->
 
@@ -123,4 +123,4 @@ It checks documents, not how code behaves. An empty Jira filter and code working
 
 ---
 
-[← פוסט 8: משימות ו-TDD](/he/dev/blog/sdd-08-tasks-and-tdd/) · [פוסט 10: איפה הלוגים שלי? →](/he/dev/blog/sdd-10-empty-event-investigation/)
+[← פוסט 8: משימות ו-TDD](/he/blog/dev/sdd-08-tasks-and-tdd/) · [פוסט 10: איפה הלוגים שלי? →](/he/blog/dev/sdd-10-empty-event-investigation/)

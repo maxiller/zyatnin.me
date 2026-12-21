@@ -128,7 +128,7 @@ sudo: a password is required
 8. После смены места действия перепроверьте остальные шаги на актуальность.
 9. Останавливайтесь там, где начинается то, что CI делать не должен.
 
-Подробности про контейнеры и сеть, из которых выросла эта история, — в статьях про [SSH-туннели в контейнерах](/ru/dev/blog/ssh-tunnels-containers/) и [эфемерные sidecar-поды](/ru/dev/blog/ephemeral-sidecar-podman-pods/).
+Подробности про контейнеры и сеть, из которых выросла эта история, — в статьях про [SSH-туннели в контейнерах](/ru/blog/dev/ssh-tunnels-containers/) и [эфемерные sidecar-поды](/ru/blog/dev/ephemeral-sidecar-podman-pods/).
 
 <!-- lang:en -->
 
@@ -241,7 +241,7 @@ Failing at that step is correct. A good pipeline does not dump a stack trace the
 8. After moving where the work happens, re-check the other steps for relevance.
 9. Stop where the things CI must not do begin.
 
-More on the containers and networking this story grew out of — in the articles on [SSH tunnels in containers](/en/dev/blog/ssh-tunnels-containers/) and [ephemeral sidecar pods](/en/dev/blog/ephemeral-sidecar-podman-pods/).
+More on the containers and networking this story grew out of — in the articles on [SSH tunnels in containers](/en/blog/dev/ssh-tunnels-containers/) and [ephemeral sidecar pods](/en/blog/dev/ephemeral-sidecar-podman-pods/).
 
 <!-- lang:he -->
 
@@ -354,4 +354,4 @@ sudo: a password is required
 8. אחרי שינוי מקום הפעולה בדקו מחדש את רלוונטיות שאר השלבים.
 9. עצרו במקום שבו מתחיל מה ש-CI לא צריך לעשות.
 
-פרטים נוספים על הקונטיינרים והרשת שמהם צמח הסיפור — במאמרים על [מנהרות SSH בקונטיינרים](/he/dev/blog/ssh-tunnels-containers/) ועל [פודי sidecar אפמרליים](/he/dev/blog/ephemeral-sidecar-podman-pods/).
+פרטים נוספים על הקונטיינרים והרשת שמהם צמח הסיפור — במאמרים על [מנהרות SSH בקונטיינרים](/he/blog/dev/ssh-tunnels-containers/) ועל [פודי sidecar אפמרליים](/he/blog/dev/ephemeral-sidecar-podman-pods/).

@@ -85,7 +85,7 @@ flowchart TD
 3. **Названы оба владельца.** Технический в L3 и клиентский в поддержке.
 4. **Путь назад определён.** Что дальше, если L3 откажет или не уложится.
 
-Чек-лист работает, пока у него есть внешний эффект: тикет без контрольной точки попадает в еженедельный разбор рисков из статьи [«Ни одного тихого нарушения SLA: еженедельный контроль очереди»](/ru/blog/support-lead-no-silent-sla/).
+Чек-лист работает, пока у него есть внешний эффект: тикет без контрольной точки попадает в еженедельный разбор рисков из статьи [«Ни одного тихого нарушения SLA: еженедельный контроль очереди»](/ru/blog/lead/support-lead-no-silent-sla/).
 
 <!-- вилка: сколько сейчас тикетов в эскалации и сколько из них без контрольной точки. -->
 
@@ -159,7 +159,7 @@ The most common mistake is "handed it to L3 and forgot". The antidote is a short
 3. **Both owners are named.** A technical one in L3 and a customer one in support.
 4. **The way back is defined.** What happens if L3 refuses or misses.
 
-The checklist works while it has an external effect: a ticket without a checkpoint lands in the weekly risk review from ["Not one silent SLA breach: weekly queue control"](/en/blog/support-lead-no-silent-sla/).
+The checklist works while it has an external effect: a ticket without a checkpoint lands in the weekly risk review from ["Not one silent SLA breach: weekly queue control"](/en/blog/lead/support-lead-no-silent-sla/).
 
 <!-- вилка: сколько сейчас тикетов в эскалации и сколько из них без контрольной точки. -->
 
@@ -233,7 +233,7 @@ flowchart TD
 3. **שני הבעלים נקובים בשמם.** הטכני ב-L3 ובעל הלקוח בתמיכה.
 4. **דרך החזרה מוגדרת.** מה הלאה אם L3 מסרב או לא עומד בזמן.
 
-הרשימה עובדת כל עוד יש לה השפעה חיצונית: פנייה בלי נקודת בקרה נופלת לסקירת הסיכונים השבועית מהמאמר ["בלי הפרת SLA שקטה: בקרת תור שבועית"](/he/blog/support-lead-no-silent-sla/).
+הרשימה עובדת כל עוד יש לה השפעה חיצונית: פנייה בלי נקודת בקרה נופלת לסקירת הסיכונים השבועית מהמאמר ["בלי הפרת SLA שקטה: בקרת תור שבועית"](/he/blog/lead/support-lead-no-silent-sla/).
 
 <!-- вилка: сколько сейчас тикетов в эскалации и сколько из них без контрольной точки. -->
 

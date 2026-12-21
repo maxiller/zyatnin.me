@@ -23,7 +23,7 @@ translations:
 
 В первый год на позиции лида поддержки я составил план из девятнадцати инициатив. Через три месяца не осталось ни одной: часть сгорела в операционке, часть потеряла смысл после первых данных, часть я просто забыл. Сервис при этом не стал хуже — он просто не изменился.
 
-Эта статья продолжает [«Baseline раньше целей»](/ru/blog/support-lead-baseline-first/): как из согласованных целей собирается календарь, в котором хватит места и на операционную работу, и на изменения.
+Эта статья продолжает [«Baseline раньше целей»](/ru/blog/lead/support-lead-baseline-first/): как из согласованных целей собирается календарь, в котором хватит места и на операционную работу, и на изменения.
 
 Главная мысль, к которой я пришёл через несколько таких лет: дорожная карта — это не список желаний, а последовательность. Ценность в ней не в том, что в неё входит, а в том, в каком порядке это происходит и что нельзя начать, пока не закончено предыдущее.
 
@@ -133,48 +133,48 @@ flowchart TD
 
 **Стратегическая рамка года**
 
-- [Пять результатов работы лида поддержки](/ru/blog/support-lead-five-results/)
-- [Границы ответственности: что лид делает сам, делегирует и от чего отказывается](/ru/blog/support-lead-boundaries/)
-- [Baseline раньше целей: почему годовые планы проваливаются на старте](/ru/blog/support-lead-baseline-first/)
+- [Пять результатов работы лида поддержки](/ru/blog/lead/support-lead-five-results/)
+- [Границы ответственности: что лид делает сам, делегирует и от чего отказывается](/ru/blog/lead/support-lead-boundaries/)
+- [Baseline раньше целей: почему годовые планы проваливаются на старте](/ru/blog/lead/support-lead-baseline-first/)
 - Год лида по кварталам: дорожная карта на 12 месяцев — эта статья
 
 **Стабилизация сервиса**
 
-- [Карта сервиса и Точка А: диагностика первого месяца](/ru/blog/support-lead-service-map-baseline/)
-- [Триаж при первом касании: категория, критичность, маршрут](/ru/blog/support-lead-triage-first-touch/)
-- [Ни одного тихого нарушения SLA: еженедельный контроль очереди](/ru/blog/support-lead-no-silent-sla/)
-- [Эскалация в L3: пакет, OLA и владелец клиента](/ru/blog/support-lead-l3-escalation/)
+- [Карта сервиса и Точка А: диагностика первого месяца](/ru/blog/lead/support-lead-service-map-baseline/)
+- [Триаж при первом касании: категория, критичность, маршрут](/ru/blog/lead/support-lead-triage-first-touch/)
+- [Ни одного тихого нарушения SLA: еженедельный контроль очереди](/ru/blog/lead/support-lead-no-silent-sla/)
+- [Эскалация в L3: пакет, OLA и владелец клиента](/ru/blog/lead/support-lead-l3-escalation/)
 
 **Знания как система**
 
-- [KCS в рабочем потоке: статья пишется в момент решения](/ru/blog/support-lead-kcs-workflow/)
-- [Шаблон статьи базы знаний и владелец КБ](/ru/blog/support-lead-kb-template/)
-- [Повторяющиеся проблемы: от потока тикетов к записям с владельцем](/ru/blog/support-lead-recurring-problems/)
-- [Самообслуживание как Shift Left: пилот с честным измерением](/ru/blog/support-lead-shift-left-pilot/)
+- [KCS в рабочем потоке: статья пишется в момент решения](/ru/blog/lead/support-lead-kcs-workflow/)
+- [Шаблон статьи базы знаний и владелец КБ](/ru/blog/lead/support-lead-kb-template/)
+- [Повторяющиеся проблемы: от потока тикетов к записям с владельцем](/ru/blog/lead/support-lead-recurring-problems/)
+- [Самообслуживание как Shift Left: пилот с честным измерением](/ru/blog/lead/support-lead-shift-left-pilot/)
 
 **Команда: люди и развитие**
 
-- [Ритм руководителя: правило 40 %](/ru/blog/support-lead-rhythm-40-percent/)
-- [1:1, которые не превращаются в отчёт и аттестацию](/ru/blog/support-lead-one-on-one/)
-- [Оценка по наблюдаемым фактам: QA-выборка и шесть критериев](/ru/blog/support-lead-facts-based-assessment/)
-- [Матрица компетенций: закрываем одноточечные риски](/ru/blog/support-lead-competency-matrix/)
-- [Мощность вместо героизма: расчёт потребности в инженерах](/ru/blog/support-lead-capacity-planning/)
+- [Ритм руководителя: правило 40 %](/ru/blog/lead/support-lead-rhythm-40-percent/)
+- [1:1, которые не превращаются в отчёт и аттестацию](/ru/blog/lead/support-lead-one-on-one/)
+- [Оценка по наблюдаемым фактам: QA-выборка и шесть критериев](/ru/blog/lead/support-lead-facts-based-assessment/)
+- [Матрица компетенций: закрываем одноточечные риски](/ru/blog/lead/support-lead-competency-matrix/)
+- [Мощность вместо героизма: расчёт потребности в инженерах](/ru/blog/lead/support-lead-capacity-planning/)
 
 **Внешний контур**
 
-- [Матрица взаимодействий: кто решает и по каким вопросам](/ru/blog/support-lead-interaction-matrix/)
-- [Статус руководству: письмо на страницу и часовой обзор](/ru/blog/support-lead-management-status/)
-- [Просить решения, а не сочувствия: эскалация и запрос ресурсов](/ru/blog/support-lead-ask-for-decisions/)
-- [Blameless-разбор инцидента: хронология без имён](/ru/blog/support-lead-blameless-postmortem/)
-- [Карточка проблемы для продукта, которую не закрыть без статуса](/ru/blog/support-lead-problem-card/)
+- [Матрица взаимодействий: кто решает и по каким вопросам](/ru/blog/lead/support-lead-interaction-matrix/)
+- [Статус руководству: письмо на страницу и часовой обзор](/ru/blog/lead/support-lead-management-status/)
+- [Просить решения, а не сочувствия: эскалация и запрос ресурсов](/ru/blog/lead/support-lead-ask-for-decisions/)
+- [Blameless-разбор инцидента: хронология без имён](/ru/blog/lead/support-lead-blameless-postmortem/)
+- [Карточка проблемы для продукта, которую не закрыть без статуса](/ru/blog/lead/support-lead-problem-card/)
 
 **Метрики и замыкание года**
 
-- [Метрика без действия — это картинка: паспорт метрики](/ru/blog/support-lead-metric-passport/)
-- [Аудит живучести: что сломается, когда вас не будет](/ru/blog/support-lead-resilience-audit/)
-- [Девять ошибок лида поддержки — и годовой отчёт](/ru/blog/support-lead-nine-mistakes/)
+- [Метрика без действия — это картинка: паспорт метрики](/ru/blog/lead/support-lead-metric-passport/)
+- [Аудит живучести: что сломается, когда вас не будет](/ru/blog/lead/support-lead-resilience-audit/)
+- [Девять ошибок лида поддержки — и годовой отчёт](/ru/blog/lead/support-lead-nine-mistakes/)
 
-Все статьи серии собираются под меткой [team-leadership](/ru/tags/team-leadership/), а список выше остаётся планом серии целиком.
+Все статьи серии собираются под меткой [team-leadership](/ru/blog/lead/tags/team-leadership/), а список выше остаётся планом серии целиком.
 
 ## Что остаётся от такого года
 
@@ -188,7 +188,7 @@ flowchart TD
 
 In my first year as a support lead I wrote a plan of nineteen initiatives. Three months later none of them remained: some burned up in day-to-day operations, some lost their point after the first data, some I simply forgot. The service did not get worse — it just did not change.
 
-This article continues ["Baseline before goals"](/en/blog/support-lead-baseline-first/): how agreed goals become a calendar with room both for operations and for change.
+This article continues ["Baseline before goals"](/en/blog/lead/support-lead-baseline-first/): how agreed goals become a calendar with room both for operations and for change.
 
 The main idea I arrived at after several such years: a roadmap is not a wish list but a sequence. Its value lies not in what it contains but in the order things happen and in what cannot start before the previous step is finished.
 
@@ -298,48 +298,48 @@ This text is the fourth article of the "Support management strategy" series, and
 
 **The strategic frame of the year**
 
-- [The five results of a support lead](/en/blog/support-lead-five-results/)
-- [Ownership boundaries: what a support lead decides, delegates, and walks away from](/en/blog/support-lead-boundaries/)
-- [Baseline before goals: why annual plans collapse at the start](/en/blog/support-lead-baseline-first/)
+- [The five results of a support lead](/en/blog/lead/support-lead-five-results/)
+- [Ownership boundaries: what a support lead decides, delegates, and walks away from](/en/blog/lead/support-lead-boundaries/)
+- [Baseline before goals: why annual plans collapse at the start](/en/blog/lead/support-lead-baseline-first/)
 - A support lead's year by quarters: a twelve-month roadmap — this article
 
 **Stabilising the service**
 
-- [Service map and point A: diagnosing the first month](/en/blog/support-lead-service-map-baseline/)
-- [Triage at first touch: category, severity, route](/en/blog/support-lead-triage-first-touch/)
-- [Not one silent SLA breach: weekly queue control](/en/blog/support-lead-no-silent-sla/)
-- [Escalation to L3: the package, the OLA and the client owner](/en/blog/support-lead-l3-escalation/)
+- [Service map and point A: diagnosing the first month](/en/blog/lead/support-lead-service-map-baseline/)
+- [Triage at first touch: category, severity, route](/en/blog/lead/support-lead-triage-first-touch/)
+- [Not one silent SLA breach: weekly queue control](/en/blog/lead/support-lead-no-silent-sla/)
+- [Escalation to L3: the package, the OLA and the client owner](/en/blog/lead/support-lead-l3-escalation/)
 
 **Knowledge as a system**
 
-- [KCS in the workflow: the article is written at the moment of solving](/en/blog/support-lead-kcs-workflow/)
-- [A knowledge base article template and its owner](/en/blog/support-lead-kb-template/)
-- [Recurring problems: from the ticket stream to records with an owner](/en/blog/support-lead-recurring-problems/)
-- [Self-service as shift left: a pilot with honest measurement](/en/blog/support-lead-shift-left-pilot/)
+- [KCS in the workflow: the article is written at the moment of solving](/en/blog/lead/support-lead-kcs-workflow/)
+- [A knowledge base article template and its owner](/en/blog/lead/support-lead-kb-template/)
+- [Recurring problems: from the ticket stream to records with an owner](/en/blog/lead/support-lead-recurring-problems/)
+- [Self-service as shift left: a pilot with honest measurement](/en/blog/lead/support-lead-shift-left-pilot/)
 
 **The team: people and growth**
 
-- [The manager's rhythm: the 40 % rule](/en/blog/support-lead-rhythm-40-percent/)
-- [One-on-ones that don't turn into a report and an appraisal](/en/blog/support-lead-one-on-one/)
-- [Assessment by observable facts: a QA sample and six criteria](/en/blog/support-lead-facts-based-assessment/)
-- [The competency matrix: closing single points of failure](/en/blog/support-lead-competency-matrix/)
-- [Capacity instead of heroism: calculating the need for engineers](/en/blog/support-lead-capacity-planning/)
+- [The manager's rhythm: the 40 % rule](/en/blog/lead/support-lead-rhythm-40-percent/)
+- [One-on-ones that don't turn into a report and an appraisal](/en/blog/lead/support-lead-one-on-one/)
+- [Assessment by observable facts: a QA sample and six criteria](/en/blog/lead/support-lead-facts-based-assessment/)
+- [The competency matrix: closing single points of failure](/en/blog/lead/support-lead-competency-matrix/)
+- [Capacity instead of heroism: calculating the need for engineers](/en/blog/lead/support-lead-capacity-planning/)
 
 **The outer contour**
 
-- [The interaction matrix: who decides and on which questions](/en/blog/support-lead-interaction-matrix/)
-- [Status for management: a one-page letter and an hourly review](/en/blog/support-lead-management-status/)
-- [Ask for decisions, not sympathy: escalation and the resource request](/en/blog/support-lead-ask-for-decisions/)
-- [A blameless incident review: a timeline without names](/en/blog/support-lead-blameless-postmortem/)
-- [A problem card for product that won't close without a status](/en/blog/support-lead-problem-card/)
+- [The interaction matrix: who decides and on which questions](/en/blog/lead/support-lead-interaction-matrix/)
+- [Status for management: a one-page letter and an hourly review](/en/blog/lead/support-lead-management-status/)
+- [Ask for decisions, not sympathy: escalation and the resource request](/en/blog/lead/support-lead-ask-for-decisions/)
+- [A blameless incident review: a timeline without names](/en/blog/lead/support-lead-blameless-postmortem/)
+- [A problem card for product that won't close without a status](/en/blog/lead/support-lead-problem-card/)
 
 **Metrics and closing the year**
 
-- [A metric without an action is a picture: the metric passport](/en/blog/support-lead-metric-passport/)
-- [Resilience audit: what breaks when you are gone](/en/blog/support-lead-resilience-audit/)
-- [Nine mistakes of a support lead — and the annual report](/en/blog/support-lead-nine-mistakes/)
+- [A metric without an action is a picture: the metric passport](/en/blog/lead/support-lead-metric-passport/)
+- [Resilience audit: what breaks when you are gone](/en/blog/lead/support-lead-resilience-audit/)
+- [Nine mistakes of a support lead — and the annual report](/en/blog/lead/support-lead-nine-mistakes/)
 
-Every article of the series is collected under the [team-leadership](/en/tags/team-leadership/) tag, while the list above stays the full plan of the series.
+Every article of the series is collected under the [team-leadership](/en/blog/lead/tags/team-leadership/) tag, while the list above stays the full plan of the series.
 
 ## What such a year leaves behind
 
@@ -353,7 +353,7 @@ If you need a single sentence out of this text, take this one: numbers first, th
 
 בשנה הראשונה שלי כמנהל תמיכה בניתי תוכנית של תשע־עשרה יוזמות. כעבור שלושה חודשים לא נשארה אף אחת: חלקן נשרפו בעבודה השוטפת, חלקן איבדו משמעות אחרי הנתונים הראשונים, וחלקן פשוט שכחתי. השירות לא נהיה גרוע יותר — הוא פשוט לא השתנה.
 
-המאמר הזה ממשיך את ["בסיס לפני מטרות"](/he/blog/support-lead-baseline-first/): איך מהמטרות המוסכמות נבנה לוח שנה שיש בו מקום גם לעבודה השוטפת וגם לשינויים.
+המאמר הזה ממשיך את ["בסיס לפני מטרות"](/he/blog/lead/support-lead-baseline-first/): איך מהמטרות המוסכמות נבנה לוח שנה שיש בו מקום גם לעבודה השוטפת וגם לשינויים.
 
 הרעיון המרכזי שאליו הגעתי אחרי כמה שנים כאלה: מפת דרכים היא לא רשימת משאלות אלא רצף. הערך שלה לא במה שנכנס אליה אלא בסדר שבו הדברים קורים ובמה שאסור להתחיל לפני שהקודם נגמר.
 
@@ -463,48 +463,48 @@ flowchart TD
 
 **המסגרת האסטרטגית של השנה**
 
-- [חמשת התוצרים של מנהל תמיכה](/he/blog/support-lead-five-results/)
-- [גבולות אחריות: מה מנהל התמיכה מחליט בעצמו, מה הוא מאציל וממה הוא פורש](/he/blog/support-lead-boundaries/)
-- [בסיס לפני מטרות: למה תוכניות שנתיות קורסות כבר בהתחלה](/he/blog/support-lead-baseline-first/)
+- [חמשת התוצרים של מנהל תמיכה](/he/blog/lead/support-lead-five-results/)
+- [גבולות אחריות: מה מנהל התמיכה מחליט בעצמו, מה הוא מאציל וממה הוא פורש](/he/blog/lead/support-lead-boundaries/)
+- [בסיס לפני מטרות: למה תוכניות שנתיות קורסות כבר בהתחלה](/he/blog/lead/support-lead-baseline-first/)
 - שנה של מנהל תמיכה לפי רבעונים: מפת דרכים לשנים עשר חודש — המאמר הזה
 
 **ייצוב השירות**
 
-- [מפת השירות ונקודת המוצא: אבחון החודש הראשון](/he/blog/support-lead-service-map-baseline/)
-- [מיון במגע ראשון: קטגוריה, דחיפות, מסלול](/he/blog/support-lead-triage-first-touch/)
-- [אף הפרת SLA שקטה: בקרת תור שבועית](/he/blog/support-lead-no-silent-sla/)
-- [הסלמה ל-L3: החבילה, ה-OLA ובעל הלקוח](/he/blog/support-lead-l3-escalation/)
+- [מפת השירות ונקודת המוצא: אבחון החודש הראשון](/he/blog/lead/support-lead-service-map-baseline/)
+- [מיון במגע ראשון: קטגוריה, דחיפות, מסלול](/he/blog/lead/support-lead-triage-first-touch/)
+- [אף הפרת SLA שקטה: בקרת תור שבועית](/he/blog/lead/support-lead-no-silent-sla/)
+- [הסלמה ל-L3: החבילה, ה-OLA ובעל הלקוח](/he/blog/lead/support-lead-l3-escalation/)
 
 **הידע כמערכת**
 
-- [KCS בזרימת העבודה: המאמר נכתב ברגע הפתרון](/he/blog/support-lead-kcs-workflow/)
-- [תבנית מאמר בבסיס הידע ובעל הבסיס](/he/blog/support-lead-kb-template/)
-- [תקלות חוזרות: מזרימת הפניות לרשומות עם בעלים](/he/blog/support-lead-recurring-problems/)
-- [שירות עצמי כ-Shift Left: פיילוט עם מדידה ישרה](/he/blog/support-lead-shift-left-pilot/)
+- [KCS בזרימת העבודה: המאמר נכתב ברגע הפתרון](/he/blog/lead/support-lead-kcs-workflow/)
+- [תבנית מאמר בבסיס הידע ובעל הבסיס](/he/blog/lead/support-lead-kb-template/)
+- [תקלות חוזרות: מזרימת הפניות לרשומות עם בעלים](/he/blog/lead/support-lead-recurring-problems/)
+- [שירות עצמי כ-Shift Left: פיילוט עם מדידה ישרה](/he/blog/lead/support-lead-shift-left-pilot/)
 
 **הצוות: אנשים והתפתחות**
 
-- [הקצב של המנהל: כלל 40 %](/he/blog/support-lead-rhythm-40-percent/)
-- [שיחות 1:1 שלא הופכות לדוח ולהערכה](/he/blog/support-lead-one-on-one/)
-- [הערכה לפי עובדות נצפות: מדגם QA ושישה קריטריונים](/he/blog/support-lead-facts-based-assessment/)
-- [מטריצת יכולות: סוגרים סיכוני נקודה בודדת](/he/blog/support-lead-competency-matrix/)
-- [כושר נשיאה במקום גבורה: חישוב הצורך במהנדסים](/he/blog/support-lead-capacity-planning/)
+- [הקצב של המנהל: כלל 40 %](/he/blog/lead/support-lead-rhythm-40-percent/)
+- [שיחות 1:1 שלא הופכות לדוח ולהערכה](/he/blog/lead/support-lead-one-on-one/)
+- [הערכה לפי עובדות נצפות: מדגם QA ושישה קריטריונים](/he/blog/lead/support-lead-facts-based-assessment/)
+- [מטריצת יכולות: סוגרים סיכוני נקודה בודדת](/he/blog/lead/support-lead-competency-matrix/)
+- [כושר נשיאה במקום גבורה: חישוב הצורך במהנדסים](/he/blog/lead/support-lead-capacity-planning/)
 
 **המעגל החיצוני**
 
-- [מטריצת אינטראקציות: מי מחליט ובאילו שאלות](/he/blog/support-lead-interaction-matrix/)
-- [סטטוס להנהלה: מכתב בעמוד אחד וסקירה של שעה](/he/blog/support-lead-management-status/)
-- [לבקש החלטות ולא אמפתיה: הסלמה ובקשת משאבים](/he/blog/support-lead-ask-for-decisions/)
-- [ניתוח תקלה blameless: כרונולוגיה בלי שמות](/he/blog/support-lead-blameless-postmortem/)
-- [כרטיס בעיה למוצר שאי אפשר לסגור בלי סטטוס](/he/blog/support-lead-problem-card/)
+- [מטריצת אינטראקציות: מי מחליט ובאילו שאלות](/he/blog/lead/support-lead-interaction-matrix/)
+- [סטטוס להנהלה: מכתב בעמוד אחד וסקירה של שעה](/he/blog/lead/support-lead-management-status/)
+- [לבקש החלטות ולא אמפתיה: הסלמה ובקשת משאבים](/he/blog/lead/support-lead-ask-for-decisions/)
+- [ניתוח תקלה blameless: כרונולוגיה בלי שמות](/he/blog/lead/support-lead-blameless-postmortem/)
+- [כרטיס בעיה למוצר שאי אפשר לסגור בלי סטטוס](/he/blog/lead/support-lead-problem-card/)
 
 **מדדים וסגירת השנה**
 
-- [מדד בלי פעולה הוא תמונה: דרכון המדד](/he/blog/support-lead-metric-passport/)
-- [ביקורת חוסן: מה יישבר כשלא תהיו](/he/blog/support-lead-resilience-audit/)
-- [תשע טעויות של מנהל תמיכה — והדוח השנתי](/he/blog/support-lead-nine-mistakes/)
+- [מדד בלי פעולה הוא תמונה: דרכון המדד](/he/blog/lead/support-lead-metric-passport/)
+- [ביקורת חוסן: מה יישבר כשלא תהיו](/he/blog/lead/support-lead-resilience-audit/)
+- [תשע טעויות של מנהל תמיכה — והדוח השנתי](/he/blog/lead/support-lead-nine-mistakes/)
 
-כל מאמרי הסדרה נאספים תחת התגית [team-leadership](/he/tags/team-leadership/), והרשימה למעלה נשארת התוכנית המלאה של הסדרה.
+כל מאמרי הסדרה נאספים תחת התגית [team-leadership](/he/blog/lead/tags/team-leadership/), והרשימה למעלה נשארת התוכנית המלאה של הסדרה.
 
 ## מה נשאר משנה כזאת
 

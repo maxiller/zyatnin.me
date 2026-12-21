@@ -61,7 +61,7 @@ translations:
 
 ---
 
-[← Пост 7: `/speckit.plan`](/ru/dev/blog/sdd-07-plan-research-contract/) · [Пост 9: `/speckit.analyze` →](/ru/dev/blog/sdd-09-analyze-findings/)
+[← Пост 7: `/speckit.plan`](/ru/blog/dev/sdd-07-plan-research-contract/) · [Пост 9: `/speckit.analyze` →](/ru/blog/dev/sdd-09-analyze-findings/)
 
 <!-- lang:en -->
 
@@ -107,7 +107,7 @@ This is not TDD for its own sake: some tasks are not about tests at all. The dis
 
 ---
 
-[← Post 7: `/speckit.plan`](/en/dev/blog/sdd-07-plan-research-contract/) · [Post 9: `/speckit.analyze` →](/en/dev/blog/sdd-09-analyze-findings/)
+[← Post 7: `/speckit.plan`](/en/blog/dev/sdd-07-plan-research-contract/) · [Post 9: `/speckit.analyze` →](/en/blog/dev/sdd-09-analyze-findings/)
 
 <!-- lang:he -->
 
@@ -153,4 +153,4 @@ This is not TDD for its own sake: some tasks are not about tests at all. The dis
 
 ---
 
-[← פוסט 7: `/speckit.plan`](/he/dev/blog/sdd-07-plan-research-contract/) · [פוסט 9: `/speckit.analyze` →](/he/dev/blog/sdd-09-analyze-findings/)
+[← פוסט 7: `/speckit.plan`](/he/blog/dev/sdd-07-plan-research-contract/) · [פוסט 9: `/speckit.analyze` →](/he/blog/dev/sdd-09-analyze-findings/)

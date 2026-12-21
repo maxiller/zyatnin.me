@@ -79,7 +79,7 @@ flowchart TD
 
 Адреса тоже выводятся, а не пишутся руками: `/ru/dev/tags/containers/` для вида «Инженер», `/ru/tags/support-management/` для «Лидера», `/ru/projects/tags/vdi/` для проектов и dev-вариант для проектов «Инженера». Ссылки строят фильтры `tagUrl` и `projectTagUrl`, записи для списка отбирает `byTag`.
 
-Одна из таких страниц — [«Контейнеры» в «Инженере»](/ru/dev/tags/containers/). В её списке нет ни статей «Лидера», ни чужого языка: это не общая рубрика, а фильтр по одной оси в одном разделе.
+Одна из таких страниц — [«Контейнеры» в «Инженере»](/ru/blog/dev/tags/containers/). В её списке нет ни статей «Лидера», ни чужого языка: это не общая рубрика, а фильтр по одной оси в одном разделе.
 
 Что на такой странице: заголовок и описание из локализованного шаблона с подстановкой подписи — в «Инженере» это «Заметки с меткой «{tag}»», для проектов — «Проекты с меткой «{tag}»». Дальше список всех записей этого языка и вида с этой меткой по убыванию даты и ссылка назад в индекс блога. Страница попадает в `sitemap.xml` как обычная индексируемая: это не служебная страница, а точка входа.
 
@@ -107,7 +107,7 @@ mindmap
 
 Подписи пришлось сократить до одного слова или аббревиатуры: «Управление поддержкой» → «Поддержка», «Spec-Driven Development» → «SDD». Причина простая: облако должно читаться как набор чипов, а не как список должностей.
 
-Секция проектов на главной выводит облако меток проектов этого языка и вида, метки карточки и страницы проекта ведут на страницу метки проектов — например, [«VDI»](/ru/projects/tags/vdi/). Отдельных коллекций при этом две — `tagPages_<lang>_<view>` и `projectTagPages_<lang>_<view>`, — но подписи берутся из одного словаря: метка называется одинаково на карточке статьи и на карточке проекта, хотя ведёт в свой раздел.
+Секция проектов на главной выводит облако меток проектов этого языка и вида, метки карточки и страницы проекта ведут на страницу метки проектов — например, [«VDI»](/ru/projects/lead/tags/vdi/). Отдельных коллекций при этом две — `tagPages_<lang>_<view>` и `projectTagPages_<lang>_<view>`, — но подписи берутся из одного словаря: метка называется одинаково на карточке статьи и на карточке проекта, хотя ведёт в свой раздел.
 
 ## Карточка, которая перестала быть ссылкой
 
@@ -194,7 +194,7 @@ The main consequence of this choice: a tag needs no separate navigation work. Th
 
 Addresses are derived too, not written by hand: `/en/dev/tags/containers/` for the Engineer view, `/en/tags/support-management/` for the Leader view, `/en/projects/tags/vdi/` for projects, and a dev variant for the Engineer's projects. The `tagUrl` and `projectTagUrl` filters build the links, and the `byTag` filter selects the entries for the list.
 
-One such page is [“Containers” in the Engineer view](/en/dev/tags/containers/). Its list has neither Leader articles nor another language: it is not a general section of the site but a filter along one axis within one section.
+One such page is [“Containers” in the Engineer view](/en/blog/dev/tags/containers/). Its list has neither Leader articles nor another language: it is not a general section of the site but a filter along one axis within one section.
 
 What is on such a page: a title and description from a localized template with the label substituted — in the Engineer view it is “Notes tagged “{tag}””, for projects “Projects tagged “{tag}””. Then a list of all entries of this language and view with this tag, by date descending, and a link back to the blog index. The page lands in `sitemap.xml` as an ordinary indexable page: it is not a service page but an entry point.
 
@@ -222,7 +222,7 @@ Now there is one dictionary. A project's tags moved from translatable labels int
 
 The labels had to be shortened to one word or an abbreviation: “Support management” → “Support”, “Spec-Driven Development” → “SDD”. The reason is simple: the cloud should read as a set of chips, not as a list of job titles.
 
-The projects section on the home page shows the cloud of project tags for that language and view, and the tags on a card and on a project page lead to a project tag page — for example [“VDI”](/en/projects/tags/vdi/). There are two separate collections — `tagPages_<lang>_<view>` and `projectTagPages_<lang>_<view>` — but the labels come from a single dictionary: a tag is named the same on an article card and on a project card, even though it leads to its own section.
+The projects section on the home page shows the cloud of project tags for that language and view, and the tags on a card and on a project page lead to a project tag page — for example [“VDI”](/en/projects/lead/tags/vdi/). There are two separate collections — `tagPages_<lang>_<view>` and `projectTagPages_<lang>_<view>` — but the labels come from a single dictionary: a tag is named the same on an article card and on a project card, even though it leads to its own section.
 
 ## The card that stopped being a link
 
@@ -309,7 +309,7 @@ flowchart TD
 
 גם הכתובות נגזרות ולא נכתבות ביד: `/he/dev/tags/containers/` לתצוגת «מהנדס», `/he/tags/support-management/` ל«מנהל», `/he/projects/tags/vdi/` לפרויקטים ווריאנט dev לפרויקטים של «מהנדס». את הקישורים בונים המסננים `tagUrl` ו־`projectTagUrl`, ואת הרשומות לרשימה בוחר `byTag`.
 
-אחד מהעמודים האלה הוא [«מכולות» בתצוגת «מהנדס»](/he/dev/tags/containers/). ברשימה שלו אין מאמרים של «מנהל» ואין שפה אחרת: זה לא מדור כללי של האתר אלא מסנן לפי ציר אחד בתוך מדור אחד.
+אחד מהעמודים האלה הוא [«מכולות» בתצוגת «מהנדס»](/he/blog/dev/tags/containers/). ברשימה שלו אין מאמרים של «מנהל» ואין שפה אחרת: זה לא מדור כללי של האתר אלא מסנן לפי ציר אחד בתוך מדור אחד.
 
 מה יש בעמוד כזה: כותרת ותיאור מתבנית מתורגמת עם הצבת התווית — ב«מהנדס» זה «רשומות עם התגית «{tag}»», לפרויקטים — «פרויקטים עם התגית «{tag}»». אחר כך רשימת כל הרשומות בשפה ובתצוגה האלה עם התגית, לפי תאריך יורד, וקישור חזרה לאינדקס הבלוג. העמוד נכנס ל־`sitemap.xml` כעמוד רגיל לאינדוקס: זה לא עמוד שירות אלא נקודת כניסה.
 
@@ -337,7 +337,7 @@ mindmap
 
 התוויות נאלצו להתקצר למילה אחת או לראשי תיבות: «ניהול תמיכה» ← «תמיכה», «Spec-Driven Development» ← «SDD». הסיבה פשוטה: הענן צריך להיקרא כאוסף צ׳יפים ולא כרשימת תפקידים.
 
-מדור הפרויקטים בעמוד הראשי מציג את ענן תגיות הפרויקטים של השפה והתצוגה, ותגיות בכרטיס ובעמוד הפרויקט מובילות לעמוד תגית של פרויקטים — למשל [«VDI»](/he/projects/tags/vdi/). האוספים הנפרדים הם שניים — `tagPages_<lang>_<view>` ו־`projectTagPages_<lang>_<view>` — אבל התוויות נלקחות ממילון אחד: התגית נקראת אותו דבר על כרטיס מאמר ועל כרטיס פרויקט, אף שהיא מובילה למדור משלה.
+מדור הפרויקטים בעמוד הראשי מציג את ענן תגיות הפרויקטים של השפה והתצוגה, ותגיות בכרטיס ובעמוד הפרויקט מובילות לעמוד תגית של פרויקטים — למשל [«VDI»](/he/projects/lead/tags/vdi/). האוספים הנפרדים הם שניים — `tagPages_<lang>_<view>` ו־`projectTagPages_<lang>_<view>` — אבל התוויות נלקחות ממילון אחד: התגית נקראת אותו דבר על כרטיס מאמר ועל כרטיס פרויקט, אף שהיא מובילה למדור משלה.
 
 ## הכרטיס שהפסיק להיות קישור
 

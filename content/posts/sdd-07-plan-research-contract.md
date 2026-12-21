@@ -48,7 +48,7 @@ translations:
 
 План заставил выбрать явно. Вариант первый — **в диспетчере** (`Dispatcher.dispatch`): он знает всё про каскад, одно место, легко тестировать. Вариант второй — **в каждой из пяти функций** перед сообщением о завершении.
 
-План выбрал диспетчер: одна точка эмиссии — меньше шансов забыть. В [посте 11](/ru/dev/blog/sdd-11-emission-moves-to-functions/) это решение придётся развернуть, но выбор и его обоснование записаны — через полгода видно, почему код устроен так.
+План выбрал диспетчер: одна точка эмиссии — меньше шансов забыть. В [посте 11](/ru/blog/dev/sdd-11-emission-moves-to-functions/) это решение придётся развернуть, но выбор и его обоснование записаны — через полгода видно, почему код устроен так.
 
 ## Контракт v4.12 и `quickstart.md`
 
@@ -73,7 +73,7 @@ translations:
 
 ---
 
-[← Пост 6: пост-мортем по волне](/ru/dev/blog/sdd-06-spec-wave-postmortem/) · [Пост 8: `/speckit.tasks` →](/ru/dev/blog/sdd-08-tasks-and-tdd/)
+[← Пост 6: пост-мортем по волне](/ru/blog/dev/sdd-06-spec-wave-postmortem/) · [Пост 8: `/speckit.tasks` →](/ru/blog/dev/sdd-08-tasks-and-tdd/)
 
 <!-- lang:en -->
 
@@ -106,7 +106,7 @@ If there was no deduplication, `dedupe_key` is absent rather than `null`: "no fi
 
 The plan forced an explicit choice. Option one — **in the dispatcher** (`Dispatcher.dispatch`): it knows everything about the cascade, one place, easy to test. Option two — **in each of the five functions** before it reports completion.
 
-The plan chose the dispatcher: one emission point means fewer chances to forget. In [post 11](/en/dev/blog/sdd-11-emission-moves-to-functions/) that decision gets reversed, but the choice and its reasoning are on record — in six months you can see why the code is shaped this way.
+The plan chose the dispatcher: one emission point means fewer chances to forget. In [post 11](/en/blog/dev/sdd-11-emission-moves-to-functions/) that decision gets reversed, but the choice and its reasoning are on record — in six months you can see why the code is shaped this way.
 
 ## Contract v4.12 and `quickstart.md`
 
@@ -131,7 +131,7 @@ The fields are fictional on purpose: real TRACE logs leak tokens. The last artef
 
 ---
 
-[← Post 6: post-mortem on the wave](/en/dev/blog/sdd-06-spec-wave-postmortem/) · [Post 8: `/speckit.tasks` →](/en/dev/blog/sdd-08-tasks-and-tdd/)
+[← Post 6: post-mortem on the wave](/en/blog/dev/sdd-06-spec-wave-postmortem/) · [Post 8: `/speckit.tasks` →](/en/blog/dev/sdd-08-tasks-and-tdd/)
 
 <!-- lang:he -->
 
@@ -164,7 +164,7 @@ The fields are fictional on purpose: real TRACE logs leak tokens. The last artef
 
 התוכנית הכריחה בחירה מפורשת. אפשרות ראשונה — **ב-dispatcher** (`Dispatcher.dispatch`): הוא יודע הכול על המפל, מקום אחד, קל לבדוק. אפשרות שנייה — **בכל אחת מחמש הפונקציות**, לפני שהיא מדווחת על סיום.
 
-התוכנית בחרה ב-dispatcher: נקודת פליטה אחת — פחות סיכוי לשכוח. ב[פוסט 11](/he/dev/blog/sdd-11-emission-moves-to-functions/) ההחלטה הזאת תתהפך, אבל הבחירה והנימוק רשומים — בעוד חצי שנה רואים למה הקוד בנוי כך.
+התוכנית בחרה ב-dispatcher: נקודת פליטה אחת — פחות סיכוי לשכוח. ב[פוסט 11](/he/blog/dev/sdd-11-emission-moves-to-functions/) ההחלטה הזאת תתהפך, אבל הבחירה והנימוק רשומים — בעוד חצי שנה רואים למה הקוד בנוי כך.
 
 ## חוזה v4.12 ו-`quickstart.md`
 
@@ -189,4 +189,4 @@ Additive event: consumers unaware of it ignore it.
 
 ---
 
-[← פוסט 6: פוסט-מורטם על הגל](/he/dev/blog/sdd-06-spec-wave-postmortem/) · [פוסט 8: `/speckit.tasks` →](/he/dev/blog/sdd-08-tasks-and-tdd/)
+[← פוסט 6: פוסט-מורטם על הגל](/he/blog/dev/sdd-06-spec-wave-postmortem/) · [פוסט 8: `/speckit.tasks` →](/he/blog/dev/sdd-08-tasks-and-tdd/)

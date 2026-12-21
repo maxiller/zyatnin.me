@@ -31,7 +31,7 @@ translations:
 
 Во всех трёх случаях работа была выполнена. Провалилась формулировка.
 
-Именно поэтому идея spec-driven development — сначала спека с критериями приёмки, потом работа — оказалась нужна мне не как инженеру, а как лиду поддержки. В dev-серии я разбирал полный цикл на реальной фиче: [конституцию и спеки](/ru/dev/blog/sdd-01-constitution-and-specs/), [план](/ru/dev/blog/sdd-07-plan-research-contract/), [задачи](/ru/dev/blog/sdd-08-tasks-and-tdd/), приёмку. Здесь — другая сторона того же инструмента: что он даёт человеку, который не пишет код, но ежедневно ставит задачи и принимает результат.
+Именно поэтому идея spec-driven development — сначала спека с критериями приёмки, потом работа — оказалась нужна мне не как инженеру, а как лиду поддержки. В dev-серии я разбирал полный цикл на реальной фиче: [конституцию и спеки](/ru/blog/dev/sdd-01-constitution-and-specs/), [план](/ru/blog/dev/sdd-07-plan-research-contract/), [задачи](/ru/blog/dev/sdd-08-tasks-and-tdd/), приёмку. Здесь — другая сторона того же инструмента: что он даёт человеку, который не пишет код, но ежедневно ставит задачи и принимает результат.
 
 ## Что такое спека на языке поддержки
 
@@ -67,15 +67,15 @@ translations:
 | База знаний и шаблон ответа | Статья пишется «когда будет время» и не пишется никогда | Критерий готовности и владелец статьи |
 | Метрика и дашборд | Дашборд, который никто не открывает | Паспорт метрики: формула, источник, порог, действие |
 
-Последние два участка связаны напрямую: [KCS в рабочем потоке](/ru/blog/support-lead-kcs-workflow/) отвечает на вопрос, когда писать статью, а [паспорт метрики](/ru/blog/support-lead-metric-passport/) — на вопрос, по какому признаку метрика вообще имеет право существовать. Спека не заменяет ни то, ни другое; она задаёт форму, в которой эти решения перестают быть устными. С маршрутами так же: [триаж при первом касании](/ru/blog/support-lead-triage-first-touch/) описывает, кто и куда ведёт заявку, а спека добавляет к маршруту то, чего в нём обычно нет, — границы и критерий приёмки.
+Последние два участка связаны напрямую: [KCS в рабочем потоке](/ru/blog/lead/support-lead-kcs-workflow/) отвечает на вопрос, когда писать статью, а [паспорт метрики](/ru/blog/lead/support-lead-metric-passport/) — на вопрос, по какому признаку метрика вообще имеет право существовать. Спека не заменяет ни то, ни другое; она задаёт форму, в которой эти решения перестают быть устными. С маршрутами так же: [триаж при первом касании](/ru/blog/lead/support-lead-triage-first-touch/) описывает, кто и куда ведёт заявку, а спека добавляет к маршруту то, чего в нём обычно нет, — границы и критерий приёмки.
 
-Заявка в разработку — отдельный случай, потому что там появляется вторая сторона. Мой инструмент здесь — [карточка проблемы](/ru/blog/support-lead-problem-card/): сколько клиентов затронуто, какая частота, во что обходится обходной путь. Спека прикладывается к карточке, а не заменяет её: карточка объясняет, почему это важно, спека — что именно должно измениться.
+Заявка в разработку — отдельный случай, потому что там появляется вторая сторона. Мой инструмент здесь — [карточка проблемы](/ru/blog/lead/support-lead-problem-card/): сколько клиентов затронуто, какая частота, во что обходится обходной путь. Спека прикладывается к карточке, а не заменяет её: карточка объясняет, почему это важно, спека — что именно должно измениться.
 
 ## Как внедрять: от конституции до пилота
 
 Внедрение я бы не начинал с шаблона в вики. Порядок важен, потому что каждый шаг использует предыдущий.
 
-**Шаг 0. Конституция сервиса.** Одна страница принципов, которые не переопределяет ни одна спека: границы {{SLA | Service Level Agreement — соглашение об уровне сервиса с клиентом}}, приватность (какие данные клиента в каком канале допустимы), тон общения, кто какие решения принимает, правило «ни одного тихого нарушения SLA». Без этого каждая спека спорит с предыдущей, и спор каждый раз решается голосом лида. Логика границ разобрана в статье [«Границы ответственности»](/ru/blog/support-lead-boundaries/), а формула неизменяемых принципов — в dev-серии: [пять принципов конституции](/ru/dev/blog/sdd-03-constitution-five-principles/).
+**Шаг 0. Конституция сервиса.** Одна страница принципов, которые не переопределяет ни одна спека: границы {{SLA | Service Level Agreement — соглашение об уровне сервиса с клиентом}}, приватность (какие данные клиента в каком канале допустимы), тон общения, кто какие решения принимает, правило «ни одного тихого нарушения SLA». Без этого каждая спека спорит с предыдущей, и спор каждый раз решается голосом лида. Логика границ разобрана в статье [«Границы ответственности»](/ru/blog/lead/support-lead-boundaries/), а формула неизменяемых принципов — в dev-серии: [пять принципов конституции](/ru/blog/dev/sdd-03-constitution-five-principles/).
 
 **Шаг 1. Пилот на прошлой переделке.** Возьмите последнюю заявку, которую пришлось переделывать, и напишите спеку, которая должна была быть. Никакого риска, полчаса работы — и сразу видно, где именно разошлись.
 
@@ -130,7 +130,7 @@ flowchart LR
 | Время от постановки до старта | Дата спеки → дата первого коммита или действия | Согласование дороже самой работы |
 | Доля спек с владельцем и датой сверки | По реестру спек | Спеки устаревают молча |
 
-Считать всё не нужно. Достаточно выборки в десять-пятнадцать заявок в месяц: этого хватает, чтобы увидеть направление, и мало, чтобы превратить измерение в отчётность. Правило из [паспорта метрики](/ru/blog/support-lead-metric-passport/) действует и здесь: нет действия, которое меняется от цифры, — нет метрики.
+Считать всё не нужно. Достаточно выборки в десять-пятнадцать заявок в месяц: этого хватает, чтобы увидеть направление, и мало, чтобы превратить измерение в отчётность. Правило из [паспорта метрики](/ru/blog/lead/support-lead-metric-passport/) действует и здесь: нет действия, которое меняется от цифры, — нет метрики.
 
 ### Метрики исхода
 
@@ -178,7 +178,7 @@ Spec-driven development полезен лиду поддержки не пото
 
 ---
 
-[← Пять результатов работы лида поддержки](/ru/blog/support-lead-five-results/) · [Серия об SDD в разработке](/ru/dev/blog/sdd-01-constitution-and-specs/)
+[← Пять результатов работы лида поддержки](/ru/blog/lead/support-lead-five-results/) · [Серия об SDD в разработке](/ru/blog/dev/sdd-01-constitution-and-specs/)
 
 <!-- lang:en -->
 
@@ -196,7 +196,7 @@ A spoken spec is the most expensive form. Three cases from my practice, all reco
 
 In all three cases the work was done. The wording failed.
 
-That is why the idea of spec-driven development — a spec with acceptance criteria first, work second — turned out to matter to me not as an engineer but as a support lead. In the dev series I went through the full cycle on a real feature: [the constitution and the specs](/en/dev/blog/sdd-01-constitution-and-specs/), [the plan](/en/dev/blog/sdd-07-plan-research-contract/), [the tasks](/en/dev/blog/sdd-08-tasks-and-tdd/), the acceptance. Here is the other side of the same tool: what it gives a person who writes no code but assigns work and accepts results every day.
+That is why the idea of spec-driven development — a spec with acceptance criteria first, work second — turned out to matter to me not as an engineer but as a support lead. In the dev series I went through the full cycle on a real feature: [the constitution and the specs](/en/blog/dev/sdd-01-constitution-and-specs/), [the plan](/en/blog/dev/sdd-07-plan-research-contract/), [the tasks](/en/blog/dev/sdd-08-tasks-and-tdd/), the acceptance. Here is the other side of the same tool: what it gives a person who writes no code but assigns work and accepts results every day.
 
 ## What a spec is in the language of support
 
@@ -232,15 +232,15 @@ A support lead has no single inbox. There are five, and the price of a verbal re
 | Knowledge base and response template | The article is written "when there is time" and never is | A readiness criterion and an article owner |
 | Metric and dashboard | A dashboard nobody opens | A metric passport: formula, source, threshold, action |
 
-The last two areas are directly connected: [KCS in the workflow](/en/blog/support-lead-kcs-workflow/) answers when to write the article, and [the metric passport](/en/blog/support-lead-metric-passport/) answers on what grounds a metric has the right to exist at all. A spec replaces neither; it sets the form in which those decisions stop being verbal. Routing works the same way: [triage at first touch](/en/blog/support-lead-triage-first-touch/) describes who routes a ticket where, and the spec adds what a regulation usually lacks — boundaries and an acceptance criterion.
+The last two areas are directly connected: [KCS in the workflow](/en/blog/lead/support-lead-kcs-workflow/) answers when to write the article, and [the metric passport](/en/blog/lead/support-lead-metric-passport/) answers on what grounds a metric has the right to exist at all. A spec replaces neither; it sets the form in which those decisions stop being verbal. Routing works the same way: [triage at first touch](/en/blog/lead/support-lead-triage-first-touch/) describes who routes a ticket where, and the spec adds what a regulation usually lacks — boundaries and an acceptance criterion.
 
-A request to development is a separate case, because a second party appears there. My tool here is [the problem card](/en/blog/support-lead-problem-card/): how many clients are affected, how often, what the workaround costs. The spec is attached to the card rather than replacing it: the card explains why this matters, the spec explains what exactly must change.
+A request to development is a separate case, because a second party appears there. My tool here is [the problem card](/en/blog/lead/support-lead-problem-card/): how many clients are affected, how often, what the workaround costs. The spec is attached to the card rather than replacing it: the card explains why this matters, the spec explains what exactly must change.
 
 ## How to adopt it: from a constitution to a pilot
 
 I would not start the adoption with a template in a wiki. The order matters, because each step uses the previous one.
 
-**Step 0. The service constitution.** One page of principles no spec overrides: {{SLA | Service Level Agreement — the service commitment made to a customer}} boundaries, privacy (which client data may go into which channel), tone of voice, who takes which decisions, and the "no silent SLA violations" rule. Without it every spec argues with the previous one, and the argument is settled by the lead's voice each time. The logic of boundaries is unrolled in [Ownership boundaries](/en/blog/support-lead-boundaries/), and the formula of inviolable principles — in the dev series: [five constitutional principles](/en/dev/blog/sdd-03-constitution-five-principles/).
+**Step 0. The service constitution.** One page of principles no spec overrides: {{SLA | Service Level Agreement — the service commitment made to a customer}} boundaries, privacy (which client data may go into which channel), tone of voice, who takes which decisions, and the "no silent SLA violations" rule. Without it every spec argues with the previous one, and the argument is settled by the lead's voice each time. The logic of boundaries is unrolled in [Ownership boundaries](/en/blog/lead/support-lead-boundaries/), and the formula of inviolable principles — in the dev series: [five constitutional principles](/en/blog/dev/sdd-03-constitution-five-principles/).
 
 **Step 1. A pilot on the last rework.** Take the last request that had to be redone and write the spec that should have existed. No risk, half an hour of work — and you see exactly where the paths diverged.
 
@@ -295,7 +295,7 @@ Three "yes" out of four — a working spec. Two — a request, not a spec. Zero 
 | Time from request to start | Spec date → first commit or action | Agreement costs more than the work |
 | Share of specs with an owner and a check date | From the spec register | Specs go stale silently |
 
-You don't need to count everything. A sample of ten to fifteen requests a month is enough: enough to see a direction, little enough to keep measurement from turning into reporting. The rule from [the metric passport](/en/blog/support-lead-metric-passport/) applies here too: no action that changes because of the number — no metric.
+You don't need to count everything. A sample of ten to fifteen requests a month is enough: enough to see a direction, little enough to keep measurement from turning into reporting. The rule from [the metric passport](/en/blog/lead/support-lead-metric-passport/) applies here too: no action that changes because of the number — no metric.
 
 ### Outcome metrics
 
@@ -343,7 +343,7 @@ The measure of a lead's maturity here is simple: how many of their decisions kee
 
 ---
 
-[← The Five Results of a Support Lead's Work](/en/blog/support-lead-five-results/) · [The SDD series in development](/en/dev/blog/sdd-01-constitution-and-specs/)
+[← The Five Results of a Support Lead's Work](/en/blog/lead/support-lead-five-results/) · [The SDD series in development](/en/blog/dev/sdd-01-constitution-and-specs/)
 
 <!-- lang:he -->
 
@@ -361,7 +361,7 @@ The measure of a lead's maturity here is simple: how many of their decisions kee
 
 בכל שלושת המקרים העבודה נעשתה. הניסוח נכשל.
 
-בדיוק משום כך הרעיון של spec-driven development — קודם מפרט עם קריטריוני קבלה, אחר כך עבודה — התגלה כנחוץ לי לא כמהנדס אלא כמנהל תמיכה. בסדרת הפיתוח עברתי את המחזור המלא על פיצ'ר אמיתי: [חוקה ומפרטים](/he/dev/blog/sdd-01-constitution-and-specs/), [תוכנית](/he/dev/blog/sdd-07-plan-research-contract/), [משימות](/he/dev/blog/sdd-08-tasks-and-tdd/), קבלה. כאן — הצד השני של אותו כלי: מה הוא נותן לאדם שלא כותב קוד אבל מדי יום מזמין עבודה ומקבל תוצאות.
+בדיוק משום כך הרעיון של spec-driven development — קודם מפרט עם קריטריוני קבלה, אחר כך עבודה — התגלה כנחוץ לי לא כמהנדס אלא כמנהל תמיכה. בסדרת הפיתוח עברתי את המחזור המלא על פיצ'ר אמיתי: [חוקה ומפרטים](/he/blog/dev/sdd-01-constitution-and-specs/), [תוכנית](/he/blog/dev/sdd-07-plan-research-contract/), [משימות](/he/blog/dev/sdd-08-tasks-and-tdd/), קבלה. כאן — הצד השני של אותו כלי: מה הוא נותן לאדם שלא כותב קוד אבל מדי יום מזמין עבודה ומקבל תוצאות.
 
 ## מהו מפרט בשפת התמיכה
 
@@ -397,15 +397,15 @@ The measure of a lead's maturity here is simple: how many of their decisions kee
 | בסיס ידע ותבנית תשובה | המאמר נכתב "כשיהיה זמן" ולא נכתב לעולם | קריטריון מוכנות ובעלים למאמר |
 | מדד ודאשבורד | דאשבורד שאיש לא פותח | דרכון מדד: נוסחה, מקור, סף, פעולה |
 
-שני המקומות האחרונים קשורים ישירות: [KCS בזרימת העבודה](/he/blog/support-lead-kcs-workflow/) עונה מתי לכתוב את המאמר, ו[דרכון המדד](/he/blog/support-lead-metric-passport/) עונה על מה מעמיד מדד בכלל זכות קיום. מפרט לא מחליף לא זה ולא זה; הוא קובע את הצורה שבה ההחלטות האלה מפסיקות להיות בעל פה. גם המסלולים עובדים כך: [מיון במגע ראשון](/he/blog/support-lead-triage-first-touch/) מתאר מי מוביל פנייה ולאן, והמפרט מוסיף למסלול את מה שבדרך כלל חסר בו — גבולות וקריטריון קבלה.
+שני המקומות האחרונים קשורים ישירות: [KCS בזרימת העבודה](/he/blog/lead/support-lead-kcs-workflow/) עונה מתי לכתוב את המאמר, ו[דרכון המדד](/he/blog/lead/support-lead-metric-passport/) עונה על מה מעמיד מדד בכלל זכות קיום. מפרט לא מחליף לא זה ולא זה; הוא קובע את הצורה שבה ההחלטות האלה מפסיקות להיות בעל פה. גם המסלולים עובדים כך: [מיון במגע ראשון](/he/blog/lead/support-lead-triage-first-touch/) מתאר מי מוביל פנייה ולאן, והמפרט מוסיף למסלול את מה שבדרך כלל חסר בו — גבולות וקריטריון קבלה.
 
-פנייה לפיתוח היא מקרה נפרד, כי שם מופיע צד שני. הכלי שלי כאן הוא [כרטיס הבעיה](/he/blog/support-lead-problem-card/): כמה לקוחות נפגעו, באיזו תדירות, כמה עולה מעקף. המפרט מצורף לכרטיס ולא מחליף אותו: הכרטיס מסביר למה זה חשוב, המפרט — מה בדיוק צריך להשתנות.
+פנייה לפיתוח היא מקרה נפרד, כי שם מופיע צד שני. הכלי שלי כאן הוא [כרטיס הבעיה](/he/blog/lead/support-lead-problem-card/): כמה לקוחות נפגעו, באיזו תדירות, כמה עולה מעקף. המפרט מצורף לכרטיס ולא מחליף אותו: הכרטיס מסביר למה זה חשוב, המפרט — מה בדיוק צריך להשתנות.
 
 ## איך מיישמים: מחוקה לפיילוט
 
 לא הייתי מתחיל את היישום מתבנית בוויקי. הסדר חשוב, כי כל צעד נשען על הקודם.
 
-**צעד 0. חוקת השירות.** עמוד אחד של עקרונות שאין מפרט שעוקף אותם: גבולות {{SLA | Service Level Agreement — הסכם רמת השירות עם הלקוח}}, פרטיות (אילו נתוני לקוח מותרים באיזה ערוץ), טון הדיבור, מי מקבל אילו החלטות, והכלל "בלי הפרות SLA שקטות". בלעדיה כל מפרט מתווכח עם הקודם, והוויכוח נפתר בכל פעם בקולו של המנהל. ההיגיון של הגבולות מפורק במאמר [גבולות אחריות](/he/blog/support-lead-boundaries/), והנוסחה של עקרונות שאין לעבור עליהם — בסדרת הפיתוח: [חמשת עקרונות החוקה](/he/dev/blog/sdd-03-constitution-five-principles/).
+**צעד 0. חוקת השירות.** עמוד אחד של עקרונות שאין מפרט שעוקף אותם: גבולות {{SLA | Service Level Agreement — הסכם רמת השירות עם הלקוח}}, פרטיות (אילו נתוני לקוח מותרים באיזה ערוץ), טון הדיבור, מי מקבל אילו החלטות, והכלל "בלי הפרות SLA שקטות". בלעדיה כל מפרט מתווכח עם הקודם, והוויכוח נפתר בכל פעם בקולו של המנהל. ההיגיון של הגבולות מפורק במאמר [גבולות אחריות](/he/blog/lead/support-lead-boundaries/), והנוסחה של עקרונות שאין לעבור עליהם — בסדרת הפיתוח: [חמשת עקרונות החוקה](/he/blog/dev/sdd-03-constitution-five-principles/).
 
 **צעד 1. פיילוט על עיבוד מחדש מהעבר.** קחו את הפנייה האחרונה שהיה צריך לעבד מחדש וכתבו את המפרט שהיה צריך להיות. בלי סיכון, חצי שעה של עבודה — ומיד רואים איפה הדרכים נפרדו.
 
@@ -460,7 +460,7 @@ flowchart LR
 | זמן מהזמנה עד התחלה | תאריך המפרט → הקומיט או הפעולה הראשונה | התיאום יקר מהעבודה עצמה |
 | חלק המפרטים עם בעלים ותאריך הצלבה | לפי מרשם המפרטים | מפרטים מתיישנים בשקט |
 
-לא צריך לספור הכול. מדגם של עשר עד חמש עשרה פניות בחודש מספיק: מספיק כדי לראות כיוון, מעט מספיק כדי שהמדידה לא תהפוך לדיווח. הכלל מ[דרכון המדד](/he/blog/support-lead-metric-passport/) תקף גם כאן: אין פעולה שמשתנה בגלל המספר — אין מדד.
+לא צריך לספור הכול. מדגם של עשר עד חמש עשרה פניות בחודש מספיק: מספיק כדי לראות כיוון, מעט מספיק כדי שהמדידה לא תהפוך לדיווח. הכלל מ[דרכון המדד](/he/blog/lead/support-lead-metric-passport/) תקף גם כאן: אין פעולה שמשתנה בגלל המספר — אין מדד.
 
 ### מדדי התוצאה
 
@@ -508,4 +508,4 @@ Spec-driven development מועיל למנהל תמיכה לא מפני שהוא 
 
 ---
 
-[← חמש התוצאות של ראש התמיכה](/he/blog/support-lead-five-results/) · [הסדרה על SDD בפיתוח](/he/dev/blog/sdd-01-constitution-and-specs/)
+[← חמש התוצאות של ראש התמיכה](/he/blog/lead/support-lead-five-results/) · [הסדרה על SDD בפיתוח](/he/blog/dev/sdd-01-constitution-and-specs/)

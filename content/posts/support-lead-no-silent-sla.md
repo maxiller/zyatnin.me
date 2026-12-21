@@ -80,7 +80,7 @@ flowchart TD
 
 Один тикет в фильтре — рабочая ситуация. Два похожих риска в одной категории за неделю — гипотеза о системе. Я проверяю, где именно повторяется (категория, продукт, линия, клиент) и что уже пытались сделать: если после первого случая ничего не изменилось, второй — подтверждение.
 
-Ответ обычно указывает на одну из двух причин: триаж поставил неверную критичность — тогда правятся матрица и обучение, — или мощности не хватает на поток. Второе лечится только разговором о ресурсе с цифрами, и это уже [расчёт потребности](/ru/blog/support-lead-capacity-planning/). Смешивать эти разговоры нельзя: пока причина не названа, любое решение выглядит как «поработать интенсивнее».
+Ответ обычно указывает на одну из двух причин: триаж поставил неверную критичность — тогда правятся матрица и обучение, — или мощности не хватает на поток. Второе лечится только разговором о ресурсе с цифрами, и это уже [расчёт потребности](/ru/blog/lead/support-lead-capacity-planning/). Смешивать эти разговоры нельзя: пока причина не названа, любое решение выглядит как «поработать интенсивнее».
 
 ## Урок из нарушения
 
@@ -93,7 +93,7 @@ flowchart TD
 
 <!-- вилка: свой разбор нарушения — что было изменено в процессе после него. -->
 
-Смысл контроля — не ноль нарушений: ноль бывает только там, где нечего обещать. Смысл в том, чтобы ни одно нарушение не стало для клиента новостью. В статье [«Пять результатов работы лида поддержки»](/ru/blog/support-lead-five-results/) первым результатом названа предсказуемость, и регулярный контроль очереди — самый дешёвый способ её добиться.
+Смысл контроля — не ноль нарушений: ноль бывает только там, где нечего обещать. Смысл в том, чтобы ни одно нарушение не стало для клиента новостью. В статье [«Пять результатов работы лида поддержки»](/ru/blog/lead/support-lead-five-results/) первым результатом названа предсказуемость, и регулярный контроль очереди — самый дешёвый способ её добиться.
 
 <!-- lang:en -->
 
@@ -158,7 +158,7 @@ The internal message differs in one thing: it carries an action. Not "flagging t
 
 One ticket in a filter is business as usual. Two similar risks in one category within a week is a hypothesis about the system. I check where exactly it repeats (category, product, line, customer) and what has already been tried: if nothing changed after the first case, the second is confirmation.
 
-The answer usually points to one of two causes: triage set the wrong priority — then the matrix and training get fixed — or capacity can't carry the flow. The second is solved only by a conversation about resources backed by numbers, and that's already [a capacity calculation](/en/blog/support-lead-capacity-planning/). The two conversations must not be mixed: until the cause is named, every solution looks like "work harder".
+The answer usually points to one of two causes: triage set the wrong priority — then the matrix and training get fixed — or capacity can't carry the flow. The second is solved only by a conversation about resources backed by numbers, and that's already [a capacity calculation](/en/blog/lead/support-lead-capacity-planning/). The two conversations must not be mixed: until the cause is named, every solution looks like "work harder".
 
 ## The lesson from a breach
 
@@ -171,7 +171,7 @@ Breaches will happen even with filters. The question is what remains afterwards.
 
 <!-- вилка: свой разбор нарушения — что было изменено в процессе после него. -->
 
-The point of control isn't zero breaches: zero only happens where there's nothing to promise. The point is that no breach becomes news to the customer. In ["The five results of a support lead's work"](/en/blog/support-lead-five-results/) predictability is named the first result, and regular queue control is the cheapest way to get there.
+The point of control isn't zero breaches: zero only happens where there's nothing to promise. The point is that no breach becomes news to the customer. In ["The five results of a support lead's work"](/en/blog/lead/support-lead-five-results/) predictability is named the first result, and regular queue control is the cheapest way to get there.
 
 <!-- lang:he -->
 
@@ -236,7 +236,7 @@ flowchart TD
 
 פנייה בודדת במסנן — מצב עבודה רגיל. שני סיכונים דומים באותה קטגוריה בתוך שבוע — השערה על המערכת. אני בודק איפה בדיוק זה חוזר (קטגוריה, מוצר, קו, לקוח) ומה כבר ניסו: אם אחרי המקרה הראשון לא השתנה כלום, השני הוא אישור.
 
-התשובה מצביעה בדרך כלל על אחת משתי סיבות: המיון קבע דחיפות שגויה — ואז מתקנים את המטריצה ואת ההדרכה — או שאין כושר נשיאה לזרימה. את השנייה פותרים רק בשיחה על משאבים עם מספרים, וזה כבר [חישוב צרכים](/he/blog/support-lead-capacity-planning/). אסור לערבב את שתי השיחות: כל עוד הסיבה לא נקראת בשמה, כל פתרון נראה כמו "לעבוד יותר קשה".
+התשובה מצביעה בדרך כלל על אחת משתי סיבות: המיון קבע דחיפות שגויה — ואז מתקנים את המטריצה ואת ההדרכה — או שאין כושר נשיאה לזרימה. את השנייה פותרים רק בשיחה על משאבים עם מספרים, וזה כבר [חישוב צרכים](/he/blog/lead/support-lead-capacity-planning/). אסור לערבב את שתי השיחות: כל עוד הסיבה לא נקראת בשמה, כל פתרון נראה כמו "לעבוד יותר קשה".
 
 ## השיעור מההפרה
 
@@ -249,4 +249,4 @@ flowchart TD
 
 <!-- вилка: свой разбор нарушения — что было изменено в процессе после него. -->
 
-מטרת הבקרה אינה אפס הפרות: אפס קיים רק במקום שאין מה להבטיח. המטרה היא שאף הפרה לא תהיה חדשות ללקוח. במאמר ["חמש התוצאות של ראש התמיכה"](/he/blog/support-lead-five-results/) התוצאה הראשונה נקראת צפיות, ובקרת תור קבועה היא הדרך הזולה ביותר להגיע אליה.
+מטרת הבקרה אינה אפס הפרות: אפס קיים רק במקום שאין מה להבטיח. המטרה היא שאף הפרה לא תהיה חדשות ללקוח. במאמר ["חמש התוצאות של ראש התמיכה"](/he/blog/lead/support-lead-five-results/) התוצאה הראשונה נקראת צפיות, ובקרת תור קבועה היא הדרך הזולה ביותר להגיע אליה.

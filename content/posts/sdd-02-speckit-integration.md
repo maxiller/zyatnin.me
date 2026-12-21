@@ -45,7 +45,7 @@ Spec-driven development — про правила, а не про чистый �
 
 Самая обидная ошибка — считать `specs/` «документацией рядом». Спека меняется вместе с кодом и живёт в git по тем же правилам: отдельный коммит, ревью диффа.
 
-Пока я пишу этот пост, девять каталогов `specs/003…011` лежат в рабочем дереве неотслеживаемыми. Такую спеку нельзя ревьюить, на неё нельзя сослаться из кода, агент не найдёт её в истории. Поэтому в [пост-мортеме серии](/ru/dev/blog/sdd-12-converge-and-series-postmortem/) их коммит — отдельный action item. Spec-driven development ломается не когда плохо пишут спеки, а когда их забывают коммитить.
+Пока я пишу этот пост, девять каталогов `specs/003…011` лежат в рабочем дереве неотслеживаемыми. Такую спеку нельзя ревьюить, на неё нельзя сослаться из кода, агент не найдёт её в истории. Поэтому в [пост-мортеме серии](/ru/blog/dev/sdd-12-converge-and-series-postmortem/) их коммит — отдельный action item. Spec-driven development ломается не когда плохо пишут спеки, а когда их забывают коммитить.
 
 ## Что получилось
 
@@ -60,7 +60,7 @@ Spec-driven development — про правила, а не про чистый �
 
 ---
 
-[← Пост 1: зачем проекту конституция](/ru/dev/blog/sdd-01-constitution-and-specs/) · [Пост 3: `/speckit.constitution` →](/ru/dev/blog/sdd-03-constitution-five-principles/)
+[← Пост 1: зачем проекту конституция](/ru/blog/dev/sdd-01-constitution-and-specs/) · [Пост 3: `/speckit.constitution` →](/ru/blog/dev/sdd-03-constitution-five-principles/)
 
 <!-- lang:en -->
 
@@ -90,7 +90,7 @@ Numbers in `specs/` are not cosmetic: links and sorting depend on them. `001-con
 
 The most annoying mistake is treating `specs/` as "documentation on the side". A spec changes together with the code and lives in git by the same rules: its own commit, a reviewed diff.
 
-As I write this post, nine `specs/003…011` directories sit untracked in my working tree. Such a spec cannot be reviewed or referenced from code, and the agent will not find it in history. That is why committing them is a separate action item in the [series post-mortem](/en/dev/blog/sdd-12-converge-and-series-postmortem/). Spec-driven development breaks not when specs are written badly, but when they are forgotten in the working tree.
+As I write this post, nine `specs/003…011` directories sit untracked in my working tree. Such a spec cannot be reviewed or referenced from code, and the agent will not find it in history. That is why committing them is a separate action item in the [series post-mortem](/en/blog/dev/sdd-12-converge-and-series-postmortem/). Spec-driven development breaks not when specs are written badly, but when they are forgotten in the working tree.
 
 ## What came out of it
 
@@ -105,7 +105,7 @@ On every request the agent has context that needs no re-explaining: the constitu
 
 ---
 
-[← Post 1: why a project needs a constitution](/en/dev/blog/sdd-01-constitution-and-specs/) · [Post 3: `/speckit.constitution` →](/en/dev/blog/sdd-03-constitution-five-principles/)
+[← Post 1: why a project needs a constitution](/en/blog/dev/sdd-01-constitution-and-specs/) · [Post 3: `/speckit.constitution` →](/en/blog/dev/sdd-03-constitution-five-principles/)
 
 <!-- lang:he -->
 
@@ -135,7 +135,7 @@ Spec-driven development עוסק בכללים, לא בדף חלק. לכן לא �
 
 הטעות המעצבנת ביותר היא להתייחס ל-`specs/` כ"דוקומנטציה בצד". מפרט משתנה יחד עם הקוד וחי ב-git לפי אותם כללים: commit משלו, diff שעובר review.
 
-בזמן שאני כותב את הפוסט, תשע תיקיות `specs/003…011` יושבות בעץ העבודה בלי מעקב. מפרט כזה אי אפשר לבדוק ב-review או לקשר אליו מהקוד, והסוכן לא ימצא אותו בהיסטוריה. לכן ה-commit שלהן הוא סעיף פעולה נפרד ב[פוסט-מורטם של הסדרה](/he/dev/blog/sdd-12-converge-and-series-postmortem/). Spec-driven development נשבר לא כשכותבים מפרטים גרועים, אלא כששוכחים אותם בעץ העבודה.
+בזמן שאני כותב את הפוסט, תשע תיקיות `specs/003…011` יושבות בעץ העבודה בלי מעקב. מפרט כזה אי אפשר לבדוק ב-review או לקשר אליו מהקוד, והסוכן לא ימצא אותו בהיסטוריה. לכן ה-commit שלהן הוא סעיף פעולה נפרד ב[פוסט-מורטם של הסדרה](/he/blog/dev/sdd-12-converge-and-series-postmortem/). Spec-driven development נשבר לא כשכותבים מפרטים גרועים, אלא כששוכחים אותם בעץ העבודה.
 
 ## מה יצא מזה
 
@@ -150,4 +150,4 @@ Spec-driven development עוסק בכללים, לא בדף חלק. לכן לא �
 
 ---
 
-[← פוסט 1: למה פרויקט צריך חוקה](/he/dev/blog/sdd-01-constitution-and-specs/) · [פוסט 3: `/speckit.constitution` →](/he/dev/blog/sdd-03-constitution-five-principles/)
+[← פוסט 1: למה פרויקט צריך חוקה](/he/blog/dev/sdd-01-constitution-and-specs/) · [פוסט 3: `/speckit.constitution` →](/he/blog/dev/sdd-03-constitution-five-principles/)

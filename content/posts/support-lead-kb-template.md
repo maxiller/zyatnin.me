@@ -72,7 +72,7 @@ translations:
 
 ## Владелец КБ без отдельной ставки
 
-Шаблон решает проблему структуры, но не времени: статьи стареют и дублируются. В статье [«KCS в рабочем потоке: статья пишется в момент решения»](/ru/blog/support-lead-kcs-workflow/) за это отвечает владелец базы знаний. На практике это инженер с выделенными часами в неделю и мандатом менять чужие статьи. Его работа:
+Шаблон решает проблему структуры, но не времени: статьи стареют и дублируются. В статье [«KCS в рабочем потоке: статья пишется в момент решения»](/ru/blog/lead/support-lead-kcs-workflow/) за это отвечает владелец базы знаний. На практике это инженер с выделенными часами в неделю и мандатом менять чужие статьи. Его работа:
 
 1. **Ревизия по сигналам.** Не «перечитать всё», а посмотреть, какие статьи отметили как неполезные, где появились дубли, что перестали открывать.
 2. **Слияние и чистка.** Две статьи про одно хуже одной: читатель выбирает неверную. Дубли сливаются, устаревшее уходит в архив.
@@ -139,7 +139,7 @@ The example also removes the main fear: writing to the template is faster than f
 
 ## A KB owner without a separate headcount
 
-The template solves structure but not time: articles age and get duplicated. In ["KCS in the workflow: the article is written at the moment of solving"](/en/blog/support-lead-kcs-workflow/) this is the knowledge base owner's job. In practice it's an engineer with dedicated hours per week and a mandate to change other people's articles. The work:
+The template solves structure but not time: articles age and get duplicated. In ["KCS in the workflow: the article is written at the moment of solving"](/en/blog/lead/support-lead-kcs-workflow/) this is the knowledge base owner's job. In practice it's an engineer with dedicated hours per week and a mandate to change other people's articles. The work:
 
 1. **Review by signals.** Not "reread everything" but looking at which articles were marked unhelpful, where duplicates appeared, what stopped being opened.
 2. **Merging and cleaning.** Two articles about the same thing are worse than one: the reader picks the wrong one. Duplicates get merged, the obsolete goes to the archive.
@@ -206,7 +206,7 @@ The template, the example and the owner are the three things that turn drafts fr
 
 ## בעל בסיס הידע בלי משרה נפרדת
 
-התבנית פותרת את בעיית המבנה אבל לא את בעיית הזמן: מאמרים מתיישנים ומשתכפלים. במאמר ["KCS בזרימת העבודה: המאמר נכתב ברגע הפתרון"](/he/blog/support-lead-kcs-workflow/) זה התפקיד של בעל בסיס הידע. בפועל זה מוקדן עם שעות מוקצות בשבוע ומנדט לשנות מאמרים של אחרים. העבודה שלו:
+התבנית פותרת את בעיית המבנה אבל לא את בעיית הזמן: מאמרים מתיישנים ומשתכפלים. במאמר ["KCS בזרימת העבודה: המאמר נכתב ברגע הפתרון"](/he/blog/lead/support-lead-kcs-workflow/) זה התפקיד של בעל בסיס הידע. בפועל זה מוקדן עם שעות מוקצות בשבוע ומנדט לשנות מאמרים של אחרים. העבודה שלו:
 
 1. **בחינה לפי אותות.** לא "לקרוא הכל מחדש" אלא לראות אילו מאמרים סומנו כלא מועילים, איפה הופיעו כפילויות, מה הפסיקו לפתוח.
 2. **איחוד וניקוי.** שני מאמרים על אותו דבר גרועים מאחד: הקורא בוחר את הלא נכון. כפילויות מאוחדות, מיושן עובר לארכיון.

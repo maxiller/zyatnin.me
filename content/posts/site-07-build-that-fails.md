@@ -62,7 +62,7 @@ flowchart TD
 
 Потом он читает сами шаблоны. Регулярное выражение вылавливает каждое обращение вида `i18n.hero.title`, и для каждого проверяется, что строка существует во всех трёх языках. Это ловит ошибку, невидимую в браузере: страница собралась, подпись просто исчезла.
 
-Третье правило — дисциплина ветвей, разделение строк по видам из [второй статьи серии](/ru/dev/blog/site-02-two-views-one-content/): шаблон вида «Инженер» не имеет права читать `leader.*`, а шаблон «Лидера» — `dev.*`. Без него поломка тихая: страница собирается с подписью соседнего вида, и заметить это можно только глазами в нужной комбинации языка и маршрута. Оговорка: у `/` без JavaScript и `/404.html` языкового контекста нет, а подписи нужны. Скрипт понимает запись `i18n.ru.views.dev` и проверяет её как ключ `views.dev` во всех трёх файлах, так что паритет и запрет на чужую ветвь действуют и там.
+Третье правило — дисциплина ветвей, разделение строк по видам из [второй статьи серии](/ru/blog/dev/site-02-two-views-one-content/): шаблон вида «Инженер» не имеет права читать `leader.*`, а шаблон «Лидера» — `dev.*`. Без него поломка тихая: страница собирается с подписью соседнего вида, и заметить это можно только глазами в нужной комбинации языка и маршрута. Оговорка: у `/` без JavaScript и `/404.html` языкового контекста нет, а подписи нужны. Скрипт понимает запись `i18n.ru.views.dev` и проверяет её как ключ `views.dev` во всех трёх файлах, так что паритет и запрет на чужую ветвь действуют и там.
 
 ### CSS, который ломается молча
 
@@ -160,7 +160,7 @@ Interface strings live in `src/_data/i18n/` as three files. The script walks the
 
 Then it reads the templates themselves. A regular expression picks up every reference like `i18n.hero.title`, and each one is checked to exist in all three languages. This catches an error invisible in the browser: the page built, the label simply vanished.
 
-The third rule is branch discipline, the split of strings by view from [the second article of the series](/en/dev/blog/site-02-two-views-one-content/): a template of the "Engineer" view has no right to read `leader.*`, and a "Leader" template has none to read `dev.*`. Without it the failure is silent: the page builds with the label of the neighbouring view, and you can only notice it by eye in the right combination of language and route. One caveat: `/` without JavaScript and `/404.html` have no language context, yet they need labels. The script understands the form `i18n.ru.views.dev` and checks it as the key `views.dev` in all three files, so parity and the ban on a foreign branch apply there too.
+The third rule is branch discipline, the split of strings by view from [the second article of the series](/en/blog/dev/site-02-two-views-one-content/): a template of the "Engineer" view has no right to read `leader.*`, and a "Leader" template has none to read `dev.*`. Without it the failure is silent: the page builds with the label of the neighbouring view, and you can only notice it by eye in the right combination of language and route. One caveat: `/` without JavaScript and `/404.html` have no language context, yet they need labels. The script understands the form `i18n.ru.views.dev` and checks it as the key `views.dev` in all three files, so parity and the ban on a foreign branch apply there too.
 
 ### CSS that breaks silently
 
@@ -258,7 +258,7 @@ flowchart TD
 
 אחר כך הוא קורא את התבניות עצמן. ביטוי רגולרי אוסף כל פנייה מהצורה `i18n.hero.title`, ולכל אחת נבדק שהמחרוזת קיימת בשלוש השפות. זה תופס שגיאה שלא נראית בדפדפן: העמוד נבנה, הכיתוב פשוט נעלם.
 
-הכלל השלישי הוא משמעת ענפים, חלוקת המחרוזות לפי תצוגות מ[המאמר השני בסדרה](/he/dev/blog/site-02-two-views-one-content/): תבנית של תצוגת «מהנדס» אינה רשאית לקרוא `leader.*`, ותבנית של «מנהל» — `dev.*`. בלעדיו התקלה שקטה: העמוד נבנה עם כיתוב של התצוגה השכנה, ואפשר להבחין בכך רק בעין, בשילוב הנכון של שפה ומסלול. הסתייגות: ל־`/` בלי JavaScript ול־`/404.html` אין הקשר שפה, אבל הם צריכים כיתובים. הסקריפט מבין את הרישום `i18n.ru.views.dev` ובודק אותו כמפתח `views.dev` בשלושת הקבצים, כך שהשוויון והאיסור על ענף זר חלים גם שם.
+הכלל השלישי הוא משמעת ענפים, חלוקת המחרוזות לפי תצוגות מ[המאמר השני בסדרה](/he/blog/dev/site-02-two-views-one-content/): תבנית של תצוגת «מהנדס» אינה רשאית לקרוא `leader.*`, ותבנית של «מנהל» — `dev.*`. בלעדיו התקלה שקטה: העמוד נבנה עם כיתוב של התצוגה השכנה, ואפשר להבחין בכך רק בעין, בשילוב הנכון של שפה ומסלול. הסתייגות: ל־`/` בלי JavaScript ול־`/404.html` אין הקשר שפה, אבל הם צריכים כיתובים. הסקריפט מבין את הרישום `i18n.ru.views.dev` ובודק אותו כמפתח `views.dev` בשלושת הקבצים, כך שהשוויון והאיסור על ענף זר חלים גם שם.
 
 ### CSS שנשבר בשקט
 
