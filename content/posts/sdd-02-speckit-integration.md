@@ -74,19 +74,19 @@ Spec-driven development is about rules, not a clean slate. So I did not rewrite 
 
 Installing speckit takes a minute and breaks nothing: it adds a `.specify/` directory with the constitution, templates and scripts.
 
-Every feature lives in its own `specs/<NNN>-<slug>/` directory with the same set of artefacts — spec, checklist, plan, research, tasks, contracts. Nothing greenfield-specific: it works in a four-year-old project.
+Every feature lives in its own `specs/<NNN>-<slug>/` directory with the same set of artifacts — spec, checklist, plan, research, tasks, contracts. Nothing greenfield-specific: it works in a four-year-old project.
 
 ## The project already had a source of truth
 
 `uveonbot` already had `docs/CONTRACTS.md` — the formats of events and messages between components. Two sources of truth will contradict each other within a month unless one is put in charge.
 
-The project constitution declared contracts the arbiter of external behaviour. The spec describes *what* and *why*, the contract describes *how it looks on the wire*. To change external behaviour, the contract changes first.
+The project constitution declared contracts the arbiter of external behavior. The spec describes *what* and *why*, the contract describes *how it looks on the wire*. To change external behavior, the contract changes first.
 
 ## Feature numbering
 
-Numbers in `specs/` are not cosmetic: links and sorting depend on them. `001-control-plane-config` is the control module, the first one planned down to tasks; `002-next-payload-trace` is the "one line in the log" feature the series is built on. A number is assigned once, and cancelled directories are never reused. Boring — and that is why it works.
+Numbers in `specs/` are not cosmetic: links and sorting depend on them. `001-control-plane-config` is the control module, the first one planned down to tasks; `002-next-payload-trace` is the "one line in the log" feature the series is built on. A number is assigned once, and canceled directories are never reused. Boring — and that is why it works.
 
-## Specs are artefacts too
+## Specs are artifacts too
 
 The most annoying mistake is treating `specs/` as "documentation on the side". A spec changes together with the code and lives in git by the same rules: its own commit, a reviewed diff.
 
@@ -98,7 +98,7 @@ As I write this post, nine `specs/003…011` directories sit untracked in my wor
 | --- | --- |
 | `.specify/memory/` (constitution) | How do we work at all? |
 | `specs/<NNN>/spec.md` | What and why are we doing in this feature? |
-| `docs/CONTRACTS.md` | What does external behaviour look like? |
+| `docs/CONTRACTS.md` | What does external behavior look like? |
 | code and tests | How does it actually work? |
 
 On every request the agent has context that needs no re-explaining: the constitution and the spec live in the repository, not in my head.
@@ -125,7 +125,7 @@ Spec-driven development עוסק בכללים, לא בדף חלק. לכן לא �
 
 ל-`uveonbot` כבר היה `docs/CONTRACTS.md` — הפורמטים של אירועים והודעות בין רכיבים. שני מקורות אמת יסתרו זה את זה תוך חודש, אם לא קובעים מי מהם הראשי.
 
-חוקת הפרויקט קבעה שהחוזים הם הבורר בכל הנוגע להתנהגות חיצונית. המפרט מתאר *מה* ו*למה*, החוזה — *איך זה נראה על החוט*. כדי לשנות התנהגות חיצונית, קודם משנים את החוזה.
+חוקת הפרויקט קבעה שהחוזים הם הבורר בכל הנוגע להתנהגות חיצונית. המפרט מתאר *מה* ו*למה*, החוזה — *איך זה נראה בתעבורה*. כדי לשנות התנהגות חיצונית, קודם משנים את החוזה.
 
 ## מספור פיצ'רים
 

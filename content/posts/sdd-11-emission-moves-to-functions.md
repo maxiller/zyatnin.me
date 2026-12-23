@@ -64,7 +64,7 @@ await function_done(ctx, ...)
 
 ## No exceptions
 
-After [post 10](/en/blog/dev/sdd-10-empty-event-investigation/) a question remained: should there be exceptions for terminal and empty cases? "We do not log terminal branches, why the noise" sounded tempting, but it is exactly the kind of exception that later grows into inexplicable behaviour.
+After [post 10](/en/blog/dev/sdd-10-empty-event-investigation/) a question remained: should there be exceptions for terminal and empty cases? "We do not log terminal branches, why the noise" sounded tempting, but it is exactly the kind of exception that later grows into inexplicable behavior.
 
 The decision: **no exceptions**. If a function picked the next job, the event is always written. "Empty" and "not called" are different situations, and the log must tell them apart.
 
@@ -87,7 +87,7 @@ Emission from `Dispatcher.dispatch` is removed entirely, not commented out: two 
 
 ## The contract did not change
 
-The version stayed **v4.12**. Principle I requires recording changes to external behaviour, and that is unchanged: same name, same fields, same conditions. Only the emission point moved — an internal detail. The reflex "we changed the architecture, bump the version" breeds MAJOR versions with nothing new for consumers, and consumers stop reading them.
+The version stayed **v4.12**. Principle I requires recording changes to external behavior, and that is unchanged: same name, same fields, same conditions. Only the emission point moved — an internal detail. The reflex "we changed the architecture, bump the version" breeds MAJOR versions with nothing new for consumers, and consumers stop reading them.
 
 ## Why this is cheap
 

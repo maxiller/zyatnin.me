@@ -105,15 +105,15 @@ Each recurring request looks normal: it came in, was worked out, answered, close
 
 - **Team hours.** Every repetition is analysis from scratch: the same search, the same checks.
 - **Client trust.** Someone writing for the third time in a month and hearing "have you tried..." draws a conclusion not about the product but about support.
-- **Knowledge that doesn't settle.** The workaround stays in an engineer's head and in one closed ticket, and leaves with the engineer on holiday or to another team.
+- **Knowledge that doesn't settle.** The workaround stays in an engineer's head and in one closed ticket, and leaves with the engineer on vacation or to another team.
 
-The standard report won't show the repeats: it groups tickets by category, while a problem lives in a cause, and two tickets from different categories can share one failure mechanism. Repeats have to be found at the weekly review and in a search across request texts.
+The standard report won't show the repeats: it groups tickets by category, while a problem lives in a cause, and two tickets from different categories can share one failure mechanizm. Repeats have to be found at the weekly review and in a search across request texts.
 
 ## The rule of three requests
 
 Three requests in a month with one cause are not three tickets but one problem record. One request is an accident, two a coincidence, three a pattern. To keep the rule from becoming a formality, three clarifications matter:
 
-- **One cause, not one text.** Clients describe the same thing in different words, so you count by the mechanism the engineer established.
+- **One cause, not one text.** Clients describe the same thing in different words, so you count by the mechanizm the engineer established.
 - **The window is a month.** Over a year the problem eats more than its solution is worth; in a week rare problems won't gather three requests.
 - **Anyone notices, not only the lead.** Otherwise the rule lives until the first busy week. The team names the repeats at the weekly review, the lead confirms.
 
@@ -137,7 +137,7 @@ The backward arrow is what sets a record apart from a ticket: until the cause is
 
 A record is a short document that outlives any single request and is read by people who took no part in the analysis. It has six blocks: cause, owner, scale, workaround, a link to the KB article, and the route to product. Records usually break on two of them.
 
-**Cause.** A mechanism, not a symptom: not "access issues" but "after a password change, old sessions are not invalidated". Such a cause can be checked, handed to product and closed.
+**Cause.** A mechanizm, not a symptom: not "access issues" but "after a password change, old sessions are not invalidated". Such a cause can be checked, handed to product and closed.
 
 **Owner.** A name, not a team. The owner doesn't have to fix things personally: they have the authority to decide what happens to the problem, and they remember the context. A record without an owner is the same ticket, only longer.
 

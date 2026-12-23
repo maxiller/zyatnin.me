@@ -111,7 +111,7 @@ The version bump sounds bureaucratic, but it answers the compatibility question 
 
 ## What changed in working with the agent
 
-Previously a request to "add a field to an event" could end with a rewritten neighbouring event because it looked more logical to the agent. Now one phrase stops the work: "that is against principle I". More often the agent, having read the constitution at session start, asks on its own: "We need to update `docs/CONTRACTS.md` and bump the MINOR version first — shall I?"
+Previously a request to "add a field to an event" could end with a rewritten neighboring event because it looked more logical to the agent. Now one phrase stops the work: "that is against principle I". More often the agent, having read the constitution at session start, asks on its own: "We need to update `docs/CONTRACTS.md` and bump the MINOR version first — shall I?"
 
 ## A constitution works while it is short
 

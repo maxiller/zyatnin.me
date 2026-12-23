@@ -61,7 +61,7 @@ translations:
 <!-- lang:en -->
 
 <h2>Introduction</h2>
-<p>Measuring {{L3 | third-line support}} support team effectiveness is a non-trivial task. Standard metrics (closed tickets, response time) don't account for incident complexity and solution quality. In this article, I present a comprehensive KPI system based on ITIL methodology.</p>
+<p>Measuring the effectiveness of an {{L3 | third-line support}} support team is not trivial. Standard metrics (closed tickets, response time) ignore the complexity of incidents and the quality of solutions. In this article, I present a comprehensive KPI system based on ITIL methodology.</p>
 
 <h2>Block A (70%): Weighted SLA with Complexity Coefficients</h2>
 <p>The main evaluation block accounts for task priority and complexity. Each priority has its target {{SLA | Service Level Agreement — the service commitment made to a customer}} and weight:</p>
@@ -73,22 +73,27 @@ translations:
 </ul>
 
 <h2>Complexity Modifiers</h2>
-<p>Additional coefficients account for task specifics:</p>
+<p>Additional coefficients account for the specifics of each task:</p>
 <ul>
-<li><strong>R&D Interaction</strong> (×1.3) — tasks requiring coordination with the development team</li>
-<li><strong>Astra Linux Security Modules</strong> (×1.5) — working with certified security systems</li>
-<li><strong>Multi-service Incident</strong> (×1.4) — affecting multiple TermiDesk components</li>
-<li><strong>Proactive Detection</strong> (×1.2) — engineer discovered the issue before customer report</li>
+<li><strong>R&D collaboration</strong> (×1.3) — tasks that require coordination with the development team</li>
+<li><strong>Astra Linux closed software environment / mandatory integrity control</strong> (×1.5) — work with certified security systems</li>
+<li><strong>Multi-service incident</strong> (×1.4) — affects several TermiDesk components</li>
+<li><strong>Proactive detection</strong> (×1.2) — the engineer found the problem before the customer reported it</li>
 </ul>
 
 <h2>Proactivity Scoring</h2>
 <p>Proactivity is a separate metric in Block A. It measures incidents prevented or discovered independently: log analysis, metric monitoring, automated checks. This encourages engineers to be proactive rather than purely reactive.</p>
 
 <h2>Block B (30%): Personal, Group, and Corporate Responsibility</h2>
-<p>Block B is divided into three levels: Personal (40%) covers schedule adherence, documentation quality, and training. Group (35%) covers peer assistance, knowledge sharing, and mentoring. Corporate (25%) covers process improvement, initiatives, and feedback.</p>
+<p>Block B is divided into three levels:</p>
+<ul>
+<li><strong>Personal (40%)</strong> — keeping to the work schedule, documentation quality, training</li>
+<li><strong>Group (35%)</strong> — helping colleagues, knowledge sharing, mentoring</li>
+<li><strong>Corporate (25%)</strong> — taking part in process improvement, initiatives, feedback</li>
+</ul>
 
 <h2>Pilot Period</h2>
-<p>KPI system implementation requires a 2-3 month pilot. During this period, metrics are collected but don't affect evaluation. The goal is coefficient and threshold calibration on the team's actual data.</p>
+<p>Rolling out the KPI system requires a pilot period of 2–3 months. During this time metrics are collected but don't affect evaluations. The goal is to calibrate the coefficients and thresholds on the team's real data.</p>
 
 <h2>Data Collection Methodology</h2>
 <p>Block A data is collected automatically via Jira API: response time, resolution time, priority, category. Block B data comes through regular manager evaluations and peer review. Collection automation is critical for objectivity.</p>
@@ -99,31 +104,42 @@ translations:
 <!-- lang:he -->
 
 <h2>מבוא</h2>
-<p>מדידת יעילות צוות תמיכה {{L3 | קו תמיכה שלישי}} היא משימה לא טריוויאלית. מדדים סטנדרטיים (כרטיסים שנסגרו, זמן תגובה) לא מתחשבים במורכבות האירועים ובאיכות הפתרונות. במאמר זה אציג מערכת KPI מקיפה המבוססת על מתודולוגיית ITIL.</p>
+<p>מדידת היעילות של צוות תמיכה {{L3 | קו התמיכה השלישי}} היא משימה לא פשוטה. מדדים מקובלים (מספר הפניות שנסגרו, זמן תגובה) לא מביאים בחשבון את מורכבות התקלות ואת איכות הפתרונות. במאמר הזה אציג מערכת KPI מקיפה המבוססת על מתודולוגיית ITIL.</p>
 
-<h2>בלוק A (70%): SLA משוקלל עם מקדמי מורכבות</h2>
-<p>בלוק ההערכה העיקרי מתחשב בעדיפות המשימה ובמורכבותה. לכל עדיפות יש {{SLA | Service Level Agreement — הסכם רמת השירות עם הלקוח}} יעד ומשקל:</p>
+<h2>בלוק A (‏70%): SLA משוקלל עם מקדמי מורכבות</h2>
+<p>בלוק ההערכה העיקרי מביא בחשבון את עדיפות המשימה ואת מורכבותה. לכל עדיפות יש יעד {{SLA | Service Level Agreement — הסכם רמת השירות עם הלקוח}} ומשקל משלה:</p>
 <ul>
-<li><strong>P1 (קריטי)</strong> — SLA 4 שעות, משקל 4.0. כשל שירות מלא.</li>
-<li><strong>P2 (גבוה)</strong> — SLA 8 שעות, משקל 2.5. ירידה משמעותית בפונקציונליות.</li>
-<li><strong>P3 (בינוני)</strong> — SLA 24 שעות, משקל 1.5. דגרדציה חלקית.</li>
-<li><strong>P4 (נמוך)</strong> — SLA 72 שעות, משקל 1.0. בעיות קוסמטיות.</li>
+<li><strong>P1 (קריטי)</strong> — ‏SLA של 4 שעות, משקל 4.0. השבתה מלאה של השירות.</li>
+<li><strong>P2 (גבוה)</strong> — ‏SLA של 8 שעות, משקל 2.5. פגיעה משמעותית בתפקוד.</li>
+<li><strong>P3 (בינוני)</strong> — ‏SLA של 24 שעות, משקל 1.5. פגיעה חלקית.</li>
+<li><strong>P4 (נמוך)</strong> — ‏SLA של 72 שעות, משקל 1.0. בעיות קוסמטיות.</li>
 </ul>
 
 <h2>מקדמי מורכבות</h2>
-<p>מקדמים נוספים מתחשבים בספציפיקה של המשימות: אינטראקציה עם R&D (×1.3), מודולי אבטחה Astra Linux (×1.5), אירוע רב-שירותי (×1.4), וזיהוי פרואקטיבי (×1.2).</p>
+<p>מקדמים נוספים משקפים את אופי המשימה:</p>
+<ul>
+<li><strong>עבודה עם R&D</strong> (‎×1.3) — משימות שדורשות תיאום עם צוות הפיתוח</li>
+<li><strong>סביבת תוכנה סגורה ובקרת שלמות מחייבת ב-Astra Linux</strong> (‎×1.5) — עבודה עם מערכות אבטחה מוסמכות</li>
+<li><strong>תקלה חוצת שירותים</strong> (‎×1.4) — משפיעה על כמה רכיבים של TermiDesk</li>
+<li><strong>זיהוי יזום</strong> (‎×1.2) — המהנדס גילה את הבעיה לפני שהלקוח פנה</li>
+</ul>
 
-<h2>ניקוד פרואקטיביות</h2>
-<p>פרואקטיביות היא מדד נפרד בבלוק A. היא מודדת אירועים שנמנעו או התגלו באופן עצמאי: ניתוח לוגים, ניטור מדדים, בדיקות אוטומטיות. זה מעודד מהנדסים להיות פרואקטיביים ולא רק ריאקטיביים.</p>
+<h2>הערכת יוזמה</h2>
+<p>יוזמה היא מדד נפרד בבלוק A. היא נמדדת לפי מספר התקלות שהמהנדס מנע או גילה בעצמו: ניתוח לוגים, ניטור מדדים, בדיקות אוטומטיות.</p>
 
-<h2>בלוק B (30%): אחריות אישית, קבוצתית וארגונית</h2>
-<p>בלוק B מחולק לשלוש רמות: אישי (40%) מכסה עמידה בלוח זמנים, איכות תיעוד והכשרה. קבוצתי (35%) מכסה סיוע לעמיתים, שיתוף ידע ומנטורינג. ארגוני (25%) מכסה שיפור תהליכים, יוזמות ומשוב.</p>
+<h2>בלוק B (‏30%): אחריות אישית, צוותית וארגונית</h2>
+<p>בלוק B מחולק לשלוש רמות:</p>
+<ul>
+<li><strong>אישית (40%)</strong> — עמידה בלוח הזמנים, איכות התיעוד, למידה</li>
+<li><strong>צוותית (35%)</strong> — עזרה לעמיתים, שיתוף ידע, חונכות</li>
+<li><strong>ארגונית (25%)</strong> — השתתפות בשיפור תהליכים, יוזמות, משוב</li>
+</ul>
 
 <h2>תקופת פיילוט</h2>
-<p>הטמעת מערכת KPI דורשת תקופת פיילוט של 2-3 חודשים. בתקופה זו מדדים נאספים אך לא משפיעים על ההערכה. המטרה היא כיול מקדמים וסף ערכים על נתוני הצוות בפועל.</p>
+<p>הטמעת מערכת KPI דורשת פיילוט של חודשיים-שלושה. בתקופה הזאת המדדים נאספים אבל לא משפיעים על ההערכה. המטרה היא לכייל את המקדמים ואת ערכי הסף על הנתונים האמיתיים של הצוות.</p>
 
-<h2>מתודולוגיית איסוף נתונים</h2>
-<p>נתוני בלוק A נאספים אוטומטית דרך Jira API: זמן תגובה, זמן פתרון, עדיפות, קטגוריה. נתוני בלוק B מגיעים דרך הערכות מנהל ו-peer review.</p>
+<h2>איסוף הנתונים</h2>
+<p>נתוני בלוק A נאספים אוטומטית דרך Jira API: זמן תגובה, זמן פתרון, עדיפות וקטגוריה. נתוני בלוק B מגיעים מהערכות שוטפות של המנהל ומהערכת עמיתים. האוטומציה של האיסוף חיונית לאובייקטיביות.</p>
 
 <h2>סיכום</h2>
-<p>מערכת KPI דו-בלוקית עם SLA משוקלל ומקדמי מורכבות מספקת הערכה הוגנת שמתחשבת במורכבות האמיתית של עבודת מהנדס L3. תקופות פיילוט וכיול איטרטיבי מבטיחים התאמת מדדים.</p>
+<p>מערכת KPI של שני בלוקים, עם SLA משוקלל ומקדמי מורכבות, מאפשרת הערכה הוגנת שמשקפת את המורכבות האמיתית של עבודת מהנדס L3. תקופת הפיילוט והכיול ההדרגתי שומרים על מדדים רלוונטיים.</p>

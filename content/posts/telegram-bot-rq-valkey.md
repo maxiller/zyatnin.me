@@ -96,31 +96,41 @@ loop.close()</code></pre>
 <p>Telegram bots are a powerful tool for workflow automation. However, processing heavy tasks directly in bot handlers blocks the event loop and leads to response delays. The solution is to separate the async bot (aiogram) from background workers ({{RQ | Redis Queue}} + Valkey).</p>
 
 <h2>System Architecture</h2>
-<p>The complete request processing cycle works as follows: user sends a message → bot receives it via aiogram → bot enqueues a task in RQ via Valkey → RQ worker processes the task → worker sends the result back via Telegram API, linked to the original message.</p>
+<p>The full request cycle looks like this: the user sends a message → the bot receives it via aiogram → the bot enqueues a job in RQ through Valkey → an RQ worker processes the job → the worker sends the result back via the Telegram API as a reply to the original message.</p>
 
 <h2>Bot: Receiving and Enqueueing</h2>
 
 <pre><code><span class="kw">from</span> aiogram <span class="kw">import</span> Bot, Dispatcher, types
+<span class="kw">from</span> redis <span class="kw">import</span> Redis
 <span class="kw">from</span> rq <span class="kw">import</span> Queue
 
 bot = Bot(token=BOT_TOKEN)
 dp = Dispatcher()
+redis_conn = Redis(host=<span class="str">'localhost'</span>, port=<span class="num">6379</span>)
 task_queue = Queue(<span class="str">'telegram'</span>, connection=redis_conn)
 
 @dp.message()
 <span class="kw">async def</span> <span class="fn">handle_message</span>(message: types.Message):
+    <span class="cm"># Enqueue the job without blocking the bot</span>
     task_queue.enqueue(
         <span class="str">'workers.send_text_task'</span>,
         chat_id=message.chat.id,
         text=message.text,
         reply_to=message.message_id
     )
-<span class="kw">await</span> message.reply(<span class="str">"⏳ Processing request..."</span>)</code></pre>
+<span class="kw">await</span> message.reply(<span class="str">"⏳ Processing your request..."</span>)</code></pre>
 
 <h2>Worker: Processing and Responding</h2>
 
-<pre><code><span class="kw">def</span> <span class="fn">send_text_task</span>(chat_id, text, reply_to):
+<pre><code><span class="cm"># workers.py</span>
+<span class="kw">import</span> asyncio
+<span class="kw">from</span> aiogram <span class="kw">import</span> Bot
+
+<span class="kw">def</span> <span class="fn">send_text_task</span>(chat_id, text, reply_to):
+    <span class="cm"># Process the job (this may take a while)</span>
     result = process_heavy_task(text)
+
+    <span class="cm"># Send the result through the bot</span>
     _run_async_task(
         _reply_message(chat_id, result, reply_to)
     )
@@ -128,10 +138,18 @@ task_queue = Queue(<span class="str">'telegram'</span>, connection=redis_conn)
 <span class="kw">async def</span> <span class="fn">_reply_message</span>(chat_id, text, reply_to):
     bot = Bot(token=BOT_TOKEN)
     <span class="kw">await</span> bot.send_message(
-        chat_id=chat_id, text=text,
+        chat_id=chat_id,
+        text=text,
         reply_to_message_id=reply_to
     )
-<span class="kw">await</span> bot.session.close()</code></pre>
+    <span class="kw">await</span> bot.session.close()
+
+<span class="kw">def</span> <span class="fn">_run_async_task</span>(coro):
+    loop = asyncio.new_event_loop()
+    <span class="kw">try</span>:
+        loop.run_until_complete(coro)
+    <span class="kw">finally</span>:
+loop.close()</code></pre>
 
 <h2>ValkeyPersistence for State Storage</h2>
 <p>To track task statuses, we use Valkey (Redis-compatible). FinishedJobRegistry allows the bot to periodically check completed tasks and notify users of results. The worker stores results with TTL to prevent memory bloat.</p>
@@ -148,25 +166,72 @@ task_queue = Queue(<span class="str">'telegram'</span>, connection=redis_conn)
 <!-- lang:he -->
 
 <h2>מבוא</h2>
-<p>בוטים של Telegram הם כלי רב-עוצמה לאוטומציה של תהליכי עבודה. עם זאת, עיבוד משימות כבדות ישירות במטפלי הבוט חוסם את לולאת האירועים ומוביל לעיכובים בתגובות. הפתרון הוא להפריד את הבוט האסינכרוני (aiogram) מעובדי הרקע ({{RQ | Redis Queue}} + Valkey).</p>
+<p>בוטים של Telegram הם כלי רב עוצמה לאוטומציה של תהליכי עבודה. אבל כשמשימות כבדות רצות ישירות בתוך ה-handlers של הבוט, הן חוסמות את ה-event loop והתגובות מתעכבות. הפתרון הוא הפרדה בין בוט אסינכרוני (aiogram) לבין workers שעובדים ברקע ({{RQ | Redis Queue}} + Valkey).</p>
 
 <h2>ארכיטקטורת המערכת</h2>
-<p>מחזור עיבוד הבקשה המלא עובד כך: משתמש שולח הודעה → הבוט מקבל אותה דרך aiogram → הבוט שם משימה בתור RQ דרך Valkey → עובד RQ מעבד את המשימה → העובד שולח את התוצאה בחזרה דרך Telegram API, מקושר להודעה המקורית.</p>
+<p>המסלול המלא של בקשה נראה כך: המשתמש שולח הודעה ← הבוט מקבל אותה דרך aiogram ← הבוט מכניס משימה לתור של RQ דרך Valkey ← ה-worker של RQ מעבד את המשימה ← ה-worker שולח את התוצאה דרך Telegram API כתגובה להודעה המקורית.</p>
 
-<h2>הבוט: קבלה והכנסה לתור</h2>
-<p>הבוט מקבל הודעות דרך aiogram ומכניס משימות לתור RQ. התגובה המיידית מאשרת את קבלת הבקשה, והעיבוד בפועל מתבצע ברקע על ידי העובד.</p>
+<h2>הבוט: קבלת הודעה והכנסה לתור</h2>
 
-<h2>העובד: עיבוד ותגובה</h2>
-<p>העובד מעבד את המשימה ושולח את התוצאה בחזרה דרך Telegram API. פונקציית העזר <code>_run_async_task</code> מאפשרת להריץ קוד אסינכרוני מתוך עובד RQ סינכרוני.</p>
+<pre><code><span class="kw">from</span> aiogram <span class="kw">import</span> Bot, Dispatcher, types
+<span class="kw">from</span> redis <span class="kw">import</span> Redis
+<span class="kw">from</span> rq <span class="kw">import</span> Queue
 
-<h2>ValkeyPersistence לאחסון מצב</h2>
-<p>למעקב אחר סטטוס משימות, אנחנו משתמשים ב-Valkey (תואם Redis). FinishedJobRegistry מאפשר לבוט לבדוק מעת לעת משימות שהושלמו ולהודיע למשתמשים על תוצאות.</p>
+bot = Bot(token=BOT_TOKEN)
+dp = Dispatcher()
+redis_conn = Redis(host=<span class="str">'localhost'</span>, port=<span class="num">6379</span>)
+task_queue = Queue(<span class="str">'telegram'</span>, connection=redis_conn)
+
+@dp.message()
+<span class="kw">async def</span> <span class="fn">handle_message</span>(message: types.Message):
+    <span class="cm"># הכנסת המשימה לתור בלי לחסום את הבוט</span>
+    task_queue.enqueue(
+        <span class="str">'workers.send_text_task'</span>,
+        chat_id=message.chat.id,
+        text=message.text,
+        reply_to=message.message_id
+    )
+<span class="kw">await</span> message.reply(<span class="str">"⏳ הבקשה בטיפול..."</span>)</code></pre>
+
+<h2>ה-worker: עיבוד ותשובה</h2>
+
+<pre><code><span class="cm"># workers.py</span>
+<span class="kw">import</span> asyncio
+<span class="kw">from</span> aiogram <span class="kw">import</span> Bot
+
+<span class="kw">def</span> <span class="fn">send_text_task</span>(chat_id, text, reply_to):
+    <span class="cm"># עיבוד המשימה (עשוי להימשך זמן רב)</span>
+    result = process_heavy_task(text)
+
+    <span class="cm"># שליחת התוצאה דרך הבוט</span>
+    _run_async_task(
+        _reply_message(chat_id, result, reply_to)
+    )
+
+<span class="kw">async def</span> <span class="fn">_reply_message</span>(chat_id, text, reply_to):
+    bot = Bot(token=BOT_TOKEN)
+    <span class="kw">await</span> bot.send_message(
+        chat_id=chat_id,
+        text=text,
+        reply_to_message_id=reply_to
+    )
+    <span class="kw">await</span> bot.session.close()
+
+<span class="kw">def</span> <span class="fn">_run_async_task</span>(coro):
+    loop = asyncio.new_event_loop()
+    <span class="kw">try</span>:
+        loop.run_until_complete(coro)
+    <span class="kw">finally</span>:
+loop.close()</code></pre>
+
+<h2>ValkeyPersistence לשמירת מצב</h2>
+<p>למעקב אחר סטטוס המשימות אנחנו משתמשים ב-Valkey (תואם Redis). בעזרת FinishedJobRegistry הבוט בודק מדי פעם אילו משימות הסתיימו ומעדכן את המשתמשים בתוצאות.</p>
 
 <h2>reply_to_message_id לשרשורים</h2>
-<p>פרט חשוב הוא שמירת ה-message_id המקורי והעברתו ל-reply_to_message_id בעת התגובה. זה יוצר שרשור טבעי בצ'אט ועוזר למשתמש לקשר את התגובה לבקשה שלו.</p>
+<p>פרט חשוב: שומרים את ה-message_id של ההודעה המקורית ומעבירים אותו ב-reply_to_message_id כששולחים תשובה. כך נוצר בצ'אט שרשור טבעי, והמשתמש יכול לקשר בין התשובה לבקשה, במיוחד כשכמה בקשות מטופלות במקביל.</p>
 
 <h2>קונטיינריזציה</h2>
-<p>הבוט והעובדים רצים בקונטיינרים נפרדים בתוך פוד Podman יחיד. Valkey גם רץ בפוד, מספק תקשורת דרך localhost.</p>
+<p>הבוט וה-workers רצים בקונטיינרים נפרדים בתוך אותו פוד של Podman. גם Valkey רץ בפוד, והתקשורת עוברת דרך localhost.</p>
 
 <h2>סיכום</h2>
-<p>הפרדת בוט Telegram לפרונטאנד (aiogram) ובקאנד (עובדי RQ) מבטיחה תגובתיות של הבוט וסקלביליות עיבוד. Valkey משמש גם כמתווך הודעות וגם כמאגר מצב.</p>
+<p>הפרדה של בוט Telegram לצד קדמי (aiogram) ולצד אחורי (workers של RQ) שומרת על תגובתיות הבוט ומאפשרת להרחיב את יכולת העיבוד. Valkey משמש גם כמתווך הודעות וגם כמאגר המצב.</p>

@@ -127,7 +127,7 @@ layout: layouts/base.njk
       {% endfor %}
     </div>
     <div class="section__cta">
-      <a href="/{{ i18n.lang }}/blog/lead/" class="btn btn--ghost">{{ i18n.nav.blog }} →</a>
+      <a href="/{{ i18n.lang }}/blog/lead/" class="btn btn--ghost">{{ i18n.nav.blog }} {{ '←' if i18n.dir == 'rtl' else '→' }}</a>
     </div>
   </div>
 </section>

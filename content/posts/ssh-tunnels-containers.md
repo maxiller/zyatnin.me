@@ -84,6 +84,7 @@ ssh-keyscan -H <span class="str">"$REMOTE_HOST"</span> >> /root/.ssh/known_hosts
 <pre><code><span class="kw">FROM</span> docker.io/library/alpine:3.19
 <span class="kw">RUN</span> apk add --no-cache openssh-client netcat-openbsd
 <span class="kw">COPY</span> tunnel.sh /tunnel.sh
+<span class="kw">COPY</span> ssh_config /etc/ssh/ssh_config
 <span class="kw">RUN</span> chmod +x /tunnel.sh
 <span class="kw">HEALTHCHECK</span> --interval=10s --timeout=5s --retries=3 \
   CMD nc -z localhost 8088 || exit 1
@@ -94,15 +95,21 @@ ssh-keyscan -H <span class="str">"$REMOTE_HOST"</span> >> /root/.ssh/known_hosts
 <pre><code><span class="cm">#!/bin/sh</span>
 <span class="kw">set</span> -euo pipefail
 
+<span class="cm"># Add the host key</span>
 mkdir -p /root/.ssh
-ssh-keyscan -H <span class="str">"$REMOTE_HOST"</span> >> /root/.ssh/known_hosts
+ssh-keyscan -H <span class="str">"$REMOTE_HOST"</span> >> /root/.ssh/known_hosts <span class="num">2</span>>/dev/null
 
+<span class="cm"># Reconnect loop</span>
 <span class="kw">while</span> true; <span class="kw">do</span>
+    echo <span class="str">"[$(date)] Connecting to $REMOTE_HOST..."</span>
     ssh -N -o ServerAliveInterval=<span class="num">30</span> \
+        -o ServerAliveCountMax=<span class="num">3</span> \
         -o ExitOnForwardFailure=yes \
         -L 0.0.0.0:<span class="str">"$LOCAL_PORT"</span>:<span class="str">"$TARGET_HOST"</span>:<span class="str">"$TARGET_PORT"</span> \
         -i /secrets/ssh_key \
         <span class="str">"$SSH_USER"</span>@<span class="str">"$REMOTE_HOST"</span> || true
+
+    echo <span class="str">"[$(date)] Disconnected. Reconnecting in 5s..."</span>
     sleep <span class="num">5</span>
 <span class="kw">done</span></code></pre>
 
@@ -127,25 +134,56 @@ ssh-keyscan -H <span class="str">"$REMOTE_HOST"</span> >> /root/.ssh/known_hosts
 <!-- lang:he -->
 
 <h2>מבוא</h2>
-<p>גישה לשירותים מרוחקים דרך מנהרות SSH היא שיטה סטנדרטית בסביבות ארגוניות. קונטיינריזציה של מנהרות אלו מוסיפה בידוד, מפשטת ניהול ומאפשרת אינטגרציה בתשתית Podman pods.</p>
+<p>גישה לשירותים מרוחקים דרך מנהרות SSH היא פרקטיקה מקובלת בסביבות ארגוניות. הרצת המנהרות בקונטיינרים מוסיפה בידוד, מפשטת את הניהול ומאפשרת לשלב אותן בתשתית שמבוססת על פודים של Podman.</p>
 
 <h2>Containerfile למנהרת SSH</h2>
-<p>הקונטיינר מבוסס על Alpine עם לקוח OpenSSH ו-netcat. סקריפט המנהרה מטפל בחיבור ובחיבור מחדש אוטומטי. HEALTHCHECK מאמת שהפורט המקומי נגיש.</p>
 
-<h2>סקריפט מנהרה (tunnel.sh)</h2>
-<p>הסקריפט משתמש ב-set -euo pipefail לטיפול קפדני בשגיאות. ssh-keyscan מוסיף אוטומטית את מפתח המארח המרוחק. לולאת while אינסופית עם sleep מבטיחה חיבור מחדש אוטומטי.</p>
+<pre><code><span class="kw">FROM</span> docker.io/library/alpine:3.19
+<span class="kw">RUN</span> apk add --no-cache openssh-client netcat-openbsd
+<span class="kw">COPY</span> tunnel.sh /tunnel.sh
+<span class="kw">COPY</span> ssh_config /etc/ssh/ssh_config
+<span class="kw">RUN</span> chmod +x /tunnel.sh
+<span class="kw">HEALTHCHECK</span> --interval=10s --timeout=5s --retries=3 \
+  CMD nc -z localhost 8088 || exit 1
+<span class="kw">ENTRYPOINT</span> ["/tunnel.sh"]</code></pre>
+
+<h2>סקריפט המנהרה (tunnel.sh)</h2>
+
+<pre><code><span class="cm">#!/bin/sh</span>
+<span class="kw">set</span> -euo pipefail
+
+<span class="cm"># הוספת מפתח המארח</span>
+mkdir -p /root/.ssh
+ssh-keyscan -H <span class="str">"$REMOTE_HOST"</span> >> /root/.ssh/known_hosts <span class="num">2</span>>/dev/null
+
+<span class="cm"># לולאת התחברות מחדש</span>
+<span class="kw">while</span> true; <span class="kw">do</span>
+    echo <span class="str">"[$(date)] Connecting to $REMOTE_HOST..."</span>
+    ssh -N -o ServerAliveInterval=<span class="num">30</span> \
+        -o ServerAliveCountMax=<span class="num">3</span> \
+        -o ExitOnForwardFailure=yes \
+        -L 0.0.0.0:<span class="str">"$LOCAL_PORT"</span>:<span class="str">"$TARGET_HOST"</span>:<span class="str">"$TARGET_PORT"</span> \
+        -i /secrets/ssh_key \
+        <span class="str">"$SSH_USER"</span>@<span class="str">"$REMOTE_HOST"</span> || true
+
+    echo <span class="str">"[$(date)] Disconnected. Reconnecting in 5s..."</span>
+    sleep <span class="num">5</span>
+<span class="kw">done</span></code></pre>
 
 <h2>בדיקות תקינות</h2>
-<p>בדיקת תקינות מבוססת netcat מאמתת שהפורט המקומי של המנהרה נגיש. זה מאפשר לקונטיינרים אחרים בפוד להמתין להקמת המנהרה לפני תחילת העבודה.</p>
+<p>בדיקת תקינות (healthcheck) באמצעות netcat מוודאת שהפורט המקומי של המנהרה זמין. כך קונטיינרים אחרים בפוד יכולים להמתין עד שהמנהרה תקום לפני שהם מתחילים לעבוד. את מצב התקינות אפשר לבדוק עם podman healthcheck run.</p>
 
 <h2>העברת פורטים (-L 0.0.0.0:port)</h2>
-<p>פרט קריטי — קשירה ל-0.0.0.0 במקום localhost. בתוך פוד Podman, קונטיינרים מתקשרים דרך מרחב רשת משותף. מנהרה הקשורה ל-0.0.0.0 נגישה לכל קונטיינרי הפוד.</p>
+<p>נקודה חשובה היא האזנה על 0.0.0.0 ולא על localhost. בתוך פוד של Podman הקונטיינרים מתקשרים דרך network namespace משותף. מנהרה שמאזינה על 0.0.0.0 נגישה לכל הקונטיינרים בפוד; מנהרה שמאזינה על 127.0.0.1 נגישה רק לקונטיינר של המנהרה עצמו.</p>
 
 <h2>ניהול known_hosts</h2>
-<p>ssh-keyscan בהפעלת הקונטיינר מוסיף אוטומטית את מפתח המארח המרוחק. לאבטחה משופרת, ניתן לספק known_hosts סטטי דרך volume או Podman secret.</p>
+<p>הפקודה ssh-keyscan מוסיפה את מפתח המארח המרוחק אוטומטית בעליית הקונטיינר. לאבטחה טובה יותר אפשר לספק קובץ known_hosts סטטי דרך volume או Podman secret. כשהמפתחות נטענים מראש, אפשר להשאיר את StrictHostKeyChecking על yes.</p>
 
-<h2>מקרי שימוש</h2>
-<p>אנחנו משתמשים במנהרות SSH בקונטיינרים לגישה ל-Asterisk {{ARI | ממשק REST לטלפוניה}}, מסדי נתונים PostgreSQL ברשתות מאובטחות, ושירותי API הנגישים רק מסגמנטי רשת ספציפיים.</p>
+<h2>דוגמאות שימוש</h2>
+<p>אנחנו משתמשים במנהרות SSH בקונטיינרים כדי לגשת ל-Asterisk {{ARI | ממשק ה-REST של מערכת הטלפוניה}}, למסדי נתונים של PostgreSQL ברשתות מאובטחות ולשירותי API שזמינים רק ממקטעי רשת מסוימים.</p>
+
+<h2>התחברות מחדש אוטומטית</h2>
+<p>לולאת while true אינסופית עם sleep מחדשת את החיבור אוטומטית כשהוא נופל. ServerAliveInterval ו-ServerAliveCountMax מזהים חיבורים «מתים», ו-ExitOnForwardFailure מבטיח יציאה מסודרת כשאי אפשר להעביר את הפורט.</p>
 
 <h2>סיכום</h2>
-<p>מנהרות SSH בקונטיינרים הן דרך אמינה ונוחה לספק גישה מאובטחת לשירותים מרוחקים. בדיקות תקינות, חיבור מחדש אוטומטי ואינטגרציית Podman pod הופכים פתרון זה למוכן לייצור.</p>
+<p>מנהרות SSH בקונטיינרים הן דרך אמינה ונוחה לספק גישה מאובטחת לשירותים מרוחקים. בדיקות תקינות, התחברות מחדש אוטומטית ושילוב בפודים של Podman הופכים את הפתרון למוכן לסביבת ייצור.</p>

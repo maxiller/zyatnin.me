@@ -195,7 +195,7 @@ It is applied exactly once — in `lib/content.js`, at the moment the content fi
 
 A non-obvious detail: the description of an unpublished page is returned, not thrown away. The link checker needs it to tell "the route exists but is not published yet" from "there is no such route at all". A link to a future article loses its anchor and stays as text; the gate does not stop itself from knowing about a delayed article, it simply does not let it into the build.
 
-## The fork: what each build sees
+## The decision point: what each build sees
 
 ```mermaid
 flowchart TD
@@ -357,7 +357,7 @@ flowchart TD
 
 ## טיוטה אינה מאמר נדחה
 
-שני השדות דומים ומשמעותם שונה. `date` הוא לוח זמנים: הטקסט מוכן, התרגומים מוכנים, הכריכות מצוירות, המאמר שוכב במאגר וממתין ליומו. `draft: true` — המאמר לא מוכן כלל: הוא מוסתר בכל תאריך עד שהדגל יוסר.
+שני השדות דומים ומשמעותם שונה. `date` הוא לוח זמנים: הטקסט מוכן, התרגומים מוכנים, העטיפות מצוירות, המאמר שוכב במאגר וממתין ליומו. `draft: true` — המאמר לא מוכן כלל: הוא מוסתר בכל תאריך עד שהדגל יוסר.
 
 הכלל: מאמר נדחה שוכב ב־`main` מוכן לגמרי, טיוטה — אף פעם. טיוטה עובדת במאגר מסוכנת משום שהיא נראית סגורה: מסירים את הדגל, ולייצור עולה טקסט שאיש לא קרא שוב. הבנייה בודקת שהשפות שלמות והמטא־נתונים תקינים, אבל לא את איכות הטקסט.
 

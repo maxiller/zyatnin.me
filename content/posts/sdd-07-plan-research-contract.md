@@ -11,7 +11,7 @@ translations:
     excerpt: "План фичи как четыре документа: research, data-model, контракт события и quickstart. И главная развилка — где эмитить событие."
   en:
     title: "/speckit.plan: research, data-model and the contract before code"
-    excerpt: "A feature plan as four documents: research, data-model, event contract and quickstart. And the main fork — where to emit the event."
+    excerpt: "A feature plan as four documents: research, data-model, event contract and quickstart. And the main choice — where to emit the event."
   he:
     title: "/speckit.plan: research, data-model וחוזה לפני הקוד"
     excerpt: "תוכנית פיצ'ר כארבעה מסמכים: research, data-model, חוזה האירוע ו-quickstart. והפיצול המרכזי — מאיפה לפלוט את האירוע."
@@ -85,7 +85,7 @@ After `/speckit.specify` a feature has eighteen requirements and not a single de
 
 Not "how it should be done in general", but "how it already works for us": where the worker logs `function_payload`, what the job context (`ctx`) holds, where to get `root_job_id` — the identifier of the cascade's root job. That last one turned out to be key: without it the log cannot tell which jobs belong to one chain.
 
-Second finding: INFO and DEBUG are always on, TRACE is switched on by hand for an investigation. So expensive payload serialisation is acceptable on TRACE only — otherwise the feature slows down every installation.
+Second finding: INFO and DEBUG are always on, TRACE is switched on by hand for an investigation. So expensive payload serialization is acceptable on TRACE only — otherwise the feature slows down every installation.
 
 ## `data-model.md`: one event and its fields
 
@@ -102,7 +102,7 @@ The event `function_next_payload`:
 
 If there was no deduplication, `dedupe_key` is absent rather than `null`: "no field" and "empty field" mean different things. And `payload` is written in full, unmasked: it holds the reason the function picked this job. We offset the risk with policy: TRACE is never on permanently and its output is never published.
 
-## The main fork: where to emit
+## The main choice: where to emit
 
 The plan forced an explicit choice. Option one — **in the dispatcher** (`Dispatcher.dispatch`): it knows everything about the cascade, one place, easy to test. Option two — **in each of the five functions** before it reports completion.
 
@@ -110,7 +110,7 @@ The plan chose the dispatcher: one emission point means fewer chances to forget.
 
 ## Contract v4.12 and `quickstart.md`
 
-By principle I, a change to external behaviour is recorded in the contract first: `contracts/function-next-payload.md` appears, and `docs/CONTRACTS.md` is bumped to **v4.12** — before the first line of code.
+By principle I, a change to external behavior is recorded in the contract first: `contracts/function-next-payload.md` appears, and `docs/CONTRACTS.md` is bumped to **v4.12** — before the first line of code.
 
 ```text
 ### function_next_payload  (added in 4.12)
@@ -127,7 +127,7 @@ Example:
 Additive event: consumers unaware of it ignore it.
 ```
 
-The fields are fictional on purpose: real TRACE logs leak tokens. The last artefact, `quickstart.md`, is five lines for a human: "turn on TRACE, run the request, find the line in `journalctl`". A month later they save half an hour of searching.
+The fields are fictional on purpose: real TRACE logs leak tokens. The last artifact, `quickstart.md`, is five lines for a human: "turn on TRACE, run the request, find the line in `journalctl`". A month later they save half an hour of searching.
 
 ---
 

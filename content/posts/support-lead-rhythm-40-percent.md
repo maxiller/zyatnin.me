@@ -13,7 +13,7 @@ translations:
     title: "The lead's rhythm: the 40% rule"
     excerpt: "The mandatory rituals — queue review, weekly review, one-on-ones, QA sampling, status updates — must not cost the lead more than 40% of the working week."
   he:
-    title: "הקצב של מנהל התמיכה: חוק 40%"
+    title: "הקצב של מנהל התמיכה: כלל 40%"
     excerpt: "הטקסים המחייבים — סקירת התור, סיכום השבוע, שיחות 1:1, דגימת QA וסטטוס להנהלה — לא אמורים לעלות למנהל יותר מ-40% מזמן העבודה."
 ---
 
@@ -161,7 +161,7 @@ Why five and not fifteen: a ritual has an owner and a result visible from outsid
 40% is about two days out of five. The rest is needed for work that can't be done in between other things. The threshold is set there for two reasons:
 
 - **Rituals maintain the system; they don't develop it.** They show what's happening but don't change the rules; if all the time goes on observing, nobody is left to change the rules.
-- **A ritual expands to fill the time it's given.** Past half the week, the lead starts optimising rituals instead of the service: nicer reports, more detailed minutes — and not a single change in the rules.
+- **A ritual expands to fill the time it's given.** Past half the week, the lead starts optimizing rituals instead of the service: nicer reports, more detailed minutes — and not a single change in the rules.
 
 I measure it with the same weekly breakdown: a tracker shows tickets, and you need hours. If rituals take more than 40% for two or three weeks running, the right question isn't "how do I speed up" but "what incoming work shouldn't go through me". And if the rituals don't lead to rule changes, they need to be rebuilt, not defended.
 
@@ -171,7 +171,7 @@ The week regularly doesn't add up — incidents don't check the calendar. The ba
 
 1. **Format, not content.** A presentation becomes an email, a sync becomes a channel message.
 2. **Meetings that duplicate something written.** If the outcome could have been read, the meeting isn't needed.
-3. **Rescheduling a one-on-one.** Rescheduling is allowed, cancelling isn't; if it's been rescheduled three weeks in a row, the calendar isn't the problem.
+3. **Rescheduling a one-on-one.** Rescheduling is allowed, canceling isn't; if it's been rescheduled three weeks in a row, the calendar isn't the problem.
 
 The queue review, QA sampling and the weekly review are never cut. Their absence stays invisible for a month: the queue looks fine until half the tickets turn out to be past target, and quality looks acceptable until a client leaves.
 
@@ -189,7 +189,7 @@ The difference between a week with the rule and without it isn't how much gets d
 
 <!-- вилка: своё расписание ритуалов — дни, длительность, кто подстраховывает в отпуске. -->
 
-One last thing: a rhythm that rests only on you is another form of single-point risk. Write a second person into the ritual schedule right away: who runs the queue review, assembles the status and reads the sample when you're away. The check is simple — go on holiday and see what survived.
+One last thing: a rhythm that rests only on you is another single point of failure. Write a second person into the ritual schedule right away: who runs the queue review, assembles the status and reads the sample when you're away. The check is simple — go on vacation and see what survived.
 
 The 40% rule isn't about working less. Management has a price, and it's better paid regularly in small portions than discovered all at once when the year has gone on dispatching.
 
@@ -244,7 +244,7 @@ flowchart TD
 
 למה חמישה ולא חמישה־עשר: לטקס יש בעלים ותוצאה שנראית מבחוץ. פגישה שאחריה שום דבר לא השתנה היא הרגל, וחמישה־עשר טקסים מבטיחים שחצי מהם יהיו בדיוק כאלה.
 
-## חוק 40%
+## כלל 40%
 
 40% הם בערך יומיים מתוך חמישה. שאר הזמן נדרש לעבודה שאי אפשר לעשות בין לבין. הסף נקבע כאן משתי סיבות:
 
@@ -279,4 +279,4 @@ flowchart TD
 
 ודבר אחרון: קצב שנשען רק עליכם הוא עוד צורה של נקודת כשל יחידה. רשמו מיד אדם שני: מי מנהל את סקירת התור, מרכיב את הסטטוס וקורא את הדגימה כשאתם לא שם. הבדיקה פשוטה — צאו לחופשה ותראו מה שרד.
 
-חוק 40% אינו על לעבוד פחות: לניהול יש מחיר, ועדיף לשלם אותו בקביעות ובמנות קטנות מאשר לגלות שהשנה עברה בשיגור פניות.
+כלל 40% אינו על לעבוד פחות: לניהול יש מחיר, ועדיף לשלם אותו בקביעות ובמנות קטנות מאשר לגלות שהשנה עברה בשיגור פניות.

@@ -13,8 +13,8 @@ translations:
     title: "The Five Results of a Support Lead's Work"
     excerpt: "A support lead's work is measured not by closed tickets but by five verifiable results: service predictability, solution quality, team resilience, knowledge, and product feedback."
   he:
-    title: "חמש התוצאות של ראש התמיכה"
-    excerpt: "את עבודת ראש התמיכה מודדים לא בכרטיסים שנסגרו אלא בחמש תוצאות שניתנות לאימות: צפיות השירות, איכות הפתרונות, חוסן הצוות, הידע והמשוב למוצר."
+    title: "חמש התוצאות של מנהל התמיכה"
+    excerpt: "את עבודת מנהל התמיכה מודדים לא בכרטיסים שנסגרו אלא בחמש תוצאות שניתנות לאימות: צפיות השירות, איכות הפתרונות, חוסן הצוות, הידע והמשוב למוצר."
 ---
 
 <!-- lang:ru -->
@@ -148,7 +148,7 @@ flowchart TD
 
 ## Introduction
 
-This is the first article in a series about running support as a managed service. The series follows the logic of a support lead's year: first the strategic frame — what actually counts as a result — then operational processes, knowledge, the team, the external circuit, and metrics.
+This is the first article in a series about running support as a managed service. The series follows the logic of a support lead's year: first the strategic frame — what actually counts as a result — then operational processes, knowledge, the team, the outside world, and metrics.
 
 When I ask support leads how their work is measured, I most often hear the same list: number of closed tickets, average response time, queue size. These are convenient numbers — visible in the tracker every minute, adding up to a feeling that "the system works." But they are numbers of activity, not of result.
 
@@ -156,7 +156,7 @@ A support lead's work is measured not by how many tickets passed through the ser
 
 If you cannot name five results of your work, you are working as a dispatcher. A dispatcher is needed too, but their price is set by the number of tickets processed. A lead should cost more — and this article is about exactly what makes the difference.
 
-## The "did more — means good" trap
+## The "more is better" trap
 
 The most insidious trap in our profession looks like this: the quarter closes with a record number of closed tickets, the team works at its limit, the report looks magnificent. A month later you discover that the share of reopened tickets has grown, clients are increasingly irritated, and engineers are burning out — because "close at any cost" means closing around the problem: without finding the cause, without writing to the knowledge base, without an honest conversation with the client.
 
@@ -199,9 +199,9 @@ mindmap
 
 Predictability means the client, the engineer, and management all know what will happen to a ticket and when. A critical ticket gets a response timer; an escalation to {{L3 | third-line support}} goes out with a clear package and an agreed deadline; an {{SLA | Service Level Agreement — the service commitment made to a customer}} breach is not something that "happens" — it is predicted in advance, and the client is warned before the deadline expires.
 
-The difference between a service that has a regulation and a predictable service shows at the very first failure. In the first case, the regulation exists but lives in a document: a ticket with a burning deadline sits in the general queue, escalation is replaced by a message "we passed it to the relevant team," and the client is the first to learn about the breach. In the second, the regulation is built into the work: criticality is assigned at first touch, deadlines are visible in the queue every day, and breach risk is a reason to act, not to hope.
+The difference between a service that has written procedures and a predictable service shows at the very first failure. In the first case, the procedure exists but lives in a document: a ticket with a burning deadline sits in the general queue, escalation is replaced by a message "we passed it to the relevant team," and the client is the first to learn about the breach. In the second, the procedure is built into the work: criticality is assigned at first touch, deadlines are visible in the queue every day, and breach risk is a reason to act, not to hope.
 
-The sign by which the result is visible: clients never discover SLA breaches. If you learn about a missed deadline from an angry email rather than from your own weekly queue review, there is no predictability yet — only a regulation on paper.
+The sign by which the result is visible: clients never discover SLA breaches. If you learn about a missed deadline from an angry email rather than from your own weekly queue review, there is no predictability yet — only a procedure on paper.
 
 ### 2. Solution quality
 
@@ -215,7 +215,7 @@ The sign: clients do not return with the same problem. Formally — a low share 
 
 The service survives a vacation, an illness, or the departure of a key person without degradation. Knowledge is distributed: a critical skill exists in at least two people, and any incoming ticket is picked up within 15 minutes — not because "a hero is on duty," but because that is the norm, verified by calculation.
 
-Single-point risk is the cheapest to detect and the most expensive when it fires. While the carrier of critical knowledge is present, everything works and the problem seems invented. Then they leave — on vacation, to another company, into burnout — and what nobody was taught leaves with them: how the integration is configured, why the queue fails, where to look for a strange error. The service does not fall instantly; it rots slowly for months while the knowledge is restored by trial and error.
+A single point of failure is the cheapest to detect and the most expensive when it fires. While the holder of critical knowledge is present, everything works and the problem seems invented. Then they leave — on vacation, to another company, into burnout — and what nobody was taught leaves with them: how the integration is configured, why the queue fails, where to look for a strange error. The service does not fall instantly; it rots slowly for months while the knowledge is restored by trial and error.
 
 The sign: one person's absence changes neither the speed nor the quality of the service. If your only integrations specialist goes on vacation and the integrations queue stalls — there is no resilience, there is a single point of failure with a first and last name.
 
@@ -255,7 +255,7 @@ The second practical question is who verifies and how often. Once a month is eno
 
 The main purpose of this list is not self-analysis but a contract with management: here is what I promise to produce, here is how each result is verified, and here are the artifacts by which you will see it at the end of the year.
 
-This conversation is worth having in the first months, before targets are calibrated into metrics. Otherwise the "did more" trap returns — this time as a KPI set by someone else. In practice it looks like this: you arrive with a single page — five results, each with its sign and verification artifact — and ask: "Do you agree that in a year the service should differ in exactly these ways?" The agreement is fixed, and you gain legitimacy: monthly reports on predictability and knowledge are no longer "a substitute for numbers" but the fulfillment of the contract.
+This conversation is worth having in the first months, before targets are calibrated into metrics. Otherwise the "more is better" trap returns — this time as a KPI set by someone else. In practice it looks like this: you arrive with a single page — five results, each with its sign and verification artifact — and ask: "Do you agree that in a year the service should differ in exactly these ways?" The agreement is fixed, and you gain legitimacy: monthly reports on predictability and knowledge are no longer "a substitute for numbers" but the fulfillment of the contract.
 
 Both branches of that conversation:
 
@@ -275,13 +275,13 @@ The second consequence: these same five results become the frame of the year. Se
 
 ## מבוא
 
-זה המאמר הראשון בסדרה על הפיכת התמיכה לשירות מנוהל. הסדרה עוקבת אחרי הלוגיקה של שנת עבודה של ראש תמיכה: קודם המסגרת האסטרטגית — מה בכלל נחשב לתוצאה — ואז תהליכים תפעוליים, ידע, צוות, מעגל החוץ והמדדים.
+זה המאמר הראשון בסדרה על הפיכת התמיכה לשירות מנוהל. הסדרה עוקבת אחרי הלוגיקה של שנת עבודה של מנהל תמיכה: קודם המסגרת האסטרטגית — מה בכלל נחשב לתוצאה — ואז תהליכים תפעוליים, ידע, צוות, מעגל החוץ והמדדים.
 
 כשאני שואל ראשי תמיכה איך נמדדת העבודה שלהם, אני שומע לרוב את אותה רשימה: מספר כרטיסים שנסגרו, זמן תגובה ממוצע, גודל התור. אלה מספרים נוחים — רואים אותם במערכת בכל דקה, והם מתלכדים לתחושה ש"המערכת עובדת". אבל אלה מספרים של פעילות, לא של תוצאה.
 
-את עבודת ראש התמיכה מודדים לא בכמה כרטיסים עברו בשירות, אלא במה שהשתנה בשירות בזכות העבודה שלו. ניסחתי לעצמי חמש תוצאות כאלה: צפיות השירות, איכות הפתרונות, חוסן הצוות, בסיס הידע ומשוב למוצר. כל אחת מהן ניתנת לאימות — לא במדד מושלם מהספרות, אלא בארטיפקט קונקרטי שקיים או לא קיים.
+את עבודת מנהל התמיכה מודדים לא בכמה כרטיסים עברו בשירות, אלא במה שהשתנה בשירות בזכות העבודה שלו. ניסחתי לעצמי חמש תוצאות כאלה: צפיות השירות, איכות הפתרונות, חוסן הצוות, בסיס הידע ומשוב למוצר. כל אחת מהן ניתנת לאימות — לא במדד מושלם מהספרות, אלא בארטיפקט קונקרטי שקיים או לא קיים.
 
-אם אינך יכול לנקוב בחמש תוצאות של העבודה שלך — אתה עובד כמוקדן. גם מוקדן נחוץ, אבל המחיר שלו נקבע לפי מספר הכרטיסים שעיבד. ראש תמיכה צריך לעלות יותר — והמאמר הזה הוא בדיוק על מה.
+אם אינך יכול לנקוב בחמש תוצאות של העבודה שלך — אתה עובד כמוקדן. גם מוקדן נחוץ, אבל המחיר שלו נקבע לפי מספר הכרטיסים שעיבד. מנהל תמיכה צריך לעלות יותר — והמאמר הזה הוא בדיוק על מה.
 
 ## המלכודת של «עשינו יותר — סימן טוב»
 
@@ -289,7 +289,7 @@ The second consequence: these same five results become the frame of the year. Se
 
 יש לזה סיבה שיטתית: כשהמדד המובן היחיד הוא "עשינו יותר", הצוות מייעל בדיוק אותו. כל מה שלא נכנס למדד הזה — איכות, ידע, מניעת בעיות — הופך "בלתי נראה" ונזנח כברירת מחדל.
 
-הגרוע מכל — המלכודת מקיימת את עצמה, ואת התוצאות יצטרך לתקן אותו ראש תמיכה, כבר בלי משאבים:
+הגרוע מכל — המלכודת מקיימת את עצמה, ואת התוצאות יצטרך לתקן אותו מנהל תמיכה, כבר בלי משאבים:
 
 ```mermaid
 flowchart TD
@@ -301,15 +301,15 @@ flowchart TD
     C --> L["פתיחות מחדש ושחיקה"]:::bad
 ```
 
-שימו לב: אף אחד לא בוחר במלכודת הזאת במכוון. היא נוצרת מעצמה — מתוך דוחות שקל לאסוף, מההרגל למדוד את מה שקל למדוד. התרופה אחת: להחליט מראש אילו תוצאות באמת דרושות מהשירות, ולהסכים איך יאמתו אותן. אלה חמש התוצאות שלהן המאמר.
+שימו לב: אף אחד לא בוחר במלכודת הזאת במכוון. היא נוצרת מעצמה — מתוך דוחות שקל לאסוף, מההרגל למדוד את מה שקל למדוד. התרופה אחת: להחליט מראש אילו תוצאות באמת דרושות מהשירות, ולהסכים איך יאמתו אותן. לחמש התוצאות האלה מוקדש המאמר.
 
-## חמש התוצאות של ראש התמיכה
+## חמש התוצאות של מנהל התמיכה
 
 סקירה של חמש התוצאות — לכל אחת כיוון עבודה משלה וסימן נצפה:
 
 ```mermaid
 mindmap
-  root((חמש התוצאות של ראש התמיכה))
+  root((חמש התוצאות של מנהל התמיכה))
     צפיות השירות
       לקוחות לא מגלים חריגות SLA
     איכות הפתרונות
@@ -328,7 +328,7 @@ mindmap
 
 ההבדל בין שירות שיש לו נוהל לבין שירות צפוי נראה כבר בתקלה הראשונה. במקרה הראשון הנוהל קיים, אבל הוא חי במסמך: כרטיס עם מועד שנשרף יושב בתור הכללי, ההסלמה מוחלפת בהודעה "העברנו לצוות הרלוונטי", והלקוח הוא הראשון לגלות על החריגה. במקרה השני הנוהל מובנה בעבודה: הקריטיות נקבעת במגע הראשון, המועדים נראים בתור בכל יום, וסיכון חריגה הוא סיבה לפעול — לא לקוות.
 
-הסימן: חריגות SLA לא מתגלות על ידי לקוחות. אם אתה למד על פגית מועד ממייל זועם ולא מסקירת התור השבועית שלך — אין עדיין צפיות, יש רק נוהל על הנייר.
+הסימן: חריגות SLA לא מתגלות על ידי לקוחות. אם אתה לומד על פקיעת מועד ממייל זועם ולא מסקירת התור השבועית שלך — אין עדיין צפיות, יש רק נוהל על הנייר.
 
 ### 2. איכות הפתרונות
 
@@ -342,7 +342,7 @@ mindmap
 
 השירות שורד חופשה, מחלה או עזיבה של אדם מפתח בלי ירידה. הידע מפוזר: מיומנות קריטית קיימת אצל לפחות שני אנשים, וכל כרטיס נכנס נתפס תוך 15 דקות — לא כי "גיבור בתור", אלא כי זו נורמה שנבדקת בחישוב.
 
-סיכון נקודתי — הזול ביותר לגילוי והיקר ביותר באירוע. כל עוד נושא הידע הקריטי במקום, הכול עובד ונדמה שהבעיה מדומיינת. ואז הוא הולך — לחופשה, לחברה אחרת, לשחיקה — ואיתו הולך מה שאף אחד לא למד: איך מגדירים את האינטגרציה, למה התור נופל, איפה לחפש שגיאה מוזרה. השירות לא נופל מיד; הוא נרקב לאט במשך חודשים, בזמן שהידע משוחזר בניסוי וטעייה.
+נקודת כשל יחידה היא הזולה ביותר לגילוי והיקרה ביותר כשהיא מתממשת. כל עוד בעל הידע הקריטי במקום, הכול עובד ונדמה שהבעיה מדומיינת. ואז הוא הולך — לחופשה, לחברה אחרת, לשחיקה — ואיתו הולך מה שאף אחד לא למד: איך מגדירים את האינטגרציה, למה התור נופל, איפה לחפש שגיאה מוזרה. השירות לא נופל מיד; הוא נרקב לאט במשך חודשים, בזמן שהידע משוחזר בניסוי וטעייה.
 
 הסימן: היעדרות של אדם אחד לא משנה לא את המהירות ולא את איכות השירות. אם מומחה האינטגרציות היחיד שלך יוצא לחופשה ותור האינטגרציות עומד — אין חוסן, יש נקודת כשל עם שם פרטי ומשפחה.
 
@@ -350,13 +350,13 @@ mindmap
 
 פתרונות מצטברים ונעשה בהם שימוש חוזר. מהנדס שפוגש בעיה מוכרת מחפש בבסיס, ולא בזיכרון של עמיתים; מוצא אי-דיוק — מתקן את המאמר. הבסיס גדל ברגע הפתרון, ולא "מתישהו בזמן הפנוי".
 
-ההסגה האחרונה חשובה יותר משנדמה. "נכתוב מאמר כשנתפנה" — זו הבטחה שלעולם לא מתקיימת: ההתפנות לא תגיע, והקשר של הפתרון — תסמינים, גרסאות, מוקשים — נמחה מהזיכרון תוך ימים. לכן הרגע העובד היחיד לבסיס הידע — פתרון הכרטיס עצמו: מצאת בבסיס — השתמשת; לא מצאת — כתבת, כל עוד הבעיה בראש.
+ההסתייגות האחרונה חשובה יותר משנדמה. "נכתוב מאמר כשנתפנה" — זו הבטחה שלעולם לא מתקיימת: ההתפנות לא תגיע, והקשר של הפתרון — תסמינים, גרסאות, מלכודות — נמחה מהזיכרון תוך ימים. לכן הרגע העובד היחיד לבסיס הידע — פתרון הכרטיס עצמו: מצאת בבסיס — השתמשת; לא מצאת — כתבת, כל עוד הבעיה בראש.
 
 הסימן: חלק הכרטיסים שנפתרו מבסיס הידע גדל. ושני, פחות מובן מאליו: מהנדסים חדשים מגיעים למהירות עבודה מהר יותר — לא צריך שנים כדי לספוג ניסיון ממנחה שיושב לידך.
 
 ### 5. משוב למוצר
 
-התמיכה — הצוות היחיד שמכיר את הבעיות האמיתיות של הלקוחות בהיקף ובהקשר. אבל רשימה של "הכול רע" נזנחת על ידי המוצר — בצדק: בלי היקף ("כמה לקוחות"), מחיר ("כמה שעות תמיכה"), עוקף והצעה קונקרטית זה לא נתונים אלא מצב רוח. משוב עובד כשבעיות חוזרות הופכות לכרטיסים עם הנתונים האלה, ולכל כרטיס יש סטטוס — אושר, נדחה למועד אחר, נדחה.
+התמיכה — הצוות היחיד שמכיר את הבעיות האמיתיות של הלקוחות בהיקף ובהקשר. אבל רשימה של "הכול רע" נזנחת על ידי המוצר — בצדק: בלי היקף ("כמה לקוחות"), מחיר ("כמה שעות תמיכה"), עוקף והצעה קונקרטית זה לא נתונים אלא מצב רוח. משוב עובד כשבעיות חוזרות הופכות לכרטיסים עם הנתונים האלה, ולכל כרטיס יש סטטוס — אושר, נדחה למועד אחר, נפסל.
 
 בלי הלולאה הזאת התמיכה נידונה לשרת את אותן בעיות לנצח — ולהשקיע בהן חלק גדל של הצוות. עם הלולאה כל בעיה שיטתית מקבלת סיכוי לצאת מהזרם סופית: תוקנה במוצר או כוסתה בעוקף ובהוראות.
 
@@ -376,7 +376,7 @@ mindmap
 
 שימו לב: אף ארטיפקט לא דורש נתונים מושלמים או מערכות יקרות. יומן החריגות — רשומות במערכת; דגימת QA — שעה בשבוע על כמה כרטיסים; כרטיס בעיה — מסמך בעמוד אחד. יכולת האימות מושגת במשמעת, לא בתשתית.
 
-השאלה המעשית השנייה — מי בודק ובאיזו תדירות. פעם בחודש מספיק: פחות — התוצאות טבועות ברעש; יותר — הבדיקה הופכת טקס לשם הטקס. לבדוק צריך את ראש התמיכה עצמו: זו לא ביקורת מלמעלה אלא כלי הניהול שלו. ואיסור אחד נוקשה: ארטיפקטים לא צריכים להפוך לדוחות. ברגע שהטבלה "תוצאה → ארטיפקט" מתחילה להתמלא "להנהלה" — היא מתה: ממלאים אותה כדי שלא יהיו שאלות, והיא מפסיקה להראות את האמת. ולהיפך: אין ארטיפקט — אין תוצאה; כן יותר להודות "אנחנו עוד לא עושים את זה" מאשר לדווח על תוצאה שלא קיימת.
+השאלה המעשית השנייה — מי בודק ובאיזו תדירות. פעם בחודש מספיק: פחות — התוצאות טובעות ברעש; יותר — הבדיקה הופכת טקס לשם הטקס. לבדוק צריך את מנהל התמיכה עצמו: זו לא ביקורת מלמעלה אלא כלי הניהול שלו. ואיסור אחד נוקשה: ארטיפקטים לא צריכים להפוך לדוחות. ברגע שהטבלה "תוצאה → ארטיפקט" מתחילה להתמלא "להנהלה" — היא מתה: ממלאים אותה כדי שלא יהיו שאלות, והיא מפסיקה להראות את האמת. ולהיפך: אין ארטיפקט — אין תוצאה; כן יותר להודות "אנחנו עוד לא עושים את זה" מאשר לדווח על תוצאה שלא קיימת.
 
 ## חמש התוצאות כחוזה מול ההנהלה
 
@@ -396,4 +396,4 @@ flowchart TD
 
 הנהלה שהסכימה עם חמש התוצאות מפסיקה לשאול "כמה סגרתם" — ומתחילה לשאול "מה נעשה צפוי יותר" ו"אילו בעיות יצאו למוצר". גם סירוב הוא אות חשוב: מראש ידוע לך איך יעריכו את העבודה שלך.
 
-ההשלכה השנייה: אותן חמש תוצאות הופכות לשלד של השנה. ייצוב השירות — זו צפיות. ידע ושירות עצמי — זה בסיס הידע. הערכה ופיתוח הצוות — חוסן ואיכות. ניתוחי תקלות וכרטיסי בעיות — משוב למוצר. במאמר הבא בסדרה — [גבולות האחריות](/he/blog/lead/support-lead-boundaries/): מה ראש תמיכה עושה בעצמו, מה הוא מעביר לאחרים, וממה הוא פורש במכוון.
+ההשלכה השנייה: אותן חמש תוצאות הופכות לשלד של השנה. ייצוב השירות — זו צפיות. ידע ושירות עצמי — זה בסיס הידע. הערכה ופיתוח הצוות — חוסן ואיכות. ניתוחי תקלות וכרטיסי בעיות — משוב למוצר. במאמר הבא בסדרה — [גבולות האחריות](/he/blog/lead/support-lead-boundaries/): מה מנהל תמיכה עושה בעצמו, מה הוא מעביר לאחרים, וממה הוא פורש במכוון.

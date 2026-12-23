@@ -99,15 +99,16 @@ nmcli connection up br0</code></pre>
 
 <h2>Creating a Bridge with nmcli</h2>
 
-<pre><code><span class="cm"># Create bridge interface</span>
+<pre><code><span class="cm"># Create the bridge interface</span>
 nmcli connection add type bridge ifname br0 con-name br0
 
-<span class="cm"># Configure IP</span>
+<span class="cm"># Configure the IP address (static or DHCP)</span>
 nmcli connection modify br0 ipv4.addresses <span class="str">"192.168.1.100/24"</span>
 nmcli connection modify br0 ipv4.gateway <span class="str">"192.168.1.1"</span>
+nmcli connection modify br0 ipv4.dns <span class="str">"192.168.1.1"</span>
 nmcli connection modify br0 ipv4.method manual
 
-<span class="cm"># Add physical interface as slave</span>
+<span class="cm"># Add the physical interface as a slave</span>
 nmcli connection add type bridge-slave \
   ifname enp0s31f6 master br0
 
@@ -118,21 +119,38 @@ nmcli connection up br0</code></pre>
 <p>The physical interface (enp0s31f6) is added as a bridge-slave. Its own network connection is deactivated — all traffic goes through br0. Important: do this via console or IPMI, as the SSH connection will drop.</p>
 
 <h2>Configuring VM NIC</h2>
-<p>In the VM configuration (virsh edit or virt-manager), the network interface binds to br0. Use virtio for the NIC model — it significantly increases throughput compared to e1000.</p>
+<p>In the VM configuration (virsh edit or virt-manager), attach the network interface to br0:</p>
+
+<pre><code><span class="cm">&lt;!-- Fragment of the VM's XML configuration --&gt;</span>
+&lt;interface type=<span class="str">'bridge'</span>&gt;
+  &lt;source bridge=<span class="str">'br0'</span>/&gt;
+  &lt;model type=<span class="str">'virtio'</span>/&gt;
+&lt;/interface&gt;</code></pre>
 
 <h2>Verification with bridge link and tcpdump</h2>
 
-<pre><code><span class="cm"># Check bridge members</span>
+<pre><code><span class="cm"># Check the bridge members</span>
 bridge link show
 
-<span class="cm"># Monitor bridge traffic</span>
+<span class="cm"># Check traffic on the bridge</span>
 tcpdump -i br0 -n
 
-<span class="cm"># Check ARP table</span>
-ip neigh show dev br0</code></pre>
+<span class="cm"># Check the ARP table</span>
+ip neigh show dev br0
+
+<span class="cm"># Check routing</span>
+ip route show</code></pre>
 
 <h2>Troubleshooting Connectivity</h2>
-<p>If the VM doesn't get a DHCP IP: check STP — for a single bridge, disable it via nmcli. Ensure firewalld isn't blocking bridge traffic. Verify net.bridge.bridge-nf-call-iptables is set to 0.</p>
+<p>If the VM doesn't get an IP address over DHCP, check {{STP | spanning tree protocol}}: for a single bridge you can turn it off with <code>nmcli connection modify br0 bridge.stp no</code>. Make sure firewalld isn't blocking bridge traffic, and check that net.bridge.bridge-nf-call-iptables is set to 0.</p>
+
+<pre><code><span class="cm"># Disable iptables filtering of bridge traffic</span>
+sysctl net.bridge.bridge-nf-call-iptables=<span class="num">0</span>
+sysctl net.bridge.bridge-nf-call-ip6tables=<span class="num">0</span>
+
+<span class="cm"># Or turn off STP for a simple bridge</span>
+nmcli connection modify br0 bridge.stp no
+nmcli connection up br0</code></pre>
 
 <h2>Useful Tips</h2>
 <ul>
@@ -143,52 +161,78 @@ ip neigh show dev br0</code></pre>
 </ul>
 
 <h2>Conclusion</h2>
-<p>KVM bridge networking setup via nmcli is straightforward once you understand the principles. Key points: IP address on br0, physical interface as slave, {{STP | spanning tree protocol}} disabled for simple configurations, and firewall rule verification.</p>
+<p>Setting up KVM bridge networking with nmcli is straightforward once you understand the principles. Key points: the IP address goes on br0, the physical interface is a slave, STP is off for simple setups, and the firewall rules need checking.</p>
 
 <!-- lang:he -->
 
 <h2>מבוא</h2>
-<p>חיבור מכונות וירטואליות KVM לרשתות פיזיות דרך גשרים הוא משימה סטנדרטית למעבדות וסביבות בדיקה. עם זאת, להגדרת bridge ב-Linux יש מלכודות. מאמר זה מספק מדריך שלב אחר שלב עם ניתוח שגיאות נפוצות.</p>
+<p>חיבור מכונות וירטואליות של KVM לרשת הפיזית דרך גשר (bridge) הוא משימה שכיחה במעבדה או בסביבת בדיקות. עם זאת, בהגדרת גשר ב-Linux יש כמה מלכודות. במאמר הזה תמצאו מדריך שלב אחר שלב, כולל הטעויות הנפוצות.</p>
 
-<h2>שגיאה נפוצה: enp0s31f6 כגשר</h2>
-<p>שגיאה נפוצה היא הקצאת כתובת IP ישירות לממשק הפיזי (למשל, enp0s31f6) שמתווסף לגשר. כשיוצרים גשר, ה-IP חייב להיות על br0, לא על הממשק הפיזי.</p>
+<h2>טעות נפוצה: enp0s31f6 בתור הגשר</h2>
+<p>טעות נפוצה היא להגדיר כתובת IP ישירות על הממשק הפיזי (למשל enp0s31f6) שמצורף לגשר. כשיוצרים גשר, כתובת ה-IP צריכה להיות על הממשק br0 ולא על הממשק הפיזי.</p>
 
 <h2>יצירת גשר עם nmcli</h2>
 
-<pre><code><span class="cm"># יצירת ממשק גשר</span>
-nmcli connection add type bridge ifname br0
+<pre><code><span class="cm"># יצירת ממשק הגשר</span>
+nmcli connection add type bridge ifname br0 con-name br0
 
-<span class="cm"># הגדרת IP</span>
+<span class="cm"># הגדרת IP (סטטי או DHCP)</span>
 nmcli connection modify br0 ipv4.addresses <span class="str">"192.168.1.100/24"</span>
 nmcli connection modify br0 ipv4.gateway <span class="str">"192.168.1.1"</span>
+nmcli connection modify br0 ipv4.dns <span class="str">"192.168.1.1"</span>
 nmcli connection modify br0 ipv4.method manual
 
-<span class="cm"># הוספת ממשק פיזי כ-slave</span>
+<span class="cm"># צירוף הממשק הפיזי כ-slave</span>
 nmcli connection add type bridge-slave \
   ifname enp0s31f6 master br0
 
 <span class="cm"># הפעלת הגשר</span>
 nmcli connection up br0</code></pre>
 
-<h2>הוספת ממשק פיזי כ-Slave</h2>
-<p>הממשק הפיזי (enp0s31f6) מתווסף כ-bridge-slave. חיבור הרשת שלו מושבת — כל התעבורה עוברת דרך br0. חשוב: עשו זאת דרך קונסולה או IPMI, כי חיבור SSH יינתק.</p>
+<h2>צירוף הממשק הפיזי כ-slave</h2>
+<p>הממשק הפיזי (enp0s31f6) מצורף לגשר כ-bridge-slave. חיבור הרשת שלו עצמו מושבת, וכל התעבורה עוברת דרך br0. חשוב לעשות זאת מהקונסולה או דרך IPMI, כי חיבור ה-SSH יתנתק.</p>
 
-<h2>הגדרת NIC של VM</h2>
-<p>בתצורת ה-VM (virsh edit או virt-manager), ממשק הרשת מקושר ל-br0. השתמשו ב-virtio לדגם ה-NIC — זה משפר משמעותית את התפוקה.</p>
+<h2>הגדרת כרטיס הרשת של המכונה הווירטואלית</h2>
+<p>בתצורת המכונה הווירטואלית (virsh edit או virt-manager) מחברים את ממשק הרשת ל-br0:</p>
 
-<h2>אימות עם bridge link ו-tcpdump</h2>
-<p>השתמשו ב-bridge link show כדי לבדוק חברי גשר, tcpdump -i br0 לניטור תעבורה, ו-ip neigh show dev br0 לטבלת ARP.</p>
+<pre><code><span class="cm">&lt;!-- קטע מתצורת ה-XML של המכונה הווירטואלית --&gt;</span>
+&lt;interface type=<span class="str">'bridge'</span>&gt;
+  &lt;source bridge=<span class="str">'br0'</span>/&gt;
+  &lt;model type=<span class="str">'virtio'</span>/&gt;
+&lt;/interface&gt;</code></pre>
 
-<h2>פתרון בעיות קישוריות</h2>
-<p>אם ה-VM לא מקבל IP מ-DHCP: בדקו STP — עבור גשר בודד, השביתו אותו דרך nmcli. ודאו ש-firewalld לא חוסם תעבורת bridge. אמתו ש-net.bridge.bridge-nf-call-iptables מוגדר ל-0.</p>
+<h2>בדיקה עם bridge link ו-tcpdump</h2>
+
+<pre><code><span class="cm"># בדיקת הממשקים שבגשר</span>
+bridge link show
+
+<span class="cm"># בדיקת התעבורה בגשר</span>
+tcpdump -i br0 -n
+
+<span class="cm"># בדיקת טבלת ה-ARP</span>
+ip neigh show dev br0
+
+<span class="cm"># בדיקת הניתוב</span>
+ip route show</code></pre>
+
+<h2>פתרון בעיות חיבור</h2>
+<p>אם המכונה הווירטואלית לא מקבלת IP דרך DHCP, בדקו את {{STP | spanning tree protocol}}: כשיש גשר אחד אפשר לכבות אותו עם <code>nmcli connection modify br0 bridge.stp no</code>. ודאו ש-firewalld לא חוסם את תעבורת הגשר, ובדקו ש-net.bridge.bridge-nf-call-iptables מוגדר ל-0.</p>
+
+<pre><code><span class="cm"># ביטול סינון תעבורת הגשר ב-iptables</span>
+sysctl net.bridge.bridge-nf-call-iptables=<span class="num">0</span>
+sysctl net.bridge.bridge-nf-call-ip6tables=<span class="num">0</span>
+
+<span class="cm"># או כיבוי STP בגשר פשוט</span>
+nmcli connection modify br0 bridge.stp no
+nmcli connection up br0</code></pre>
 
 <h2>טיפים שימושיים</h2>
 <ul>
-<li>תמיד הגדירו גשרים דרך קונסולה, לא SSH</li>
-<li>השתמשו ב-virtio ל-NIC של VM — שיפור תפוקה משמעותי</li>
-<li>למספר VLANs, השתמשו ב-VLAN sub-interfaces על הגשר</li>
-<li>תעדו את התצורה — הגדרות רשת קל לאבד בעדכוני מערכת</li>
+<li>הגדירו גשרים תמיד מהקונסולה, לא דרך SSH</li>
+<li>השתמשו ב-virtio בכרטיסי הרשת של המכונות הווירטואליות: זה מגדיל משמעותית את התפוקה</li>
+<li>אם יש כמה VLANs, השתמשו בתתי-ממשקים של VLAN על הגשר</li>
+<li>תעדו את התצורה: הגדרות רשת הולכות לאיבוד בקלות בעדכוני מערכת</li>
 </ul>
 
 <h2>סיכום</h2>
-<p>הגדרת KVM bridge networking דרך nmcli היא ישירה ברגע שמבינים את העקרונות. נקודות מפתח: כתובת IP על br0, ממשק פיזי כ-slave, {{STP | spanning tree protocol}} מושבת לתצורות פשוטות, ואימות כללי firewall.</p>
+<p>הגדרת גשר רשת ל-KVM עם nmcli היא תהליך פשוט ברגע שמבינים את העקרונות. הנקודות החשובות: כתובת ה-IP על br0, הממשק הפיזי כ-slave, כיבוי STP בתצורות פשוטות ובדיקת כללי חומת האש.</p>

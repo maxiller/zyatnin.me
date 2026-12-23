@@ -181,7 +181,7 @@ Three one-page passports, a point A measured by the same rules, thresholds agree
 
 <!-- вилка: свои паспорта трёх–пяти метрик и текущие значения — что стало действием в первый квартал. -->
 
-A live metric changes behaviour, not the report. Which of these mechanisms will survive your vacation is what a [resilience audit](/en/blog/lead/support-lead-resilience-audit/) checks.
+A live metric changes behavior, not the report. Which of these mechanizms will survive your vacation is what a [resilience audit](/en/blog/lead/support-lead-resilience-audit/) checks.
 
 <!-- lang:he -->
 
@@ -242,7 +242,7 @@ flowchart TD
 | זמן לתגובה ראשונה (FRT) | כמה מהר הלקוח מקבל תשובה מהותית | לא מבדיל בין תשובה אנושית לתבניתית, אם ההגדרה לא נקבעה |
 | MTTA — הזמן הממוצע עד אישור הפנייה | מהירות התגובה של המשמרת התורנית | מסתיר את ההתפלגות: הממוצע יכול להיות תקין כשיש כשלים במשמרות מסוימות |
 | MTTR לפי תוצאות — זמן הפתרון הממוצע | כמה זמן הבעיה חיה אצל הלקוח | מערבב עבודת צוות עם המתנה של הלקוח, אם לא מפרידים בין הזמנים |
-| FCR — חלק הפתרונות בפנייה הראשונה | באיזו תדירות מספיק מגע אחד | עולה כשסוגרים באגרסיביות ויורד כשהסיווג כן |
+| FCR — חלק הפתרונות בפנייה הראשונה | באיזו תדירות מספיק מגע אחד | עולה כשסוגרים באגרסיביות ויורד כשמסווגים ביושר |
 | CSAT עם כיסוי | איך הלקוח מעריך את הפתרון | בלי כיסוי אין לו פרשנות: עונים בעיקר מקרי הקצה |
 | חלק הפניות החוזרות | איכות הפתרון, לא מהירות הסגירה | תלוי בשאלה אם פנייה באותו נושא נחשבת חזרה |
 | חלק הפתרונות עם הפניה למאמר | בגרות הידע והפוטנציאל לשירות עצמי | לא מראה אם המאמר עזר: המוקדן יכול היה להפנות ובכל זאת להסביר |

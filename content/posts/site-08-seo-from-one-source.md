@@ -131,7 +131,7 @@ flowchart TD
 
 For a long time I ran SEO as a to-do list. Edit an article title — remember the sitemap. Add a language — add a feed. Move a date — fix `lastmod`. Every such "don't forget" lives in my head, and my head is busy with the text.
 
-There are not many tasks, but they never go away: the site has more than two hundred addresses in three languages and two views, and any content edit touches some of them. A hand-kept list that long, which nobody updates, is not search optimisation but a slowly widening gap between the site and what machines know about it.
+There are not many tasks, but they never go away: the site has more than two hundred addresses in three languages and two views, and any content edit touches some of them. A hand-kept list that long, which nobody updates, is not search optimization but a slowly widening gap between the site and what machines know about it.
 
 {{SEO | search engine optimization — tuning a site for search engines and for social-network previews}} has stopped being a separate stage of work on this site. Everything robots read I derive from the same data the pages are built from, and the build catches any divergence. How two views of the site grew out of a single data field was covered in the [second article of the series](/en/blog/dev/site-02-two-views-one-content/); here the same idea reaches search results.
 
@@ -204,11 +204,11 @@ The block lives in the shared `partials/article-structured-data.njk`. The reason
 - every image from `og:image` is a genuine 1200×630 PNG;
 - internal links resolve, titles and descriptions are not duplicated.
 
-The image size is read from the file header, not from the neighbouring meta tag — and that is the most telling check on the list. The `og:image:width` tag can lie, because a person writes it; the PNG header cannot lie, because it is written by the code that rendered the picture. The rule "I trust the file, not the setting next to it" costs twenty-four bytes of reading.
+The image size is read from the file header, not from the neighboring meta tag — and that is the most telling check on the list. The `og:image:width` tag can lie, because a person writes it; the PNG header cannot lie, because it is written by the code that rendered the picture. The rule "I trust the file, not the setting next to it" costs twenty-four bytes of reading.
 
 ### Why not in the content model
 
-The content model checks the input: are there three language branches, is the tag known, does the `excerpt` fit the allowed length. It does not see the result — and half of what matters lives exactly in the result: the built HTML, the cover file name, the number of alternates on a page. So there are two checks, and they do not replace each other: one guards the data, the other guards the build. There was a separate article in the series about this — about the build that fails before the reader does; here only the division of labour matters.
+The content model checks the input: are there three language branches, is the tag known, does the `excerpt` fit the allowed length. It does not see the result — and half of what matters lives exactly in the result: the built HTML, the cover file name, the number of alternates on a page. So there are two checks, and they do not replace each other: one guards the data, the other guards the build. There was a separate article in the series about this — about the build that fails before the reader does; here only the division of labor matters.
 
 ## What it costs
 
@@ -289,7 +289,7 @@ flowchart TD
 | `article:modified_time` | תאריך שינוי | `updated`, ובלעדיו — `date` |
 | `article:tag` | שורה אחת לכל תגית, בתוויות מהמילון | `tags` ו־`tags.names` |
 | `og:locale`, `og:locale:alternate` | שפת העמוד וכל תרגום קיים | רשימת חלופות ה־`hreflang` |
-| `og:image` | שער המאמר, 1200×630 | הנתיב נגזר מ־`slug` ומהשפה |
+| `og:image` | עטיפת המאמר, 1200×630 | הנתיב נגזר מ־`slug` ומהשפה |
 
 פרט אחד חשוב מהשאר: `og:locale:alternate` מודפס לא מרשימת שפות קבועה בקוד אלא מאותן חלופות כמו `hreflang`. שלוש שפות יש בפרויקט תמיד, אבל תרגום של מאמר מסוים עלול להיות חסר, ואי אפשר להבטיח לרשת חברתית עמוד שאינו קיים. הבדיקה משווה את מספר ה־`og:locale:alternate` למספר התרגומים ונופלת על אי־התאמה.
 
@@ -316,7 +316,7 @@ flowchart TD
 
 ### למה לא במודל התוכן
 
-מודל התוכן בודק את הקלט: האם יש שלושה ענפי שפה, האם התגית מוכרת, האם ה־`excerpt` נכנס באורך המותר. הוא לא רואה את התוצאה — וחצי ממה שמעניין חי דווקא בתוצאה: ה־HTML שנבנה, שם קובץ השער, מספר החלופות בעמוד. לכן יש שתי בדיקות, והן לא מחליפות זו את זו: אחת שומרת על הנתונים, השנייה — על הבנייה. על כך היה מאמר נפרד בסדרה — על בנייה שנופלת לפני הקורא; כאן חשובה רק חלוקת העבודה.
+מודל התוכן בודק את הקלט: האם יש שלושה ענפי שפה, האם התגית מוכרת, האם ה־`excerpt` נכנס באורך המותר. הוא לא רואה את התוצאה — וחצי ממה שמעניין חי דווקא בתוצאה: ה־HTML שנבנה, שם קובץ העטיפה, מספר החלופות בעמוד. לכן יש שתי בדיקות, והן לא מחליפות זו את זו: אחת שומרת על הנתונים, השנייה — על הבנייה. על כך היה מאמר נפרד בסדרה — על בנייה שנופלת לפני הקורא; כאן חשובה רק חלוקת העבודה.
 
 ## כמה זה עולה
 
@@ -339,4 +339,4 @@ flowchart TD
 
 הניסוח שעובד אצלי: אם אפשר לגזור תוצר — גוזרים; אם גזרת — בודקים סטייה. אחרי זה מפת האתר, הפידים, JSON-LD ותגיות OG חדלו להיות משימות והפכו לתופעת לוואי של הבנייה. את מאתיים הכתובות כבר לא צריך לזכור: איש לא זוכר אותן, `npm run build` סופר אותן.
 
-המאמר הבא בסדרה עוסק בשערים, שגם הם נבנים מנתונים: SVG מהכותרת, מהתאריך ומהתגיות, ו־PNG בכל בנייה. הוא יראה אור מאוחר יותר, ולכן כאן רק אזכור, בלי קישור.
+המאמר הבא בסדרה עוסק בעטיפות, שגם הן נבנות מנתונים: SVG מהכותרת, מהתאריך ומהתגיות, ו־PNG בכל בנייה. הוא יראה אור מאוחר יותר, ולכן כאן רק אזכור, בלי קישור.

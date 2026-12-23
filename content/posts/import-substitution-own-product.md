@@ -9,7 +9,7 @@ translations:
     excerpt: "Почему после отказа от чужого продукта обе стороны продолжают ждать, что «сосед знает лучше», и откуда берётся продукт, за который никто не отвечает."
   en:
     title: "The import-substitution trap: nobody cares about their own product"
-    excerpt: "Why both sides keep waiting for the neighbour who supposedly knows better, and where a product nobody owns comes from."
+    excerpt: "Why both sides keep waiting for the neighbor who supposedly knows better, and where a product nobody owns comes from."
   he:
     title: "מלכודת החלפת היבוא: לאף אחד לא אכפת מהמוצר שלו"
     excerpt: "למה גם אחרי שעוברים ממוצר זר שני הצדדים ממשיכים לחכות לשכן שיודע יותר, ואיך נולד מוצר שאין לו בעלים."
@@ -107,13 +107,13 @@ flowchart TD
 
 There is a conversation I have heard almost word for word at three different companies. The customer calls a meeting and says: "We need our own product now that the foreign one is gone. Make it work the same, only better and cheaper." Six months later the same meeting sounds different: "Why doesn't this work? We told you what we wanted." And on the vendor's side sit people who have been unable to close the same task for a month, because nobody ever told them what "right" means.
 
-Both sides sincerely believe the problem is the other side. And both, if you dig, behave the same way: they wait for the neighbour who supposedly knows better.
+Both sides sincerely believe the problem is the other side. And both, if you dig, behave the same way: they wait for the neighbor who supposedly knows better.
 
 ## A habit that outlived the foreign product
 
 For twenty years we bought ready-made. That was rational: the product was already proven on the market, the documentation was written, the community answered questions, and the vendor was obligated by contract. We learned to be good buyers and implementers. We can write requirements for someone else's product, compare three vendors in a spreadsheet, run a pilot and negotiate a discount. That is a real skill, and it has not gone anywhere.
 
-The problem is that along with it we absorbed a set of behaviours that were right for a buyer and became harmful for a producer.
+The problem is that along with it we absorbed a set of behaviors that were right for a buyer and became harmful for a producer.
 
 A buyer does not have to know how the product works inside. A buyer is not responsible for the vendor's mistakes. A buyer can say: "That is your area, sort it out." All of that is perfectly normal when someone else built the product and you bought it.
 
@@ -135,7 +135,7 @@ It looks like an ordinary customer–contractor conflict, but in fact the produc
 
 ```mermaid
 flowchart TD
-    A["We are used to buying what others built"]:::neutral --> B["We wait for the neighbour who knows better"]:::neutral
+    A["We are used to buying what others built"]:::neutral --> B["We wait for the neighbor who knows better"]:::neutral
     B --> C["The product has no owner"]:::bad
     C --> D["Decisions are made blind"]:::bad
     D --> E["The product does not solve the task"]:::bad
@@ -183,7 +183,7 @@ In practice that means four things.
 
 ## Conclusion
 
-Import substitution is not replacing one product with another. It is a change of role: from buyer to producer. A buyer may not know how things work inside — a producer may not. A buyer may wait for the vendor to figure it out — a producer who waits for the neighbour to figure it out produces exactly what we have seen for the past several years.
+Import substitution is not replacing one product with another. It is a change of role: from buyer to producer. A buyer may not know how things work inside — a producer may not. A buyer may wait for the vendor to figure it out — a producer who waits for the neighbor to figure it out produces exactly what we have seen for the past several years.
 
 Without an owner, the product stays shared and ownerless at the same time — and such a product always turns out bad, because nobody is there to answer for it.
 
@@ -201,7 +201,7 @@ Without an owner, the product stays shared and ownerless at the same time — an
 
 הבעיה היא שיחד איתה ספגנו כמה דפוסי התנהגות שהיו נכונים לקונה והפכו מזיקים ליצרן.
 
-קונה לא חייב לדעת איך המוצר בנוי מבפנים. קונה לא אחראי לכך שהספק פשע. קונה יכול לומר: "זה באחריותכם, תסתדרו". כל זה נורמלי לחלוטין כשמישהו אחר יצר את המוצר ואתה קנית אותו.
+קונה לא חייב לדעת איך המוצר בנוי מבפנים. קונה לא אחראי לכך שהספק נכשל. קונה יכול לומר: "זה באחריותכם, תסתדרו". כל זה נורמלי לחלוטין כשמישהו אחר יצר את המוצר ואתה קנית אותו.
 
 ואז אתה זה שמייצר את המוצר. ואותם אנשים בדיוק — עם אותו ראש בדיוק.
 
@@ -247,9 +247,9 @@ flowchart TD
 
 ## למה זה יקר לשני הצדדים
 
-מוצר שאין לו בעלים לא יכול להיות טוב — לא כי הצוות גרוע, אלא כי איכות דורשת החלטות, והחלטות דורשות בעלים. כל "בוא נברר עם הלקוח" הוא עצירה, וכל "הלקוח ממילא לא יודע" הוא החלטה שהתקבלה על עיוור בידי מי שאין לו סמכות.
+מוצר שאין לו בעלים לא יכול להיות טוב — לא כי הצוות גרוע, אלא כי איכות דורשת החלטות, והחלטות דורשות בעלים. כל "בוא נברר עם הלקוח" הוא עצירה, וכל "הלקוח ממילא לא יודע" הוא החלטה שהתקבלה בעיוורון בידי מי שאין לו סמכות.
 
-מכאן מתחילה הנהלת החשבונות האמיתית. עיבוד מחדש אחרי הקבלה, כי המטרה התגלתה רק בקבלה. תמיכה ששורפת שעות על הסבר המובן מאליו, כי לאף אחד לא לימד את המוצר להסביר את עצמו. אנשים שעוזבים לא בגלל שעות נוספות אלא בגלל תחושת חוסר טעם: כל היום הם מקבלים החלטות שאף אחד לא מוכן לעמוד מאחוריהן.
+מכאן מתחילה הנהלת החשבונות האמיתית. עיבוד מחדש אחרי הקבלה, כי המטרה התגלתה רק בקבלה. תמיכה ששורפת שעות על הסבר המובן מאליו, כי אף אחד לא לימד את המוצר להסביר את עצמו. אנשים שעוזבים לא בגלל שעות נוספות אלא בגלל תחושת חוסר טעם: כל היום הם מקבלים החלטות שאף אחד לא מוכן לעמוד מאחוריהן.
 
 והדבר הכי מבאס: הניסיון הבא מתחיל מאותה נקודה. כי המסקנה ששני הצדדים מגיעים אליה היא לא "צריך בעל מוצר" אלא "לא התמזל מזלנו עם הקבלן הזה" או "הלקוח לא יודע להגדיר משימות". כלומר, הבעיה לא מתוקנת — היא מועברת לאנשים חדשים.
 
@@ -263,7 +263,7 @@ flowchart TD
 
 **הכניסה לעבודה היא תרחיש, לא רפרנס.** לא "כמו בישן", אלא "עובד עושה X, היום זה לוקח Y, אחרי ההשקה זה צריך לקחת Z". אם התרחיש לא מנוסח, המשימה לא נכנסת לעבודה — לא מתוך ביורוקרטיה, אלא כי אחרת אין במה לבדוק אותה.
 
-**טעויות שייכות למוצר, לא לצדדים.** רשימת בעיות אחת, שלכל אחת בה יש בעלים ותאריך. לא "באג של הלקוח" ו"באג של המבצע", אלא "בעיית מוצר" שמישהו ספציפי מוביל עד סגירה. ויכוחים על אשמה מתמעטים פשוט כי יש להם מקום להישפך אליו.
+**טעויות שייכות למוצר, לא לצדדים.** רשימת בעיות אחת, שלכל אחת בה יש בעלים ותאריך. לא "באג של הלקוח" ו"באג של המבצע", אלא "בעיית מוצר" שמישהו ספציפי מוביל עד סגירה. ויכוחים על אשמה מתמעטים פשוט כי יש להם לאן להתנקז.
 
 **האנשים שיחיו עם המוצר משתתפים בהחלטות.** תמיכה ותפעול הם לא הערכאה האחרונה אלא משתתף קבוע. הם הראשונים לראות שהמוצר לא נוח, וההערה שלהם צריכה להיות טיעון ולא פנייה בתור.
 
@@ -271,4 +271,4 @@ flowchart TD
 
 החלפת יבוא היא לא החלפת מוצר אחד באחר. זו החלפת תפקיד: מקונה ליצרן. קונה יכול לא לדעת איך הכל בנוי מבפנים — יצרן לא יכול. קונה יכול לחכות שהספק יסתדר — יצרן שמחכה שהשכן יסתדר מייצר בדיוק את מה שאנחנו רואים בשנים האחרונות.
 
-בלי בעלים המוצר נשאר של כולם ושל אף אחד בו זמנית — ומוצר כזה תמיד יוצא גרוע, כי אין מי שיענה עליו.
+בלי בעלים המוצר נשאר של כולם ושל אף אחד בו זמנית — ומוצר כזה תמיד יוצא גרוע, כי אין מי שאחראי לו.

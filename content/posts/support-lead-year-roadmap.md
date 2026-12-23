@@ -11,7 +11,7 @@ translations:
     excerpt: "Четыре квартала с правилом «следующий не начинается без результата предыдущего»: стабилизация, знания и люди, Shift Left, замыкание циклов."
   en:
     title: "A support lead's year by quarters: a twelve-month roadmap"
-    excerpt: "Four quarters with one rule - the next one does not start without the previous result: stabilise, build knowledge and people, shift left, close the loops."
+    excerpt: "Four quarters with one rule - the next one does not start without the previous result: stabilize, build knowledge and people, shift left, close the loops."
   he:
     title: "שנה של מנהל תמיכה לפי רבעונים: מפת דרכים לשנים עשר חודש"
     excerpt: "ארבעה רבעונים עם כלל אחד — הבא לא מתחיל בלי התוצאה של הקודם: ייצוב, ידע ואנשים, Shift Left, סגירת מעגלים."
@@ -208,7 +208,7 @@ Nineteen initiatives lose not because they are bad. They lose without an order: 
 
 A workable skeleton for a support lead's year is four quarters, each with its own task and its own type of result.
 
-### First quarter: measure and stabilise
+### First quarter: measure and stabilize
 
 The quarter's task is to stop managing blind and to put out the heaviest operational fires.
 
@@ -253,7 +253,7 @@ How the quarters connect:
 
 ```mermaid
 flowchart TD
-    Q1["Q1: measure and stabilise"]:::neutral --> G1{"Numbers and time control in place?"}:::neutral
+    Q1["Q1: measure and stabilize"]:::neutral --> G1{"Numbers and time control in place?"}:::neutral
     G1 -->|"no"| F1["Finish the minimal result"]:::bad
     F1 --> G1
     G1 -->|"yes"| Q2["Q2: knowledge and people"]:::neutral
@@ -271,7 +271,7 @@ flowchart TD
 
 ## The sequence rule
 
-One line I keep coming back to: the next quarter does not start until the previous one has a result. It is an uncomfortable rule — it is exactly what makes you give up something interesting in favour of something needed.
+One line I keep coming back to: the next quarter does not start until the previous one has a result. It is an uncomfortable rule — it is exactly what makes you give up something interesting in favor of something needed.
 
 Four concrete dependencies stand behind it:
 
@@ -286,9 +286,9 @@ What to do when a quarter fails — the advice is the same: do not drag the next
 
 A roadmap dies not from bad ideas but from a lack of time to carry them out. So three things must be reserved in the calendar.
 
-- **The lead's time for change.** The 40 % rule: at least two days a week for what is not on fire right now. If the whole week goes to the queue, quarterly milestones will never happen.
+- **The lead's time for change.** The 40% rule: at least two days a week for what is not on fire right now. If the whole week goes to the queue, quarterly milestones will never happen.
 - **A buffer for incidents.** Planning a quarter with no reserve means building failure into the plan. I keep a week in every month that I consider lost in advance.
-- **A review point.** Once a quarter — an hour to rebuild the plan: what is done, what moves, what is cancelled. Cancelling matters more than deferring: a list of nineteen items starts precisely with the inability to strike one out.
+- **A review point.** Once a quarter — an hour to rebuild the plan: what is done, what moves, what is canceled. Canceling matters more than deferring: a list of nineteen items starts precisely with the inability to strike one out.
 
 <!-- вилка: ваш ритм — сколько времени в неделю уходит на изменения, как выглядит квартальная ревизия. -->
 
@@ -298,17 +298,17 @@ This text is the fourth article of the "Support management strategy" series, and
 
 **The strategic frame of the year**
 
-- [The five results of a support lead](/en/blog/lead/support-lead-five-results/)
+- [The Five Results of a Support Lead's Work](/en/blog/lead/support-lead-five-results/)
 - [Ownership boundaries: what a support lead decides, delegates, and walks away from](/en/blog/lead/support-lead-boundaries/)
 - [Baseline before goals: why annual plans collapse at the start](/en/blog/lead/support-lead-baseline-first/)
 - A support lead's year by quarters: a twelve-month roadmap — this article
 
-**Stabilising the service**
+**Stabilizing the service**
 
 - [Service map and point A: diagnosing the first month](/en/blog/lead/support-lead-service-map-baseline/)
-- [Triage at first touch: category, severity, route](/en/blog/lead/support-lead-triage-first-touch/)
+- [Triage at first touch: category, priority, route](/en/blog/lead/support-lead-triage-first-touch/)
 - [Not one silent SLA breach: weekly queue control](/en/blog/lead/support-lead-no-silent-sla/)
-- [Escalation to L3: the package, the OLA and the client owner](/en/blog/lead/support-lead-l3-escalation/)
+- [Escalating to L3: the package, the OLA, and the customer owner](/en/blog/lead/support-lead-l3-escalation/)
 
 **Knowledge as a system**
 
@@ -319,24 +319,24 @@ This text is the fourth article of the "Support management strategy" series, and
 
 **The team: people and growth**
 
-- [The manager's rhythm: the 40 % rule](/en/blog/lead/support-lead-rhythm-40-percent/)
-- [One-on-ones that don't turn into a report and an appraisal](/en/blog/lead/support-lead-one-on-one/)
-- [Assessment by observable facts: a QA sample and six criteria](/en/blog/lead/support-lead-facts-based-assessment/)
+- [The lead's rhythm: the 40% rule](/en/blog/lead/support-lead-rhythm-40-percent/)
+- [One-on-ones that don't turn into a status report or an appraisal](/en/blog/lead/support-lead-one-on-one/)
+- [Assessment by observable facts: QA sampling and six criteria](/en/blog/lead/support-lead-facts-based-assessment/)
 - [The competency matrix: closing single points of failure](/en/blog/lead/support-lead-competency-matrix/)
-- [Capacity instead of heroism: calculating the need for engineers](/en/blog/lead/support-lead-capacity-planning/)
+- [Capacity instead of heroism: working out how many engineers you need](/en/blog/lead/support-lead-capacity-planning/)
 
-**The outer contour**
+**The outside world**
 
-- [The interaction matrix: who decides and on which questions](/en/blog/lead/support-lead-interaction-matrix/)
-- [Status for management: a one-page letter and an hourly review](/en/blog/lead/support-lead-management-status/)
-- [Ask for decisions, not sympathy: escalation and the resource request](/en/blog/lead/support-lead-ask-for-decisions/)
-- [A blameless incident review: a timeline without names](/en/blog/lead/support-lead-blameless-postmortem/)
+- [The interaction matrix: who decides, and on which questions](/en/blog/lead/support-lead-interaction-matrix/)
+- [Status for management: a one-page letter and an hour-long review](/en/blog/lead/support-lead-management-status/)
+- [Ask for decisions, not sympathy: escalation and resource requests](/en/blog/lead/support-lead-ask-for-decisions/)
+- [A blameless postmortem: a timeline without names](/en/blog/lead/support-lead-blameless-postmortem/)
 - [A problem card for product that won't close without a status](/en/blog/lead/support-lead-problem-card/)
 
 **Metrics and closing the year**
 
 - [A metric without an action is a picture: the metric passport](/en/blog/lead/support-lead-metric-passport/)
-- [Resilience audit: what breaks when you are gone](/en/blog/lead/support-lead-resilience-audit/)
+- [Resilience audit: what breaks when you are not there](/en/blog/lead/support-lead-resilience-audit/)
 - [Nine mistakes of a support lead — and the annual report](/en/blog/lead/support-lead-nine-mistakes/)
 
 Every article of the series is collected under the [team-leadership](/en/blog/lead/tags/team-leadership/) tag, while the list above stays the full plan of the series.
@@ -345,7 +345,7 @@ Every article of the series is collected under the [team-leadership](/en/blog/le
 
 A twelve-month roadmap does not guarantee that everything will work out. It guarantees something else: by the end of the year you can show what changed and why, instead of trying to recall what you were busy with. Four quarters are not a strict methodology but a way not to change everything at once and not to abandon what was started.
 
-If you need a single sentence out of this text, take this one: numbers first, then knowledge, then self-service, then the outer contour. Everything else is implementation detail you can adapt to your service.
+If you need a single sentence out of this text, take this one: numbers first, then knowledge, then self-service, then the outside world. Everything else is implementation detail you can adapt to your service.
 
 <!-- lang:he -->
 
@@ -365,7 +365,7 @@ If you need a single sentence out of this text, take this one: numbers first, th
 - **לשינויים אין הגדרה של "גמור".** "להטמיע KCS" נשמע כמו משימה אבל לא עונה מתי אפשר לקרוא לעבודה גמורה.
 - **שינויים מתחרים בעבודה השוטפת.** התור לא שואל אם יש לכם רבעון של שינויים. השבוע הראשון של תקלות אוכל את הזמן שהוקצה לתהליכים, ומכאן והלאה התוכנית חיה רק במצגת.
 - **הצוות מפסיק להאמין ביוזמות.** הניסיון החמישי "סוף סוף להתחיל את בסיס הידע" נתפש כרעש שצריך לעבור.
-- **אין תנועה נראית לעין.** השנה נגמרת ובדומה: אותן פניות, אותם זמנים, ואת מה שעשה מנהל התמיכה אפשר להסביר רק ברשימת פגישות.
+- **אין תנועה נראית לעין.** השנה נגמרת כפי שהתחילה: אותן פניות, אותם זמנים, ואת מה שעשה מנהל התמיכה אפשר להסביר רק ברשימת פגישות.
 
 תשע־עשרה יוזמות מפסידות לא מפני שהן גרועות. הן מפסידות בלי סדר: לכל אחת בנפרד יש היגיון, לכלל אין.
 
@@ -377,7 +377,7 @@ If you need a single sentence out of this text, take this one: numbers first, th
 
 משימת הרבעון — להפסיק לנהל בעיוורון ולכבות את השריפות התפעוליות הכבדות.
 
-- **חודש 1: מפת השירות ונקודת המוצא.** דיווח מהמערכת, תיאור הזרימה, הצוואר.
+- **חודש 1: מפת השירות ונקודת המוצא.** דיווח מהמערכת, תיאור הזרימה, צוואר הבקבוק.
 - **חודש 2: מטרות וכיול.** תוצאות ניתנות לבדיקה לשנה, מוסכמות עם ההנהלה בכתב.
 - **חודש 3: קו הייצוב הראשון.** מיון במגע ראשון, בקרת זמנים, מסלול הסלמות. לא "הוטמע במלואו" אלא "עובד ולא תלוי במנהל התמיכה".
 
@@ -385,11 +385,11 @@ If you need a single sentence out of this text, take this one: numbers first, th
 
 ### הרבעון השני: ידע ואנשים
 
-המשימה — להפוך ידע לנכס ולפרק תלות בנקודה בודדת — בידע ובצוות.
+המשימה — להפוך ידע לנכס ולפרק נקודות כשל יחידות — בידע ובצוות.
 
 - בסיס ידע לפי {{KCS | Knowledge-Centered Service — גישה שבה המאמר נכתב ברגע הפתרון ולא אחריו}} ותבנית מאמר עם בעלים.
 - רשומות לתקלות חוזרות: מזרימת הפניות לרשימה עם בעלים וסטטוסים.
-- שיחות 1:1 קבועות, הערכה לפי עובדות נצפות, מטריצת יכולות.
+- שיחות 1:1 קבועות, הערכה לפי עובדות נצפות, מטריצת כישורים.
 
 תנאי סגירה: חלק הפתרונות עם הפניה למאמר מדיד ועולה, תקלות חוזרות עברו מהזרימה למרשם, ולכל כישור קריטי יש מחזיק שני.
 
@@ -436,7 +436,7 @@ flowchart TD
 
 ## כלל הרצף
 
-כלל שאני חוזר אליו בשורה אחת: הרבעון הבא לא מתחיל עד שלרשבון הקודם יש תוצאה. הוא לא נוח — בדיוק הוא מכריח לוותר על משהו מעניין לטובת משהו נחוץ.
+כלל שאני חוזר אליו בשורה אחת: הרבעון הבא לא מתחיל עד שלרבעון הקודם יש תוצאה. הוא לא נוח — בדיוק הוא מכריח לוותר על משהו מעניין לטובת משהו נחוץ.
 
 מאחוריו ארבע תלויות קונקרטיות:
 
@@ -451,7 +451,7 @@ flowchart TD
 
 מפת דרכים מתה לא מרעיונות גרועים אלא ממחסור בזמן לבצע אותם. לכן בלוח השנה צריכים להיות שמורים שלושה דברים.
 
-- **הזמן של מנהל התמיכה לשינויים.** כלל 40 %: לפחות יומיים בשבוע למה שלא בוער עכשיו. אם כל השבוע הולך לתור, אבני הדרך הרבעוניות לא יקרו לעולם.
+- **הזמן של מנהל התמיכה לשינויים.** כלל 40%: לפחות יומיים בשבוע למה שלא בוער עכשיו. אם כל השבוע הולך לתור, אבני הדרך הרבעוניות לא יקרו לעולם.
 - **חוצץ לתקלות.** לתכנן רבעון בלי רזרבה זה לבנות כישלון לתוך התוכנית. אני משאיר בכל חודש שבוע שאני מראש מחשיב כאבוד.
 - **נקודת בחינה.** פעם ברבעון — שעה לבנייה מחדש של התוכנית: מה נעשה, מה נדחה, מה מבוטל. לבטל חשוב יותר מאשר לדחות: רשימה של תשע־עשרה סעיפים מתחילה בדיוק מחוסר היכולת למחוק.
 
@@ -463,7 +463,7 @@ flowchart TD
 
 **המסגרת האסטרטגית של השנה**
 
-- [חמשת התוצרים של מנהל תמיכה](/he/blog/lead/support-lead-five-results/)
+- [חמש התוצאות של מנהל התמיכה](/he/blog/lead/support-lead-five-results/)
 - [גבולות אחריות: מה מנהל התמיכה מחליט בעצמו, מה הוא מאציל וממה הוא פורש](/he/blog/lead/support-lead-boundaries/)
 - [בסיס לפני מטרות: למה תוכניות שנתיות קורסות כבר בהתחלה](/he/blog/lead/support-lead-baseline-first/)
 - שנה של מנהל תמיכה לפי רבעונים: מפת דרכים לשנים עשר חודש — המאמר הזה
@@ -472,8 +472,8 @@ flowchart TD
 
 - [מפת השירות ונקודת המוצא: אבחון החודש הראשון](/he/blog/lead/support-lead-service-map-baseline/)
 - [מיון במגע ראשון: קטגוריה, דחיפות, מסלול](/he/blog/lead/support-lead-triage-first-touch/)
-- [אף הפרת SLA שקטה: בקרת תור שבועית](/he/blog/lead/support-lead-no-silent-sla/)
-- [הסלמה ל-L3: החבילה, ה-OLA ובעל הלקוח](/he/blog/lead/support-lead-l3-escalation/)
+- [בלי הפרת SLA שקטה: בקרת תור שבועית](/he/blog/lead/support-lead-no-silent-sla/)
+- [הסלמה ל-L3: חבילת ההסלמה, OLA ובעל הלקוח](/he/blog/lead/support-lead-l3-escalation/)
 
 **הידע כמערכת**
 
@@ -484,10 +484,10 @@ flowchart TD
 
 **הצוות: אנשים והתפתחות**
 
-- [הקצב של המנהל: כלל 40 %](/he/blog/lead/support-lead-rhythm-40-percent/)
-- [שיחות 1:1 שלא הופכות לדוח ולהערכה](/he/blog/lead/support-lead-one-on-one/)
-- [הערכה לפי עובדות נצפות: מדגם QA ושישה קריטריונים](/he/blog/lead/support-lead-facts-based-assessment/)
-- [מטריצת יכולות: סוגרים סיכוני נקודה בודדת](/he/blog/lead/support-lead-competency-matrix/)
+- [הקצב של מנהל התמיכה: כלל 40%](/he/blog/lead/support-lead-rhythm-40-percent/)
+- [שיחות 1:1 שלא הופכות לדוח סטטוס ולהערכה](/he/blog/lead/support-lead-one-on-one/)
+- [הערכה לפי עובדות נצפות: דגימת QA ושישה קריטריונים](/he/blog/lead/support-lead-facts-based-assessment/)
+- [מטריצת כישורים: סוגרים נקודות כשל יחידות](/he/blog/lead/support-lead-competency-matrix/)
 - [כושר נשיאה במקום גבורה: חישוב הצורך במהנדסים](/he/blog/lead/support-lead-capacity-planning/)
 
 **המעגל החיצוני**
@@ -501,7 +501,7 @@ flowchart TD
 **מדדים וסגירת השנה**
 
 - [מדד בלי פעולה הוא תמונה: דרכון המדד](/he/blog/lead/support-lead-metric-passport/)
-- [ביקורת חוסן: מה יישבר כשלא תהיו](/he/blog/lead/support-lead-resilience-audit/)
+- [ביקורת עמידות: מה יישבר כשלא תהיו שם](/he/blog/lead/support-lead-resilience-audit/)
 - [תשע טעויות של מנהל תמיכה — והדוח השנתי](/he/blog/lead/support-lead-nine-mistakes/)
 
 כל מאמרי הסדרה נאספים תחת התגית [team-leadership](/he/blog/lead/tags/team-leadership/), והרשימה למעלה נשארת התוכנית המלאה של הסדרה.

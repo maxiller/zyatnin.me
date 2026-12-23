@@ -13,7 +13,7 @@ translations:
     title: "A spec is a frame, not a dogma: how this personal site began"
     excerpt: "First article of the series: how a spec written from an audit of the actual state became the project's frame, and SDD frameworks a sandbox for the principle."
   he:
-    title: "מפרט הוא מסגרת, לא דוגמה: כך התחיל האתר האישי"
+    title: "מפרט הוא מסגרת, לא כתבי קודש: כך התחיל האתר האישי"
     excerpt: "המאמר הראשון בסדרה: איך מפרט שנכתב מניתוח המצב בפועל הפך למסגרת של הפרויקט, ופריימוורקים של SDD — לארגז חול לבדיקת העיקרון."
 ---
 
@@ -182,7 +182,7 @@ The answers existed — in my head and partly in code I no longer remembered the
 
 The usual order in {{SDD | spec-driven development — requirements first, code second}} is requirements first, code second. My code already existed. Writing a spec as if nothing existed is an exercise in imagination: it would describe the site I wanted, not the one that worked.
 
-So the first document was not a spec but an audit of the actual state. The method is dull: an inventory of files, routes and dependencies; reading the generator configuration, templates and localisation data; building the project and checking the produced HTML; comparing actual behaviour with the expected one. The rule I kept for the spec as well: a defect is a defect only when confirmed by code or by a built page.
+So the first document was not a spec but an audit of the actual state. The method is dull: an inventory of files, routes and dependencies; reading the generator configuration, templates and localization data; building the project and checking the produced HTML; comparing actual behavior with the expected one. The rule I kept for the spec as well: a defect is a defect only when confirmed by code or by a built page.
 
 What turned up at the time:
 
@@ -191,7 +191,7 @@ What turned up at the time:
 | Publication dates on cards are empty or in the wrong format | The built HTML of the cards |
 | The mobile menu does not open | A CSS class name out of sync between template and styles |
 | An article's meta description ignores `excerpt` | The generic site text on every article |
-| Accent colour contrast below WCAG AA | Light theme, contrast calculation |
+| Accent color contrast below WCAG AA | Light theme, contrast calculation |
 | Part of the content is hidden with JavaScript off | Home page and blog index without JS |
 
 ## SRS 1.0: a document that stopped being scary to edit
@@ -204,7 +204,7 @@ Requirements are split into families, and the split is not decoration but a way 
 | --- | --- | --- |
 | FR | Functional requirement: what the site does | 111 |
 | NFR | Non-functional requirement: speed, accessibility, build safety | 37 |
-| DR | Data requirement: content file, localisation, tags | 20 |
+| DR | Data requirement: content file, localization, tags | 20 |
 | IR | Interface requirement: classes, states, keyboard | 10 |
 | AC | Acceptance criterion that a change is accepted by | 22 |
 
@@ -269,7 +269,7 @@ The site turned out to be a convenient proving ground for a side task: to look a
 
 The first attempt was SpecKit, a set of conventions and commands for working by specifications; the second was OpenSpec, and that is where I stopped.
 
-A caveat, otherwise this reads as an advert: neither tool made the project manageable. The spec, written before them, did that. The frameworks showed something else — discipline can be mechanised, and my artefacts survive a change of tool because they are ordinary Markdown in a repository.
+A caveat, otherwise this reads as an advert: neither tool made the project manageable. The spec, written before them, did that. The frameworks showed something else — discipline can be mechanized, and my artifacts survive a change of tool because they are ordinary Markdown in a repository.
 
 ## Tools are chosen by maturity, not by hype
 
@@ -288,18 +288,18 @@ After two attempts my conclusion is this: the difference between frameworks is s
 
 It costs time: a line in the document, a number, sometimes a new acceptance criterion. That is minutes, but when you just want to fix two templates they feel unnecessary.
 
-What it gives is checks that cannot be forgotten. The site build is not a build but the executable part of the spec: it checks the content model and the completeness of language branches, the integrity of the localisation dictionary, the match between SEO artefacts and pages, the existence of internal links. A mismatch fails the build before deployment, not at the moment a reader opens an empty page. A requirement without a check lives worse; a requirement with a check stops being a promise.
+What it gives is checks that cannot be forgotten. The site build is not a build but the executable part of the spec: it checks the content model and the completeness of language branches, the integrity of the localization dictionary, the match between SEO artifacts and pages, the existence of internal links. A mismatch fails the build before deployment, not at the moment a reader opens an empty page. A requirement without a check lives worse; a requirement with a check stops being a promise.
 
 ## What comes next in the series
 
-Next in the series: the one page — one file model and three languages in one document; scheduled publishing and a scheduled build; covers generated from the title and tags; SEO artefacts produced from the same data as the pages; one tag cloud for articles and projects; continuous delivery to GitHub Pages; and a separate look at how OpenSpec and the author's working notes live here.
+Next in the series: the one page — one file model and three languages in one document; scheduled publishing and a scheduled build; covers generated from the title and tags; SEO artifacts produced from the same data as the pages; one tag cloud for articles and projects; continuous delivery to GitHub Pages; and a separate look at how OpenSpec and the author's working notes live here.
 
 ## What the first article leaves behind
 
 - A spec written from the actual state is more honest than an invented one and points at defects straight away.
 - Identifiers and a history replace memory.
 - The frame works as long as the order is mandatory: requirement, change, check, a line in the history.
-- A framework mechanises discipline; it does not create it.
+- A framework mechanizes discipline; it does not create it.
 
 <!-- lang:he -->
 
@@ -311,7 +311,7 @@ Next in the series: the one page — one file model and three languages in one d
 
 ## האתר שבניתי לפני שהבנתי אותו
 
-בהתחלה היה כרטיס ביקור. אחר כך בלוג. אחר כך מראה שני של האתר, לרשומות טכניות. אחר כך הגרסה האנגלית ועברית — ועברית נכתבת מימין לשמאל ושוברת את הפריסה מיד אם לא חושבים על זה מראש. כל צעד היה הגיוני בפני עצמו; יחד הם יצרו מערכת שלא יכולתי לענות עליה על שאלות פשוטות:
+בהתחלה היה כרטיס ביקור. אחר כך בלוג. אחר כך מראה שני של האתר, לרשומות טכניות. אחר כך הגרסאות באנגלית ובעברית — ועברית נכתבת מימין לשמאל ושוברת את הפריסה מיד אם לא חושבים על זה מראש. כל צעד היה הגיוני בפני עצמו; יחד הם יצרו מערכת שלא יכולתי לענות עליה על שאלות פשוטות:
 
 - אילו עמודים חייבים להתקיים ואילו פשוט יצאו מהתבנית;
 - מה נחשב "גמור" לכתבה;
@@ -364,11 +364,11 @@ Next in the series: the one page — one file model and three languages in one d
 
 את ההיסטוריה לא קוראים ברצף; היא נחוצה נקודתית: פתחת את הקוד — לא הבנת למה כך — מצאת את הגרסה — קראת את השורה — ראית את הדרישה.
 
-## מסגרת, לא דוגמה
+## מסגרת, לא כתבי קודש
 
 למסמך כזה יש שני קצוות גרועים.
 
-**דוגמה.** המסמך לא משתנה, הקוד משתנה. כעבור חודש הוא מתאר אתר שכבר לא קיים. כך נולד טקסט שכולם מכבדים ואף אחד לא פותח.
+**כתבי קודש.** המסמך לא משתנה, הקוד משתנה. כעבור חודש הוא מתאר אתר שכבר לא קיים. כך נולד טקסט שכולם מכבדים ואף אחד לא פותח.
 
 **קישוט.** המסמך קיים אבל חי בנפרד: קודם עשיתי, אחר כך "סידרתי" אותו לפי המציאות. פורמלית הכול תואם; מהותית זה דוח, לא דרישה.
 
@@ -411,7 +411,7 @@ flowchart TD
 
 הניסיון הראשון — SpecKit, סט של מוסכמות ופקודות לעבודה לפי מפרטים; השני — OpenSpec, ובו עצרתי.
 
-הסתייגות, אחרת זה ייראה כמו פרסומת: אף אחד מהכלים לא הפך את הפרויקט לניהולי. המפרט, שנכתב לפניהם, עשה את זה. הפריימוורקים הראו משהו אחר — אפשר למכן משמעת, והחפצים שלי שורדים החלפת כלי כי הם סתם Markdown במאגר.
+הסתייגות, אחרת זה ייראה כמו פרסומת: אף אחד מהכלים לא הפך את הפרויקט למנוהל. המפרט, שנכתב לפניהם, עשה את זה. הפריימוורקים הראו משהו אחר — אפשר למכן משמעת, והארטיפקטים שלי שורדים החלפת כלי כי הם סתם Markdown במאגר.
 
 ## כלי נבחר לפי בגרות, לא לפי הייפ
 
@@ -430,11 +430,11 @@ flowchart TD
 
 היא עולה זמן: שורה במסמך, מספר, לפעמים קריטריון קבלה חדש. אלה דקות, אבל ברגע שרוצים רק לתקן שתי תבניות הן נראות מיותרות.
 
-מה שהיא נותנת אלה בדיקות שאי אפשר לשכוח. בניית האתר היא לא "בנייה" אלא החלק הניתן להרצה של המפרט: נבדקים מודל התוכן והשלמות של ענפי השפה, שלמות מילון הלוקליזציה, התאמת חפצי ה-SEO לעמודים, וקיום הקישורים הפנימיים. אי-התאמה מפילה את הבנייה לפני הפריסה, ולא ברגע שקורא פתח עמוד ריק. דרישה בלי בדיקה חיה פחות טוב; דרישה עם בדיקה מפסיקה להיות הבטחה.
+מה שהיא נותנת אלה בדיקות שאי אפשר לשכוח. בניית האתר היא לא "בנייה" אלא החלק הניתן להרצה של המפרט: נבדקים מודל התוכן והשלמות של ענפי השפה, שלמות מילון הלוקליזציה, התאמת ארטיפקטי ה-SEO לעמודים, וקיום הקישורים הפנימיים. אי-התאמה מפילה את הבנייה לפני הפריסה, ולא ברגע שקורא פתח עמוד ריק. דרישה בלי בדיקה חיה פחות טוב; דרישה עם בדיקה מפסיקה להיות הבטחה.
 
 ## מה הלאה בסדרה
 
-בהמשך הסדרה: מודל "עמוד אחד — קובץ אחד" ושלוש שפות במסמך אחד; פרסום מתוזמן ובנייה מתוזמנת; כריכות מהכותרת ומהתגיות; חפצי SEO מאותם נתונים שמהם נבנים העמודים; ענן תגיות אחד לכתבות ולפרויקטים; משלוח רציף ל-GitHub Pages; וסקירה נפרדת של איך חיים כאן OpenSpec ורשומות העבודה של הכותב.
+בהמשך הסדרה: מודל "עמוד אחד — קובץ אחד" ושלוש שפות במסמך אחד; פרסום מתוזמן ובנייה מתוזמנת; עטיפות מהכותרת ומהתגיות; ארטיפקטי SEO מאותם נתונים שמהם נבנים העמודים; ענן תגיות אחד לכתבות ולפרויקטים; משלוח רציף ל-GitHub Pages; וסקירה נפרדת של איך חיים כאן OpenSpec ורשומות העבודה של הכותב.
 
 ## מה נשאר אחרי המאמר הראשון
 

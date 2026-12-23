@@ -219,7 +219,7 @@ The project has no separate "Hebrew" stylesheet. There is `dir` in the dictionar
 
 After that CSS does the work: in both views, logical properties stand in place of `left` and `right` — `margin-inline-start`, `padding-inline-end`, `inset-inline` — and when the direction changes they switch sides by themselves. I did not have to hunt for physical offsets across all the rules and override each of them.
 
-One place stayed physical, and it is clearly visible. The sliding panel of the Engineer view moves by a transform along the X axis, and it needs an explicit `[dir="rtl"]` override: CSS has no logical "shift towards the start of the line". One such exception in the styles is an honest sign that the rest rests on logical properties.
+One place stayed physical, and it is clearly visible. The sliding panel of the Engineer view moves by a transform along the X axis, and it needs an explicit `[dir="rtl"]` override: CSS has no logical "shift toward the start of the line". One such exception in the styles is an honest sign that the rest rests on logical properties.
 
 There were no noticeable breakages when I turned Hebrew on, and I will not make a feat of it: the page is held by the three things above — `dir` from data, logical properties and one deliberate exception. Checking by eye remains, though: none of these things proves that the text reads well.
 
@@ -229,14 +229,14 @@ The cover is a separate case. The date on the Hebrew cover is isolated with RLE/
 
 A partial translation is a normal situation, not an emergency. So the language switcher checks the content first: does the exact address of this page exist in the target language. If it does, it leads there. If not, to the index of the same section in that language (`dev/blog/`, `blog/`, `dev/`). If there is no section either, to the language's home page. The ladder is short and always ends at an existing page (FR-07, the `switchLangUrl` filter).
 
-`hreflang` is stricter: the markup declares alternatives only for translations that really exist (`altUrl`), and `x-default` points to the English version if there is one, otherwise to the current one. Declaring a non-existent page as an alternative is not an optimisation but a promise to the search engine that the site will not keep (FR-04). One subtlety: these addresses are absolute, so the internal-link check at build time does not see them — the filter checks against the page collection itself instead of trusting a string in the template.
+`hreflang` is stricter: the markup declares alternatives only for translations that really exist (`altUrl`), and `x-default` points to the English version if there is one, otherwise to the current one. Declaring a non-existent page as an alternative is not an optimization but a promise to the search engine that the site will not keep (FR-04). One subtlety: these addresses are absolute, so the internal-link check at build time does not see them — the filter checks against the page collection itself instead of trusting a string in the template.
 
 ## The price of discipline
 
 It was not cheap, and the price should be named plainly.
 
 - A new caption means three edits in three files. Copy-paste between languages is forbidden, because parity is checked against the key tree.
-- A page cannot be released in one language. No Hebrew branch — no page at all, not even the Russian one. That is the mechanism that holds parity: the build fails before the reader does.
+- A page cannot be released in one language. No Hebrew branch — no page at all, not even the Russian one. That is the mechanizm that holds parity: the build fails before the reader does.
 - Translation is part of working on the text, not a stage after it. The diagram, the table and the captions must match across all branches, because the structure of an article is translated too.
 - A string lives in one place, and you have to remember where. The "do not duplicate" rule first irritates, then explains why changing a view's caption changes it everywhere: on the home page, in the index, on a tag page and on the service page without a language.
 
@@ -337,7 +337,7 @@ flowchart TD
 
 משם ממשיך ה־CSS: בשתי התצוגות במקום `left` ו־`right` עומדות תכונות לוגיות — `margin-inline-start`, `padding-inline-end`, `inset-inline` — וכשהכיוון מתהפך הן מחליפות צד מעצמן. לא הייתי צריך לחפש הזחות פיזיות בין כל הכללים ולדרוס כל אחת מהן.
 
-מקום אחד נשאר פיזי, וזה נראה בבירור. הלוח הנפתח של תצוגת «מהנדס» נע בטרנספורם לאורך ציר X, והוא זקוק לדריסה מפורשת `[dir="rtl"]`: ב־CSS אין «הזז לכיוון תחילת השורה» לוגי. חריגה אחת כזו בסגנונות היא סימן הגון לכך שכל השאר נשען על תכונות לוגיות.
+מקום אחד נשאר פיזי, וזה נראה בבירור. הלוח הנפתח של תצוגת «מהנדס» נע בטרנספורם לאורך ציר X, והוא זקוק לדריסה מפורשת `[dir="rtl"]`: ב־CSS אין «הזז לכיוון תחילת השורה» לוגי. חריגה אחת כזו בסגנונות היא סימן אמין לכך שכל השאר נשען על תכונות לוגיות.
 
 לא היו שברים בולטים כשהפעלתי עברית, ואני לא אעשה מזה מעשה גבורה: את העמוד מחזיקים שלושת הדברים שלמעלה — `dir` מהנתונים, תכונות לוגיות וחריגה מודעת אחת. בדיקה בעיניים נשארת בכל זאת: אף אחד מהדברים האלה לא מוכיח שהטקסט נקרא היטב.
 

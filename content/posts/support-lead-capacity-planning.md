@@ -152,13 +152,13 @@ The sentence "we're overloaded" is honest, and that is exactly why it is hard to
 
 - **It doesn't separate the causes.** Overload comes from volume, from the mix of the flow, from waiting on the client, from switching costs between systems, from half a shift going to approvals. Each is fixed differently: hiring, triage, automation, a process change. "Overloaded" doesn't say which of the five it is.
 - **It has no scale.** It sounds identical for a team of three and a team of ten: every team has hard weeks, and the manager cannot tell routine from anomaly.
-- **It can't be checked or challenged.** With a feeling you can only agree or disagree - that is, believe or not believe. There is nothing to verify, so the conversation slides towards personalities.
+- **It can't be checked or challenged.** With a feeling you can only agree or disagree - that is, believe or not believe. There is nothing to verify, so the conversation slides toward personalities.
 - **It carries no options.** The ask sounds like "give me a person", and the decision collapses into a binary yes or no. A refusal after such an ask looks like abandoning the problem rather than choosing a priority.
 - **It costs the lead something.** One refusal of "we're overloaded" teaches you not to ask, and then the team carries the load in silence until people start leaving.
 
 There is a second side to it: a manager who agrees to "overloaded" without numbers is buying themselves a problem. A month later there is a new person and the queue hasn't shrunk, because the cause was never headcount. After two rounds like that, trust in requests drops on both sides.
 
-So I build the request not as a complaint but as a fork with verifiable branches:
+So I build the request not as a complaint but as a decision tree with verifiable branches:
 
 ```mermaid
 flowchart TD
@@ -235,7 +235,7 @@ A request that works has three parts: data, consequence, options.
 
 **Data.** One page: volume by type, average time, available hours, the shortfall with its period and sources. Assumptions are listed separately so they can be challenged one by one rather than wholesale.
 
-**Consequence.** What happens if nothing changes: which targets stop being met, which tickets go overdue, which initiatives stall. Not "it will be bad" but "by this date this target stops being met". This is the most uncomfortable part, and it is the one most often skipped: without a consequence the request reads as a favour, not as a choice.
+**Consequence.** What happens if nothing changes: which targets stop being met, which tickets go overdue, which initiatives stall. Not "it will be bad" but "by this date this target stops being met". This is the most uncomfortable part, and it is the one most often skipped: without a consequence the request reads as a favor, not as a choice.
 
 **Options.** A request without alternatives is an ultimatum, however politely it is written. There are usually three, and they rarely exclude each other:
 
@@ -249,7 +249,7 @@ And the last thing that makes a request work: a review date. "We come back to th
 
 <!-- вилка: свой расчёт и пример запроса — что было на входе, какие варианты предложены, что выбрало руководство. -->
 
-The capacity formula doesn't make a lead stronger and doesn't remove difficult conversations. It does something else: it turns load into a subject of management. The next article in the series is about agreeing with neighbouring teams so that part of this volume never reaches support at all: [interactions without a matrix](/en/blog/lead/support-lead-interaction-matrix/) rest on personal deals and memory.
+The capacity formula doesn't make a lead stronger and doesn't remove difficult conversations. It does something else: it turns load into a subject of management. The next article in the series is about agreeing with neighboring teams so that part of this volume never reaches support at all: [interactions without a matrix](/en/blog/lead/support-lead-interaction-matrix/) rest on personal deals and memory.
 
 <!-- lang:he -->
 
@@ -265,7 +265,7 @@ The capacity formula doesn't make a lead stronger and doesn't remove difficult c
 
 ## למה "אנחנו בעומס יתר" לא עובד
 
-המשפט "אנחנו בעומס יתר" ישר, ובדיוק מפני כך קשה להתווכח איתו. הבעיה לא ביושרה אלא בעובדה שאי אפשר לגזור ממנה פעולה.
+המשפט "אנחנו בעומס יתר" כן, ובדיוק בגלל זה קשה להתווכח איתו. הבעיה לא בכנות אלא בעובדה שאי אפשר לגזור ממנה פעולה.
 
 - **הוא לא מבדיל בין הסיבות.** עומס יתר נובע מנפח, מהרכב הזרימה, מהמתנה לתשובת הלקוח, מהפסדי מעבר בין מערכות, ומכך שחצי משמרת הולכת לאישורים. כל אחד מהם מתוקן אחרת: גיוס, מיון, אוטומציה, שינוי תהליך. המילה "עומס" לא אומרת איזה מבין החמישה.
 - **אין לו קנה מידה.** הוא נשמע זהה אצל צוות של שלושה ואצל צוות של עשרה: לכל צוות יש שבועות קשים, וההנהלה לא יכולה להבדיל בין שגרה לחריגה.
@@ -336,7 +336,7 @@ flowchart TD
 
 תקנים פנימיים הם החלק שקל לשכוח, מפני שהם לא על נפח אלא על צורת השירות.
 
-תקן כמו "איסוף בתוך חמש עשרה דקות בשעות העבודה" הוא לא משאלה אלא שעות שמורות. מישהו צריך בכל רגע לזרוק את הפנייה הנוכחית ולקחת חדשה; כלומר, אי אפשר לשים אותו על משימה ארוכה, וכושר הנשיאה שלו בתור נמוך מהנומינלי. טיימרים לזמני תגובה עובדים באותו אופן: ככל שהתקן מחמיר, יותר שעות הולכות לא לעבודה אלא למוכנות לעבודה.
+תקן כמו "איסוף בתוך חמש עשרה דקות בשעות העבודה" הוא לא משאלה אלא שעות שמורות. מישהו צריך בכל רגע להניח בצד את הפנייה הנוכחית ולקחת חדשה; כלומר, אי אפשר לשים אותו על משימה ארוכה, וכושר הנשיאה שלו בתור נמוך מהנומינלי. טיימרים לזמני תגובה עובדים באותו אופן: ככל שהתקן מחמיר, יותר שעות הולכות לא לעבודה אלא למוכנות לעבודה.
 
 מכאן שתי מסקנות, ושתיהן משנות את שיחת הגיוס.
 
@@ -357,7 +357,7 @@ flowchart TD
 **אפשרויות.** בקשה בלי חלופות היא אולטימטום, גם אם היא מנוסחת בנימוס. יש בדרך כלל שלוש, והן ממעטות לשלול זו את זו:
 
 1. **להוסיף שעות.** גיוס, קבלן, תגבור זמני לשיא.
-2. **להקטין את הנפח.** שירות עצמי, בסיס ידע, קטימת זרימה שלא אמורה להגיע למהנדסים.
+2. **להקטין את הנפח.** שירות עצמי, בסיס ידע, סינון פניות שלא אמורות להגיע למהנדסים.
 3. **לשנות את התקן.** במכוון ובכתב, עם הסבר מה בדיוק מפסיק להתקיים.
 
 את השיחה עם ההנהלה אני בונה כבחירה מבין השלוש, לא כבקשה שבעד הראשונה. לפעמים בוחרים בשנייה, וזו תוצאה סבירה: בקשת משאבים ובקשת גיוס הן דברים שונים. סוף רע יש רק אחד — "נשאיר כמו שזה" בלי שינוי התקן: אז ההחלטה קיימת, אבל האחריות עליה לא נרשמה באף מקום.

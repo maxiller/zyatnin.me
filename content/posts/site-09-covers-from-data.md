@@ -135,7 +135,7 @@ Before the cover generator, articles had none: the preview of any page showed on
 
 ## A cover is derived from content
 
-The thesis is dull: a cover is as much a derivative of content as a page is. So I did not draw it and did not create a separate source of data for it: it is computed. A page does not store its HTML, and there is no second copy of the title in a template; a cover works the same way — it has no words and no colours of its own.
+The thesis is dull: a cover is as much a derivative of content as a page is. So I did not draw it and did not create a separate source of data for it: it is computed. A page does not store its HTML, and there is no second copy of the title in a template; a cover works the same way — it has no words and no colors of its own.
 
 | What is visible on the cover | Where it comes from |
 | --- | --- |
@@ -146,11 +146,11 @@ The thesis is dull: a cover is as much a derivative of content as a page is. So 
 | Palette | The tokens of its own view, copied from `style.css` and `dev.css` |
 | Address at the bottom | `slug`, `view` and language — the same ones the URL is built from |
 
-`lib/dates.js` feeds both the `dateDisplay` filter, which prints the date on the page, and the cover generator. One function, three locales, UTC — so that `2027-02-13` does not slip to the neighbouring day and the picture shows the same as what stands under the article title.
+`lib/dates.js` feeds both the `dateDisplay` filter, which prints the date on the page, and the cover generator. One function, three locales, UTC — so that `2027-02-13` does not slip to the neighboring day and the picture shows the same as what stands under the article title.
 
 Tags and the view name come from the interface dictionary: a label exists in one place per language, so a cover cannot show a label that the page no longer has.
 
-The one place where values are copied is the palette. SVG cannot read CSS variables, so the view colours are copied into `scripts/make-covers.js` from the same style files. The copy has to be edited together with the tokens; where the two palettes came from is covered in the [second article of the series](/en/blog/dev/site-02-two-views-one-content/). The price is tolerable: the palette changes rarely, and a cover in an old colour is noticed at once.
+The one place where values are copied is the palette. SVG cannot read CSS variables, so the view colors are copied into `scripts/make-covers.js` from the same style files. The copy has to be edited together with the tokens; where the two palettes came from is covered in the [second article of the series](/en/blog/dev/site-02-two-views-one-content/). The price is tolerable: the palette changes rarely, and a cover in an old color is noticed at once.
 
 ## Two stages: source and artifact
 
@@ -172,7 +172,7 @@ flowchart TD
     G --> H["og:image and the article's JSON-LD"]:::good
 ```
 
-The Inter and Noto Sans Hebrew fonts live in `scripts/fonts/` rather than being taken from the system: a cover should look the same on my machine, in CI, and a year from now, when the system has a different version of Inter. The OFL 1.1 licence permits such bundling, and its text sits next to the fonts; the directory itself — about a megabyte — ends up neither in the build nor on the site.
+The Inter and Noto Sans Hebrew fonts live in `scripts/fonts/` rather than being taken from the system: a cover should look the same on my machine, in CI, and a year from now, when the system has a different version of Inter. The OFL 1.1 license permits such bundling, and its text sits next to the fonts; the directory itself — about a megabyte — ends up neither in the build nor on the site.
 
 Why not one stage? With the PNG in the repository, only human eyes in the preview guard against drift. Without the SVG, any layout tweak silently redraws all the covers, and the diff shows the generator, not the article.
 

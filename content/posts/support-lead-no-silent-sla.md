@@ -135,7 +135,7 @@ Control that works is boringly simple: once a week the tracker export goes throu
 
 The first filter matters most: it's the only place where you can still make it without consequences. On a reopen the clock has usually been reset, while the promise to the customer has not.
 
-Main rule: **every ticket from a filter gets an action, not a "looked at it" note**. There are three actions: make it, renegotiate, escalate. The fourth — "wait a bit longer" — doesn't exist: that's exactly the mechanism that produces silent breaches. The run takes half an hour, and its value is the habit of looking at the whole queue.
+Main rule: **every ticket from a filter gets an action, not a "looked at it" note**. There are three actions: make it, renegotiate, escalate. The fourth — "wait a bit longer" — doesn't exist: that's exactly the mechanizm that produces silent breaches. The run takes half an hour, and its value is the habit of looking at the whole queue.
 
 <!-- вилка: свои пороги фильтров и ритм прогона — когда и кем смотрится очередь. -->
 
@@ -177,9 +177,9 @@ The point of control isn't zero breaches: zero only happens where there's nothin
 
 ## מבוא
 
-על הפרת ה-{{SLA | Service Level Agreement — הסכם רמת השירות עם הלקוח}} הראשונה שלי נודעתי ממכתב של הלקוח: "הבטחתם לענות אתמול". הפנייה הייתה בעבודה, המוקדן היה עסוק בדבר אחר, והמועד חלף בשקט.
+על הפרת ה-{{SLA | Service Level Agreement — הסכם רמת השירות עם הלקוח}} הראשונה שלי נודע לי ממכתב של הלקוח: "הבטחתם לענות אתמול". הפנייה הייתה בעבודה, המוקדן היה עסוק בדבר אחר, והמועד חלף בשקט.
 
-דווקא המילה הזאת — בשקט — היא הבעיה. הפרת מועד לא נעימה אבל מובנת: קרתה, פירקנו, תיקנו. הפרה שהלקוח מגלה ראשון שוברת את האמון שהשירות רואה את העבודה של עצמו. הפרה שקטה אינה כשל של הצוות אלא של הבקרה: אף אחד לא מסתכל בתור כל עוד אפשר לעשות משהו.
+דווקא המילה הזאת — בשקט — היא הבעיה. הפרת מועד לא נעימה אבל מובנת: קרתה, ניתחנו, תיקנו. הפרה שהלקוח מגלה ראשון שוברת את האמון שהשירות רואה את העבודה של עצמו. הפרה שקטה אינה כשל של הצוות אלא של הבקרה: אף אחד לא מסתכל בתור כל עוד אפשר לעשות משהו.
 
 ## למה הלקוחות מוצאים את ההפרות
 
@@ -209,7 +209,7 @@ flowchart TD
 | --- | --- | --- |
 | מועד עומד לפוג | נשאר פחות מרבע מהזמן | ליצור קשר עם הבעלים ולבחור: להספיק או לתאם מחדש |
 | אין מענה | שתיקה בפנייה כמה ימים | להחזיר לבעלים ולקבוע מועד לצעד הבא |
-| פתיחה חוזרת | הפנייה נפתחה שוב | לפרק את סיבת החזרה, ולא רק את הסימפטום |
+| פתיחה חוזרת | הפנייה נפתחה שוב | לברר את סיבת החזרה, ולא רק את הסימפטום |
 
 המסנן הראשון הוא החשוב ביותר: רק בו עוד אפשר להספיק בלי השלכות. בפתיחה חוזרת ספירת הזמן מתאפסת בדרך כלל, אבל ההבטחה ללקוח לא.
 
@@ -249,4 +249,4 @@ flowchart TD
 
 <!-- вилка: свой разбор нарушения — что было изменено в процессе после него. -->
 
-מטרת הבקרה אינה אפס הפרות: אפס קיים רק במקום שאין מה להבטיח. המטרה היא שאף הפרה לא תהיה חדשות ללקוח. במאמר ["חמש התוצאות של ראש התמיכה"](/he/blog/lead/support-lead-five-results/) התוצאה הראשונה נקראת צפיות, ובקרת תור קבועה היא הדרך הזולה ביותר להגיע אליה.
+מטרת הבקרה אינה אפס הפרות: אפס קיים רק במקום שאין מה להבטיח. המטרה היא שאף הפרה לא תהיה חדשות ללקוח. במאמר ["חמש התוצאות של מנהל התמיכה"](/he/blog/lead/support-lead-five-results/) התוצאה הראשונה נקראת צפיות, ובקרת תור קבועה היא הדרך הזולה ביותר להגיע אליה.

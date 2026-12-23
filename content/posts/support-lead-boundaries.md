@@ -107,7 +107,7 @@ flowchart TD
 
 I remember my first weeks as a support lead as a single picture: the day eaten by other people's decisions. An engineer comes to agree a priority, a developer asks who will tell the client about a delay, a manager asks why a request is stuck. By evening I haven't done the work the lead exists for.
 
-The cause is that the role has no fixed boundaries. Decisions without an owner flow to the most available person, and in support that's the lead. The lead becomes the single dispatcher, and their vacation stops the service. I covered what separates a lead from a dispatcher in ["The five results of a support lead"](/en/blog/lead/support-lead-five-results/). Here is the mechanism that protects that distinction: three lists from my annual plan: what I decide myself, what I delegate, and what I walk away from.
+The cause is that the role has no fixed boundaries. Decisions without an owner flow to the most available person, and in support that's the lead. The lead becomes the single dispatcher, and their vacation stops the service. I covered what separates a lead from a dispatcher in ["The five results of a support lead"](/en/blog/lead/support-lead-five-results/). Here is the mechanizm that protects that distinction: three lists from my annual plan: what I decide myself, what I delegate, and what I walk away from.
 
 ```mermaid
 flowchart TD
@@ -191,7 +191,7 @@ Boundaries come before measuring the baseline and negotiating goals: while half 
 
 את השבועות הראשונים שלי כמנהל תמיכה אני זוכר כתמונה אחת: היום נבלע בהחלטות של אחרים. מהנדס בא לתאם עדיפות, מפתח שואל מי יבשר ללקוח על דחייה, מנהל שואל למה פנייה תקועה. בערב מתברר שאת העבודה שבשבילה קיים מנהל התמיכה לא עשיתי.
 
-הסיבה: לתפקיד אין גבולות מוגדרים. החלטות בלי בעלים זורמות לאדם הכי זמין, ובתמיכה זה המנהל. הוא הופך למנתב היחיד, והחופשה שלו עוצרת את השירות. מה מבדיל מנהל ממנתב פירקתי במאמר ["חמשת התוצרים של מנהל תמיכה"](/he/blog/lead/support-lead-five-results/). כאן — המנגנון ששומר על ההבדל הזה: שלוש רשימות מהתוכנית השנתית שלי: מה אני מחליט בעצמי, מה אני מאציל וממה אני פורש.
+הסיבה: לתפקיד אין גבולות מוגדרים. החלטות בלי בעלים זורמות לאדם הכי זמין, ובתמיכה זה המנהל. הוא הופך למנתב היחיד, והחופשה שלו עוצרת את השירות. מה מבדיל מנהל ממנתב פירקתי במאמר ["חמש התוצאות של מנהל התמיכה"](/he/blog/lead/support-lead-five-results/). כאן — המנגנון ששומר על ההבדל הזה: שלוש רשימות מהתוכנית השנתית שלי: מה אני מחליט בעצמי, מה אני מאציל וממה אני פורש.
 
 ```mermaid
 flowchart TD
@@ -253,11 +253,11 @@ flowchart TD
 הרשימה הקשה ביותר: לעזוב תפקיד שנתן תחושת שליטה. בתוכנית השנתית יש שניים כאלה:
 
 - **המנתב היחיד.** פניות מנותבות דרך טריאז' ומטריצה, לא דרכי.
-- **המאשר בחובה.** לפעולות שגרתיות יש נוהל במקום החתימה שלי; חריגות — ברשימת "מחליט בעצמו".
+- **המאשר ההכרחי.** לפעולות שגרתיות יש נוהל במקום החתימה שלי; חריגות — ברשימת "מחליט בעצמו".
 
-השלישי, פחות מובן מאליו — **המומחה הכי עמוק בכל מוצר**. אם המומחיות העמוקה ביותר אצלכם, החופשה שלכם היא תקלה. מומחיות קריטית צריכה להיות לפחות אצל שניים; זו עבודה עם [מטריצת כשרים](/he/blog/lead/support-lead-competency-matrix/).
+השלישי, פחות מובן מאליו — **המומחה הכי עמוק בכל מוצר**. אם המומחיות העמוקה ביותר אצלכם, החופשה שלכם היא תקלה. מומחיות קריטית צריכה להיות לפחות אצל שניים; זו עבודה עם [מטריצת כישורים](/he/blog/lead/support-lead-competency-matrix/).
 
-פרישה לא נראית כהישג, ומבחוץ זה נראה כאילו המנהל התעצל. אבל השליטה לא אובדת — היא עוברת מהראש למערכת: נהלים, טריאז', בעלי החלטות. אמרו לצוות במפורש מה אתם מפסיקים לעשות, מאיזה תאריך ומי מגבה. הפסקה שקטה נקראת כעלבון. השבועות הראשונים הם לא הזמן להוכיח נחישות: אם מהנדס נתקע במקרה שנוי במחלוקת, עדיף להחליט יחד פעם אחת ולדון בזה בסקירה מאשר לגרום לשירות לחכות. סכמו מראש אילו אירועים מחזירים את הפונקציה אליכם באופן לגיטימי: פרישה עם תנאי חזרה היא החלטה מנוהלת, לא דוגמה.
+פרישה לא נראית כהישג, ומבחוץ זה נראה כאילו המנהל התעצל. אבל השליטה לא אובדת — היא עוברת מהראש למערכת: נהלים, טריאז', בעלי החלטות. אמרו לצוות במפורש מה אתם מפסיקים לעשות, מאיזה תאריך ומי מגבה. הפסקה שקטה נקראת כעלבון. השבועות הראשונים הם לא הזמן להוכיח נחישות: אם מהנדס נתקע במקרה שנוי במחלוקת, עדיף להחליט יחד פעם אחת ולדון בזה בסקירה מאשר לגרום לשירות לחכות. סכמו מראש אילו אירועים מחזירים את הפונקציה אליכם באופן לגיטימי: פרישה עם תנאי חזרה היא החלטה מנוהלת, לא עיקרון מקודש.
 
 <!-- вилка: формулировка сообщения команде — что вы перестаёте делать, с какой даты, куда идти в спорных случаях. -->
 

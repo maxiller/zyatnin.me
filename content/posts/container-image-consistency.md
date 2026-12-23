@@ -13,8 +13,8 @@ translations:
     title: "From Development to Production: Container Image Consistency"
     excerpt: "CI/CD practices ensuring the same OCI image runs in dev and prod environments."
   he:
-    title: "מפיתוח לייצור: עקביות תמונות קונטיינר"
-    excerpt: "שיטות CI/CD שמבטיחות שאותה תמונת OCI רצה בסביבות פיתוח וייצור."
+    title: "מפיתוח לייצור: עקביות של אימג'ים"
+    excerpt: "שיטות CI/CD שמבטיחות שאותו אימג' OCI רץ בסביבות הפיתוח והייצור."
 ---
 
 <!-- lang:ru -->
@@ -91,9 +91,13 @@ build:
     - podman push $CI_REGISTRY_IMAGE:latest</code></pre>
 
 <h2>Local Development: Podman-machine on Mac</h2>
-<p>Many developers use macOS. Podman-machine provides a Linux VM for running containers. The key point is that we don't build images locally — we pull them from the registry. This guarantees that the developer works with the same image as CI.</p>
+<p>Many developers use macOS. Podman machine provides a Linux VM for running containers. The key point is that we don't build images locally; we pull them from the registry. This guarantees that the developer works with the same image as CI.</p>
 
-<pre><code><span class="cm"># Pull from registry (don't build locally!)</span>
+<pre><code><span class="cm"># Initialize Podman machine</span>
+podman machine init --cpus <span class="num">4</span> --memory <span class="num">4096</span>
+podman machine start
+
+<span class="cm"># Pull the image from the registry (don't build locally!)</span>
 podman pull registry.example.com/app:latest
 podman run --rm -it registry.example.com/app:latest</code></pre>
 
@@ -104,7 +108,13 @@ podman run --rm -it registry.example.com/app:latest</code></pre>
 <p>Starting with macOS 26, Apple introduced native Apple Containers for running Linux containers. It works through lightweight virtualization and supports OCI images. However, it's arm64-only — running amd64 images still requires emulation.</p>
 
 <h2>Containerfile Best Practices</h2>
-<p>For consistency, follow these rules: pin base image versions via digest instead of tags, use multi-stage builds to minimize the final image, copy requirements.txt separately from code for layer caching, and never install dev dependencies in the production image.</p>
+<p>To keep images consistent, follow these rules:</p>
+<ul>
+<li>Pin base image versions by digest, not by tag</li>
+<li>Use multi-stage builds to minimize the final image</li>
+<li>Copy requirements.txt separately from the code so that layers are cached</li>
+<li>Don't install dev dependencies in the production image</li>
+</ul>
 
 <pre><code><span class="kw">FROM</span> docker.io/library/python:3.12-slim@sha256:abc123...
 <span class="kw">WORKDIR</span> /app
@@ -122,25 +132,55 @@ podman run --rm -it registry.example.com/app:latest</code></pre>
 <!-- lang:he -->
 
 <h2>מבוא</h2>
-<p>אחד האתגרים המרכזיים ב-DevOps הוא להבטיח שתמונת הקונטיינר שנבדקה בסביבת הפיתוח זהה למה שרץ בייצור. הבדלים בסביבות בנייה, ארכיטקטורת CPU וזמני ריצה של קונטיינרים יכולים להוביל לבאגים עדינים. במאמר זה אדון בשיטות שאנחנו משתמשים בהן להבטחת עקביות תמונות OCI.</p>
+<p>אחת הבעיות המרכזיות ב-DevOps היא להבטיח שהאימג' שנבדק בסביבת הפיתוח זהה לזה שרץ בייצור. הבדלים בבנייה, בארכיטקטורת המעבד וב-runtime של הקונטיינרים עלולים ליצור באגים שקשה לאתר. במאמר הזה אספר על השיטות שלנו לשמירה על עקביות של אימג'ים בתקן OCI.</p>
 
-<h2>בניית CI על Linux עם Podman</h2>
-<p>צינור ה-CI שלנו ב-GitLab בונה תמונות על runner של Linux באמצעות Podman. זה מבטיח בנייה מקורית ל-amd64 — הארכיטקטורה העיקרית של השרתים שלנו. התמונה נבנית פעם אחת ונדחפת לרגיסטרי.</p>
+<h2>בנייה ב-CI על Linux עם Podman</h2>
+<p>ה-pipeline שלנו ב-GitLab בונה אימג'ים על runner של Linux באמצעות Podman. כך הבנייה היא נייטיב ל-amd64, הארכיטקטורה העיקרית של השרתים שלנו:</p>
 
-<h2>פיתוח מקומי: Podman-machine על Mac</h2>
-<p>מפתחים רבים משתמשים ב-macOS. Podman-machine מספק VM של Linux להרצת קונטיינרים. הנקודה המרכזית היא שאנחנו לא בונים תמונות מקומית — אנחנו מושכים אותן מהרגיסטרי. זה מבטיח שהמפתח עובד עם אותה תמונה כמו CI.</p>
+<pre><code><span class="cm"># .gitlab-ci.yml</span>
+build:
+  stage: build
+  script:
+    - podman build -t $CI_REGISTRY_IMAGE:$CI_COMMIT_SHA .
+    - podman push $CI_REGISTRY_IMAGE:$CI_COMMIT_SHA
+    - podman tag $CI_REGISTRY_IMAGE:$CI_COMMIT_SHA $CI_REGISTRY_IMAGE:latest
+    - podman push $CI_REGISTRY_IMAGE:latest</code></pre>
 
-<h2>שיקולים רב-ארכיטקטוריים</h2>
-<p>עם המעבר של Apple ל-ARM (M1/M2/M3), חוסר התאמה בארכיטקטורה הופך לבעיה. CI בונה ל-amd64, בעוד המכונה המקומית היא arm64. פתרונות כוללים אמולציית QEMU ב-Podman-machine או בניות רב-ארכיטקטוריות.</p>
+<h2>פיתוח מקומי: Podman machine על Mac</h2>
+<p>מפתחים רבים עובדים על macOS. ‏Podman machine מספק מכונה וירטואלית של Linux להרצת קונטיינרים. הנקודה החשובה: אנחנו לא בונים אימג'ים מקומית אלא מושכים אותם מה-registry. כך מובטח שהמפתח עובד עם אותו אימג' כמו ה-CI.</p>
+
+<pre><code><span class="cm"># אתחול Podman machine</span>
+podman machine init --cpus <span class="num">4</span> --memory <span class="num">4096</span>
+podman machine start
+
+<span class="cm"># משיכת האימג' מה-registry (לא בונים מקומית!)</span>
+podman pull registry.example.com/app:latest
+podman run --rm -it registry.example.com/app:latest</code></pre>
+
+<h2>ריבוי ארכיטקטורות</h2>
+<p>מאז המעבר של Apple ל-ARM (M1/M2/M3) נוצר פער בין הארכיטקטורות: ה-CI בונה ל-amd64, והמחשב המקומי הוא arm64. הפתרונות: אמולציית QEMU ב-Podman machine או בניית אימג'ים לכמה ארכיטקטורות עם buildx ו-manifest.</p>
 
 <h2>Apple Containers כחלופה</h2>
-<p>החל מ-macOS 26, Apple הציגה Apple Containers מקוריים להרצת קונטיינרים של Linux. זה עובד דרך וירטואליזציה קלת משקל ותומך בתמונות OCI. עם זאת, זה רק arm64 — הרצת תמונות amd64 עדיין דורשת אמולציה.</p>
+<p>ב-macOS 26 הופיע כלי מובנה, Apple Containers, להרצת קונטיינרים של Linux. הוא מבוסס על וירטואליזציה קלת משקל ותומך באימג'ים של OCI. עם זאת, הוא עובד רק עם arm64, ולהרצת אימג'ים של amd64 עדיין צריך אמולציה.</p>
 
 <h2>שיטות מומלצות ל-Containerfile</h2>
-<p>להבטחת עקביות, יש לפעול לפי הכללים: לנעול גרסאות תמונות בסיס דרך digest, להשתמש בבניות multi-stage למזעור התמונה הסופית, להעתיק requirements.txt בנפרד מהקוד לשמירת מטמון שכבות.</p>
+<p>כדי לשמור על עקביות, הקפידו על הכללים הבאים:</p>
+<ul>
+<li>קבעו את גרסאות אימג'י הבסיס לפי digest ולא לפי תג</li>
+<li>השתמשו ב-multi-stage builds כדי להקטין את האימג' הסופי</li>
+<li>העתיקו את requirements.txt בנפרד מהקוד כדי לנצל את מטמון השכבות</li>
+<li>אל תתקינו תלויות פיתוח באימג' של הייצור</li>
+</ul>
 
-<h2>השוואת זמני ריצה</h2>
-<p>Docker, Podman ו-Apple Containers משתמשים בזמני ריצה שונים אך כולם עובדים עם תמונות תואמות OCI. Podman מריץ קונטיינרים ללא daemon, מה שמפשט את האינטגרציה עם systemd.</p>
+<pre><code><span class="kw">FROM</span> docker.io/library/python:3.12-slim@sha256:abc123...
+<span class="kw">WORKDIR</span> /app
+<span class="kw">COPY</span> requirements.txt .
+<span class="kw">RUN</span> pip install --no-cache-dir -r requirements.txt
+<span class="kw">COPY</span> . .
+<span class="kw">CMD</span> ["python", "main.py"]</code></pre>
+
+<h2>השוואה בין runtimes</h2>
+<p>Docker,‏ Podman ו-Apple Containers משתמשים ב-runtimes שונים, אבל כולם עובדים עם אימג'ים תואמי OCI. ‏Podman מריץ קונטיינרים בלי daemon, וזה מקל על השילוב עם systemd. ‏Docker דורש את ה-docker daemon. ‏Apple Containers משתמשים בווירטואליזציה המובנית של macOS.</p>
 
 <h2>סיכום</h2>
-<p>עקביות תמונות מושגת דרך משמעת: בנייה רק ב-CI, משיכה מרגיסטרי לפיתוח מקומי, נעילת גרסאות דרך digest ושימוש בבניות רב-ארכיטקטוריות בעת הצורך. גישה זו מסלקת את סוג השגיאות "עובד על המכונה שלי".</p>
+<p>עקביות של אימג'ים מושגת במשמעת: בנייה רק ב-CI, משיכה מה-registry לפיתוח מקומי, קיבוע גרסאות לפי digest ובנייה לכמה ארכיטקטורות כשצריך. כך נעלם סוג שלם של תקלות בסגנון «אצלי זה עובד, ובשרת לא».</p>

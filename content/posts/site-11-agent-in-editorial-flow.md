@@ -166,7 +166,7 @@ The repository has three skills, and each has its own job.
 
 `content-maker` is the content model: one file per page, three language branches, tags only from the `tags.names` dictionary, the view of a post chosen by topic. This skill makes sure a new article does not end up as a page without a Hebrew branch, and a post about the pipeline does not drift into "Support Lead".
 
-`draft-article` is the whole flow: a draft in the reply, explicit confirmation, the final version with translations and covers, build, commit, push, run check. What matters in it is not the steps but the stop conditions: the build failed — no commit; no confirmation — no file and no push; data not found — a fork, not a guess. A rule without a stop condition is a wish.
+`draft-article` is the whole flow: a draft in the reply, explicit confirmation, the final version with translations and covers, build, commit, push, run check. What matters in it is not the steps but the stop conditions: the build failed — no commit; no confirmation — no file and no push; data not found — a placeholder, not a guess. A rule without a stop condition is a wish.
 
 `check-action-on-push` is the last step, the one most often skipped by hand. A push does not count as done until the run for exactly the pushed commit has been checked, not "the latest one overall"; on failure the log of the failed step is requested, not a retelling of the whole log.
 
@@ -187,7 +187,7 @@ flowchart TD
     F --> G["Check the run for this commit"]:::good
 ```
 
-The fork in the middle is the only place where the process stops and waits for a person. Silence does not count as confirmation, edits do not count as confirmation, and neither does "looks fine, I guess". This is not bureaucracy: confirmation is the permission to commit and push to `main`, and a push triggers publication on a live domain.
+The decision point in the middle is the only place where the process stops and waits for a person. Silence does not count as confirmation, edits do not count as confirmation, and neither does "looks fine, I guess". This is not bureaucracy: confirmation is the permission to commit and push to `main`, and a push triggers publication on a live domain.
 
 ## Who decides, who executes, who checks
 
@@ -211,7 +211,7 @@ flowchart TD
 | Links and SEO artifacts | Agent | `scripts/check-seo.js` |
 | Publication | The author consents, the agent executes | The workflow run for this commit |
 
-The row "what the text is about" is never delegated. The agent can propose a structure, find a contradiction, ask what was meant — but it cannot decide whether what is written is true. That is why facts that are not in the repository are marked in the draft with a fork — a place where my data is needed — and listed separately. A fork is more honest than a nice-looking number: nobody rechecks a number later.
+The row "what the text is about" is never delegated. The agent can propose a structure, find a contradiction, ask what was meant — but it cannot decide whether what is written is true. That is why facts that are not in the repository are marked in the draft with a placeholder — a spot where my data is needed — and listed separately. A placeholder is more honest than a nice-looking number: nobody rechecks a number later.
 
 ## The price of transparency
 
@@ -237,7 +237,7 @@ One more detail that became a rule out of a defect: before building, the build c
 
 Over the series a short list of mistakes has accumulated, and it is monotonous: an outdated copy of a file read before an edit; an extra number in a retelling of a requirement; a phrase "almost as in the specification", where the "almost" is the error. None of them is about the meaning of the article — all are about checking against the source.
 
-Hence a working rule: checking facts against the repository is part of the process, not distrust. A requirement number, a file name, the number of articles — all of it is taken from files, not from memory, and this applies to the agent exactly as it does to me. When a fact cannot be checked, it becomes a fork.
+Hence a working rule: checking facts against the repository is part of the process, not distrust. A requirement number, a file name, the number of articles — all of it is taken from files, not from memory, and this applies to the agent exactly as it does to me. When a fact cannot be checked, it becomes a placeholder.
 
 The practice of the series added one more observation: drafts are written in separate threads, while decisions and outcomes stay in the main one. It is cheaper that way: the main thread does not accumulate rewritten text, and the working one does not lose the history of decisions. This is not architecture, just conversation hygiene.
 
@@ -256,7 +256,7 @@ For the editorial process this matters for the same reason. A skill is Markdown 
 - Confirmation is not politeness but the point at which the process is allowed to continue: without it there is no file, no commit and no push.
 - The price is to formulate rules so that they can be executed, not to explain them after a failure; but a formulated rule works without memory.
 - Translations are written by the agent without a separate review, and this is an accepted risk: the build checks the completeness of branches, but not the meaning.
-- The agent's mistakes are predictable and checkable against the repository; a fact that cannot be checked is a fork, not a guess.
+- The agent's mistakes are predictable and checkable against the repository; a fact that cannot be checked is a placeholder, not a guess.
 - SDD frameworks stay alongside, not instead of one's own specification: their artifacts are Markdown, and that survives a change of tool.
 
 ## What's next in the series
@@ -281,15 +281,15 @@ The twelfth article is the wrap-up: what I would do differently, where decisions
 | סעיף ב־SRS | דרישה ממוספרת עם קריטריון קבלה | המחבר והסוכן, כשפה משותפת |
 | סקריפטי הבנייה | קוד שנופל כשיש אי־התאמה | הבנייה, לפני הפריסה |
 
-שלוש השכבות לא מכפילות זו את זו. כישור עונה על השאלה «באיזה סדר», המפרט — «מה בדיוק צריך להיות», הבנייה — «האם משהו התפצל». המפרט הוא לא מסמך לצורכי דיווח: בסעיף 1.5 יש רשימת מקורות, ולצד IEEE 29148 עומדים בה `package.json`, `.eleventy.js` ו־`.github/workflows/deploy.yml`. המפרט וצינור הפרסום רשומים כמקורות באותה רמה — וכך זה באמת: האחד מתאר התנהגות במילים, השני מריץ אותה בכל פוש.
+שלוש השכבות לא מכפילות זו את זו. כישור עונה על השאלה «באיזה סדר», המפרט — «מה בדיוק צריך להיות», הבנייה — «האם משהו התפצל». המפרט הוא לא מסמך לצורכי דיווח: בסעיף 1.5 יש רשימת מקורות, ולצד IEEE 29148 עומדים בה `package.json`, `.eleventy.js` ו־`.github/workflows/deploy.yml`. המפרט ו-pipeline הפרסום רשומים כמקורות באותה רמה — וכך זה באמת: האחד מתאר התנהגות במילים, השני מריץ אותה בכל פוש.
 
 ## כישור הוא כלל שנכתב בשביל הסוכן
 
 במאגר יש שלושה כישורים, ולכל אחד תפקיד משלו.
 
-`content-maker` — מודל התוכן: קובץ אחד לעמוד, שלושה ענפי שפה, תגיות רק מהמילון `tags.names`, תצוגת הרשומה לפי הנושא. הכישור הזה דואג שמאמר חדש לא יהפוך לעמוד בלי ענף עברי, ושפוסט על הצינור לא יברח ל«מנהל תמיכה».
+`content-maker` — מודל התוכן: קובץ אחד לעמוד, שלושה ענפי שפה, תגיות רק מהמילון `tags.names`, תצוגת הרשומה לפי הנושא. הכישור הזה דואג שמאמר חדש לא יהפוך לעמוד בלי ענף עברי, ושפוסט על ה-pipeline לא יברח ל«מנהל תמיכה».
 
-`draft-article` — הזרימה כולה: טיוטה בתשובה, אישור מפורש, גרסה סופית עם תרגומים ועטיפות, בנייה, קומיט, פוש, בדיקת ההרצה. החשובים בו אינם הצעדים אלא תנאי העצירה: הבנייה נפלה — אין קומיט; אין אישור — אין קובץ ואין פוש; נתונים לא נמצאו — מזלג, לא ניחוש. כלל בלי תנאי עצירה הוא משאלה.
+`draft-article` — הזרימה כולה: טיוטה בתשובה, אישור מפורש, גרסה סופית עם תרגומים ועטיפות, בנייה, קומיט, פוש, בדיקת ההרצה. החשובים בו אינם הצעדים אלא תנאי העצירה: הבנייה נפלה — אין קומיט; אין אישור — אין קובץ ואין פוש; נתונים לא נמצאו — סימון להשלמה, לא ניחוש. כלל בלי תנאי עצירה הוא משאלה.
 
 `check-action-on-push` — הצעד האחרון, זה שבדרך כלל מדלגים עליו ביד. פוש לא נחשב גמור עד שנבדקה ההרצה של הקומיט שנשלח בדיוק, ולא «האחרונה בכלל»; בכשל מבקשים את הלוג של הצעד שנפל, ולא סיפור מחדש של הלוג כולו.
 
@@ -334,7 +334,7 @@ flowchart TD
 | קישורים וארטיפקטי SEO | סוכן | `scripts/check-seo.js` |
 | פרסום | המחבר מסכים, הסוכן מבצע | הרצת ה־workflow עבור הקומיט הזה |
 
-השורה «על מה הטקסט» לעולם לא מואצלת. הסוכן יכול להציע מבנה, למצוא סתירה, לשאול למה הכוונה — אבל לא להחליט אם מה שכתוב נכון. לכן עובדות שאינן במאגר מסומנות בטיוטה במזלג — מקום שבו דרושים הנתונים שלי — ומופיעות ברשימה נפרדת. מזלג הוגן יותר ממספר יפה: מספר אף אחד לא יבדוק אחר כך.
+השורה «על מה הטקסט» לעולם לא מואצלת. הסוכן יכול להציע מבנה, למצוא סתירה, לשאול למה הכוונה — אבל לא להחליט אם מה שכתוב נכון. לכן עובדות שאינן במאגר מסומנות בטיוטה בסימון להשלמה — מקום שבו דרושים הנתונים שלי — ומופיעות ברשימה נפרדת. סימון כזה הוגן יותר ממספר יפה: מספר אף אחד לא יבדוק אחר כך.
 
 ## המחיר של השקיפות
 
@@ -350,7 +350,7 @@ flowchart TD
 
 ## פריסה כצעד אחרון בתהליך
 
-הפרסום כאן משעמם, וזו מעלתו. ה־{{workflow | תיאור צינור הבנייה והפרסום ב-GitHub Actions}} היחיד הוא `deploy.yml`. פוש ל־`main` מפעיל את `npm run build:ghpages`, הבנייה בודקת תוכן, קישורים וארטיפקטי SEO, ואז התיקייה `_site` עולה ל־GitHub Pages. אם הבנייה נפלה, הפריסה לא מתבצעת: בצינור היא משימה נפרדת שמחכה לבנייה מוצלחת.
+הפרסום כאן משעמם, וזו מעלתו. ה־{{workflow | תיאור תהליך הבנייה והפרסום ב-GitHub Actions}} היחיד הוא `deploy.yml`. פוש ל־`main` מפעיל את `npm run build:ghpages`, הבנייה בודקת תוכן, קישורים וארטיפקטי SEO, ואז התיקייה `_site` עולה ל־GitHub Pages. אם הבנייה נפלה, הפריסה לא מתבצעת: ב-pipeline היא משימה נפרדת שמחכה לבנייה מוצלחת.
 
 הבדיקה אחרי פוש היא לא פורמליות ולא «לראות אם ירוק». ייתכנו כמה הרצות ברצף, ו«האחרונה בכלל» בקלות מתבררת כשל מישהו אחר. לכן מחפשים את ההרצה לפי ה־SHA של הקומיט שנשלח, ממתינים לסיומה, ורק אז בודקים את שלוש כתובות המאמר — רוסית, אנגלית ועברית. GitHub Pages לא מתעדכן מיד: 404 מיד אחרי workflow מוצלח הוא סיבה לחכות, ולא ליצור עוד קומיט «ליתר ביטחון».
 
@@ -360,7 +360,7 @@ flowchart TD
 
 במהלך הסדרה נצברה רשימה קצרה של טעויות, והיא חד־גונית: עותק מיושן של קובץ שנקרא לפני תיקון; מספר מיותר בסיפור מחדש של דרישה; ניסוח «כמעט כמו במפרט», שבו ה«כמעט» הוא הטעות. אף אחת מהן לא נוגעת למשמעות המאמר — כולן נוגעות להשוואה למקור.
 
-מכאן כלל עבודה: בדיקת עובדות מול המאגר היא חלק מהתהליך, לא חוסר אמון. מספר דרישה, שם קובץ, מספר המאמרים — הכול נלקח מקבצים ולא מהזיכרון, וזה חל על הסוכן בדיוק כמו עליי. כשאין במה לבדוק עובדה, היא הופכת למזלג.
+מכאן כלל עבודה: בדיקת עובדות מול המאגר היא חלק מהתהליך, לא חוסר אמון. מספר דרישה, שם קובץ, מספר המאמרים — הכול נלקח מקבצים ולא מהזיכרון, וזה חל על הסוכן בדיוק כמו עליי. כשאין במה לבדוק עובדה, היא הופכת לסימון להשלמה.
 
 תרגול הסדרה הוסיף עוד תצפית: טיוטות נכתבות בשרשורים נפרדים, וההחלטות והסיכומים נשארים בראשי. כך זול יותר: בשרשור הראשי לא נצבר טקסט שנכתב מחדש, ובשרשור העבודה לא אובדת היסטוריית ההחלטות. זו לא ארכיטקטורה, סתם היגיינת שיחה.
 
@@ -379,7 +379,7 @@ flowchart TD
 - אישור הוא לא נימוס אלא הנקודה שבה מותר לתהליך להמשיך: בלעדיו אין קובץ, אין קומיט ואין פוש.
 - המחיר — לנסח כללים כך שאפשר לבצע אותם, ולא להסביר אותם אחרי כשל; אבל כלל מנוסח עובד בלי זיכרון.
 - את התרגומים כותב הסוכן בלי הגהה נפרדת, וזה סיכון מקובל: הבנייה בודקת שלמות ענפים, אבל לא משמעות.
-- טעויות הסוכן צפויות וניתנות לבדיקה מול המאגר; עובדה שאי אפשר לבדוק היא מזלג, לא ניחוש.
+- טעויות הסוכן צפויות וניתנות לבדיקה מול המאגר; עובדה שאי אפשר לבדוק היא סימון להשלמה, לא ניחוש.
 - פריימוורקים של SDD נשארים לצד המפרט העצמי ולא במקומו: הארטיפקטים שלהם הם Markdown, וזה שורד החלפת כלי.
 
 ## מה הלאה בסדרה

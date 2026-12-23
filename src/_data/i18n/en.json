@@ -87,7 +87,7 @@
       "title": "I build support organizations",
       "desc": "I build support and customer success teams for businesses of any size: helpdesk processes, SLA metrics, automation, and infrastructure. Experience ranges from small startup teams to carriers and major banks.",
       "cta_projects": "Projects",
-      "cta_blog": "Read Blog",
+      "cta_blog": "Read the blog",
       "facts": [
         {
           "label": "Role",
@@ -107,7 +107,7 @@
     "about": {
       "label": "About",
       "title": "Customer Success Teams",
-      "bio": "Experienced builder of customer success teams. I turn support into a managed service: helpdesk processes, SLA metrics, Python automation, CI/CD, and Podman container infrastructure. Industry experience: mobile carriers, logistics companies, the oil sector, and major banks — from packaged monolithic products to migration to cloud managed services.",
+      "bio": "I have extensive experience building customer success teams. I turn support into a managed service: helpdesk processes, SLA metrics, Python automation, CI/CD, and Podman container infrastructure. Industry experience: mobile carriers, logistics companies, the oil sector, and major banks — from packaged monolithic products to migration to cloud managed services.",
       "skills_label": "Technologies",
       "interests_label": "Interests",
       "interests": [
@@ -210,7 +210,7 @@
       "items": [
         {
           "title": "The contractor vanished",
-          "text": "The site, hosting and domain logins left with them. Every small change turns into a quest."
+          "text": "The site, hosting and domain logins left with them. Every small change turns into an ordeal."
         },
         {
           "title": "The site went down over the weekend",
@@ -236,7 +236,7 @@
           "tag": "Everything is yours",
           "title": "Server, domain and billing account in your name",
           "text": "I only hold access, which you can revoke at any time.",
-          "proof": "A service passport: what lives where and how to cut off my access"
+          "proof": "A service fact sheet: what lives where and how to cut off my access"
         },
         {
           "tag": "Nothing lost, nothing down",
@@ -261,7 +261,7 @@
         "HTTPS and basic server hardening",
         "Automatic backups with tested restores",
         "Uptime monitoring with alerts",
-        "An owner's guide and a service passport",
+        "An owner's guide and a service fact sheet",
         "All access handed over in your name",
         "Monthly support with small improvements"
       ]
@@ -290,7 +290,7 @@
     },
     "process": {
       "kicker": "How we work",
-      "title": "From the first message to calm support",
+      "title": "From the first message to worry-free support",
       "items": [
         {
           "title": "Conversation",
@@ -298,7 +298,7 @@
         },
         {
           "title": "Demo",
-          "text": "A free draft on your data, reviewed on your phone"
+          "text": "A free draft with your data, reviewed on your phone"
         },
         {
           "title": "Contract",
@@ -319,11 +319,11 @@
       ]
     },
     "honest": {
-      "kicker": "Honestly",
+      "kicker": "To be honest",
       "title": "What I don't promise",
       "items": [
         {
-          "title": "“Cheap and done tonight”",
+          "title": "“Cheap and done in one evening”",
           "text": "Site builders exist for that. I build things that keep working for years and never need rescuing."
         },
         {
@@ -346,8 +346,8 @@
     },
     "contact": {
       "kicker": "Next step",
-      "title": "I'll show you how it will look for you",
-      "lead": "Message me on Telegram: we'll discuss the job and the budget, and I'll sketch a free demo on your data and show it to you right on your phone.",
+      "title": "I'll show you what yours could look like",
+      "lead": "Message me on Telegram: we'll discuss the job and the budget, and I'll put together a free demo with your data and show it to you right on your phone.",
       "telegram": "Telegram",
       "email": "Email",
       "write": "Message"

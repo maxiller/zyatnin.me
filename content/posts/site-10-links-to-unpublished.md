@@ -189,7 +189,7 @@ The sets are passed to the render through the markdown-it environment: `md.rende
 
 A module-level global would be two lines shorter and would cost two things. First: the result would depend on render order — a page rendered before the sets were computed would get the wrong answer. Second: re-rendering one page would pick up someone else's sets, and in the `eleventy --serve` preview the model is reloaded on every content change, so the state between calls would have to be cleaned up by hand. The environment is the state of a single render call, and nothing more.
 
-## The fork inside the render
+## The decision inside the render
 
 ```mermaid
 flowchart TD

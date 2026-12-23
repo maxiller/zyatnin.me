@@ -107,7 +107,7 @@ Now I consider it mandatory: an engineer is assessed by observable facts from a 
 
 The closure count looks like a metric because it's always fresh in the tracker. But it measures the flow, not the person.
 
-- **The flow isn't distributed evenly.** Someone took quick routine tickets, someone took the heavy ones with reproduction and back-and-forth. At equal quality their numbers will differ — and not in the second person's favour.
+- **The flow isn't distributed evenly.** Someone took quick routine tickets, someone took the heavy ones with reproduction and back-and-forth. At equal quality their numbers will differ — and not in the second person's favor.
 - **The counter creates an incentive.** A ticket can be closed with a formal answer, and people start picking easier tickets — exactly what later requires apologies to clients.
 - **An impression can't be reproduced.** A month later nobody can reconstruct why the conclusion was what it was, and the conversation sounds like "it seems to me".
 
@@ -146,7 +146,7 @@ The scores aren't summed into a single "quality" number: a sum hides the profile
 
 ## The "not enough observations" verdict
 
-The most useful part of the construction is the option not to conclude. The person was on holiday, joined recently, spent the period on duty with uniform tickets — deriving an assessment from that material means inventing it. It's a regular outcome of the process:
+The most useful part of the construction is the option not to conclude. The person was on vacation, joined recently, spent the period on duty with uniform tickets — deriving an assessment from that material means inventing it. It's a regular outcome of the process:
 
 ```mermaid
 flowchart TD
@@ -243,7 +243,7 @@ flowchart TD
 ההערכה קיימת כדי שמשהו ישתנה אחריה. הסדר שעובד אצלי:
 
 1. **הערכה עצמית לפי אותם שישה קריטריונים** — האדם קורא את הפניות שלו ונותן ציונים.
-2. **סגירת פערים** — דנים לא בציונים אלא במקרים שבהם הם התרחקו מאוד.
+2. **סגירת פערים** — דנים לא בציונים אלא במקרים שבהם הפער ביניהם גדול.
 3. **פנייה אחת או שתיים כדוגמה, לא כפסק דין.**
 4. **צעד הבא אחד** — שינוי אחד בעבודה עד הדגימה הבאה, לא רשימה של שבעה סעיפים.
 

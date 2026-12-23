@@ -73,7 +73,7 @@ Before opening a vacancy, I break the project down into three questions:
 
 The answers produce a requirement matrix rather than a list of technologies: must-have — without it the problem cannot be solved; nice-to-have — speeds things up but is trainable; everything else is redundant. The distinction matters: "knows the Jira API" and "has built ticket automation on Jira" are different levels of confidence. The first is easy to check with a question, the second only by walking through a real case.
 
-For support there is an extra fork: the support tier. An L1 engineer who has been closing routine tickets for years and an engineer who has been doing root-cause analysis are different people, even when the résumé lists the same stack.
+For support there is one more distinction: the support tier. An L1 engineer who has been closing routine tickets for years and an engineer who has been doing root-cause analysis are different people, even when the résumé lists the same stack.
 
 ## Motivation: what to ask
 
@@ -119,7 +119,7 @@ Hiring for a project means decomposing the task first, then the requirement matr
 
 סקילסט אפשר ללמד, מוטיבציה — כמעט אף פעם. על פני אופק פרויקט המוטיבציה מנבאת שימור טוב יותר מהסטאק. אני בודק בשלוש שאלות:
 
-- "מה אתה רוצה לעשות בעוד שנה?" — התשובה מראה אם המסלול מתאים לפרויקט. מועמד שרוצה לעבור לארכיטקטורה ישרף בתפקיד בשלב ההפעלה.
+- "מה אתה רוצה לעשות בעוד שנה?" — התשובה מראה אם המסלול מתאים לפרויקט. מועמד שרוצה לעבור לארכיטקטורה יישחק בתפקיד בשלב ההפעלה.
 - "איזה פרויקט בשנים האחרונות היה מעניין ולמה?" — תשובה משמעותית תמיד עוסקת בתוכן העבודה ולא במותג של החברה.
 - "מה מתיש אותך בעבודה?" — אם זה בדיוק מה שהפרויקט בנוי ממנו, זה אות כנה לחוסר התאמה.
 

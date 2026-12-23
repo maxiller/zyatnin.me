@@ -97,7 +97,7 @@ HR в копии не решает конфликт — он переносит 
 
 The scene repeats. An engineer and an adjacent team — or an engineer and an account manager — argue by email about whose area of responsibility this is. The subject line collects `RE:` and `FW:`, and the messages start to include "yet again" and "we have already discussed this". And at some point an HR manager ends up in CC.
 
-From the outside it looks reasonable: the argument has gone beyond the technical, a witness is needed. In practice it is almost always a mistake — not because HR is bad at the job, but because the channel's purpose changes. A technical thread is a channel for facts and decisions. Once someone whose job is to assess people rather than analyse the problem appears in CC, the channel stops producing the truth.
+From the outside it looks reasonable: the argument has gone beyond the technical, a witness is needed. In practice it is almost always a mistake — not because HR is bad at the job, but because the channel's purpose changes. A technical thread is a channel for facts and decisions. Once someone whose job is to assess people rather than analyze the problem appears in CC, the channel stops producing the truth.
 
 <!-- вилка: 2–3 собственных эпизода — кто и зачем поставил HR в копию. -->
 
@@ -123,20 +123,20 @@ The company pays the same price, with a delay — and finds out last: the emails
 
 | What happens | What it turns into |
 | --- | --- |
-| The thread loses its diagnostic value | Incidents are analysed through cautious wording, causes stay unclear |
+| The thread loses its diagnostic value | Incidents are analyzed through cautious wording, causes stay unclear |
 | HR judges a technical dispute by tone | The decision goes to whoever is more polite, not whoever is right |
 | The conflict is frozen, not resolved | The sides stop writing to each other directly and work through CCs |
 | People move from email to calls and messengers | The company learns about the problem when the resignation is already written |
 
 ## The legal side: an email is a document
 
-This is not legal advice: specifics depend on your labour law and internal policies. But in general, an email with HR among the recipients reads not as a working exchange but as a position recorded in corporate email.
+This is not legal advice: specifics depend on your labor law and internal policies. But in general, an email with HR among the recipients reads not as a working exchange but as a position recorded in corporate email.
 
 For the employee this means that "I didn't notice" or "it's my mistake" becomes an admission that is hard to explain by context later; that the email lives in the archive and with the recipients longer than a conversation; that a remark like "he didn't figure it out again" will resurface at a performance review — outside the situation in which it was said.
 
 For the company it means that from the moment HR is in CC, it knows about the problem and inaction stops being neutral; and an engineer's "we'll compensate for this", with a signature and job title, reads as the company's position. Meanwhile there are emails but no procedure: the outcome is recorded, the causes and decisions are not.
 
-The flip side: there are situations — harassment, pressure, violation of labour rights — where HR's presence is the only protection. The problem then is not HR but the absence of a separate procedure, which forces the person to invite HR into work email.
+The flip side: there are situations — harassment, pressure, violation of labor rights — where HR's presence is the only protection. The problem then is not HR but the absence of a separate procedure, which forces the person to invite HR into work email.
 
 ## Three channels instead of one
 

@@ -14,7 +14,7 @@ translations:
     excerpt: "Twelfth article of the series: what paid off, what turned out to be over-engineering and what remains debt — and why an archive of past versions convinces better than arguments."
   he:
     title: "מה הייתי עושה אחרת: המחיר של החלטות וארכיון הגרסאות"
-    excerpt: "המאמר השתים־עשרה בסדרה: מה השתלם, מה התברר כהסתבכות יתר ומה נשאר חוב — ולמה ארכיון של גרסאות קודמות משכנע יותר מטיעונים."
+    excerpt: "המאמר השנים־עשר בסדרה: מה השתלם, מה התברר כהסתבכות יתר ומה נשאר חוב — ולמה ארכיון של גרסאות קודמות משכנע יותר מטיעונים."
 ---
 
 <!-- lang:ru -->
@@ -231,7 +231,7 @@ A caveat without which the conclusion would be wrong: covers are needed for SEO.
 
 In [the first article of the series](/en/blog/dev/site-01-spec-before-code/) I wrote that a requirement with a check stops being a promise. A year later I would add only one thing: a check is a second implementation of the same rule, and it is not free.
 
-The rule "an article description is forty to two hundred characters" is written twice: in words in the spec and in code in the validator. The second record costs lines of code and has to be changed together with the first; there were no noticeable breakages, but the rules change rarely. A rule that lives only in words rests on the author's word of honour; a rule with a check rests on the build. While there is no check, the requirement degrades — not because someone breaks it, but because it simply stops being noticed.
+The rule "an article description is forty to two hundred characters" is written twice: in words in the spec and in code in the validator. The second record costs lines of code and has to be changed together with the first; there were no noticeable breakages, but the rules change rarely. A rule that lives only in words rests on the author's word of honor; a rule with a check rests on the build. While there is no check, the requirement degrades — not because someone breaks it, but because it simply stops being noticed.
 
 ## Deferred publication is a promise, not a button
 
@@ -247,7 +247,7 @@ flowchart TD
 
 Two consequences follow. First: without a scheduled run, GitHub Pages rebuilds the site only on push, and a deferred article will not appear on its day at all. Second: preview writes future and draft pages into the same `_site`, so the directory has to be cleaned before every build — otherwise a page that does not exist for the reader survives the next build. Both things came not from the requirement but from its price.
 
-A date in the series plan is a promise too, and it is checked not by the build but by the calendar. Dates in the plan did change, but not because texts were not ready: the moves were made for a better publication schedule. In that case the promise is not cancelled — it is recalculated in advance.
+A date in the series plan is a promise too, and it is checked not by the build but by the calendar. Dates in the plan did change, but not because texts were not ready: the moves were made for a better publication schedule. In that case the promise is not canceled — it is recalculated in advance.
 
 ## What remains debt
 
@@ -284,7 +284,7 @@ It is easier to argue about decisions when you can see what came before them. Th
 - [the first version with two views](/archive/2026-10-two-views/) — the "Leader" home page after the split;
 - [the same, the "Engineer" side](/archive/2026-10-two-views/dev/) — the dark console scheme.
 
-The comparison says what an argument will not: in March the site without JavaScript was empty, in April the same design was already built at build time, in October a second entrance appeared. The tab of the engineer view in the snapshot is labelled "Developer" — that is what the view was called then. This is not carelessness in the archive but its point: a snapshot shows a decision as it was made, not polished to match today's labels.
+The comparison says what an argument will not: in March the site without JavaScript was empty, in April the same design was already built at build time, in October a second entrance appeared. The tab of the engineer view in the snapshot is labeled "Developer" — that is what the view was called then. This is not carelessness in the archive but its point: a snapshot shows a decision as it was made, not polished to match today's labels.
 
 ## Series summary
 
@@ -301,9 +301,9 @@ The comparison says what an argument will not: in March the site without JavaScr
 
 <!-- lang:he -->
 
-## המאמר השתים־עשרה במקום מסקנה
+## המאמר השנים־עשר במקום מסקנה
 
-זה המאמר האחרון בסדרה «אתר אישי ב־GitHub Pages: ‏SDD, ‏CD וטריקים נוספים». אחד־עשר המאמרים שקדמו לו פירקו כל אחד החלטה אחת: מפרט כמסגרת, שתי תצוגות על תוכן אחד, שלוש שפות, המודל «עמוד אחד — קובץ אחד», תגיות במקום קטגוריות, שער הפרסום, בנייה שנכשלת לפני הקורא, SEO ממקור יחיד, כריכות מנתונים, קישורים למאמרים שעוד לא יצאו, הסוכן בתהליך העריכה. כל אחד ענה על השאלה «איך זה בנוי». המאמר הזה עונה על שאלה אחרת: מה אני יודע עכשיו ולא ידעתי כשהתחלתי.
+זה המאמר האחרון בסדרה «אתר אישי ב־GitHub Pages: ‏SDD, ‏CD וטריקים נוספים». אחד־עשר המאמרים שקדמו לו פירקו כל אחד החלטה אחת: מפרט כמסגרת, שתי תצוגות על תוכן אחד, שלוש שפות, המודל «עמוד אחד — קובץ אחד», תגיות במקום קטגוריות, שער הפרסום, בנייה שנכשלת לפני הקורא, SEO ממקור יחיד, עטיפות מנתונים, קישורים למאמרים שעוד לא יצאו, הסוכן בתהליך העריכה. כל אחד ענה על השאלה «איך זה בנוי». המאמר הזה עונה על שאלה אחרת: מה אני יודע עכשיו ולא ידעתי כשהתחלתי.
 
 זה לא עניין של איך צריך לבנות אתרים. האתר שלי הוא יומן החלטות עם תגי מחיר, ותגי המחיר התבררו במקומות מסוימים כגדולים ממה שהייתי מוכן להודות.
 
@@ -314,10 +314,10 @@ The comparison says what an argument will not: in March the site without JavaScr
 | החלטה | מה היא גררה אחריה |
 | --- | --- |
 | שתי תצוגות של האתר | partials של dev, מבנה שני, שני ענפי מחרוזות ממשק עם איסור לקרוא את הענף הזר, תחליפים לשתים־עשרה כתובות ישנות בשלוש שפות |
-| שלוש שפות | שלושה ענפים בכל קובץ תוכן, בדיקות שוויון נפרדות, סימון RTL ושלוש כריכות לכל מאמר |
+| שלוש שפות | שלושה ענפים בכל קובץ תוכן, בדיקות שוויון נפרדות, סימון RTL ושלוש עטיפות לכל מאמר |
 | עמוד אחד — קובץ אחד | מנתח מודל התוכן `lib/content.js` ואימות שרץ לפני המחולל |
 | פרסום נדחה | השער `lib/published.js`, הרצת בנייה לפי לוח זמנים ב־`deploy.yml` וניקוי `_site` לפני הבנייה |
-| כריכות מנתונים | מחולל SVG, מרנדר PNG בזמן הבנייה ושלושה קבצי מקור לכל מאמר |
+| עטיפות מנתונים | מחולל SVG, מרנדר PNG בזמן הבנייה ושלושה קבצי מקור לכל מאמר |
 | בדיקות תוכן ו־SEO | שתי תוכניות של כמעט חמש מאות שורות, שגם אותן צריך לתחזק |
 
 אף שורה בטבלה הזאת לא הייתה טעות: המחיר בא לא מטפשות אלא מקישוריות — כל החלטה גוררת את הבאה.
@@ -346,7 +346,7 @@ mindmap
 
 מספרי הדרישות השתלמו מאוחר יותר ובשקט. חצי שנה אחרי ההחלטה אף אחד לא זוכר למה שער הפרסום נשען על קריאת הקובץ ולא על סינון אוספים. פותחים את הדרישה, רואים את הסיבה ולא נוגעים במה שנראה מיותר. זה זול מכל הערה בקוד, כי הערה מתארת «איך» ודרישה מתארת «למה».
 
-קובץ התוכן השתלם בחשבון. מאה שישים ושניים קבצי מאמרים ותשעה קבצי פרויקטים הצטמצמו לחמישים וארבעה ושלושה: תיקון של שדה אחד — תאריך, תגיות, סטטוס — כבר לא דורש שלושה תיקונים בשלוש שפות. השגיאה «תיקנתי ברוסית, שכחתי בעברית» חדלה להתקיים כמחלקה.
+קובץ התוכן השתלם בחשבון. מאה שישים ושניים קבצי מאמרים ותשעה קבצי פרויקטים הצטמצמו לחמישים וארבעה ושלושה: תיקון של שדה אחד — תאריך, תגיות, סטטוס — כבר לא דורש שלושה תיקונים בשלוש שפות. השגיאה «תיקנתי ברוסית, שכחתי בעברית» חדלה להתקיים כסוג.
 
 מילון המפתחות השתלם בשינויי שם. תווית של תצוגה חיה במקום אחד, והתיקון משנה אותה בכל מקום: בכותרת, במחליף, בתווית לקורא מסך. כשהמחרוזות היו פזורות בתבניות, שינוי שם היה חיפוש במאגר ותקווה.
 
@@ -356,17 +356,17 @@ mindmap
 
 שתי תצוגות ושלוש שפות הן ההחלטות היקרות ביותר בפרויקט, והן יקרות לא ברגע ההטמעה אלא בתחזוקה.
 
-שלוש שפות פירושן שכל ישות חדשה קיימת שלוש פעמים: כותרת, תיאור בגבולות ארבעים עד מאתיים תווים, גוף, כריכה. שוויון המפתחות נבדק בתוכנה, אבל העבודה עצמה לא נעלמת: תרגום הוא לא העתקה אלא טקסט שני. עברית מוסיפה את כיוון הכתיבה, וכל פריסה חדשה נבדקת גם מימין לשמאל.
+שלוש שפות פירושן שכל ישות חדשה קיימת שלוש פעמים: כותרת, תיאור בגבולות ארבעים עד מאתיים תווים, גוף, עטיפה. שוויון המפתחות נבדק בתוכנה, אבל העבודה עצמה לא נעלמת: תרגום הוא לא העתקה אלא טקסט שני. עברית מוסיפה את כיוון הכתיבה, וכל פריסה חדשה נבדקת גם מימין לשמאל.
 
 שתי תצוגות פירושן שאי אפשר לכתוב עיצוב ומחרוזות ממשק «סתם»: ברשימת המאמרים יש גרסה רגילה וגרסת dev, למחרוזות יש שני ענפים, והבדיקה אוסרת על תבנית dev לקרוא מחרוזת של «מנהל תמיכה». האיסור שימושי, אבל זה עוד כלל שצריך לזכור.
 
-## איפה הסתבכתי יותר מדי: כריכות
+## איפה הסתבכתי יותר מדי: עטיפות
 
-אם לנקוב בהחלטה אחת שהסתבכתי בה יותר מדי, אלה הכריכות. הרעיון היה פשוט: לא לצייר תמונה ביד אלא לגזור אותה מהכותרת, מהתאריך ומהתגיות. מבחוץ זו פקודה אחת; מבפנים — מחולל SVG, מרנדר PNG בזמן הבנייה ושלושה קבצי מקור לכל מאמר.
+אם לנקוב בהחלטה אחת שהסתבכתי בה יותר מדי, אלה העטיפות. הרעיון היה פשוט: לא לצייר תמונה ביד אלא לגזור אותה מהכותרת, מהתאריך ומהתגיות. מבחוץ זו פקודה אחת; מבפנים — מחולל SVG, מרנדר PNG בזמן הבנייה ושלושה קבצי מקור לכל מאמר.
 
-את השיטה לא בחרתי אני: את ההחלטה איך לצייר כריכות מסרתי לסוכן. ההסתבכות כאן אינה עניין של טכניקה אלא של גבול האצלת הסמכות: מאציל החלטה — מאציל גם את מחירה.
+את השיטה לא בחרתי אני: את ההחלטה איך לצייר עטיפות מסרתי לסוכן. ההסתבכות כאן אינה עניין של טכניקה אלא של גבול האצלת הסמכות: מאציל החלטה — מאציל גם את מחירה.
 
-הסתייגות שבלעדיה המסקנה תהיה שגויה: כריכות נחוצות ל־SEO. את תצוגת הקישור אדם רואה לפני הטקסט, ובלי תמונה העמוד נראה גרוע ממה שהוא. לכן זו לא עבודה מיותרת אלא החלטה עם מחיר: תמונה שחייבת להיות, אך נעשתה ביוקר יותר ממה שהמשימה דורשת.
+הסתייגות שבלעדיה המסקנה תהיה שגויה: עטיפות נחוצות ל־SEO. את תצוגת הקישור אדם רואה לפני הטקסט, ובלי תמונה העמוד נראה גרוע ממה שהוא. לכן זו לא עבודה מיותרת אלא החלטה עם מחיר: תמונה שחייבת להיות, אך נעשתה ביוקר יותר ממה שהמשימה דורשת.
 
 ## מפרט בלי בדיקות מידרדר
 
@@ -407,7 +407,7 @@ flowchart TD
 
 את רוב ההחלטות הייתי מקבל שוב: מפרט עם מספרי דרישות, בדיקות בבנייה, קובץ תוכן אחד לעמוד, שתי תצוגות ושלוש שפות — לא ניסויים אלא דברים שחוסכים זמן בכל יום.
 
-אחרת — רק הכריכות, והעניין אינו הטכניקה. את השיטה לא בחרתי: מסרתי את הבחירה לסוכן וקיבלתי מחולל, מרנדר ושלושה קבצי מקור למאמר. בפעם הבאה הייתי מחליט קודם כמה שווה כריכה, ורק אחר כך מוסר את הבחירה — המחיר היה נשאר במסגרת ולא מתגלה בדיעבד.
+אחרת — רק העטיפות, והעניין אינו הטכניקה. את השיטה לא בחרתי: מסרתי את הבחירה לסוכן וקיבלתי מחולל, מרנדר ושלושה קבצי מקור למאמר. בפעם הבאה הייתי מחליט קודם כמה שווה עטיפה, ורק אחר כך מוסר את הבחירה — המחיר היה נשאר במסגרת ולא מתגלה בדיעבד.
 
 ## הסדרה עברה את אותה דרך
 
@@ -430,12 +430,12 @@ flowchart TD
 ## סיכום הסדרה
 
 - התוצאה העיקרית של הסדרה היא עבודה במסגרת SDD שנבחרה, ולא האתר: האתר היה סיבה לבדוק שפרויקט יכול לחיות לפי דרישות, בדיקות וגרסאות מפרט.
-- שתי תצוגות ושלוש שפות עולות יותר ממה שנראה: כל החלטה גוררת partials, ענפי מחרוזות, בדיקות וכריכות.
+- שתי תצוגות ושלוש שפות עולות יותר ממה שנראה: כל החלטה גוררת partials, ענפי מחרוזות, בדיקות ועטיפות.
 - מפרט בלי בדיקות מידרדר בשקט: כלל שחי רק במילים חדלים להבחין בו.
 - מספרי דרישות הם הדרך הזולה ביותר להסביר החלטה כעבור חצי שנה, זולה מהערות ומשיחות.
-- קובץ תוכן אחד לעמוד הסיר מאה ושמונה קבצי העתק ומחלקה שלמה של שגיאות «תיקנתי לא בכל מקום».
+- קובץ תוכן אחד לעמוד הסיר מאה ושמונה קבצי העתק וסוג שלם של שגיאות «תיקנתי לא בכל מקום».
 - מילון המפתחות מונע מהממשק להתפזר: תיקון תווית של תצוגה משנה אותה בכל המקומות בבת אחת.
 - פרסום נדחה הוא התחייבות כלפי הקורא, לא כפתור; לוח זמנים לבנייה וניקוי `_site` הם חלק מההתחייבות הזאת.
-- הכריכות הן הדבר היחיד שהייתי עושה אחרת: הן נחוצות ל־SEO, אבל את השיטה לא בחרתי אני.
+- העטיפות הן הדבר היחיד שהייתי עושה אחרת: הן נחוצות ל־SEO, אבל את השיטה לא בחרתי אני.
 - השלב השני במפת הדרכים לא נסגר: לינטרים, בדיקות, Lighthouse CI ונעילת תלויות נשארים חוב.
 - ארכיון הגרסאות מוכיח החלטות טוב יותר מטיעונים: ההבדל בין מרץ להיום נראה בשני צילומי מסך.

@@ -73,7 +73,7 @@ The hypothesis after the one-line spec: if every module spec references its SRS 
 
 ## What came out of one session
 
-| Module | SRS | FR | Artefacts |
+| Module | SRS | FR | Artifacts |
 | --- | --- | --- | --- |
 | `003-pod-infrastructure` | SRS-01 | 26 | spec + checklist |
 | `004-instance-config` | SRS-02 | 24 | spec + checklist |
