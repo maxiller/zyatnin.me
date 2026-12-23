@@ -96,7 +96,7 @@ Six months later the same people were writing articles in ten minutes. What chan
 
 Free form has three systemic defects, and none of them is cured by asking people to write better.
 
-- **Search does not find it.** An engineer searches for "can't open the customer portal", the article is called "Authorisation issue after the update", and inside is a story about tokens. Empty results, and the person goes to the chat.
+- **Search does not find it.** An engineer searches for "can't open the customer portal", the article is called "Authorization issue after the update", and inside is a story about tokens. Empty results, and the person goes to the chat.
 - **It's unclear whether it's my case.** The reader can't quickly check whether version and scenario match — and doesn't trust the result.
 - **The versions are unverified.** The product changes, the instruction gets applied to a different version, and the reader concludes the base lies.
 
@@ -110,7 +110,7 @@ The template is deliberately short: the more fields there are, the lower the cha
 | --- | --- | --- |
 | Symptoms | What the client sees and what words they use for it | Retelling in system terms instead of user phrases |
 | Environment | Under which conditions it reproduces | "Everyone" or a missing product version |
-| Cause | Why it happens | The name of the error instead of the mechanism |
+| Cause | Why it happens | The name of the error instead of the mechanizm |
 | Solution | What to do, step by step | One paragraph instead of a sequence with a check |
 | Verified versions | Where the solution actually works | "Current" with no date and no version list |
 
@@ -118,7 +118,7 @@ Four rules on top of the table:
 
 - **Symptoms in the client's words.** What the person would type into search: "after changing the password the customer portal rejects me".
 - **Environment — only what matters.** Listing everything is pointless; you need the two or three parameters that change the outcome.
-- **Cause — a mechanism, not a label.** "An expired certificate on the proxy" explains why this particular fix worked and lets the reader recognise the same cause behind a different symptom.
+- **Cause — a mechanizm, not a label.** "An expired certificate on the proxy" explains why this particular fix worked and lets the reader recognize the same cause behind a different symptom.
 - **Solution — as steps, with a check.** The last step answers "how do I know it worked".
 
 <!-- вилка: ваши обязательные поля шаблона — что вы добавили к пяти блокам под свой продукт. -->
@@ -159,7 +159,7 @@ The template, the example and the owner are the three things that turn drafts fr
 
 כעבור חצי שנה אותם אנשים כתבו מאמרים בעשר דקות. לא היחס לטקסט השתנה אלא הפורמט: במקום דף ריק הופיעה תבנית של חמישה בלוקים, לכל אחד שאלה משלו. כשיודעים שהבלוק הראשון הוא התסמינים במילים של הלקוח והאחרון הוא הגרסאות שבהן הפתרון נבדק, אין מה להמציא — נשאר רק להיזכר מה היה.
 
-## למה מאמרים בטקסט חופשי לא משמשים שימוש חוזר
+## למה מאמרים בטקסט חופשי לא זוכים לשימוש חוזר
 
 לטקסט חופשי יש שלושה פגמים מערכתיים, ואף אחד מהם לא נרפא בקריאה "לכתוב יותר טוב".
 

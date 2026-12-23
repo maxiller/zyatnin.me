@@ -11,7 +11,7 @@ translations:
     excerpt: "Матрица взаимодействий и правило «проект договорённости»: у каждой договорённости есть срок, владелец и артефакт — иначе её нет."
   en:
     title: "The interaction matrix: who decides, and on which questions"
-    excerpt: "An interaction matrix and the agreement-as-a-project rule: every agreement needs a date, an owner and an artefact - otherwise it does not exist."
+    excerpt: "An interaction matrix and the agreement-as-a-project rule: every agreement needs a date, an owner and an artifact - otherwise it does not exist."
   he:
     title: "מטריצת אינטראקציות: מי מחליט ובאילו שאלות"
     excerpt: "מטריצת אינטראקציות וכלל ההסכם: לכל הסכמה צריך להיות תוקף, בעלים ומסמך — אחרת היא לא קיימת."
@@ -105,9 +105,9 @@ flowchart TD
 
 ## Introduction
 
-Most of my time went not to tickets but to sorting out relations with neighbouring teams. Engineering waited for support to reproduce a bug, support waited for the fix, product waited for everyone to estimate dates, management waited for me to explain why it was all stuck. Each side was right in its own way and nobody was to blame.
+Most of my time went not to tickets but to sorting out relations with neighboring teams. Engineering waited for support to reproduce a bug, support waited for the fix, product waited for everyone to estimate dates, management waited for me to explain why it was all stuck. Each side was right in its own way and nobody was to blame.
 
-The cause is a silent assumption that neighbouring teams read minds: that it's obvious who decides on a release delay, where a ticket goes when no bug is found, whose answer the client is waiting for. None of it is obvious. The interaction matrix replaces mind-reading: who decides on which questions, through which channel, and what artefact is left behind. It belongs to the outer contour of the annual plan from ["A support lead's year by quarters"](/en/blog/lead/support-lead-year-roadmap/); here it's the mechanics.
+The cause is a silent assumption that neighboring teams read minds: that it's obvious who decides on a release delay, where a ticket goes when no bug is found, whose answer the client is waiting for. None of it is obvious. The interaction matrix replaces mind-reading: who decides on which questions, through which channel, and what artifact is left behind. It belongs to the "outside world" part of the annual plan from ["A support lead's year by quarters"](/en/blog/lead/support-lead-year-roadmap/); here it's the mechanics.
 
 ## Typical friction
 
@@ -124,35 +124,35 @@ The common element is one: the question "who decides" has no answer written down
 
 ## The interaction matrix
 
-There are as many rows as contours with a regular exchange. For my service:
+There are as many rows as counterparts we regularly deal with. For my service:
 
-| Contour | Questions it decides | Decision owner | Channel and artefact |
+| Counterpart | Questions it decides | Decision owner | Channel and artifact |
 | --- | --- | --- | --- |
 | Management | Priorities for the year, resources, exceptions to the rules | The manager | A one-page letter and the decision in it |
-| L3 and engineering | Severity, the cause of a defect, the fix date | The technical lead of the contour | Escalation package in the tracker |
+| L3 and engineering | Severity, the cause of a defect, the fix date | The technical lead on that side | Escalation package in the tracker |
 | Product | Priority of a change, inclusion in a release | The product owner | A problem card with data |
 | Testing | Acceptance criteria, regressions | The test lead | An acceptance checklist |
 | Operations | Planned maintenance, access, environments | The operations duty engineer | A change request |
 
-What matters are two things usually missing everywhere: **the owner's name** and **the artefact**. Without a name, "the team level" decides nothing, and within a week the question is back with the support lead as the most interested party. The channel is where the conversation happens, the artefact is what remains; without one, two weeks later the tracker refers to "we discussed it" with no trace.
+What matters are two things usually missing everywhere: **the owner's name** and **the artifact**. Without a name, "the team level" decides nothing, and within a week the question is back with the support lead as the most interested party. The channel is where the conversation happens, the artifact is what remains; without one, two weeks later the tracker refers to "we discussed it" with no trace.
 
 In shape it resembles {{RACI | a responsibility matrix: who performs, who is accountable, who is consulted, who is informed}}, but RACI allocates roles inside a project, while the interaction matrix says who holds the decision at the seam between two services.
 
-I don't fill it in alone: for each row I sit down with the owner on the other side and ask which decisions they make without me, what they need from support to make them fast, and what artefact will be left behind.
+I don't fill it in alone: for each row I sit down with the owner on the other side and ask which decisions they make without me, what they need from support to make them fast, and what artifact will be left behind.
 
 <!-- вилка: своя матрица — контуры, владельцы, артефакты; что оказалось сюрпризом при заполнении. -->
 
 ## The agreement-as-a-project rule
 
-"We agreed that tickets with these symptoms go straight to engineering." Where, when, who, until when? Without answers, in a month everyone has their own good-faith version. So an agreement needs a date, an owner and an artefact — otherwise it's a project, not an agreement.
+"We agreed that tickets with these symptoms go straight to engineering." Where, when, who, until when? Without answers, in a month everyone has their own good-faith version. So an agreement needs a date, an owner and an artifact — otherwise it's a project, not an agreement.
 
 - **A date.** It's a working hypothesis for a period; a review date removes the fear of agreeing.
 - **An owner.** A person, not a team: "this engineer confirms severity; in their absence, their deputy".
-- **An artefact.** A tracker record, a knowledge base page, a process clause — the place where the agreement lives without us.
+- **An artifact.** A tracker record, a knowledge base page, a process clause — the place where the agreement lives without us.
 
 ```mermaid
 flowchart TD
-    D["An agreement is reached"]:::neutral --> C{"Date, owner and artefact in place?"}:::neutral
+    D["An agreement is reached"]:::neutral --> C{"Date, owner and artifact in place?"}:::neutral
     C -->|"no"| N["It is a project, not an agreement"]:::bad
     N --> X["In a month: two versions and a new dispute"]:::bad
     C -->|"yes"| A["Recorded and visible to both sides"]:::good
@@ -176,7 +176,7 @@ With the matrix, that answer stops being improvisation: if the row says a specif
 The main risk is that the matrix becomes the fifth document in a folder nobody opens. Three things keep it alive:
 
 - **It sits where the work is.** A link to a row goes into the escalation template, the problem card, the letter to management.
-- **It's short and starts with one row** — the contour where friction costs most.
+- **It's short and starts with one row** — the counterpart where friction costs most.
 - **It's revised where decisions are made.** Ten minutes at the quarterly general review: what's outdated, where the owner changed.
 
 Nobody needs to be taught the matrix separately — that's the main sign it's alive: an engineer sees its fields in the escalation template and learns it in two weeks. If it needs its own course, the table describes a world where nobody works.
@@ -220,7 +220,7 @@ The matrix won't replace trust or conversations, but it removes the worst conver
 
 העיקר הוא שני דברים שבדרך כלל חסרים: **שם הבעלים** ו**התוצר**. בלי שם, "ברמת הצוות" אף אחד לא מחליט, ותוך שבוע השאלה חוזרת למנהל התמיכה, כי הוא הכי מעוניין. הערוץ הוא המקום שבו מתנהלת השיחה, התוצר הוא מה שנשאר ממנה; בלי תוצר, בעוד שבועיים יכתבו במערכת "הרי דיברנו על זה" בלי שום עקבות.
 
-בצורה היא מזכירה {{RACI | מטריצת אחריות: מי מבצע, מי אחראי, מי מתייעץ ומי מעודכן}}, אבל RACI מחלקת תפקידים בתוך פרויקט, ומטריצת האינטראקציות קובעת מי מחזיק בהחלטה בתפר בין שני שירותים.
+בצורה היא מזכירה {{RACI | מטריצת אחריות: מי מבצע, מי אחראי, עם מי מתייעצים ואת מי מעדכנים}}, אבל RACI מחלקת תפקידים בתוך פרויקט, ומטריצת האינטראקציות קובעת מי מחזיק בהחלטה בתפר בין שני שירותים.
 
 אני לא ממלא אותה לבד: על כל שורה אני יושב עם הבעלים מהצד השני ושואל אילו החלטות הוא מקבל בלעדיי, מה הוא צריך מהתמיכה כדי להחליט מהר, ואיזה תוצר יישאר אחרי.
 

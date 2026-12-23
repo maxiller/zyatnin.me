@@ -939,6 +939,17 @@ a.tag--active {
   margin-block: 12px 20px;
 }
 
+/* Code reads left to right in every language, including on RTL pages. */
+.article__body pre:not(.diagram-block),
+.article__body :not(pre) > code {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.article__body pre:not(.diagram-block) {
+  text-align: left;
+}
+
 .article__body code {
   font-family: var(--font-mono);
   font-size: 0.86em;

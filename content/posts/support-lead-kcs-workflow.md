@@ -147,9 +147,9 @@ KCS — это поток, в котором статья — не резуль�
 
 "I'll finish the knowledge base article once I clear the queue" is a sentence I said for my entire first year as a support lead. The queue never cleared, the article never got finished, and the knowledge base stayed in the state the previous team had left it in: a few dozen articles from the past, some about product versions that no longer existed, some about questions nobody asks.
 
-Back then I thought it was a matter of discipline: engineers don't like writing, so remind them, set a deadline, ask politely. A year later I understood that the knowledge base had been organised outside the work. Documenting stood next to ticket resolution as a separate task for later, and so it always lost to the queue. The moment I stopped making a separate task out of knowledge, the base started changing without any reminders.
+Back then I thought it was a matter of discipline: engineers don't like writing, so remind them, set a deadline, ask politely. A year later I understood that the knowledge base had been organized outside the work. Documenting stood next to ticket resolution as a separate task for later, and so it always lost to the queue. The moment I stopped making a separate task out of knowledge, the base started changing without any reminders.
 
-That is how {{KCS | Knowledge-Centered Service — an approach in which the knowledge base grows as a by-product of resolving requests rather than as a separate article-writing project}} works: knowledge is created, used and improved in the same flow where tickets get closed. It is not a tool and not a policy but a way of organising the work.
+That is how {{KCS | Knowledge-Centered Service — an approach in which the knowledge base grows as a by-product of resolving requests rather than as a separate article-writing project}} works: knowledge is created, used and improved in the same flow where tickets get closed. It is not a tool and not a policy but a way of organizing the work.
 
 In the yearly roadmap knowledge sits in the second quarter, and not earlier: until you have numbers about the flow, you cannot know which articles are needed at all. This article is about the mechanics of that quarter.
 
@@ -163,7 +163,7 @@ The two models of accumulating knowledge look alike in a report and diverge in d
 
 The difference shows in a single question an engineer asks when picking up a new request: "where do I look to see whether this happened before?" If the answer is "ask Ben" or "scroll the chat", the base works as an archive no matter how many articles it holds. If the answer is "search the base", it works as a tool even when there are few articles in it.
 
-The fork in its pure form looks like this:
+The choice in its pure form looks like this:
 
 ```mermaid
 flowchart TD
@@ -184,12 +184,12 @@ In KCS the working cycle of a request is called the Solve Loop. It consists of f
 3. **Create or fix.** If nothing suitable was found, a draft is created. If something was found but is outdated, the existing article is corrected. Both actions take minutes, not hours: it is a draft, not a publication.
 4. **Link.** The closed ticket keeps a link to the article that was used or created. The link is not bookkeeping but a way to find the article from the history of requests.
 
-My first version of this cycle was different, and it did not work: I demanded a complete article at the end of every ticket. What came back was either nothing or two pages nobody opened. The requirement "good from the start" kills the mechanism itself: a person who has just worked through a problem is ready to record the gist but not ready to edit it.
+My first version of this cycle was different, and it did not work: I demanded a complete article at the end of every ticket. What came back was either nothing or two pages nobody opened. The requirement "good from the start" kills the mechanizm itself: a person who has just worked through a problem is ready to record the gist but not ready to edit it.
 
 So the working version includes three permissions I grant the team explicitly:
 
 - **A draft does not have to be pretty.** A link, the steps, what helped — that is enough. Format and structure are polished by the knowledge base owner, more on that below.
-- **The author does not have to generalise.** An article written for one specific request is already useful because it exists; generalisation is separate work, and it is not done by the person closing the ticket.
+- **The author does not have to generalize.** An article written for one specific request is already useful because it exists; generalization is separate work, and it is not done by the person closing the ticket.
 - **Editing someone else's article is allowed and expected.** Any engineer has the right to edit, not only the author. An article without editors quickly turns into a museum piece.
 
 How the cycle closes inside the flow of requests:
@@ -217,7 +217,7 @@ The Evolve Loop rests on usage signals, not on opinions about quality. The signa
 
 The life cycle of an article in such a system looks like this:
 
-| State | How to recognise it | What to do about it |
+| State | How to recognize it | What to do about it |
 | --- | --- | --- |
 | Draft | Created in a ticket, reviewed by nobody | Use it, extend it, mark it as helpful |
 | Working | Opened, helps, produces closures | Watch product versions and update it |
@@ -226,7 +226,7 @@ The life cycle of an article in such a system looks like this:
 
 Someone has to own this cycle. In my practice it is a role rather than a separate headcount: the knowledge base owner is an engineer with dedicated hours per week and a mandate to change other people's articles. What they do: work through "did not help" marks, merge duplicates, clean out the obsolete, make sure article titles are understandable, and hand back to authors the edits those authors did not get to.
 
-A role without hours does not work. "Deal with the base when you have time" is exactly the wording the archive in the first section grew out of. The hours have to sit in the calendar and be protected from the queue — just like the lead's time for change in the article ["The manager's rhythm: the 40 % rule"](/en/blog/lead/support-lead-rhythm-40-percent/).
+A role without hours does not work. "Deal with the base when you have time" is exactly the wording the archive in the first section grew out of. The hours have to sit in the calendar and be protected from the queue — just like the lead's time for change in the article ["The lead's rhythm: the 40% rule"](/en/blog/lead/support-lead-rhythm-40-percent/).
 
 <!-- вилка: ритм владельца КБ — сколько часов в неделю, какие сигналы смотрит, что чинит первым. -->
 
@@ -238,7 +238,7 @@ A quota measures volume, not usefulness. The moment volume becomes the criterion
 
 - **Articles about what is easy to describe.** A simple request becomes an article, a complex one does not, even though the complex one repeats more often.
 - **Duplicates and variants.** Everyone writes their own version of the same instruction, because searching and extending takes longer than creating from scratch.
-- **Ticket copies.** The request text and the answer moved into an article, with no generalisation and no environment described.
+- **Ticket copies.** The request text and the answer moved into an article, with no generalization and no environment described.
 - **A search that stops working.** The more nearly identical articles there are, the worse the results, the less trust in the base — and the faster the team goes back to the chat.
 - **Pencil-whipping.** The final stage: a link to an article is put in the ticket to meet the indicator, while the article was never opened.
 
@@ -283,7 +283,7 @@ KCS is a flow in which an article is not the output of a project but the working
 
 **בסיס כארכיון.** ידע מתועד כשיש זמן: בשבוע שקט, לפני ביקורת, לבקשת ההנהלה. כותבים אלה שאוהבים לכתוב או שקשה להם לסרב. המאמר נכתב מהזיכרון, אחרי סגירת הפנייה, והוא מתאר לא את מה שקרה אלא את מה שהכותב זוכר שקרה. המטרה של בסיס כזה היא עצם קיומו: "יש לנו בסיס ידע, הנה הקישור".
 
-**בסיס ככלי.** המאמר הוא חפץ עבודה שמשתמשים בו בתוך הפנייה. פותחים אותו לפני הפתרון, בודקים לפי הצעדים, מתקנים אותו כשהוא לא מתאים למציאות. הכותב הוא לא "זה שיודע לכתוב" אלא זה שזה עתה פתר את הבעיה ויודע בדיוק מה עזר.
+**בסיס ככלי.** המאמר הוא כלי עבודה שמשתמשים בו בתוך הפנייה. פותחים אותו לפני הפתרון, בודקים לפי הצעדים, מתקנים אותו כשהוא לא מתאים למציאות. הכותב הוא לא "זה שיודע לכתוב" אלא זה שזה עתה פתר את הבעיה ויודע בדיוק מה עזר.
 
 ההבדל נראה בשאלה אחת שמוקדן שואל כשהוא לוקח פנייה חדשה: "איפה רואים אם זה כבר היה?" אם התשובה היא "לשאול את דני" או "לגלול בצ'אט", הבסיס עובד כארכיון, לא משנה כמה מאמרים יש בו. אם התשובה היא "לחפש בבסיס", הוא עובד ככלי, גם כשהמאמרים בו מעטים.
 
@@ -348,9 +348,9 @@ Evolve Loop נשען על אותות שימוש, לא על דעה על איכו�
 | מיושן | סימונים "לא עזר", פניות חוזרות | לשכתב או להוציא מהחיפוש |
 | ארכיון | התרחיש או המוצר נעלמו | להוציא מהתוצאות, לשמור כהיסטוריה |
 
-מישהו צריך לעסוק במחזור הזה. אצלי זאת תפקיד ולא משרה נפרדת: בעל בסיס הידע הוא מוקדן שיש לו שעות מוקצות בשבוע ומנדט לשנות מאמרים של אחרים. מה הוא עושה: מפרק סימונים של "לא עזר", מאחד כפילויות, מנקה מיושן, דואג שלמאמרים יהיו שמות מובנים, ומחזיר לכותבים תיקונים שלא הספיקו לעשות.
+מישהו צריך לעסוק במחזור הזה. אצלי זה תפקיד ולא משרה נפרדת: בעל בסיס הידע הוא מוקדן שיש לו שעות מוקצות בשבוע ומנדט לשנות מאמרים של אחרים. מה הוא עושה: מפרק סימונים של "לא עזר", מאחד כפילויות, מנקה מיושן, דואג שלמאמרים יהיו שמות מובנים, ומחזיר לכותבים תיקונים שלא הספיקו לעשות.
 
-תפקיד בלי שעות לא עובד. "תעסוק בבסיס כשיש זמן" זה בדיוק הניסוח שממנו צמח הארכיון בפרק הראשון. השעות חייבות להיות ביומן ומוגנות מהתור — בדיוק כמו הזמן של מנהל התמיכה לשינויים במאמר ["הקצב של המנהל: כלל 40 %"](/he/blog/lead/support-lead-rhythm-40-percent/).
+תפקיד בלי שעות לא עובד. "תעסוק בבסיס כשיש זמן" זה בדיוק הניסוח שממנו צמח הארכיון בפרק הראשון. השעות חייבות להיות ביומן ומוגנות מהתור — בדיוק כמו הזמן של מנהל התמיכה לשינויים במאמר ["הקצב של מנהל התמיכה: כלל 40%"](/he/blog/lead/support-lead-rhythm-40-percent/).
 
 <!-- вилка: ритм владельца КБ — сколько часов в неделю, какие сигналы смотрит, что чинит первым. -->
 
@@ -387,4 +387,4 @@ Evolve Loop נשען על אותות שימוש, לא על דעה על איכו�
 
 השלישי — מי מסתכל על המספר ומה הוא עושה איתו. מדד בלי פעולה נשאר תמונה. בקצב שלי הוא נבחן פעם בחודש יחד עם אותות Evolve Loop, ולבחינה תמיד יש תוצאה אחת: מה בדיוק משתנה בבסיס בחודש הבא — הנושא, הפורמט, המבנה, או כלום, כי המספר במקום הנכון.
 
-KCS הוא זרימה שבה המאמר הוא לא תוצר של פרויקט אלא עקב עבודה של פתרון. הצעד הבא בבלוק — להפוך טיוטות למאמרים שאפשר לעשות בהם שימוש חוזר: תבנית מאמר בבסיס הידע והתפקיד של בעליו.
+KCS הוא זרימה שבה המאמר הוא לא תוצר של פרויקט אלא תוצר לוואי של הפתרון. הצעד הבא בבלוק — להפוך טיוטות למאמרים שאפשר לעשות בהם שימוש חוזר: תבנית מאמר בבסיס הידע והתפקיד של בעליו.

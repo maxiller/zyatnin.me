@@ -9,7 +9,7 @@ translations:
     excerpt: "Лид поддержки не пишет код, но каждый день пишет спеки: заявки в разработку, регламенты, автоматизацию. Зачем нужен SDD, как его внедрять и чем мерить качество."
   en:
     title: "Spec-driven development in a support lead's work: a spec instead of a request"
-    excerpt: "A support lead writes no code but writes specs every day: dev requests, regulations, automation. Why SDD matters, how to adopt it and how to measure quality."
+    excerpt: "A support lead writes no code but writes specs every day: dev requests, procedures, automation. Why SDD matters, how to adopt it and how to measure quality."
   he:
     title: "Spec-driven development בעבודת מנהל תמיכה: מפרט במקום בקשה"
     excerpt: "מנהל תמיכה לא כותב קוד, אבל כותב מפרטים כל יום: פניות לפיתוח, נהלים ואוטומציה. למה צריך SDD, איך מיישמים ואיך מודדים איכות."
@@ -186,12 +186,12 @@ Spec-driven development полезен лиду поддержки не пото
 
 An engineer asks, "what exactly do you need in that report?" — and I hear myself explaining it for the third time. First, when I asked. Second, when he brought back the wrong thing. Third, now, when it turns out requests can't be filtered by client: the report would contain names.
 
-I don't write code. My product is decisions other people execute: a request to development, a regulation a shift follows, an automation in Jira, a response template in the knowledge base, a metric somebody is obliged to act on. Each of those is a specification. The only question is whether it is written down or spoken aloud.
+I don't write code. My product is decisions other people execute: a request to development, a procedure a shift follows, an automation in Jira, a response template in the knowledge base, a metric somebody is obliged to act on. Each of those is a specification. The only question is whether it is written down or spoken aloud.
 
-A spoken spec is the most expensive form. Three cases from my practice, all recognisable:
+A spoken spec is the most expensive form. Three cases from my practice, all recognizable:
 
 - **"We need a dashboard for overdue tickets."** Two weeks later the dashboard exists — a single one, with a total across all lines. The cut I needed isn't there, filtering by client is impossible for privacy reasons, and the developer read "overdue" as "SLA breached", while I meant "sitting without a first response". Rework, a second iteration and slightly damaged trust in my requests.
-- **"Write the L3 escalation regulation."** The document came out smooth and ended there: it had no rule for the most common case — the {{L3 | third-line support}} engineer didn't answer for two hours. The shift improvises, each in their own way, and every such case lands back on my desk.
+- **"Write the L3 escalation procedure."** The document came out smooth and ended there: it had no rule for the most common case — the {{L3 | third-line support}} engineer didn't answer for two hours. The shift improvises, each in their own way, and every such case lands back on my desk.
 - **"Make a bot that reminds engineers about stuck tickets."** The bot reminds. A week later the working channel holds forty notifications a day, the channel is muted, and with it all the other alerts. Nobody wrote down when not to remind and how many times to repeat.
 
 In all three cases the work was done. The wording failed.
@@ -204,7 +204,7 @@ A spec is not a document. It is the answer to "how will the executor know they d
 
 **Why.** The problem, who suffers from it, and what happens if nothing is done. Without this block the executor picks the cheapest interpretation — and is formally right. "Improve the alerts" without a "why" turns into forty notifications a day.
 
-**What.** Observable behaviour: what happens, when, to whom, with what data. Not "improve queue control" but "if a priority 1–2 ticket has had no first response for 30 minutes, the on-call engineer gets a message in `#support-alerts`; repeat after 15 minutes; no more than two repeats". Two sentences, and work can start from them.
+**What.** Observable behavior: what happens, when, to whom, with what data. Not "improve queue control" but "if a priority 1–2 ticket has had no first response for 30 minutes, the on-call engineer gets a message in `#support-alerts`; repeat after 15 minutes; no more than two repeats". Two sentences, and work can start from them.
 
 **Acceptance criteria.** How we check it is done. Not "works correctly" but a scenario and an expected result: "a priority 3 ticket with no response for 29 minutes — no notification". This block is the only one that protects against an argument at acceptance: the argument is not about the quality of the work but about matching a text written in advance.
 
@@ -215,7 +215,7 @@ The service fields are **owner** (who decides what is right when executor and re
 | What it looks like without a spec | What it looks like in a spec |
 | --- | --- |
 | "Make a report on overdue tickets" | "A report on tickets without a first response for more than 30 minutes, split by line, no personal data; done when last month's export matches a manual count" |
-| "L3 escalation regulation" | "If L3 has not answered within 2 hours — escalate to the L3 lead; if the lead has not answered within 4 hours — notify management; criterion: two test cases pass against the regulation" |
+| "L3 escalation procedure" | "If L3 has not answered within 2 hours — escalate to the L3 lead; if the lead has not answered within 4 hours — notify management; criterion: two test cases pass against the procedure" |
 | "Automate the reminders" | "Trigger, recipient, repeat limit, stop condition; done when a test ticket produces exactly two notifications and none after it is closed" |
 
 There is a test that cuts the excess: if the person who invents the work also executes it, a full spec is unnecessary — an acceptance criterion is enough. Everything else exists for handing work to someone else.
@@ -227,12 +227,12 @@ A support lead has no single inbox. There are five, and the price of a verbal re
 | Area | What happens without a spec | What the spec gives |
 | --- | --- | --- |
 | A request to development or product | Three rounds of clarification, "we meant something else" at acceptance | The engineer starts without questions, acceptance against written criteria |
-| Regulation and routing (triage, escalation) | The document describes the general case and stays silent about the edges | Observable behaviour, including exceptions and an owner |
+| Procedures and routing (triage, escalation) | The document describes the general case and stays silent about the edges | Observable behavior, including exceptions and an owner |
 | Automation (Jira, bots, workers) | "Let it remind" becomes noise that gets muted | Trigger, recipient, limit, stop condition |
 | Knowledge base and response template | The article is written "when there is time" and never is | A readiness criterion and an article owner |
 | Metric and dashboard | A dashboard nobody opens | A metric passport: formula, source, threshold, action |
 
-The last two areas are directly connected: [KCS in the workflow](/en/blog/lead/support-lead-kcs-workflow/) answers when to write the article, and [the metric passport](/en/blog/lead/support-lead-metric-passport/) answers on what grounds a metric has the right to exist at all. A spec replaces neither; it sets the form in which those decisions stop being verbal. Routing works the same way: [triage at first touch](/en/blog/lead/support-lead-triage-first-touch/) describes who routes a ticket where, and the spec adds what a regulation usually lacks — boundaries and an acceptance criterion.
+The last two areas are directly connected: [KCS in the workflow](/en/blog/lead/support-lead-kcs-workflow/) answers when to write the article, and [the metric passport](/en/blog/lead/support-lead-metric-passport/) answers on what grounds a metric has the right to exist at all. A spec replaces neither; it sets the form in which those decisions stop being verbal. Routing works the same way: [triage at first touch](/en/blog/lead/support-lead-triage-first-touch/) describes who routes a ticket where, and the spec adds what a procedure usually lacks — boundaries and an acceptance criterion.
 
 A request to development is a separate case, because a second party appears there. My tool here is [the problem card](/en/blog/lead/support-lead-problem-card/): how many clients are affected, how often, what the workaround costs. The spec is attached to the card rather than replacing it: the card explains why this matters, the spec explains what exactly must change.
 
@@ -256,7 +256,7 @@ I would not start the adoption with a template in a wiki. The order matters, bec
 
 **Step 4. Agreement before the start, not after.** A twenty-minute ritual: the executor retells the spec in their own words. Not "got it, doing it" but a retelling. If the retelling diverges, we fix the spec, not the executor. The asynchronous version for small tasks: silent consent with a 24-hour deadline, then start.
 
-**Step 5. Acceptance against criteria and convergence.** The result is accepted against the list of criteria, not against a feeling. Whatever did not match goes back into the spec — not into a chat. Once a quarter — a convergence pass: I take two old regulations and check whether what is written matches reality. An outdated regulation is worse than a missing one: it gives false confidence that the rule exists.
+**Step 5. Acceptance against criteria and convergence.** The result is accepted against the list of criteria, not against a feeling. Whatever did not match goes back into the spec — not into a chat. Once a quarter — a convergence pass: I take two old procedures and check whether what is written matches reality. An outdated procedure is worse than a missing one: it gives false confidence that the rule exists.
 
 ```mermaid
 flowchart LR
@@ -300,7 +300,7 @@ You don't need to count everything. A sample of ten to fifteen requests a month 
 ### Outcome metrics
 
 - **Reworks.** How much work came back as "not what we asked for". Count these for one reason: it is the only figure that translates directly into weeks of development and into trust.
-- **Dead results.** How much was built and is not used: a dashboard nobody opens, a bot that got muted, a regulation nobody reads.
+- **Dead results.** How much was built and is not used: a dashboard nobody opens, a bot that got muted, a procedure nobody reads.
 - **Convergence findings.** How many times what was written diverged from reality. If it's zero, the convergence pass is being imitated rather than run.
 
 Bad metrics for this task: the number of specs and the volume of documents. The moment they become targets, specs grow and stop being read. Measure reworks and questions, not pages.
@@ -319,11 +319,11 @@ Half the work arrives as a spec from another team: product, development, a vendo
 
 ### Case: a report that was needed for something else
 
-A director asked for a report on client "pains". I heard "smart" and built a tool: it collects tickets, summarises them over a period and shows the dynamics of topics. At the MVP acceptance it turned out the request was for a mechanical export into a Mattermost channel: one table a week, so managers could see what clients complain about and discuss it at the stand-up. Summaries, dynamics, trends — all of it solved my problem, not the director's.
+A director asked for a report on client "pains". I heard "smart" and built a tool: it collects tickets, summarizes them over a period and shows the dynamics of topics. At the MVP acceptance it turned out the request was for a mechanical export into a Mattermost channel: one table a week, so managers could see what clients complain about and discuss it at the stand-up. Summaries, dynamics, trends — all of it solved my problem, not the director's.
 
 The mistake was not in the execution but in the order of the blocks. The spec started with "what": I designed what I know how to build instead of asking "why". And the "why" was: so that the team sees client pains once a week and says them out loud. A mechanical export served that one hundred percent — and would have cost a day of work instead of three weeks.
 
-The spec that should have existed: **why** — a weekly conversation about client pains at the stand-up; **what** — a weekly ticket export into the channel, grouped by topic; **acceptance criterion** — someone who took no part in the build finds the pain they need within a minute and sees where it came from; **out of scope** — dashboard, trends, automatic summarisation. I didn't write that last line. That is exactly what grew into three weeks.
+The spec that should have existed: **why** — a weekly conversation about client pains at the stand-up; **what** — a weekly ticket export into the channel, grouped by topic; **acceptance criterion** — someone who took no part in the build finds the pain they need within a minute and sees where it came from; **out of scope** — dashboard, trends, automatic summarization. I didn't write that last line. That is exactly what grew into three weeks.
 
 ## Other questions
 
@@ -448,7 +448,7 @@ flowchart LR
 3. ברור מה **לא** נכלל בעבודה הזאת?
 4. יודע המבצע מה ייחשב כישלון?
 
-שלוש "כן" מתוך ארבע — מפרט עובד. שתיים — זו בקשה, לא מפרט. אפס — זה שיחה שעוד לפנינו.
+שלוש "כן" מתוך ארבע — מפרט עובד. שתיים — זו בקשה, לא מפרט. אפס — זו שיחה שעוד לפנינו.
 
 ### מדדים של המפרט עצמו
 
@@ -476,7 +476,7 @@ flowchart LR
 
 ## טעויות שאני עצמי עשיתי
 
-1. **מפרט אחרי העבודה.** פורמלית הוא קיים, בפועל זה תיאור של מה שנעשה. התרופה: אם לכתוב עצלנות — לכתוב רק את קריטריון הקבלה, שורה אחת שכבר עובדת.
+1. **מפרט אחרי העבודה.** פורמלית הוא קיים, בפועל זה תיאור של מה שנעשה. התרופה: אם מתעצלים לכתוב — לכתוב רק את קריטריון הקבלה, שורה אחת שכבר עובדת.
 2. **מפרט במקום שיחה.** שמונה עמודים במקום עשרים דקות של דיון. התרופה: קודם שיחה, וממנה ארבעה חלקים — לא להיפך.
 3. **קריטריון קבלה מסוג "צריך לעבוד".** אותו אי אפשר לבדוק, כלומר הוא לא קיים. התרופה: תרחיש ותוצאה צפויה, עדיף עם מספר.
 4. **אין חלק "מה לא נכלל".** ההיקף מתפשט באמצע, ובסוף המבצע אשם. התרופה: שורה אחת, תמיד, אפילו במפרט חירום.
@@ -500,7 +500,7 @@ flowchart LR
 
 **{{SDD | פיתוח מונחה מפרט — קודם דרישה, אחר כך קוד}} מול Agile וקנבן?** לא מול. SDD לא משנה את התהליך, הוא קובע את צורת הכניסה אליו: מפרט עם קריטריונים הוא ה-Definition of Ready, שבלעדיו משימה לא נכנסת לעבודה.
 
-## פסיקה
+## השורה התחתונה
 
 Spec-driven development מועיל למנהל תמיכה לא מפני שהוא מכניס משמעת בצוות. הוא מועיל מפני שהוא מאפשר להיות בעבודה בלי להיות בכל שיחה: החלטה שנכתבה פעם אחת עם קריטריון קבלה עובדת בלי שאני נוכח — ואפשר לבדוק אותה בלי שאני נוכח.
 
@@ -508,4 +508,4 @@ Spec-driven development מועיל למנהל תמיכה לא מפני שהוא 
 
 ---
 
-[← חמש התוצאות של ראש התמיכה](/he/blog/lead/support-lead-five-results/) · [הסדרה על SDD בפיתוח](/he/blog/dev/sdd-01-constitution-and-specs/)
+[← חמש התוצאות של מנהל התמיכה](/he/blog/lead/support-lead-five-results/) · [הסדרה על SDD בפיתוח](/he/blog/dev/sdd-01-constitution-and-specs/)

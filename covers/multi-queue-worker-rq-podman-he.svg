@@ -5,8 +5,8 @@
   <text x="96" y="92" text-anchor="start" font-family="Noto Sans Hebrew" font-size="24" font-weight="400" fill="#9aa1ad">‫8 בדצמבר 2025‬</text>
   <rect x="1032" y="112" width="72" height="6" rx="3" fill="#98c379"/>
 
-  <text x="1104" y="208" text-anchor="end" font-family="Noto Sans Hebrew" font-size="66" font-weight="800" fill="#d7dbe2">בניית Worker מרובה תורים עם</text>
-  <text x="1104" y="281" text-anchor="end" font-family="Noto Sans Hebrew" font-size="66" font-weight="800" fill="#d7dbe2">RQ ו-Podman</text>
+  <text x="1104" y="208" text-anchor="end" font-family="Noto Sans Hebrew" font-size="66" font-weight="800" fill="#d7dbe2">Worker אחד לכמה תורים עם RQ</text>
+  <text x="1104" y="281" text-anchor="end" font-family="Noto Sans Hebrew" font-size="66" font-weight="800" fill="#d7dbe2">ו-Podman</text>
   <rect x="978.1" y="347" width="125.9" height="52" rx="26" fill="rgba(97, 175, 239, 0.14)"/>
   <text x="1041.0" y="382" text-anchor="middle" font-family="Noto Sans Hebrew" font-size="26" font-weight="600" fill="#8ecbff">Python</text>
   <rect x="847.3" y="347" width="116.8" height="52" rx="26" fill="rgba(97, 175, 239, 0.14)"/>

@@ -11,7 +11,7 @@ translations:
     excerpt: "Почему вакансия с длинным списком требований не находит никого: как отделить харды от софтов, какие компромиссы допустимы, а какие становятся замедленной миной."
   en:
     title: "Hiring for twenty requirements: an infrastructure product, a direct client, and the price of compromise"
-    excerpt: "Why a vacancy with a long requirements list finds nobody: how to separate hard skills from soft ones, which compromises are acceptable and which are slow-burning mines."
+    excerpt: "Why a vacancy with a long requirements list finds nobody: how to separate hard skills from soft ones, which compromises are acceptable and which are time bombs."
   he:
     title: "גיוס לפי עשרים סעיפים: מוצר תשתיות, לקוח ישיר ומחיר הפשרה"
     excerpt: "למה משרה עם רשימת דרישות ארוכה לא מוצאת אף אחד: איך להפריד כישורים קשים מרכים, אילו פשרות מקובלות ואילו הופכות למוקש מתקתק."
@@ -178,7 +178,7 @@ Each item is defensible on its own. Together they describe not a vacancy but a t
 
 ## There are actually two vacancies
 
-If you sort the list by source, a fork becomes visible: strong hard skills and strong soft skills almost never meet in one CV at the same level, and that is not a market defect. People grow in one direction: either into diagnostic depth, or towards the client and process work. A top performer in both directions exists, but they are already employed and cost more than the whole vacancy budget.
+If you sort the list by source, a split becomes visible: strong hard skills and strong soft skills almost never meet in one CV at the same level, and that is not a market defect. People grow in one direction: either into diagnostic depth, or toward the client and process work. A top performer in both directions exists, but they are already employed and cost more than the whole vacancy budget.
 
 ```mermaid
 flowchart TD
@@ -243,9 +243,9 @@ An acceptable compromise is one that has an owner and a closing date.
 
 The general rule: acceptable is what can be closed by training and mentoring within a quarter. Anything that requires a change of personality or a habit built over years cannot be taught, and a compromise there exists in name only.
 
-## Compromises that become slow-burning mines
+## Compromises that become time bombs
 
-A slow-burning mine differs from a mistake in that the first months are fine. Then the workarounds become the norm, and the price arrives all at once.
+A time bomb differs from a mistake in that the first months are fine. Then the workarounds become the norm, and the price arrives all at once.
 
 ```mermaid
 flowchart TD
@@ -255,15 +255,15 @@ flowchart TD
     T3 --> T4["The first serious incident: the lead finds out they hold everything alone"]:::bad
 ```
 
-The four mines I have stepped on or seen up close.
+Four time bombs I have set off myself or seen up close.
 
 **"Let's hire a strong technician and teach them to talk to clients."** It works if the teaching is somebody's task with hours in the calendar. It does not work when it is "they'll learn": the engineer starts avoiding the client, the client notices, the lead takes the correspondence back — and returns to being the only one who speaks, which is the role they were trying to leave.
 
-**"Let's hire a client-facing person, they'll catch up on the technical side."** Worse than the previous mine, because enthusiasm cannot compensate for technique. The person studies for a month or two, then starts answering "that's for L3". {{L3 | third-line support}} is two people in the team, and one of them hands in their notice six months later.
+**"Let's hire a client-facing person, they'll catch up on the technical side."** Worse than the previous one, because enthusiasm cannot compensate for technique. The person studies for a month or two, then starts answering "that's for L3". {{L3 | third-line support}} is two people in the team, and one of them hands in their notice six months later.
 
 **"Let's split the role between two people."** Reasonable on paper and dangerous in life: the client gets a ball that is tossed between two. While the client waits, responsibility belongs to nobody. Splitting works only with explicit handover: who answers the client on a given ticket and who ultimately decides.
 
-**"Let's take someone for now and find the right person later."** The most expensive mine, because the second hire happens against the backdrop of the first. The team calibrates its bar by the person hired on a compromise, and a failed hire takes the lead's time exactly when it should be spent on the next one.
+**"Let's take someone for now and find the right person later."** The most expensive one, because the second hire happens against the backdrop of the first. The team calibrates its bar by the person hired on a compromise, and a failed hire takes the lead's time exactly when it should be spent on the next one.
 
 ## What HR has to deal with
 
@@ -291,13 +291,13 @@ My order of operations now looks like this.
 
 A long requirements list is not a sign of strict selection but a sign that we have not decided whom we are looking for. A complex infrastructure product and a direct client really do demand two strong skill sets, but they do not demand that both live in one person at full volume. My job is to choose an explicit tilt, name the compromise, and assign it an owner and a review date.
 
-A slow-burning mine looks like saving decisions at the start and costs more than any re-hire: it comes back as the first serious incident, as a client walking away, or as a strong colleague leaving after holding all of it.
+A time bomb looks like saving decisions at the start and costs more than any re-hire: it comes back as the first serious incident, as a client walking away, or as a strong colleague leaving after holding all of it.
 
 <!-- lang:he -->
 
 ## מבוא
 
-דרישה למהנדס תמיכה במוצר תשתיות נראית תמימה — עד שמתחילים לכתוב אותה. המוצר מורכב: מכולות, רשתות, וירטואליזציה, מהדורות פנימיות, תשתית של מישהו אחר אצל הלקוח. הלקוחות ישירים: לא דרך מנהל תיק לקוח, אלא בהתכתבות ובשיחות — איתי ועם המהנדס. וכך ברשימת הדרישות כבר חמישה־עשר סעיפים, שכל אחד מהם בנפרד הגיוני לחלוטין.
+דרישה למהנדס תמיכה במוצר תשתיות נראית תמימה — עד שמתחילים לכתוב אותה. המוצר מורכב: קונטיינרים, רשתות, וירטואליזציה, מהדורות פנימיות, תשתית של מישהו אחר אצל הלקוח. הלקוחות ישירים: לא דרך מנהל תיק לקוח, אלא בהתכתבות ובשיחות — איתי ועם המהנדס. וכך ברשימת הדרישות כבר חמישה־עשר סעיפים, שכל אחד מהם בנפרד הגיוני לחלוטין.
 
 הטענה שלי: הבעיה במשרה כזו אינה שהדרישות גבוהות מדי, אלא שהן מגיעות ממקצועות שונים. רשימה אחת מתארת אדם שאחראי על מוצר תשתיות ברמת האבחון, ואדם שאחראי על היחסים עם לקוח עצבני ברמת המשא ומתן. לפעמים זה אותו אדם. אבל כשאנחנו כותבים את המשרה כאילו חייב להיות אותו אדם, אנחנו מקבלים לא סינון קפדני אלא שוק ריק וסירובים מנומסים מצד ה־HR.
 
@@ -305,8 +305,8 @@ A slow-burning mine looks like saving decisions at the start and costs more than
 
 דרישות כמעט לא מומצאות. הן מורכבות מארבעה מקורות, וכל אחד מוסיף את שלו.
 
-- **תשתיות.** מה שהצוות באמת מתקן כל יום: רשתות, מכולות, KVM, תורי משימות, systemd, סקריפטים פנימיים. הדרישות כאן ישרות וניתנות לבדיקה — אבל יש הרבה מהן, כי המוצר באמת רחב.
-- **המוצר של הספק.** צריך לדעת לא «מכולות בכלל», אלא את המוצר הזה ספציפית: איך הוא מתנהג בגבול היכולת, באילו גרסאות השדרוג נשבר, היכן נגמרת התמיכה ומתחילה הפיתוח, ומה כבר מתועד כבעיות ידועות. אין קורס כללי שמכסה את זה — הידע חי בבסיס הידע, במערכת הפניות ובראשים של שני ותיקים.
+- **תשתיות.** מה שהצוות באמת מתקן כל יום: רשתות, קונטיינרים, KVM, תורי משימות, systemd, סקריפטים פנימיים. הדרישות כאן הוגנות וניתנות לבדיקה — אבל יש הרבה מהן, כי המוצר באמת רחב.
+- **המוצר של הספק.** צריך לדעת לא «קונטיינרים בכלל», אלא את המוצר הזה ספציפית: איך הוא מתנהג בגבול היכולת, באילו גרסאות השדרוג נשבר, היכן נגמרת התמיכה ומתחיל הפיתוח, ומה כבר מתועד כבעיות ידועות. אין קורס כללי שמכסה את זה — הידע חי בבסיס הידע, במערכת הפניות ובראשים של שני ותיקים.
 - **הלקוח.** מה שצריך כדי לדבר איתו ישירות: כתיבה, משא ומתן על מועדים, עמידה בלחץ, יכולת לומר «לא» עם חלופה ולא עם התנצלות.
 - **הצוות והתהליך.** מה שכואב למנהל עכשיו: שהאדם יתחזק את בסיס הידע, לא יאבד פניות במערכת, יעשה אסקלציה לפי הכללים, לא יתווכח על גבולות אחריות. אלה דרישות לבגרות, לא למקצוע.
 
@@ -334,20 +334,20 @@ flowchart TD
 
 ## כישורים קשים: מה לבדוק במקום שמות טכנולוגיות
 
-שמות טכנולוגיות במשרה נועדו לכך שהמועמד יזהה את עצמו, לא כדי לסנן לפיהם. לסנן לפיהם חסר טעם: «מכיר Podman» ו«פירק תקלת רשת עד שורש הבעיה במכולות של מישהו אחר» נכתבים באותה קצרנות ומשמעים דברים שונים לגמרי.
+שמות טכנולוגיות במשרה נועדו לכך שהמועמד יזהה את עצמו, לא כדי לסנן לפיהם. לסנן לפיהם חסר טעם: «מכיר Podman» ו«פירק תקלת רשת עד שורש הבעיה בקונטיינרים של מישהו אחר» נכתבים באותה קצרנות ומשמעים דברים שונים לגמרי.
 
 מה אני באמת בודק בשלב הקשיח:
 
 - **הגבול בין אבחון לניחוש.** אני מבקש לספר על תקלה שבה ההשערה הראשונה הייתה שגויה. אני מסתכל איך האדם החליף אותה: לפי עובדות או לפי תחושה.
 - **קריאת המערכת, לא רק הלוגים.** האם הוא מסתכל על הרשת, על הדיסק, על המגבלות, על מה שקורה *מסביב* לשירות. תמיכת תשתיות היא בעיקר «למה זה לא עובד במקום שלא הסתכלתי».
-- **עבודה בסביבה של אחר.** תשתית של לקוח פירושה אילוצים: אין רוט, אין גישה ללוג, אסור להפעיל מחדש. אני בודק אם יש ניסיון בתיקון בתנאים כאלה, לא רק על סטנד של עצמו.
+- **עבודה בסביבה של אחר.** תשתית של לקוח פירושה אילוצים: אין root, אין גישה ללוג, אסור להפעיל מחדש. אני בודק אם יש ניסיון בתיקון בתנאים כאלה, לא רק בסביבת הבדיקות שלו.
 - **היגיינת שינויים.** האם הוא מבין שבפרודקשן של לקוח לכל פעולה יש מחיר וחזרה אחורה.
 
-הטכנולוגיות נגזרות מהרשימה הזו: אם אדם פירק תקלות עד שורש הבעיה במערכות דומות, הוא ישלים את ההיפרוויזור או מנוע המכולות המסוים תוך חודש. אם לא פירק — לא ישלים לעולם, וזה בדיוק החלק שאי אפשר ללמד.
+הטכנולוגיות נגזרות מהרשימה הזו: אם אדם פירק תקלות עד שורש הבעיה במערכות דומות, הוא ישלים את ההיפרוויזור או מנוע הקונטיינרים המסוים תוך חודש. אם לא פירק — לא ישלים לעולם, וזה בדיוק החלק שאי אפשר ללמד.
 
 ## כישורים רכים ללקוח ישיר הם לא «כישורי תקשורת»
 
-«כישורי תקשורת» במשרה הוא מילה ריקה. מאחוריה עומד סט יכולות מסוים, והוא נבדק במקרה מבחן, לא בשיחה על תחביבים.
+«כישורי תקשורת» במודעת דרושים הן מילים ריקות. מאחוריהן עומד סט יכולות מסוים, והוא נבדק במקרה מבחן, לא בשיחה על תחביבים.
 
 - **כתיבה.** לקוח ישיר שופט את המוצר לפי המייל של המהנדס. אני בודק מבנה, לא דקדוק: האם בתשובה יש מה קורה, מה אנחנו עושים ומתי נדע תוצאה. תשובה «אנחנו בודקים» בלי מועד היא לא כישור רך — היא היעדר כישור.
 - **סירוב עם חלופה.** הלקוח מבקש להפעיל משהו שישבור לו את המוצר. מהנדס חזק אומר «לא» ומציע דרך אחרת; חלש מסכים ואחר כך מסביר את ההשלכות; שלישי מעביר למנהל כי «זו המדיניות».
@@ -375,7 +375,7 @@ flowchart TD
 
 - **טכנולוגיה במקום ניסיון במחלקת מערכות.** האדם פירק תקלות עד שורש הבעיה במערכות אחרות אבל לא עבד בסט שלנו. ניתן ללמוד בחודש־חודשיים עם מנטור. התנאי: המנטור ממונה, לא משתמע.
 - **אי־הכרת המוצר של הספק.** הפשרה הנפוצה והבטוחה מכולן. תנאי אחד: חייב להיות מאיפה לקחת את האמת — בסיס ידע, גישה לבעיות ידועות, מנטור.
-- **תשתית של אחרים במקום של עצמך.** ניסיון רק על סטנד עם גישה מלאה. מפוצה בנוהל ובחודש ראשון בזוג עם מי שיודע לעבוד באילוצים.
+- **תשתית של אחרים במקום של עצמך.** ניסיון רק בסביבה של עצמך, עם גישה מלאה. מפוצה בנוהל ובחודש ראשון בזוג עם מי שיודע לעבוד באילוצים.
 - **ניסיון לקוח במקום ביטחון מול לקוח.** האדם לא ניהל משא ומתן אבל כתב מיילים ברורים. ההבדל בין «לא יודע» ל«לא ניסה» הוא בדרך כלל תרגול וזכות לומר «אני לא יודע, אענה בעוד שעה».
 - **היעדר סעיף אחד מהתהליך.** {{KCS | Knowledge-Centered Service — גישה שבה מאמר בסיס הידע נכתב ברגע הפתרון}}, תהליכי ITIL, עבודה עם בסיס ידע — אלה כישורים שמותקנים בשבועות הראשונים, אם בצוות יש מודל לחיקוי. אם אין מודל, הפשרה אינה מקובלת: אדם לא ימציא תהליך לבד.
 
@@ -408,7 +408,7 @@ flowchart TD
 העבודה העיקרית של ה־HR במשרה כזו היא לא למצוא מועמד אלא להביא את הדרישות לצורה שהשוק בכלל מגיב אליה. זה לא נוח, כי זה נראה כמו מיקוח.
 
 - **משרה עם עשרים סעיפים מסננת את החזקים.** מי שעומד בחמישה־עשר מהם לא ניגש לעשרים: הוא מניח שיסרבו לו. הראשונים לעזוב הם לא החלשים אלא אלה שיודעים לקרוא רשימות כאלה.
-- **הסינון הופך לבלתי אפשרי.** ה־HR לא יכול להעריך «עבד עם רשתות במכולות של אחרים» לפי קורות חיים ומתחיל לסנן לפי מילות מפתח — כלומר לפי שמות טכנולוגיות, בדיוק מה שסיכמנו לא להשתמש בו.
+- **הסינון הופך לבלתי אפשרי.** ה־HR לא יכול להעריך «עבד עם רשתות בקונטיינרים של אחרים» לפי קורות חיים ומתחיל לסנן לפי מילות מפתח — כלומר לפי שמות טכנולוגיות, בדיוק מה שסיכמנו לא להשתמש בו.
 - **התשובה «אין מועמדים בשוק».** בדרך כלל זה נכון לגבי הרשימה שלנו ולא נכון לגבי השוק. במקום להתווכח, כדאי לכווץ את החובה לחמישה סעיפים ולראות איך משתנה המשפך.
 - **הבטחות שאני לא נתתי.** ה־HR מבטיח צמיחה, שינוי דרגה, «בהמשך — תיק לקוחות». ההבטחות האלה הופכות לשלי, למרות שלא ידעתי עליהן. על גבולות השיחה על העתיד צריך להסכים לפני ההצעה הראשונה.
 - **יושר של טקסט המשרה.** אנחנו מתווכחים באופן קבוע אם לכתוב על הקשיים בפשטות. אני בעד: מי שמגיע על טקסט ישר עוזב פחות אחרי שלושה חודשים, כשהמציאות לא תואמת את ההבטחות.

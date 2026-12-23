@@ -95,7 +95,7 @@ Filter `59251` is empty. The function honestly returned `next_jobs: []`, and per
 | Container | helper present, probe writes | the code is fresh |
 | Cascade | 1 job, 0 children | the function ran |
 | Jira | `HTTP 200, total: 0` | there is no data |
-| Spec | FR-007: empty list — no record | behaviour matches the requirement |
+| Spec | FR-007: empty list — no record | behavior matches the requirement |
 
 ## Not a bug but empty data
 

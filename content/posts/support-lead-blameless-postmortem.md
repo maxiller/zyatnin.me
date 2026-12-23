@@ -11,7 +11,7 @@ translations:
     excerpt: "Разбор инцидента ищет организационную причину, а не виноватого: хронология без имён, действия с владельцами и сроками."
   en:
     title: "A blameless postmortem: a timeline without names"
-    excerpt: "An incident review looks for the organisational cause rather than a culprit: a timeline without names, actions with owners and dates."
+    excerpt: "An incident review looks for the organizational cause rather than a culprit: a timeline without names, actions with owners and dates."
   he:
     title: "ניתוח תקלה blameless: כרונולוגיה בלי שמות"
     excerpt: "ניתוח תקלה מחפש סיבה ארגונית ולא אשם: כרונולוגיה בלי שמות, ופעולות עם בעלים ומועדים במקום חיפוש אשמים."
@@ -111,7 +111,7 @@ flowchart TD
 
 An incident review that opens with "who did this" delivers something predictable: next time the problem is discovered later, when it can no longer be hidden.
 
-So I keep to a rule: a review discusses decisions and the conditions they were made in, not people. That kind of review is called blameless. Its goal is the organisational cause: a missing procedure, an ambiguous signal in monitoring, a lack of access rights, a check skipped before a change. "Without names" applies to the past, not the future: every action after the review has an owner and a date.
+So I keep to a rule: a review discusses decisions and the conditions they were made in, not people. That kind of review is called blameless. Its goal is the organizational cause: a missing procedure, an ambiguous signal in monitoring, a lack of access rights, a check skipped before a change. "Without names" applies to the past, not the future: every action after the review has an owner and a date.
 
 In ["A support lead's year by quarters"](/en/blog/lead/support-lead-year-roadmap/) reviews sit in the fourth quarter, as a way to close the loop rather than as a reporting ritual.
 
@@ -132,7 +132,7 @@ flowchart TD
     S --> R["The same failure repeats with someone else"]:::bad
     R --> I
     Q -->|"with rebuilding the timeline"| C["Decisions and conditions are visible"]:::neutral
-    C --> O["An organisational cause is named"]:::neutral
+    C --> O["An organizational cause is named"]:::neutral
     O --> A["An action with an owner and a date"]:::good
     A --> L["A repeat is less likely or cheaper"]:::good
 ```
@@ -141,11 +141,11 @@ The left branch feels better: it has an ending and a culprit. The right one is s
 
 ## The structure of a review
 
-Without structure the most interesting thing gets discussed — the technical cause — while impact and organisational conditions stay out of frame. The minimum contents:
+Without structure the most interesting thing gets discussed — the technical cause — while impact and organizational conditions stay out of frame. The minimum contents:
 
 - **Impact.** Who was hit, which channels, what was unavailable and for how long. It comes first, otherwise the review turns into a seminar about a rare cause.
 - **Timeline.** Events and decisions by system clocks: tickets, monitoring, the on-call chat, change history. Not from memory — memory bends the picture to fit the known ending.
-- **Technical and organisational causes.** The first answers "how it broke", the second why the system allowed a change without a check or why the first line did not see the scale. The second one sets the actions.
+- **Technical and organizational causes.** The first answers "how it broke", the second why the system allowed a change without a check or why the first line did not see the scale. The second one sets the actions.
 - **What worked well.** Mandatory, otherwise the review becomes punishment.
 - **Actions** — with owners and dates.
 
@@ -163,7 +163,7 @@ An agreed timeline is not rewritten: clarifications go on a separate line. Contr
 
 ## A worked example
 
-A typical scenario whose technical cause is boring and whose organisational cause is not.
+A typical scenario whose technical cause is boring and whose organizational cause is not.
 
 **Impact.** Clients get no replies to their emails; the other channels work, and tickets are created in the tracker as usual.
 
@@ -171,7 +171,7 @@ A typical scenario whose technical cause is boring and whose organisational caus
 
 **Technical cause.** An expired intermediate certificate was left in the chain; some mail servers reject a handshake like that.
 
-**Organisational cause.** The change had no criterion "the channel accepts mail after the change"; monitoring checked only port availability, not the business function; the first line had no signal of scale on a single channel.
+**Organizational cause.** The change had no criterion "the channel accepts mail after the change"; monitoring checked only port availability, not the business function; the first line had no signal of scale on a single channel.
 
 **What worked well.** Matching complaint times with the change window shortened the search; the saved incoming messages let the impact be described precisely.
 
@@ -187,7 +187,7 @@ The common problem with a review is not the quality of conclusions but that deci
 
 - **The owner is a person, the deadline is a date.** "The team should sort out monitoring next quarter" commits nobody.
 - **Actions live in the shared tracker, and there are few of them.** A separate incident document is read once; five to seven lines per review is the limit.
-- **Status is checked at the next review.** An overdue action is discussed as an organisational cause — the date was unrealistic or priority was never given — not as a matter of discipline.
+- **Status is checked at the next review.** An overdue action is discussed as an organizational cause — the date was unrealistic or priority was never given — not as a matter of discipline.
 
 <!-- вилка: как вы ведёте действия после разборов — где они лежат, как проверяется статус, что было с первым разбором. -->
 

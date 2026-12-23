@@ -126,7 +126,7 @@ A card is the minimum set of facts at which someone else's pain becomes a task w
 
 | Field | What goes in it | Why product needs it |
 | --- | --- | --- |
-| Problem in terms of behaviour | What the client does and what they get instead of the expected | Separates a complaint from a scenario that can be reproduced |
+| Problem in terms of behavior | What the client does and what they get instead of the expected | Separates a complaint from a scenario that can be reproduced |
 | Who is affected | Tickets, segments, client criticality, frequency | Gives scale and grounds for priority |
 | Cost to support | Hours and share of the flow, repeat contacts | Shows what inaction costs |
 | Workaround | What engineers do instead of a proper fix, and at what risk | Shows manual work that can be removed |
@@ -145,7 +145,7 @@ Three fields are filled in wrong most often.
 
 **Owner and status.** A named person in product turns the card from a letter into a task. Not "the product team" but the engineer or area owner who took it; the status and the date of the next touch keep the card from sinking.
 
-One card, one problem: if there are three causes inside, none of them moves. No judgements of people, and everything written can be checked against the tracker.
+One card, one problem: if there are three causes inside, none of them moves. No judgments of people, and everything written can be checked against the tracker.
 
 <!-- вилка: поля своей карточки — как называется, где лежит, что реально заполняется, а что приходится вытаскивать руками. -->
 

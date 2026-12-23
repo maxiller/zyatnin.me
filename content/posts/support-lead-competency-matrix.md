@@ -10,11 +10,11 @@ translations:
     title: "Матрица компетенций: закрываем одноточечные риски"
     excerpt: "Матрица компетенций делает одноточечный риск видимым: навыки, люди, уровни — и норматив «критичный навык уровня 3+ минимум у двух»."
   en:
-    title: "The competency matrix: closing single-point risks"
-    excerpt: "A competency matrix makes single-point risk visible: skills, people, levels — and the standard of at least two people at level 3+ for every critical skill."
+    title: "The competency matrix: closing single points of failure"
+    excerpt: "A competency matrix makes single points of failure visible: skills, people, levels — and the standard of at least two people at level 3+ for every critical skill."
   he:
-    title: "מטריצת כישורים: סוגרים סיכונים של נקודה בודדת"
-    excerpt: "מטריצת כישורים הופכת סיכון של נקודה בודדת לגלוי: כישורים, אנשים ורמות — ותקן של לפחות שני אנשים ברמה 3 ומעלה לכל כישור קריטי."
+    title: "מטריצת כישורים: סוגרים נקודות כשל יחידות"
+    excerpt: "מטריצת כישורים חושפת נקודות כשל יחידות: כישורים, אנשים ורמות — ותקן של לפחות שני אנשים ברמה 3 ומעלה לכל כישור קריטי."
 ---
 
 <!-- lang:ru -->
@@ -94,9 +94,9 @@ It first happened at the worst possible moment: the only person who knew one of 
 
 Since then I treat knowledge as a property of specific people: if a skill has one holder, that isn't competency, it's a dependency. The competency matrix — a skills × people × levels table — makes that dependency visible before it fires.
 
-## Single-point risk
+## A single point of failure
 
-Single-point risk is a skill critical to the service that exists in one copy. It breaks the same way every time; only the trigger differs: vacation, sick leave, resignation, a move to another team. The service gets a queue without an owner. The person gets a role they can't leave: no normal vacation, no promotion without the caveat "there's nobody to replace them".
+A single point of failure is a skill critical to the service that exists in one copy. It breaks the same way every time; only the trigger differs: vacation, sick leave, resignation, a move to another team. The service gets a queue without an owner. The person gets a role they can't leave: no normal vacation, no promotion without the caveat "there's nobody to replace them".
 
 <!-- вилка: свои точки риска — навыки, которые держатся на одном человеке. -->
 
@@ -163,9 +163,9 @@ The matrix isn't a document about people but about the service's ability to work
 
 מאז אני רואה בידע תכונה של אנשים מסוימים: אם לכישור יש מחזיק אחד, זו לא מיומנות של הצוות אלא תלות. מטריצת כישורים — טבלה של כישורים × אנשים × רמות — חושפת את התלות הזאת לפני שהיא מתפוצצת.
 
-## סיכון של נקודה בודדת
+## נקודת כשל יחידה
 
-סיכון של נקודה בודדת הוא כישור קריטי לשירות שקיים בעותק אחד. הוא נשבר תמיד באותה צורה, ורק הסיבה משתנה: חופשה, מחלה, עזיבה, מעבר לצוות אחר. השירות נשאר עם תור בלי בעלים. האדם נתקע בתפקיד שאי אפשר לצאת ממנו: אין חופשה רגילה, ואין קידום בלי ההסתייגות "אין מי שיחליף אותו".
+נקודת כשל יחידה היא כישור קריטי לשירות שקיים בעותק אחד. היא נשברת תמיד באותה צורה, ורק הסיבה משתנה: חופשה, מחלה, עזיבה, מעבר לצוות אחר. השירות נשאר עם תור בלי בעלים. האדם נתקע בתפקיד שאי אפשר לצאת ממנו: אין חופשה רגילה, ואין קידום בלי ההסתייגות "אין מי שיחליף אותו".
 
 <!-- вилка: свои точки риска — навыки, которые держатся на одном человеке. -->
 

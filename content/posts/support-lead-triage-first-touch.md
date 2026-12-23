@@ -139,7 +139,7 @@ The cost of error explains the order. A priority mistake costs a missed deadline
 Three rules I keep in mind at every first touch:
 
 1. **Priority is set by impact, not tone.** A calm message may report a full outage; one in caps may ask to change a logo.
-2. **Raise freely, lower only with an explanation.** The asymmetry protects against optimism.
+2. **Raise freely, lower only with an explanation.** The asymmetry protects against optimizm.
 3. **Empty priority isn't "medium by default."** If no value is chosen, triage isn't finished.
 
 ## The priority matrix and timers

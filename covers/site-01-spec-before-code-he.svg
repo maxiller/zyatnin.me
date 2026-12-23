@@ -5,8 +5,8 @@
   <text x="96" y="92" text-anchor="start" font-family="Noto Sans Hebrew" font-size="24" font-weight="400" fill="#9aa1ad">‫12 בינואר 2027‬</text>
   <rect x="1032" y="112" width="72" height="6" rx="3" fill="#98c379"/>
 
-  <text x="1104" y="208" text-anchor="end" font-family="Noto Sans Hebrew" font-size="66" font-weight="800" fill="#d7dbe2">מפרט הוא מסגרת, לא דוגמה: כך</text>
-  <text x="1104" y="281" text-anchor="end" font-family="Noto Sans Hebrew" font-size="66" font-weight="800" fill="#d7dbe2">התחיל האתר האישי</text>
+  <text x="1104" y="208" text-anchor="end" font-family="Noto Sans Hebrew" font-size="66" font-weight="800" fill="#d7dbe2">מפרט הוא מסגרת, לא כתבי</text>
+  <text x="1104" y="281" text-anchor="end" font-family="Noto Sans Hebrew" font-size="66" font-weight="800" fill="#d7dbe2">קודש: כך התחיל האתר האישי</text>
   <rect x="1011.6" y="347" width="92.4" height="52" rx="26" fill="rgba(97, 175, 239, 0.14)"/>
   <text x="1057.8" y="382" text-anchor="middle" font-family="Noto Sans Hebrew" font-size="26" font-weight="600" fill="#8ecbff">SDD</text>
   <rect x="851.7" y="347" width="145.9" height="52" rx="26" fill="rgba(97, 175, 239, 0.14)"/>

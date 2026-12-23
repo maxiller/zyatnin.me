@@ -125,7 +125,7 @@ The first step is not writing instructions but choosing what to write them for. 
 | Repeatability | One scenario or a multitude of variants | The instruction must cover the majority of cases |
 | Risk of error | What happens if the client does it wrong | The cost of a wrong step must be zero |
 
-A massive scenario that needs admin rights or actions on our side is not a candidate: it belongs to a different mechanism.
+A massive scenario that needs admin rights or actions on our side is not a candidate: it belongs to a different mechanizm.
 
 <!-- вилка: ваши сценарии-кандидаты — какие темы попали в топ по объёму и почему выбрали именно их. -->
 
@@ -133,7 +133,7 @@ Usually the top is occupied by the dullest things: restoring access, ticket stat
 
 ## The instruction format for clients
 
-- **The title in the client's words.** Not "Authorisation error in the portal" but "The portal won't open after a password change".
+- **The title in the client's words.** Not "Authorization error in the portal" but "The portal won't open after a password change".
 - **No diagnosis; one step, one action.** The cause is our business; the client needs a numbered list they can follow without going back, and a way to check that it worked.
 - **What to do if it did not help.** A direct route into support and a list of what to attach. An instruction that leaves a person alone is worse than none.
 

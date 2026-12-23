@@ -9,8 +9,8 @@
   <text x="1104" y="281" text-anchor="end" font-family="Noto Sans Hebrew" font-size="66" font-weight="800" fill="#d7dbe2">בפרודקשן של אירוע ריק</text>
   <rect x="1011.6" y="347" width="92.4" height="52" rx="26" fill="rgba(97, 175, 239, 0.14)"/>
   <text x="1057.8" y="382" text-anchor="middle" font-family="Noto Sans Hebrew" font-size="26" font-weight="600" fill="#8ecbff">SDD</text>
-  <rect x="866.3" y="347" width="131.4" height="52" rx="26" fill="rgba(97, 175, 239, 0.14)"/>
-  <text x="932.0" y="382" text-anchor="middle" font-family="Noto Sans Hebrew" font-size="26" font-weight="600" fill="#8ecbff">מכולות</text>
+  <rect x="808.0" y="347" width="189.6" height="52" rx="26" fill="rgba(97, 175, 239, 0.14)"/>
+  <text x="902.8" y="382" text-anchor="middle" font-family="Noto Sans Hebrew" font-size="26" font-weight="600" fill="#8ecbff">קונטיינרים</text>
 
   <text x="1104" y="556" text-anchor="end" font-family="Inter" font-size="24" font-weight="700" fill="#61afef">zyatnin.me</text>
   <text x="1104" y="588" text-anchor="end" font-family="Inter" font-size="22" font-weight="400" fill="#9aa1ad">/he/blog/dev/sdd-10-empty-event-investigation/</text>

@@ -9,8 +9,8 @@
   <text x="1104" y="281" text-anchor="end" font-family="Noto Sans Hebrew" font-size="66" font-weight="800" fill="#d7dbe2">פני Docker</text>
   <rect x="964.3" y="347" width="139.7" height="52" rx="26" fill="rgba(97, 175, 239, 0.14)"/>
   <text x="1034.2" y="382" text-anchor="middle" font-family="Noto Sans Hebrew" font-size="26" font-weight="600" fill="#8ecbff">Podman</text>
-  <rect x="819.0" y="347" width="131.4" height="52" rx="26" fill="rgba(97, 175, 239, 0.14)"/>
-  <text x="884.6" y="382" text-anchor="middle" font-family="Noto Sans Hebrew" font-size="26" font-weight="600" fill="#8ecbff">מכולות</text>
+  <rect x="760.7" y="347" width="189.6" height="52" rx="26" fill="rgba(97, 175, 239, 0.14)"/>
+  <text x="855.5" y="382" text-anchor="middle" font-family="Noto Sans Hebrew" font-size="26" font-weight="600" fill="#8ecbff">קונטיינרים</text>
 
   <text x="1104" y="556" text-anchor="end" font-family="Inter" font-size="24" font-weight="700" fill="#61afef">zyatnin.me</text>
   <text x="1104" y="588" text-anchor="end" font-family="Inter" font-size="22" font-weight="400" fill="#9aa1ad">/he/blog/dev/podman-vs-docker/</text>

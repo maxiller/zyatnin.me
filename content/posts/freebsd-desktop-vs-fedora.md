@@ -58,13 +58,13 @@ sysrc sddm_enable=<span class="str">"YES"</span></code></pre>
 <!-- lang:en -->
 
 <h2>Introduction</h2>
-<p>FreeBSD attracts with its stability, clean architecture, and built-in ZFS. But can it replace Fedora KDE for daily development work? I ran an experiment, installing FreeBSD 14 on an HP EliteBook 830 G7 and working on it for two weeks.</p>
+<p>FreeBSD is attractive for its stability, clean architecture, and built-in ZFS. But can it replace Fedora KDE for daily development work? To find out, I installed FreeBSD 14 on an HP EliteBook 830 G7 and worked on it for two weeks.</p>
 
 <h2>Installation on HP EliteBook 830 G7</h2>
-<p>Installation went smoothly via bsdinstall. ZFS on the root partition is a nice bonus absent from most Linux distros out of the box. The first issue — WiFi. The Intel AX201 chip is supported via iwlwifi, but firmware needs to be loaded manually.</p>
+<p>Installation with bsdinstall went smoothly. ZFS on the root partition is a nice bonus that most Linux distros don't offer out of the box. The first problem was WiFi. The Intel AX201 chip is supported via iwlwifi, but the firmware has to be loaded manually.</p>
 
 <h2>Graphics Stack: drm-kmod for Intel UHD</h2>
-<p>For Intel UHD 620, the drm-kmod package is required. Install via pkg and add to /boot/loader.conf. After reboot — X11 with hardware acceleration. Wayland is still experimental on FreeBSD.</p>
+<p>Intel UHD 620 needs the drm-kmod package. Install it with pkg install drm-kmod and add it to /boot/loader.conf. After a reboot you get X11 with hardware acceleration. Wayland is still experimental on FreeBSD.</p>
 
 <pre><code><span class="cm"># Install graphics drivers</span>
 pkg install drm-kmod
@@ -88,7 +88,7 @@ sysrc sddm_enable=<span class="str">"YES"</span></code></pre>
 <p>PyCharm is available through Linux emulation (Linuxulator), but performance is below native. VS Code runs through Electron, also under Linuxulator. Native alternatives include Kate (from KDE) and Vim/Neovim. For Python development, FreeBSD provides all necessary packages.</p>
 
 <h2>WiFi Challenges</h2>
-<p>The main pain point is WiFi. iwlwifi on FreeBSD doesn't support all operating modes, and disconnections are possible. For stable connectivity, a USB WiFi adapter with Ralink or Atheros chipset is recommended, or use wired connection.</p>
+<p>The main pain point is WiFi. iwlwifi on FreeBSD doesn't support all operating modes, and the connection may drop. For stable connectivity, use a USB WiFi adapter with a Ralink or Atheros chipset, or a wired connection.</p>
 
 <h2>Final Comparison</h2>
 <p>FreeBSD is an excellent server OS and an interesting desktop for enthusiasts. But for daily DevOps development, Fedora KDE remains the more practical choice: better hardware support, stable Wayland, native IDEs, and Podman out of the box.</p>
@@ -96,28 +96,37 @@ sysrc sddm_enable=<span class="str">"YES"</span></code></pre>
 <!-- lang:he -->
 
 <h2>מבוא</h2>
-<p>FreeBSD מושך עם היציבות שלו, הארכיטקטורה הנקייה ו-ZFS מובנה. אבל האם היא יכולה להחליף את Fedora KDE לעבודת פיתוח יומיומית? ערכתי ניסוי, התקנתי FreeBSD 14 על HP EliteBook 830 G7 ועבדתי עליה שבועיים.</p>
+<p>FreeBSD מושכת ביציבות שלה, בארכיטקטורה הנקייה וב-ZFS המובנה. אבל האם היא יכולה להחליף את Fedora KDE בעבודת הפיתוח היומיומית? ערכתי ניסוי: התקנתי FreeBSD 14 על HP EliteBook 830 G7 ועבדתי איתה שבועיים.</p>
 
 <h2>התקנה על HP EliteBook 830 G7</h2>
-<p>ההתקנה עברה חלק דרך bsdinstall. ZFS על מחיצת השורש הוא בונוס נחמד שחסר ברוב הפצות Linux מהקופסה. הבעיה הראשונה — WiFi. שבב Intel AX201 נתמך דרך iwlwifi, אך הקושחה צריכה להיטען ידנית.</p>
+<p>ההתקנה דרך bsdinstall עברה חלק. ZFS על מחיצת השורש הוא בונוס נחמד, שברוב הפצות Linux לא מקבלים כברירת מחדל. הבעיה הראשונה הייתה ה-WiFi. השבב Intel AX201 נתמך דרך iwlwifi, אבל את הקושחה צריך לטעון ידנית.</p>
 
-<h2>מחסנית גרפיקה: drm-kmod ל-Intel UHD</h2>
-<p>ל-Intel UHD 620 נדרשת חבילת drm-kmod. התקנה דרך pkg והוספה ל-/boot/loader.conf. אחרי הפעלה מחדש — X11 עם האצת חומרה. Wayland עדיין ניסיוני ב-FreeBSD.</p>
+<h2>המערך הגרפי: drm-kmod ל-Intel UHD</h2>
+<p>ל-Intel UHD 620 צריך את החבילה drm-kmod. מתקינים אותה עם pkg install drm-kmod ומוסיפים ל-/boot/loader.conf. אחרי הפעלה מחדש מקבלים X11 עם האצת חומרה. התמיכה ב-Wayland ב-FreeBSD עדיין ניסיונית.</p>
 
-<h2>KDE Plasma 6 דרך Ports</h2>
-<p>KDE Plasma 6 זמין בחבילות FreeBSD. ההתקנה דרך pkg install kde6 לוקחת זמן אך מייצרת תוצאה עובדת. רוב יישומי KDE פועלים נכון. עם זאת, סשן Wayland לא יציב — X11 מומלץ.</p>
+<pre><code><span class="cm"># התקנת דרייברים גרפיים</span>
+pkg install drm-kmod
+sysrc kld_list+=<span class="str">"i915kms"</span>
+
+<span class="cm"># התקנת KDE Plasma 6</span>
+pkg install kde6 sddm xorg
+sysrc dbus_enable=<span class="str">"YES"</span>
+sysrc sddm_enable=<span class="str">"YES"</span></code></pre>
+
+<h2>KDE Plasma 6 דרך ה-ports</h2>
+<p>KDE Plasma 6 זמינה בחבילות של FreeBSD. ההתקנה עם pkg install kde6 לוקחת זמן, אבל התוצאה עובדת. רוב יישומי KDE פועלים כראוי. עם זאת, סשן ה-Wayland לא יציב, ולכן מומלץ להשתמש ב-X11.</p>
 
 <h2>השוואת ביצועים</h2>
-<p>אתחול המערכת ב-FreeBSD מהיר יותר בצורה מורגשת בזכות ה-init המינימליסטי. ZFS עם דחיסת lz4 מציג ביצועי SSD טובים יותר מ-ext4 ב-Linux. צריכת זיכרון KDE דומה. עם זאת, תגובתיות שולחן העבודה הכללית נמוכה יותר.</p>
+<p>ב-FreeBSD המערכת עולה מהר יותר באופן מורגש בזכות init מינימליסטי. ZFS עם דחיסת lz4 מציגה ביצועים טובים יותר על SSD מאשר ext4 ב-Linux. צריכת הזיכרון של KDE דומה. עם זאת, שולחן העבודה מגיב לאט יותר, כי המערך הגרפי פחות ממוטב.</p>
 
-<h2>העברת נתונים דרך rsync</h2>
-<p>העברת תיקיית הבית מ-Fedora ל-FreeBSD דרך rsync עברה ללא בעיות. תצורות KDE מועברות מ-~/.config/. שימו לב להבדלי נתיבים — /usr/local/ במקום /usr/.</p>
+<h2>העברת נתונים עם rsync</h2>
+<p>העברת תיקיית הבית מ-Fedora ל-FreeBSD עם rsync -av --progress עברה בלי בעיות. את הגדרות KDE מעבירים מ-~/.config/. שימו לב להבדלים בנתיבים: חבילות מותקנות נמצאות תחת /usr/local/ ולא תחת /usr/.</p>
 
-<h2>IDE וכלי פיתוח</h2>
-<p>PyCharm זמין דרך אמולציית Linux (Linuxulator), אך הביצועים נמוכים מהמקורי. VS Code רץ דרך Electron, גם תחת Linuxulator. חלופות מקוריות כוללות Kate (מ-KDE) ו-Vim/Neovim.</p>
+<h2>סביבות פיתוח וכלים</h2>
+<p>PyCharm זמין דרך אמולציה של Linux (Linuxulator), אבל הביצועים נמוכים מאלה של הרצה נייטיב. VS Code מבוסס על Electron, וגם הוא רץ תחת Linuxulator. החלופות הנייטיב הן Kate (מ-KDE) ו-Vim/Neovim. לפיתוח ב-Python יש ב-FreeBSD את כל החבילות הדרושות.</p>
 
-<h2>אתגרי WiFi</h2>
-<p>נקודת הכאב העיקרית היא WiFi. iwlwifi ב-FreeBSD לא תומך בכל מצבי הפעולה, וניתוקים אפשריים. לקישוריות יציבה, מומלץ מתאם WiFi USB.</p>
+<h2>בעיות WiFi</h2>
+<p>נקודת הכאב העיקרית היא WiFi. הדרייבר iwlwifi ב-FreeBSD לא תומך בכל מצבי העבודה, וייתכנו ניתוקים. לחיבור יציב מומלץ להשתמש במתאם WiFi בחיבור USB עם שבב Ralink או Atheros, או בחיבור קווי.</p>
 
-<h2>השוואה סופית</h2>
-<p>FreeBSD היא מערכת הפעלה מצוינת לשרתים ושולחן עבודה מעניין לחובבים. אך לפיתוח DevOps יומיומי, Fedora KDE נשארת הבחירה המעשית יותר: תמיכת חומרה טובה יותר, Wayland יציב, IDE מקוריים ו-Podman מהקופסה.</p>
+<h2>השוואה מסכמת</h2>
+<p>FreeBSD היא מערכת הפעלה מצוינת לשרתים ושולחן עבודה מעניין לחובבים. אבל לעבודת DevOps יומיומית Fedora KDE נשארת הבחירה המעשית יותר: תמיכה טובה יותר בחומרה, Wayland יציב, סביבות פיתוח נייטיב ו-Podman כחלק מהמערכת.</p>

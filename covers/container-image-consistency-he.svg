@@ -5,12 +5,12 @@
   <text x="96" y="92" text-anchor="start" font-family="Noto Sans Hebrew" font-size="24" font-weight="400" fill="#9aa1ad">‫24 בנובמבר 2025‬</text>
   <rect x="1032" y="112" width="72" height="6" rx="3" fill="#98c379"/>
 
-  <text x="1104" y="208" text-anchor="end" font-family="Noto Sans Hebrew" font-size="66" font-weight="800" fill="#d7dbe2">מפיתוח לייצור: עקביות</text>
-  <text x="1104" y="281" text-anchor="end" font-family="Noto Sans Hebrew" font-size="66" font-weight="800" fill="#d7dbe2">תמונות קונטיינר</text>
-  <rect x="972.6" y="347" width="131.4" height="52" rx="26" fill="rgba(97, 175, 239, 0.14)"/>
-  <text x="1038.3" y="382" text-anchor="middle" font-family="Noto Sans Hebrew" font-size="26" font-weight="600" fill="#8ecbff">מכולות</text>
-  <rect x="849.1" y="347" width="109.5" height="52" rx="26" fill="rgba(97, 175, 239, 0.14)"/>
-  <text x="903.9" y="382" text-anchor="middle" font-family="Noto Sans Hebrew" font-size="26" font-weight="600" fill="#8ecbff">CI/CD</text>
+  <text x="1104" y="208" text-anchor="end" font-family="Noto Sans Hebrew" font-size="66" font-weight="800" fill="#d7dbe2">מפיתוח לייצור: עקביות של</text>
+  <text x="1104" y="281" text-anchor="end" font-family="Noto Sans Hebrew" font-size="66" font-weight="800" fill="#d7dbe2">אימג'ים</text>
+  <rect x="914.4" y="347" width="189.6" height="52" rx="26" fill="rgba(97, 175, 239, 0.14)"/>
+  <text x="1009.2" y="382" text-anchor="middle" font-family="Noto Sans Hebrew" font-size="26" font-weight="600" fill="#8ecbff">קונטיינרים</text>
+  <rect x="790.9" y="347" width="109.5" height="52" rx="26" fill="rgba(97, 175, 239, 0.14)"/>
+  <text x="845.6" y="382" text-anchor="middle" font-family="Noto Sans Hebrew" font-size="26" font-weight="600" fill="#8ecbff">CI/CD</text>
 
   <text x="1104" y="556" text-anchor="end" font-family="Inter" font-size="24" font-weight="700" fill="#61afef">zyatnin.me</text>
   <text x="1104" y="588" text-anchor="end" font-family="Inter" font-size="22" font-weight="400" fill="#9aa1ad">/he/blog/dev/container-image-consistency/</text>

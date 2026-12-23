@@ -89,7 +89,7 @@ layout: layouts/dev/base.njk
     {% endfor %}
   </div>
   <div class="dev-section__cta">
-    <a href="/{{ i18n.lang }}/blog/dev/" class="btn btn--ghost">{{ i18n.nav.blog }} →</a>
+    <a href="/{{ i18n.lang }}/blog/dev/" class="btn btn--ghost">{{ i18n.nav.blog }} {{ '←' if i18n.dir == 'rtl' else '→' }}</a>
   </div>
   {% else %}
   <p class="dev-empty">{{ i18n.blog.empty }}</p>

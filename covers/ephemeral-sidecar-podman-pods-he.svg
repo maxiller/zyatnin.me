@@ -5,15 +5,15 @@
   <text x="96" y="92" text-anchor="start" font-family="Noto Sans Hebrew" font-size="24" font-weight="400" fill="#9aa1ad">‫22 בדצמבר 2025‬</text>
   <rect x="1032" y="112" width="72" height="6" rx="3" fill="#98c379"/>
 
-  <text x="1104" y="208" text-anchor="end" font-family="Noto Sans Hebrew" font-size="66" font-weight="800" fill="#d7dbe2">תבנית Sidecar זמנית: ניהול</text>
-  <text x="1104" y="281" text-anchor="end" font-family="Noto Sans Hebrew" font-size="66" font-weight="800" fill="#d7dbe2">מנהרות SSH בפודים של</text>
+  <text x="1104" y="208" text-anchor="end" font-family="Noto Sans Hebrew" font-size="66" font-weight="800" fill="#d7dbe2">תבנית ה-Sidecar הזמני:</text>
+  <text x="1104" y="281" text-anchor="end" font-family="Noto Sans Hebrew" font-size="66" font-weight="800" fill="#d7dbe2">ניהול מנהרות SSH בפודים של</text>
   <text x="1104" y="354" text-anchor="end" font-family="Noto Sans Hebrew" font-size="66" font-weight="800" fill="#d7dbe2">Podman</text>
   <rect x="964.3" y="420" width="139.7" height="52" rx="26" fill="rgba(97, 175, 239, 0.14)"/>
   <text x="1034.2" y="455" text-anchor="middle" font-family="Noto Sans Hebrew" font-size="26" font-weight="600" fill="#8ecbff">Podman</text>
-  <rect x="819.0" y="420" width="131.4" height="52" rx="26" fill="rgba(97, 175, 239, 0.14)"/>
-  <text x="884.6" y="455" text-anchor="middle" font-family="Noto Sans Hebrew" font-size="26" font-weight="600" fill="#8ecbff">מכולות</text>
-  <rect x="712.6" y="420" width="92.4" height="52" rx="26" fill="rgba(97, 175, 239, 0.14)"/>
-  <text x="758.8" y="455" text-anchor="middle" font-family="Noto Sans Hebrew" font-size="26" font-weight="600" fill="#8ecbff">SSH</text>
+  <rect x="760.7" y="420" width="189.6" height="52" rx="26" fill="rgba(97, 175, 239, 0.14)"/>
+  <text x="855.5" y="455" text-anchor="middle" font-family="Noto Sans Hebrew" font-size="26" font-weight="600" fill="#8ecbff">קונטיינרים</text>
+  <rect x="654.4" y="420" width="92.4" height="52" rx="26" fill="rgba(97, 175, 239, 0.14)"/>
+  <text x="700.5" y="455" text-anchor="middle" font-family="Noto Sans Hebrew" font-size="26" font-weight="600" fill="#8ecbff">SSH</text>
 
   <text x="1104" y="556" text-anchor="end" font-family="Inter" font-size="24" font-weight="700" fill="#61afef">zyatnin.me</text>
   <text x="1104" y="588" text-anchor="end" font-family="Inter" font-size="22" font-weight="400" fill="#9aa1ad">/he/blog/dev/ephemeral-sidecar-podman-pods/</text>

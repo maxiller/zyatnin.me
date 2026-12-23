@@ -72,7 +72,7 @@ translations:
 <p>For productive work, configure KWin rules: fixed positions for IDE and terminal, automatic chat window placement on the second virtual desktop, remembered browser window sizes. This saves time with every workspace launch.</p>
 
 <h2>Akonadi Configuration</h2>
-<p>Akonadi — KDE's PIM backend — can consume significant resources. If you don't use KMail and Kontact, disable Akonadi autostart. If you do use it, configure the SQLite backend instead of MySQL to reduce memory consumption.</p>
+<p>Akonadi, KDE's PIM backend, can consume significant resources. If you don't use KMail and Kontact, disable Akonadi autostart with systemctl --user mask akonadi. If you do, configure the SQLite backend instead of MySQL to reduce memory consumption.</p>
 
 <h2>Practical Recommendations</h2>
 <ul>
@@ -88,25 +88,33 @@ translations:
 <!-- lang:he -->
 
 <h2>מבוא</h2>
-<p>בחירת הפצת Linux למחשב נייד עבודה היא לא רק עניין של טעם. על חומרה ארגונית (HP EliteBook 830 G7, Dell 5400), צריך לשקול תאימות חומרה, צריכת חשמל ויציבות שולחן העבודה. מאמר זה מכסה ניסיון מעשי בהרצת KDE Plasma 6 על מחשבים ניידים עסקיים.</p>
+<p>בחירת הפצת Linux למחשב נייד לעבודה היא לא רק עניין של טעם. בחומרה ארגונית (HP EliteBook 830 G7, ‏Dell 5400) צריך להביא בחשבון תאימות חומרה, צריכת חשמל ויציבות של שולחן העבודה. המאמר הזה מסכם ניסיון מעשי בהרצת KDE Plasma 6 על מחשבים ניידים עסקיים.</p>
 
 <h2>השוואת הפצות</h2>
-<p><strong>Fedora KDE Spin</strong> — הבחירה העיקרית. Plasma 6 זמין מהקופסה עם תמיכת חומרה מצוינת דרך קרנלים עדכניים. DNF5 מאיץ את ניהול החבילות. החיסרון — שדרוגים חצי-שנתיים דורשים תשומת לב.</p>
-<p><strong>openSUSE Tumbleweed</strong> — חלופה rolling-release. KDE Plasma מתעדכן מהר יותר מ-Fedora. YaST מפשט תצורת רשת ו-firewall.</p>
-<p><strong>NixOS</strong> — תצורה הצהרתית מושכת מהנדסי DevOps. אך עקומת הלמידה תלולה, ותמיכת דרייברים קנייניים מוגבלת.</p>
+<p><strong>Fedora KDE Spin</strong> — הבחירה העיקרית. Plasma 6 מותקנת כברירת מחדל, התמיכה בחומרה מצוינת בזכות גרסאות kernel עדכניות, ו-DNF5 מזרז את ניהול החבילות. החיסרון: שדרוגים כל חצי שנה דורשים תשומת לב.</p>
+<p><strong>openSUSE Tumbleweed</strong> — חלופה במודל rolling release. ‏KDE Plasma מתעדכנת בה מהר יותר מאשר ב-Fedora, ו-YaST מפשט את הגדרת הרשת וחומת האש. עם זאת, עדכוני snapshot שוברים דברים מדי פעם.</p>
+<p><strong>NixOS</strong> — התצורה ההצהרתית מושכת מהנדסי DevOps. אבל עקומת הלמידה תלולה, והתמיכה בדרייברים קנייניים מוגבלת.</p>
 
 <h2>תאימות חומרה</h2>
-<p><strong>Intel UHD 620/630</strong> — עובד מהקופסה דרך i915. תמיכת Wayland יציבה ב-Plasma 6 ומומלצת לצריכת חשמל טובה יותר.</p>
-<p><strong>WiFi (Intel AX200/AX201)</strong> — עובד דרך iwlwifi. רשתות WPA2-Enterprise ארגוניות עשויות לדרוש תצורת NetworkManager עם תעודות.</p>
+<p><strong>Intel UHD 620/630</strong> — עובד מיד דרך i915. התמיכה ב-Wayland יציבה ב-Plasma 6, ומומלץ להשתמש דווקא בו כדי לחסוך בחשמל. עם מסכים חיצוניים דרך USB-C/DisplayPort לא נתקלתי בבעיות.</p>
+<p><strong>WiFi (Intel AX200/AX201)</strong> — עובד דרך iwlwifi. ברשתות ארגוניות מסוג WPA2-Enterprise ייתכן שיהיה צורך להגדיר תעודות ב-NetworkManager.</p>
 
 <h2>ניהול צריכת חשמל</h2>
-<p>הגדרת TLP או power-profiles-daemon קריטית למחשבים ניידים. Fedora מספקת power-profiles-daemon מהקופסה, משולב עם Plasma דרך widget הסוללה.</p>
+<p>במחשבים ניידים חשוב מאוד להגדיר TLP או power-profiles-daemon. ‏Fedora מגיעה עם power-profiles-daemon, שמשולב ב-Plasma דרך ווידג'ט הסוללה. לשליטה מדויקת בחיסכון בחשמל ב-USB וב-PCIe כדאי להגדיר גם TLP.</p>
 
-<h2>כללי חלון KWin</h2>
-<p>לעבודה פרודוקטיבית, הגדירו כללי KWin: מיקומים קבועים ל-IDE ולטרמינל, העברה אוטומטית של חלונות צ'אט לשולחן העבודה השני, זכירת גדלי חלונות דפדפן.</p>
+<h2>כללי חלונות ב-KWin</h2>
+<p>לעבודה יעילה הגדירו כללים ב-KWin: מיקום קבוע לסביבת הפיתוח ולטרמינל, העברה אוטומטית של חלונות צ'אט לשולחן העבודה השני ושמירת הגודל של חלונות הדפדפן. זה חוסך זמן בכל פעם שמעלים את סביבת העבודה.</p>
 
-<h2>תצורת Akonadi</h2>
-<p>Akonadi — הבקאנד של PIM ב-KDE — יכול לצרוך משאבים משמעותיים. אם אינכם משתמשים ב-KMail ו-Kontact, מומלץ להשבית את ההפעלה האוטומטית של Akonadi.</p>
+<h2>הגדרת Akonadi</h2>
+<p>Akonadi, מנוע ה-PIM של KDE, עלול לצרוך הרבה משאבים. אם אתם לא משתמשים ב-KMail וב-Kontact, מומלץ לבטל את ההפעלה האוטומטית שלו עם systemctl --user mask akonadi. אם אתם כן משתמשים, הגדירו SQLite במקום MySQL כדי להקטין את צריכת הזיכרון.</p>
+
+<h2>המלצות מעשיות</h2>
+<ul>
+<li>השתמשו ב-Wayland לצריכת חשמל נמוכה יותר ולתמיכה ב-HiDPI</li>
+<li>הגדירו BTRFS עם דחיסת zstd כדי לחסוך מקום ב-SSD</li>
+<li>הפעילו Flatpak ליישומים שלא נמצאים במאגרי ההפצה</li>
+<li>הגדירו את החיבור ל-VPN הארגוני דרך NetworkManager</li>
+</ul>
 
 <h2>סיכום</h2>
-<p>Fedora KDE Spin היא הבחירה האופטימלית למחשבים ניידים ארגוניים של HP ו-Dell. תמיכת חומרה יציבה, גרסאות Plasma עדכניות ומחזור שדרוגים צפוי הופכים אותה לסביבת עבודה אמינה למהנדסים.</p>
+<p>Fedora KDE Spin היא הבחירה המיטבית למחשבים ניידים ארגוניים של HP ו-Dell. תמיכה יציבה בחומרה, גרסאות עדכניות של Plasma ומחזור עדכונים צפוי הופכים אותה לסביבת עבודה אמינה למהנדס.</p>

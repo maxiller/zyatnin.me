@@ -99,7 +99,7 @@ Then my manager said something I still remember: "I can't read reports longer th
 
 ## Silence and the ten-page report
 
-Communication with management has two degenerate modes, and both look like work.
+Communication with management has two failure modes, and both look like work.
 
 **Silence.** While everything is fine, the lead doesn't write, and the first letter appears when something is already on fire. After two or three of those, only bad news is expected from the lead, and every message is read with tension.
 
@@ -132,7 +132,7 @@ The seventh point is the most important and the most often dropped: a letter wit
 
 <!-- вилка: свой шаблон письма — точные формулировки семи пунктов, куда и когда отправляется, кто читатели. -->
 
-## The hourly monthly review
+## The hour-long monthly review
 
 A letter is good for state, bad for conversation. Once a month you need an hour with the people who make decisions. The agenda is always the same:
 
@@ -171,7 +171,7 @@ A status exists so management learns about a problem before it becomes an incide
 
 ## שתיקה ודוח בן עשרה עמודים
 
-לתקשורת עם ההנהלה יש שני מצבים מנוונים, ושניהם נראים כמו עבודה.
+לתקשורת עם ההנהלה יש שני מצבי קיצון, ושניהם נראים כמו עבודה.
 
 **שתיקה.** כל עוד הכל בסדר, מנהל התמיכה לא כותב, והמכתב הראשון מגיע כשכבר בוער. אחרי שניים־שלושה כאלה מצפים ממנו רק לחדשות רעות, וכל הודעה שלו נקראת במתח.
 

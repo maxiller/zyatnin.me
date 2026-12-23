@@ -116,7 +116,7 @@ The package answers "what is known for certain". It isn't a forwarded customer e
 
 ## The OLA with development
 
-The package solves half the problem; the other half is time. This is where the ITIL 4 concept of an {{OLA | Operational Level Agreement — an internal service commitment between teams, as opposed to an SLA with a customer}} comes in. It differs from an {{SLA | Service Level Agreement — the service commitment made to a customer}} only in the party: the promise is made to a neighbouring team, not to the customer.
+The package solves half the problem; the other half is time. This is where the ITIL 4 concept of an {{OLA | Operational Level Agreement — an internal service commitment between teams, as opposed to an SLA with a customer}} comes in. It differs from an {{SLA | Service Level Agreement — the service commitment made to a customer}} only in the party: the promise is made to a neighboring team, not to the customer.
 
 An OLA with development covers three things:
 

@@ -93,7 +93,7 @@ For my first six months, one-on-ones were a status report with a human face. I c
 
 A one-on-one is a ritual about the person. Not about their tasks (those live in the tracker) and not about their assessment (that needs observable facts), but about how the work feels and what gets in the way. In [the lead's rhythm](/en/blog/lead/support-lead-rhythm-40-percent/) it is one of five mandatory rituals; here it's about making sure that hour isn't wasted.
 
-## Two degenerate formats
+## Two formats that go wrong
 
 **The status report.** The lead asks what's up with that ticket and when this one will close. The information is already in the tracker, and a person only brings what is safe to bring. They won't mention obstacles: an obstacle is an admission that you're not coping, and the conversation is about deadlines.
 
@@ -141,11 +141,11 @@ At the start it's worth saying out loud what I can't keep secret: a long sick le
 
 The other side of the boundary: the lead doesn't use the meeting as therapy. Complaining to an engineer about management takes away their room to talk about themselves.
 
-## Rules for cancelling
+## Rules for canceling
 
 The most common way to kill this ritual is to cancel it for a good reason. An incident, an urgent request, a meeting with management — and six weeks later there are no meetings at all.
 
-- **Moving is allowed, cancelling isn't.** Moving means a specific new slot proposed right there. "Let's do next week" isn't a slot.
+- **Moving is allowed, canceling isn't.** Moving means a specific new slot proposed right there. "Let's do next week" isn't a slot.
 - **A third move in a row reads one way: the meeting doesn't matter.** Better to say so out loud and reduce the frequency. If the engineer is the one moving it, that's a signal too: the conversation stopped being useful to them.
 - **A skipped meeting doesn't lengthen the next one.** Two-hour catch-ups turn into exactly the report we were escaping.
 
@@ -161,7 +161,7 @@ A one-on-one is expensive, but it's the only place where you learn about an obst
 
 שיחה אחת־על־אחד היא טקס על האדם. לא על המשימות שלו (אלה חיות במערכת) ולא על ההערכה שלו (לכך דרושות עובדות נצפות), אלא על איך מתנהלת העבודה שלו ומה מפריע. ב[קצב של מנהל התמיכה](/he/blog/lead/support-lead-rhythm-40-percent/) זה אחד מחמישה טקסים מחייבים; כאן — איך לעשות שהשעה הזאת לא תלך לאיבוד.
 
-## שני פורמטים מנוונים
+## שני פורמטים שהשתבשו
 
 **דוח סטטוס.** מנהל התמיכה שואל מה עם הפנייה ההיא ומתי תסגור את זאת. המידע כבר קיים במערכת, ואדם מביא רק את מה שבטוח להביא. על מכשולים הוא ישתוק: מכשול הוא הודאה שאינך מתמודד, והשיחה הרי על מועדים.
 

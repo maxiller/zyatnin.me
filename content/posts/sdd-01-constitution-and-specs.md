@@ -14,7 +14,7 @@ translations:
     excerpt: "Agents write code fast and projects fall apart. How 11 specs and 305 requirements brought a pet project back under control."
   he:
     title: "למה פרויקט אישי צריך חוקה ומפרטים"
-    excerpt: "סוכני AI כותבים קוד מהר והפרויקט מתפרק. כך 11 מפרטים ו-305 דרישות החזירו לפרויקט האישי שליטה וצפינויות."
+    excerpt: "סוכני AI כותבים קוד מהר והפרויקט מתפרק. כך 11 מפרטים ו-305 דרישות החזירו לפרויקט האישי שליטה ויכולת חיזוי."
 ---
 
 <!-- lang:ru -->
@@ -85,9 +85,9 @@ Six months ago LLM agents entered that process. That is when the project started
 
 The problem is not that the agent writes bad code. The problem is that it writes *confident* code. Three recurring scenarios:
 
-- **Silent contract changes.** I ask to add a field to an event and get a renamed field in a neighbouring event as a bonus, because "it makes more sense that way".
-- **Broken logging.** Logs are the only way to understand what is happening in production. The agent "optimises" the record format, and the log parser in my own scripts finds nothing.
-- **Duplicated decisions.** Every agent function re-invents how to serialise a payload. Six months later the codebase has five different ways — and not one correct one.
+- **Silent contract changes.** I ask to add a field to an event and get a renamed field in a neighboring event as a bonus, because "it makes more sense that way".
+- **Broken logging.** Logs are the only way to understand what is happening in production. The agent "optimizes" the record format, and the log parser in my own scripts finds nothing.
+- **Duplicated decisions.** Every agent function re-invents how to serialize a payload. Six months later the codebase has five different ways — and not one correct one.
 
 Each case alone is a fifteen-minute annoyance. Together they add up to a project you cannot predict: I can no longer say what will happen if I ask the agent to "add one line".
 
@@ -115,7 +115,7 @@ And here is how the series ends. The spec said the event would be there. Product
 
 Before the tools — what this series will check throughout. Any feature in a project has to answer three questions:
 
-1. **What changes on the outside?** Not "the code got cleaner", but a concrete event, field or behaviour observable from outside.
+1. **What changes on the outside?** Not "the code got cleaner", but a concrete event, field or behavior observable from outside.
 2. **How do we verify it without live Jira and telephony?** If verification needs production data, you will only verify in production — and learn about defects there too.
 3. **What happens if it does not work?** Not "we roll back", but what trace is left in the logs, so that fixing it is a search rather than a guess.
 

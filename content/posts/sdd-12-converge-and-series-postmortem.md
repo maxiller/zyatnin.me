@@ -129,7 +129,7 @@ The takeaway worth remembering: a "small feature" is always a bit of a system. T
 5. Install markdownlint locally as a devDependency.
 6. Commit `specs/003…011` per `docs/GIT-RULES.md`.
 
-Item 6 is the most urgent. Nine spec directories sit untracked in the working tree — exactly the mistake I described myself in the [wave post-mortem](/en/blog/dev/sdd-06-spec-wave-postmortem/). A spec outside git is not an artefact but a draft.
+Item 6 is the most urgent. Nine spec directories sit untracked in the working tree — exactly the mistake I described myself in the [wave post-mortem](/en/blog/dev/sdd-06-spec-wave-postmortem/). A spec outside git is not an artifact but a draft.
 
 ## What I would do differently
 
@@ -216,11 +216,11 @@ That is exactly where an ordinary project rots silently, and SDD gives a second 
 
 ## מה הלאה
 
-ל-`001` (`control-plane-config`, 46 FR) יש תוכנית ו-40 משימות פתוחות. ל-`003…011` יש מפרטים ל-241 דרישות אבל בלי תוכניות ומשימות. זה צינור נורמלי: לתאר בכמות, לממש אחד-אחד.
+ל-`001` (`control-plane-config`, 46 FR) יש תוכנית ו-40 משימות פתוחות. ל-`003…011` יש מפרטים ל-241 דרישות אבל בלי תוכניות ומשימות. זה תהליך עבודה תקין: לתאר בכמות, לממש אחד-אחד.
 
 הסדרה הבאה תהיה על מימוש `001` ועל איך הגל `003…011` הופך למודולים עובדים.
 
-## פסיקה
+## השורה התחתונה
 
 Spec-driven development משתלם לא על "לכתוב פיצ'ר חדש". הוא משתלם על "לשנות את הדעה": לשנות החלטה של בעל מוצר ולקבל לא יום של ריפקטורינג עם פחד, אלא תוכנית שנבנתה מחדש, חוזה מעודכן ושישה-עשר טסטים שממשיכים להגן על מה שהם צריכים.
 

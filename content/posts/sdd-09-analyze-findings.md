@@ -57,7 +57,7 @@ Analyze равнодушен к автору. Он не помнит, как я 
 
 ## What analyze does
 
-`/speckit.analyze` cross-checks the spec, the plan and the tasks: it looks for inconsistent wording, requirements without tests and tasks unrelated to anything. It sounds boring, but it is the only {{SDD | spec-driven development — requirements first, code second}} artefact that found a defect invisible to the other three.
+`/speckit.analyze` cross-checks the spec, the plan and the tasks: it looks for inconsistent wording, requirements without tests and tasks unrelated to anything. It sounds boring, but it is the only {{SDD | spec-driven development — requirements first, code second}} artifact that found a defect invisible to the other three.
 
 ## What it found
 

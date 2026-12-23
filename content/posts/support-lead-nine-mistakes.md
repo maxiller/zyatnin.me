@@ -187,7 +187,7 @@ flowchart TD
 
 A support lead's year ends twice. First the last quarter closes, then the report does. And while the quarter is more or less clear, the report is the one moment in the year when you have to answer honestly the question you kept postponing: how much of what was promised actually happened.
 
-Over several years and across several services I've built my own list of mistakes I made myself — some of them repeatedly. In the annual plan I work by, it comes down to nine statements, and each has an antidote: a specific artefact or rule that closes that mistake. All nine share a logic: in the moment the mistake looks like a reasonable action — set a goal, take everything on yourself, launch a lot at once — and the bill arrives a quarter later.
+Over several years and across several services I've built my own list of mistakes I made myself — some of them repeatedly. In the annual plan I work by, it comes down to nine statements, and each has an antidote: a specific artifact or rule that closes that mistake. All nine share a logic: in the moment the mistake looks like a reasonable action — set a goal, take everything on yourself, launch a lot at once — and the bill arrives a quarter later.
 
 This article closes the series, so it has two jobs. First, to present the nine mistakes so that any of them can be recognized in your own week. Second, to carry the year through to the report: what a plan-versus-actual review looks like, how next year's plan comes out of it, and what to do with what didn't happen.
 
@@ -290,7 +290,7 @@ The rules here:
 1. **Tell "we didn't do it" from "it didn't work".** Didn't do it — no time, no resources, no priority. Didn't work — we did it and the metric didn't move. The treatment differs, and the two must not be confused.
 2. **Don't rewrite history.** The goal is phrased in the report exactly as it was in the plan, even if today it looks naive. Otherwise in a year there's nothing to compare against.
 3. **Every unfulfilled item gets a decision, not a status.** "In progress" isn't a decision. Cancel, carry over with a condition, admit it was wrong — those are decisions.
-4. **Carrying over without a condition is cancelling.** If an item moved to next year, it has a new deadline and a new condition; without them it moved not into the plan but into a habit.
+4. **Carrying over without a condition is canceling.** If an item moved to next year, it has a new deadline and a new condition; without them it moved not into the plan but into a habit.
 
 And the last rule of this section: the review of what didn't happen is held without names. The moment a specific person appears in the explanation, the discussion stops being about the system: everyone else starts defending themselves, and the causes that actually mattered disappear from the conversation. Names do not belong in such a review in any form — including your own.
 
@@ -298,7 +298,7 @@ And the last rule of this section: the review of what didn't happen is held with
 
 ## Series finale
 
-The "Support management strategy" series was written as a system rather than a set of tips: every article rests on the previous one and is verified not on its own but together with its neighbours. Here it is in full, in publishing order.
+The "Support management strategy" series was written as a system rather than a set of tips: every article rests on the previous one and is verified not on its own but together with its neighbors. Here it is in full, in publishing order.
 
 **The year's strategic frame**
 
@@ -323,7 +323,7 @@ The "Support management strategy" series was written as a system rather than a s
 
 **The team: people and growth**
 
-- [The manager's rhythm: the 40 percent rule](/en/blog/lead/support-lead-rhythm-40-percent/) — 2026-12-07
+- [The lead's rhythm: the 40% rule](/en/blog/lead/support-lead-rhythm-40-percent/) — 2026-12-07
 - [One-on-ones that don't turn into a report](/en/blog/lead/support-lead-one-on-one/) — 2026-12-10
 - [Assessing by observable facts](/en/blog/lead/support-lead-facts-based-assessment/) — 2026-12-13
 - [The competency matrix](/en/blog/lead/support-lead-competency-matrix/) — 2026-12-15
@@ -351,7 +351,7 @@ Thank you for reading to the end: a lead's year is built not from methods but fr
 
 השנה של מנהל תמיכה נגמרת פעמיים: קודם נסגר הרבעון האחרון, אחר כך הדוח. ואם עם הרבעון פחות או יותר ברור, הדוח הוא הרגע היחיד בשנה שבו צריך לענות בכנות על השאלה שנדחתה כל השנה: כמה ממה שהובטח באמת קרה.
 
-במשך כמה שנים ובכמה שירותים בניתי רשימה של טעויות שאני עצמי עשיתי — חלקן שוב ושוב. בתוכנית השנתית שלפיה אני עובד היא מצומצמת לתשע טעויות מנוסחות, ולכל אחת יש תרופה: חפץ או כלל מסוים שסוגר את הטעות. ההיגיון של כל התשע זהה: ברגע נתון הטעות נראית כמו פעולה הגיונית — לקבוע מטרה, לקחת הכל על עצמי, להשיק הרבה בבת אחת — והחשבון מגיע רבעון אחר כך.
+במשך כמה שנים ובכמה שירותים בניתי רשימה של טעויות שאני עצמי עשיתי — חלקן שוב ושוב. בתוכנית השנתית שלפיה אני עובד היא מצומצמת לתשע טעויות מנוסחות, ולכל אחת יש תרופה: תוצר או כלל מסוים שסוגר את הטעות. ההיגיון של כל התשע זהה: ברגע נתון הטעות נראית כמו פעולה הגיונית — לקבוע מטרה, לקחת הכל על עצמי, להשיק הרבה בבת אחת — והחשבון מגיע רבעון אחר כך.
 
 המאמר הזה סוגר את הסדרה, ולכן יש לו שתי מטרות. הראשונה — להציג את תשע הטעויות כך שאפשר יהיה לזהות כל אחת מהן בשבוע שלכם. השנייה — להביא את השנה עד הדוח: איך נראית סקירת תוכנית מול ביצוע, איך ממנה נולדת התוכנית של השנה הבאה ומה עושים עם מה שלא קרה.
 
@@ -366,7 +366,7 @@ Thank you for reading to the end: a lead's year is built not from methods but fr
 | הפרות שקטות של זמנים | פניות באיחור צפות בדיון חודש אחר כך | בקרת תור שבועית והתראה לפי טיימר, לא לפי זיכרון |
 | ידע אחרי הפתרון | המאמר בבסיס הידע נכתב "כשיהיה זמן" ולא נכתב לעולם | KCS: המאמר נוצר ברגע הפתרון, ולבסיס יש בעלים ותבנית |
 | הערכה לפי רושם | בשיחות 1:1 נשמע "משתדל" ו"כל הכבוד", ולאף אחד אין קריטריונים | דגימת QA וקריטריוני איכות, עובדות נצפות במקום תחושות |
-| עומס במקום חישוב | בכל ישיבת צוות "אנחנו עמוסים", ואף נוסחה אחת | חישוב כוח ופנייה למשאבים לפי נתונים, עם חלופות |
+| עומס במקום חישוב | בכל ישיבת צוות "אנחנו עמוסים", ואין אף נוסחה | חישוב כושר נשיאה ופנייה למשאבים לפי נתונים, עם חלופות |
 | תלות בנקודה אחת | חופשה של אדם אחד היא תקלה, עזיבה — אסון | תקן איסוף, מחזיק שני לכל כישור וביקורת עמידות |
 
 <!-- вилка: сверьте формулировки с §9 годового плана и добавьте 1–2 ошибки, которые встречались именно у вас. -->
@@ -390,7 +390,7 @@ mindmap
       תלות בנקודה אחת
 ```
 
-מדידה — על זה שאנחנו לא יודעים מאיפה אנחנו סופרים. ביצוע — על זה שאנחנו לוקחים על עצמנו יותר מדי ומחזיקים מסלולים בראש. אנשים והעולם שמחוץ — על זה שהשירות נשען על גבורה ועל היעדר שיחה עם מי שמחוץ לתמיכה. בתוך כל משפחה התרופות שקולות במהותן: הייצוא הופך לדרכון מדד, הדרכון לחישוב כוח, והחישוב לפנייה למשאבים.
+מדידה — על זה שאנחנו לא יודעים מאיפה אנחנו סופרים. ביצוע — על זה שאנחנו לוקחים על עצמנו יותר מדי ומחזיקים מסלולים בראש. אנשים והעולם שמחוץ — על זה שהשירות נשען על גבורה ועל היעדר שיחה עם מי שמחוץ לתמיכה. בתוך כל משפחה התרופות שקולות במהותן: הייצוא הופך לדרכון מדד, הדרכון לחישוב כושר נשיאה, והחישוב לפנייה למשאבים.
 
 ועוד תכונה משותפת: תרופה היא הרגל ולא פעולה. ייצוא אחד מהמערכת אינו נקודת התחלה אלא סקרנות. רשימות גבולות שנכתבו פעם אחת אינן גבולות אלא מסמך שהתיישן תוך חודש. הטעויות חוזרות בכל פעם שהשירות משנה היקף, וההרגל הוא מה שמחזיק אותן מחוץ לדלת.
 
@@ -466,14 +466,14 @@ flowchart TD
 
 **המסגרת האסטרטגית של השנה**
 
-- [חמשת התוצרים של מנהל תמיכה](/he/blog/lead/support-lead-five-results/) — 2026-03-31
+- [חמש התוצאות של מנהל התמיכה](/he/blog/lead/support-lead-five-results/) — 2026-03-31
 - [גבולות אחריות](/he/blog/lead/support-lead-boundaries/) — 2026-06-07
-- [Baseline לפני מטרות](/he/blog/lead/support-lead-baseline-first/) — 2026-11-10
+- [בסיס לפני מטרות](/he/blog/lead/support-lead-baseline-first/) — 2026-11-10
 - [השנה של המנהל לפי רבעונים](/he/blog/lead/support-lead-year-roadmap/) — 2026-11-13
 
 **ייצוב השירות**
 
-- [מפת השירות ונקודת ההתחלה](/he/blog/lead/support-lead-service-map-baseline/) — 2026-11-15
+- [מפת השירות ונקודת המוצא](/he/blog/lead/support-lead-service-map-baseline/) — 2026-11-15
 - [מיון במגע הראשון](/he/blog/lead/support-lead-triage-first-touch/) — 2026-11-18
 - [אף הפרה שקטה של SLA](/he/blog/lead/support-lead-no-silent-sla/) — 2026-11-21
 - [הסלמה ל-L3](/he/blog/lead/support-lead-l3-escalation/) — 2026-11-24
@@ -487,17 +487,17 @@ flowchart TD
 
 **הצוות: אנשים והתפתחות**
 
-- [הקצב של המנהל: כלל 40 אחוז](/he/blog/lead/support-lead-rhythm-40-percent/) — 2026-12-07
+- [הקצב של מנהל התמיכה: כלל 40%](/he/blog/lead/support-lead-rhythm-40-percent/) — 2026-12-07
 - [שיחות 1:1 שלא הופכות לדוח](/he/blog/lead/support-lead-one-on-one/) — 2026-12-10
 - [הערכה לפי עובדות נצפות](/he/blog/lead/support-lead-facts-based-assessment/) — 2026-12-13
-- [מטריצת כשרים](/he/blog/lead/support-lead-competency-matrix/) — 2026-12-15
-- [כוח במקום גבורה](/he/blog/lead/support-lead-capacity-planning/) — 2026-12-18
+- [מטריצת כישורים](/he/blog/lead/support-lead-competency-matrix/) — 2026-12-15
+- [כושר נשיאה במקום גבורה](/he/blog/lead/support-lead-capacity-planning/) — 2026-12-18
 
 **העולם שמחוץ**
 
 - [מטריצת אינטראקציות](/he/blog/lead/support-lead-interaction-matrix/) — 2026-12-21
 - [סטטוס להנהלה](/he/blog/lead/support-lead-management-status/) — 2026-12-24
-- [לבקש החלטות ולא הזדהות](/he/blog/lead/support-lead-ask-for-decisions/) — 2026-12-26
+- [לבקש החלטות ולא אמפתיה](/he/blog/lead/support-lead-ask-for-decisions/) — 2026-12-26
 - [ניתוח תקלה בלי אשמים](/he/blog/lead/support-lead-blameless-postmortem/) — 2026-12-29
 - [כרטיס בעיה למוצר](/he/blog/lead/support-lead-problem-card/) — 2026-12-31
 

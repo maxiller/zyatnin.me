@@ -121,7 +121,7 @@ flowchart TD
 
 The specification of my site holds several hundred requirements, and I noticed a pattern long ago: a requirement with no executable check lives roughly until the next urgent task. Not because I am forgetful, but because a requirement is text, and text does not resist. Forgetting a line in a document costs nothing: the build passes, the pages open, and only a month later it turns out the Hebrew branch is missing a key.
 
-That is why my checks live not "somewhere in CI, someday" but inside `npm run build`, in a strict order. A build without them is a generator that will ship a hollow page: the HTML is valid, the links work, the document just does not meet the requirements of its own site. A build with them is the executable part of the specification: until the requirement is met, the artefact does not exist.
+That is why my checks live not "somewhere in CI, someday" but inside `npm run build`, in a strict order. A build without them is a generator that will ship a hollow page: the HTML is valid, the links work, the document just does not meet the requirements of its own site. A build with them is the executable part of the specification: until the requirement is met, the artifact does not exist.
 
 ## The order of steps matters more than the checks
 
@@ -136,7 +136,7 @@ In `package.json` the build is a single line, and it reads like a table of conte
 | `eleventy` | the generator | builds pages from templates and content |
 | `check-seo.js` | after the generator | built HTML, sitemap, feeds, JSON-LD, covers |
 
-Everything that can be known about the data is checked before {{Eleventy | a static site generator: turns templates and content files into ready HTML}} runs. Everything that can only be known about the result is checked after. Each check closes its own class of errors, and none duplicates its neighbour: the dictionary and view branches belong to the content, metadata and derived artefacts belong to the built pages.
+Everything that can be known about the data is checked before {{Eleventy | a static site generator: turns templates and content files into ready HTML}} runs. Everything that can only be known about the result is checked after. Each check closes its own class of errors, and none duplicates its neighbor: the dictionary and view branches belong to the content, metadata and derived artifacts belong to the built pages.
 
 ```mermaid
 flowchart TD
@@ -160,7 +160,7 @@ Interface strings live in `src/_data/i18n/` as three files. The script walks the
 
 Then it reads the templates themselves. A regular expression picks up every reference like `i18n.hero.title`, and each one is checked to exist in all three languages. This catches an error invisible in the browser: the page built, the label simply vanished.
 
-The third rule is branch discipline, the split of strings by view from [the second article of the series](/en/blog/dev/site-02-two-views-one-content/): a template of the "Engineer" view has no right to read `leader.*`, and a "Leader" template has none to read `dev.*`. Without it the failure is silent: the page builds with the label of the neighbouring view, and you can only notice it by eye in the right combination of language and route. One caveat: `/` without JavaScript and `/404.html` have no language context, yet they need labels. The script understands the form `i18n.ru.views.dev` and checks it as the key `views.dev` in all three files, so parity and the ban on a foreign branch apply there too.
+The third rule is branch discipline, the split of strings by view from [the second article of the series](/en/blog/dev/site-02-two-views-one-content/): a template of the "Engineer" view has no right to read `leader.*`, and a "Leader" template has none to read `dev.*`. Without it the failure is silent: the page builds with the label of the neighboring view, and you can only notice it by eye in the right combination of language and route. One caveat: `/` without JavaScript and `/404.html` have no language context, yet they need labels. The script understands the form `i18n.ru.views.dev` and checks it as the key `views.dev` in all three files, so parity and the ban on a foreign branch apply there too.
 
 ### CSS that breaks silently
 

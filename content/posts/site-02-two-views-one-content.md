@@ -94,7 +94,7 @@ flowchart TD
 
 ## Two audiences, one "me"
 
-Managing a support organisation and finding out why a container will not start interest me equally. Clients are rarely versatile in the same way: someone looking for a support lead needs processes, SLAs and numbers, someone looking for an engineer needs configuration, scripts and failure analysis. One mixed feed speaks neither language — it speaks the author's.
+Managing a support organization and finding out why a container will not start interest me equally. Clients are rarely versatile in the same way: someone looking for a support lead needs processes, SLAs and numbers, someone looking for an engineer needs configuration, scripts and failure analysis. One mixed feed speaks neither language — it speaks the author's.
 
 So there are two views. A view is {{site view | a slice of one site with its own palette, layout, URL prefix and navigation section; every entry belongs to exactly one view}}. "Support Leader" is the front door, my main direction; the engineering side has its own entrance, `/{lang}/dev/…`. The second view is not there to be discovered inside the site — it is there so that each audience can be sent a direct link to its own door. It is the first decision that grew out of [the spec as the project's frame](/en/blog/dev/site-01-spec-before-code/): it has a number, an acceptance criterion and boundaries.
 
@@ -156,7 +156,7 @@ The repository keeps snapshots of past versions, closed to indexing:
 - [the first version with two views](/archive/2026-10-two-views/) — the "Support Leader" home page;
 - [the same version, the "Engineer" home](/archive/2026-10-two-views/dev/) — the dark console palette in IDE style.
 
-In the first snapshot technical articles sit in one blog in the light office palette, and its cards link to old addresses that serve stubs today. The snapshots were not rewritten: the Engineer tab there is still signed "Developer". The archive shows the decision as it was made.
+In the first snapshot technical articles sit in one blog in the light office palette, and its cards link to old addresses that serve stubs today. The snapshots were not rewritten: the Engineer tab there is still labeled "Developer". The archive shows the decision as it was made.
 
 ## The upshot
 
@@ -205,7 +205,7 @@ flowchart TD
     D -->|"לא"| F["העמוד הראשי של התצוגה האחרת"]:::good
 ```
 
-המדרג התגבש תוך כדי מימוש, בלי סיבה מיוחדת, והוא תמיד מסתיים: האינדקסים והעמודים הראשיים של שתי התצוגות קיימים לפי דרישה. מי שקרא מאמר טכני מגיע לבלוג של «מהנדס» ולא לעמוד הפתיחה. מאוחר יותר אותה סובלנות הגיעה גם לניווט השפות — הפולבק הפך לכלל של הממשק.
+המדרג התגבש תוך כדי מימוש, בלי סיבה מיוחדת, והוא תמיד מסתיים: האינדקסים והעמודים הראשיים של שתי התצוגות קיימים לפי דרישה. מי שקרא מאמר טכני מגיע לבלוג של «מהנדס» ולא לעמוד הפתיחה. מאוחר יותר אותה סובלנות הגיעה גם לניווט השפות — מנגנון הנסיגה הפך לכלל של הממשק.
 
 ## הכתובות הישנות היו חייבות להישאר
 

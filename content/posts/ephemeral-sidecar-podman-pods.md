@@ -13,7 +13,7 @@ translations:
     title: "Ephemeral Sidecar Pattern: Managing SSH Tunnels in Podman Pods"
     excerpt: "How to dynamically start and stop containers within a Podman pod using Python context managers."
   he:
-    title: "תבנית Sidecar זמנית: ניהול מנהרות SSH בפודים של Podman"
+    title: "תבנית ה-Sidecar הזמני: ניהול מנהרות SSH בפודים של Podman"
     excerpt: "איך להפעיל ולעצור קונטיינרים דינמית בתוך פוד Podman באמצעות Python."
 ---
 
@@ -116,7 +116,7 @@ logger = logging.getLogger(__name__)
 <!-- lang:en -->
 
 <h2>Introduction</h2>
-<p>When working with microservice architecture based on Podman, you often need to dynamically manage auxiliary containers within a pod. One of the most common scenarios involves SSH tunnels to remote services: databases, APIs, and monitoring systems. In this article, I'll describe the "ephemeral sidecar container" pattern and its Python implementation.</p>
+<p>When you run a microservice architecture on Podman, you often need to manage auxiliary containers inside a pod dynamically. One of the most common scenarios is SSH tunnels to remote services: databases, APIs, and monitoring systems. In this article, I'll describe the “ephemeral sidecar container” pattern and its Python implementation.</p>
 
 <h2>Pod Architecture</h2>
 <p>Our Podman pod consists of three main components: Valkey (a Redis fork) for the task queue, an {{RQ | Redis Queue}} worker for processing tasks, and an ephemeral SSH tunnel that starts on demand. All containers share a pod, which means a shared network namespace — a tunnel opened in the sidecar container is accessible to the worker via localhost.</p>
@@ -212,52 +212,95 @@ logger = logging.getLogger(__name__)
 <!-- lang:he -->
 
 <h2>מבוא</h2>
-<p>כשעובדים עם ארכיטקטורת מיקרו-שירותים המבוססת על Podman, לעיתים קרובות נדרש לנהל באופן דינמי קונטיינרים עזר בתוך פוד. אחד התרחישים הנפוצים ביותר כולל מנהרות SSH לשירותים מרוחקים: מסדי נתונים, ממשקי API ומערכות ניטור. במאמר זה אתאר את תבנית "קונטיינר sidecar זמני" ואת המימוש שלה ב-Python.</p>
+<p>כשעובדים עם ארכיטקטורת מיקרו-שירותים מבוססת Podman, לא פעם צריך לנהל קונטיינרי עזר בתוך הפוד באופן דינמי. אחד התרחישים הנפוצים ביותר הוא מנהרות SSH לשירותים מרוחקים: מסדי נתונים, ממשקי API ומערכות ניטור. במאמר הזה אתאר את תבנית «קונטיינר ה-sidecar הזמני» ואת המימוש שלה ב-Python.</p>
 
 <h2>ארכיטקטורת הפוד</h2>
-<p>הפוד שלנו ב-Podman מורכב משלושה רכיבים עיקריים: Valkey (fork של Redis) לתור המשימות, עובד {{RQ | Redis Queue}} לעיבוד משימות, ומנהרת SSH זמנית שמופעלת לפי דרישה. כל הקונטיינרים נמצאים בפוד אחד, מה שמשמעו מרחב רשת משותף — מנהרה שנפתחת בקונטיינר ה-sidecar נגישה לעובד דרך localhost.</p>
+<p>הפוד שלנו ב-Podman מורכב משלושה רכיבים עיקריים: Valkey (פיצול של Redis) לתור המשימות, worker של {{RQ | Redis Queue}} לעיבוד המשימות, ומנהרת SSH זמנית שעולה לפי דרישה. כל הקונטיינרים נמצאים באותו פוד וחולקים מרחב רשת, ולכן מנהרה שנפתחת בקונטיינר ה-sidecar זמינה ל-worker דרך localhost.</p>
 
-<pre><code><span class="cm"># יצירת פוד עם העברת פורטים</span>
-<span class="fn">podman</span> pod create --name jira-stack   -p 6379:6379   -p 8080:8080
+<pre><code><span class="cm"># יצירת פוד עם פורטים חשופים</span>
+<span class="fn">podman</span> pod create --name jira-stack \
+  -p 6379:6379 \
+  -p 8080:8080
 
 <span class="cm"># הפעלת Valkey בפוד</span>
-<span class="fn">podman</span> run -d --pod jira-stack   --name valkey   docker.io/valkey/valkey:8
+<span class="fn">podman</span> run -d --pod jira-stack \
+  --name valkey \
+  docker.io/valkey/valkey:8
 
-<span class="cm"># הפעלת העובד</span>
-<span class="fn">podman</span> run -d --pod jira-stack   --name worker   localhost/jira-worker:latest</code></pre>
+<span class="cm"># הפעלת ה-worker</span>
+<span class="fn">podman</span> run -d --pod jira-stack \
+  --name worker \
+localhost/jira-worker:latest</code></pre>
 
-<h2>מנהל הקשר של Python למחזור חיי הקונטיינר</h2>
-<p>המרכיב המרכזי של תבנית זו הוא מנהל הקשר (context manager) של Python שמטפל בהפעלה ועצירה של קונטיינר ה-sidecar. זה מבטיח ניקוי נכון של משאבים גם כשמתרחשות שגיאות.</p>
+<h2>מנהל הקשר ב-Python למחזור החיים של הקונטיינר</h2>
+<p>לב התבנית הוא מנהל הקשר (context manager) ב-Python, שמפעיל ועוצר את קונטיינר ה-sidecar. כך המשאבים מתנקים כמו שצריך גם כשמתרחשות שגיאות.</p>
 
-<pre><code><span class="kw">class</span> <span class="fn">EphemeralContainer</span>:
+<pre><code><span class="kw">import</span> subprocess
+<span class="kw">import</span> logging
+
+logger = logging.getLogger(__name__)
+
+<span class="kw">class</span> <span class="fn">EphemeralContainer</span>:
     <span class="kw">def</span> <span class="fn">__init__</span>(self, name, pod_name):
         self.name = name
         self.pod_name = pod_name
 
     <span class="kw">def</span> <span class="fn">__enter__</span>(self):
+        logger.info(<span class="str">f"Starting container {self.name}"</span>)
         subprocess.run(
             [<span class="str">"podman"</span>, <span class="str">"start"</span>, self.name],
-            check=<span class="kw">True</span>
+            check=<span class="kw">True</span>,
+            capture_output=<span class="kw">True</span>
         )
         self._wait_healthy()
         <span class="kw">return</span> self
 
     <span class="kw">def</span> <span class="fn">__exit__</span>(self, *args):
+        logger.info(<span class="str">f"Stopping container {self.name}"</span>)
         subprocess.run(
-            [<span class="str">"podman"</span>, <span class="str">"stop"</span>, <span class="str">"-t"</span>, <span class="str">"5"</span>, self.name]
-)</code></pre>
+            [<span class="str">"podman"</span>, <span class="str">"stop"</span>, <span class="str">"-t"</span>, <span class="str">"5"</span>, self.name],
+            capture_output=<span class="kw">True</span>
+        )
+
+    <span class="kw">def</span> <span class="fn">_wait_healthy</span>(self):
+        <span class="kw">for</span> _ <span class="kw">in</span> range(<span class="num">30</span>):
+            result = subprocess.run(
+                [<span class="str">"podman"</span>, <span class="str">"healthcheck"</span>, <span class="str">"run"</span>, self.name],
+                capture_output=<span class="kw">True</span>
+            )
+            <span class="kw">if</span> result.returncode == <span class="num">0</span>:
+                <span class="kw">return</span>
+            time.sleep(<span class="num">1</span>)
+<span class="kw">raise</span> TimeoutError(<span class="str">"Container health check failed"</span>)</code></pre>
 
 <h2>שימוש במשימות RQ</h2>
-<p>כעת אנחנו יכולים להשתמש במנהל ההקשר בעיבוד משימות. העובד מפעיל את מנהרת ה-SSH לפני ביצוע משימה ומבטיח את כיבויה לאחר סיום. מנהרת ה-SSH פעילה רק כשנדרשת, מה שחוסך משאבי מערכת.</p>
+<p>עכשיו אפשר להשתמש במנהל ההקשר בזמן עיבוד משימות. ה-worker מעלה את מנהרת ה-SSH לפני ביצוע המשימה ומבטיח שהיא תיעצר בסיומה:</p>
+
+<pre><code><span class="kw">def</span> <span class="fn">process_jira_task</span>(issue_key):
+    <span class="kw">with</span> EphemeralContainer(<span class="str">"ssh-tunnel"</span>, <span class="str">"jira-stack"</span>):
+        <span class="cm"># המנהרה פעילה, מתחברים ל-Jira דרך localhost</span>
+        jira = JIRA(server=<span class="str">"http://localhost:8080"</span>, ...)
+        issue = jira.issue(issue_key)
+        <span class="cm"># טיפול במשימה</span>
+        process_issue(issue)
+<span class="cm"># המנהרה נעצרת אוטומטית</span></code></pre>
 
 <h2>Containerfile למנהרת SSH</h2>
-<p>קונטיינר המנהרה כולל לקוח SSH וסקריפט חיבור עם חיבור מחדש אוטומטי. ה-HEALTHCHECK מבטיח שהמנהרה פעילה לפני שהעובד מנסה להשתמש בה.</p>
+<p>קונטיינר המנהרה כולל לקוח SSH וסקריפט חיבור שמתחבר מחדש אוטומטית:</p>
+
+<pre><code><span class="kw">FROM</span> docker.io/library/alpine:3.19
+<span class="kw">RUN</span> apk add --no-cache openssh-client
+<span class="kw">COPY</span> tunnel.sh /tunnel.sh
+<span class="kw">RUN</span> chmod +x /tunnel.sh
+<span class="kw">HEALTHCHECK</span> --interval=5s --timeout=3s \
+  CMD nc -z localhost 8080 || exit 1
+<span class="kw">ENTRYPOINT</span> ["/tunnel.sh"]</code></pre>
 
 <h2>בדיקות תקינות וניטור</h2>
-<p>חיוני להגדיר בדיקות תקינות לקונטיינרי sidecar. Podman תומך בהוראות healthcheck מובנות ב-Containerfile. מנהל ההקשר שלנו ממתין לעבור את בדיקת התקינות לפני שממשיך — זה מונע מצבים שבהם העובד מנסה להשתמש בחיבור שטרם הוקם.</p>
+<p>חשוב מאוד להגדיר בדיקות תקינות לקונטיינרי sidecar. ‏Podman תומך בהוראות healthcheck מובנות ב-Containerfile. מנהל ההקשר שלנו ממתין שהבדיקה תעבור לפני שהוא ממשיך, וכך ה-worker לא מנסה להשתמש בחיבור שעוד לא קם.</p>
 
-<h2>טיפול בשגיאות והפעלה מחדש של העובד</h2>
-<p>כשעובד מופעל מחדש, כל הקונטיינרים הזמניים חייבים להיעצר כראוי. אנחנו מוסיפים מטפל סיגנלים ותהליך ניקוי בהפעלה שעוצר קונטיינרי sidecar שנשארו מהסשן הקודם. שיטת <code>__exit__</code> של מנהל ההקשר מבטיחה ניקוי בסיום רגיל וגם בחריגות.</p>
+<h2>טיפול בשגיאות והפעלה מחדש של ה-worker</h2>
+<p>כשה-worker עולה מחדש, צריך לעצור בצורה מסודרת את כל הקונטיינרים הזמניים. לשם כך הוספנו טיפול בסיגנלים ותהליך ניקוי בעלייה, שעוצר קונטיינרי sidecar שנשארו מההרצה הקודמת. המתודה <code>__exit__</code> של מנהל ההקשר דואגת לניקוי גם בסיום רגיל וגם כשנזרקת חריגה.</p>
 
 <h2>סיכום</h2>
-<p>תבנית ה-sidecar הזמני מאפשרת לחסוך משאבים על ידי הפעלת שירותי עזר רק כשנדרש. מנהל ההקשר של Python מבטיח ניהול מחזור חיים אמין, ופודים של Podman מספקים מרחב רשת משותף לתקשורת בין קונטיינרים. גישה זו יעילה במיוחד למנהרות SSH, חיבורי מסד נתונים וחיבורים אחרים עתירי משאבים.</p>
+<p>תבנית ה-sidecar הזמני חוסכת משאבים, כי שירותי העזר עולים רק כשצריך אותם. מנהל ההקשר של Python מנהל את מחזור החיים באופן אמין, ופודים של Podman מספקים מרחב רשת משותף לתקשורת בין הקונטיינרים. הגישה הזאת יעילה במיוחד למנהרות SSH, לחיבורים למסדי נתונים ולחיבורים אחרים שצורכים הרבה משאבים.</p>

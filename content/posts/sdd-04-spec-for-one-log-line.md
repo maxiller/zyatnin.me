@@ -11,10 +11,10 @@ translations:
     excerpt: "Задача звучала как одна строчка. Спека выросла до 18 требований и трёх user story — и это не бюрократия, а карта граблей."
   en:
     title: "/speckit.specify: a spec for «just one line in the log»"
-    excerpt: "The task sounded like a single line. The spec grew to 18 requirements and three user stories — and that is a map of the rake, not bureaucracy."
+    excerpt: "The task sounded like a single line. The spec grew to 18 requirements and three user stories — and that is a map of the pitfalls, not bureaucracy."
   he:
     title: "/speckit.specify: מפרט ל«עוד שורה אחת בלוג»"
-    excerpt: "המשימה נשמעה כמו שורה אחת. המפרט גדל ל-18 דרישות ולשלוש user stories — וזהו מפת מלכודות, לא ביורוקרטיה."
+    excerpt: "המשימה נשמעה כמו שורה אחת. המפרט גדל ל-18 דרישות ולשלוש user stories — וזו מפת מלכודות, לא ביורוקרטיה."
 ---
 
 <!-- lang:ru -->
@@ -80,7 +80,7 @@ The log is about the function's decisions, not about what survived the filter. I
 
 > **FR-008.** At INFO or DEBUG level the event is not written and does not slow down the hot path.
 
-TRACE serialises the payload in full. Some installations keep it on permanently, others for ten minutes during an investigation. The latter must not pay for the former.
+TRACE serializes the payload in full. Some installations keep it on permanently, others for ten minutes during an investigation. The latter must not pay for the former.
 
 > **FR-011.** The payload is written in full, without truncation or masking.
 

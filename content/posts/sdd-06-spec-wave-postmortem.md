@@ -55,7 +55,7 @@ translations:
 
 ## What was planned and how
 
-Split the system into specs so that they do not contradict `docs/SRS/`, do not duplicate schemas from `docs/CONTRACTS.md`, and give an artefact you can start any module from. The sequence: re-read `001` and `002` as the style reference, read the whole SRS corpus, `ARCHITECTURE.md` and the constitution, gave every spec a "Context and sources" section linking to **specific** sections, and ran a programmatic link check.
+Split the system into specs so that they do not contradict `docs/SRS/`, do not duplicate schemas from `docs/CONTRACTS.md`, and give an artifact you can start any module from. The sequence: re-read `001` and `002` as the style reference, read the whole SRS corpus, `ARCHITECTURE.md` and the constitution, gave every spec a "Context and sources" section linking to **specific** sections, and ran a programmatic link check.
 
 Result: nine specs and nine checklists, **83 relative links — 0 broken files, 0 broken anchors**.
 
