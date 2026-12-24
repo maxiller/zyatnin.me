@@ -1261,6 +1261,17 @@ a.tag--active {
   .blog-card, .ticket-card { padding: 20px; }
 }
 
+/* The header controls need 325px of content width at the sizes above */
+@media (max-width: 370px) {
+  .site-header__inner { gap: 8px; }
+
+  .site-header__controls { gap: 5px; }
+
+  .lang-switch a,
+  .view-switch a,
+  .view-switch__item { padding-inline: 5px; }
+}
+
 /* --- Landscape phones (horizontal mode) ---
    Height is scarce: compact header, tighter hero,
    two columns survive because width is generous. */
