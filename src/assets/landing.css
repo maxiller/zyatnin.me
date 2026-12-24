@@ -1,6 +1,7 @@
 /* Landing page (FR-140). Two palettes, chosen by the browser: the light one
    reuses the leader view tokens (style.css), the dark one the dev view tokens
-   (dev.css), so the landing reads as the same site as both blog branches. */
+   (dev.css), so the landing reads as the same site as both blog branches.
+   The blue is the landing's own: a calmer, less saturated one. */
 
 :root {
   color-scheme: light dark;
@@ -10,10 +11,12 @@
   --ink: #182231;
   --soft: #404e63;
   --muted: #5f6d80;
-  --accent: #2b5fb0;
-  --accent-hover: #1f4a91;
+  --accent: #3f628f;
+  --accent-hover: #314e74;
   --on-accent: #ffffff;
-  --accent-dim: rgba(43, 95, 176, 0.09);
+  --accent-dim: rgba(63, 98, 143, 0.09);
+  --statement-bg: #3f628f;
+  --statement-ink: #ffffff;
   --ok: #15803d;
   --rule: #d8dfe8;
   --header-bg: rgba(247, 248, 250, 0.92);
@@ -30,10 +33,12 @@
     --ink: #d7dbe2;
     --soft: #9aa1ad;
     --muted: #7d8590;
-    --accent: #61afef;
-    --accent-hover: #8cc4f3;
+    --accent: #8fb3d9;
+    --accent-hover: #abc7e4;
     --on-accent: #0f1115;
-    --accent-dim: rgba(97, 175, 239, 0.12);
+    --accent-dim: rgba(143, 179, 217, 0.12);
+    --statement-bg: #223349;
+    --statement-ink: #e3e9f1;
     --ok: #98c379;
     --rule: #262a33;
     --header-bg: rgba(19, 21, 25, 0.9);
@@ -119,57 +124,11 @@ a:focus-visible,
 }
 
 .lp-band {
-  --band-pad: clamp(64px, 10vw, 128px);
-  padding: var(--band-pad) 0;
+  padding: clamp(64px, 10vw, 128px) 0;
 }
 
-/* Soft transitions between blocks: a coloured band paints its background in a
-   layer that fades out to the page background at both ends. The fade never
-   exceeds the band's own padding, so text always sits on the solid colour.
-   The stops follow an ease-in-out curve: a linear fade shows visible edges. */
-.lp-band--alt,
-.lp-statement {
-  --band-bg: var(--bg-alt);
-  --fade: calc(var(--band-pad) / 2);
-  --fade-top: var(--fade);
-  position: relative;
-  isolation: isolate;
-}
-
-.lp-band--alt::before,
-.lp-statement::before {
-  --mask: linear-gradient(
-    to bottom,
-    rgba(0, 0, 0, 0) 0,
-    rgba(0, 0, 0, 0.03) calc(var(--fade-top) * 0.1),
-    rgba(0, 0, 0, 0.1) calc(var(--fade-top) * 0.2),
-    rgba(0, 0, 0, 0.22) calc(var(--fade-top) * 0.3),
-    rgba(0, 0, 0, 0.35) calc(var(--fade-top) * 0.4),
-    rgba(0, 0, 0, 0.5) calc(var(--fade-top) * 0.5),
-    rgba(0, 0, 0, 0.65) calc(var(--fade-top) * 0.6),
-    rgba(0, 0, 0, 0.78) calc(var(--fade-top) * 0.7),
-    rgba(0, 0, 0, 0.9) calc(var(--fade-top) * 0.8),
-    rgba(0, 0, 0, 0.97) calc(var(--fade-top) * 0.9),
-    #000 var(--fade-top),
-    #000 calc(100% - var(--fade)),
-    rgba(0, 0, 0, 0.97) calc(100% - var(--fade) * 0.9),
-    rgba(0, 0, 0, 0.9) calc(100% - var(--fade) * 0.8),
-    rgba(0, 0, 0, 0.78) calc(100% - var(--fade) * 0.7),
-    rgba(0, 0, 0, 0.65) calc(100% - var(--fade) * 0.6),
-    rgba(0, 0, 0, 0.5) calc(100% - var(--fade) * 0.5),
-    rgba(0, 0, 0, 0.35) calc(100% - var(--fade) * 0.4),
-    rgba(0, 0, 0, 0.22) calc(100% - var(--fade) * 0.3),
-    rgba(0, 0, 0, 0.1) calc(100% - var(--fade) * 0.2),
-    rgba(0, 0, 0, 0.03) calc(100% - var(--fade) * 0.1),
-    rgba(0, 0, 0, 0) 100%
-  );
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--band-bg);
-  -webkit-mask-image: var(--mask);
-  mask-image: var(--mask);
+.lp-band--alt {
+  background: var(--bg-alt);
 }
 
 .lp-kick {
@@ -320,7 +279,6 @@ a:focus-visible,
 
 /* Hero */
 .lp-hero {
-  --fade-top: 0px; /* the hero starts right under the header */
   padding-top: clamp(48px, 7vw, 96px);
 }
 
@@ -543,13 +501,12 @@ a:focus-visible,
 
 /* Statement */
 .lp-statement {
-  --band-bg: var(--accent);
-  --fade: clamp(48px, 7vw, 100px);
-  color: var(--on-accent);
+  background: var(--statement-bg);
+  color: var(--statement-ink);
 }
 
 .lp-statement .lp-kick {
-  color: var(--on-accent);
+  color: var(--statement-ink);
   opacity: 0.8;
 }
 
