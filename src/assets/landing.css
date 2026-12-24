@@ -127,7 +127,7 @@ a:focus-visible,
 .lp-band--alt,
 .lp-statement {
   --band-bg: var(--bg-alt);
-  --fade: var(--band-pad);
+  --fade: calc(var(--band-pad) / 2);
   --fade-top: var(--fade);
   position: relative;
   isolation: isolate;
@@ -541,8 +541,7 @@ a:focus-visible,
 /* Statement */
 .lp-statement {
   --band-bg: var(--accent);
-  --fade: clamp(96px, 14vw, 200px);
-  padding: calc(var(--fade) + 16px) 0;
+  --fade: clamp(48px, 7vw, 100px);
   color: var(--on-accent);
 }
 
