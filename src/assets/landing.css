@@ -49,8 +49,11 @@
 }
 
 html {
+  --header-h: 64px;
   scroll-behavior: smooth;
-  scroll-padding-top: 72px;
+  /* Exactly the header height: any extra gap shows a strip of the previous
+     block. The header's 1px border covers the seam at fractional scroll. */
+  scroll-padding-top: var(--header-h);
 }
 
 body {
@@ -196,7 +199,7 @@ a:focus-visible,
   display: flex;
   align-items: center;
   gap: 20px;
-  height: 64px;
+  height: var(--header-h);
 }
 
 .lp-brand {
