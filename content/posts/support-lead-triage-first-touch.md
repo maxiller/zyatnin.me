@@ -37,8 +37,6 @@ translations:
 - **Нет данных.** Нельзя ответить, сколько было инцидентов и где реально болит: категории пустые или «прочее».
 - **Лид снова диспетчер** — ровно та роль, от которой мы отказывались в статье [«Границы ответственности»](/ru/blog/lead/support-lead-boundaries/).
 
-<!-- вилка: пример недели без триажа — что именно происходило с очередью и чем это закончилось. -->
-
 Вместе это сервис, в котором нельзя ни планировать, ни обещать.
 
 ## Сначала критичность, потом классификация
@@ -85,8 +83,6 @@ flowchart TD
 
 Цифры в таймерах — предмет договорённости, а не творчества лида. «Первый ответ за 30 минут» на критическом уровне означает, что кто-то в это время обязан быть на месте, а {{L3 | третья линия поддержки}} обязана ответить по своей части за сопоставимое время. Таймер, который держится только на первой линии, — обещание, которое она не выполнит в одиночку.
 
-<!-- вилка: своя матрица и таймеры по уровням, согласованные с L3. -->
-
 ## Маршрутизация тикета
 
 После критичности и категории у обращения появляется владелец. Маршрут — это зона (линия, продукт, система), компетенция (у кого есть право и знание решить), ожидание (что и когда увидит клиент) и следующий шаг при срыве.
@@ -123,8 +119,6 @@ Without triage the flow is managed by loudness: whoever wrote loudest is first i
 - **The third line is flooded with noise.** It gets everything, including questions answered in the documentation: development drowns in support, support waits for development.
 - **No data.** You can't say how many incidents there were or where it really hurts: categories are empty or "other."
 - **The lead is a dispatcher again** — exactly the role we walked away from in ["Ownership boundaries"](/en/blog/lead/support-lead-boundaries/).
-
-<!-- вилка: пример недели без триажа — что именно происходило с очередью и чем это закончилось. -->
 
 Together that's a service where you can neither plan nor promise.
 
@@ -172,8 +166,6 @@ Each cell gets timers:
 
 The numbers in the timers are a matter of agreement, not the lead's imagination. "First reply within 30 minutes" at the critical level means someone must be at their desk during that time, and {{L3 | third-line support}} must answer its part within a comparable window. A timer resting on the first line alone is a promise it can't keep by itself.
 
-<!-- вилка: своя матрица и таймеры по уровням, согласованные с L3. -->
-
 ## Routing the ticket
 
 After priority and category the request gets an owner. A route is a zone (line, product, system), a competence (who has the right and the knowledge to solve it), an expectation (what the customer sees and when) and the next step if the deadline slips.
@@ -210,8 +202,6 @@ Triage doesn't make a service fast by itself — it makes it predictable: every 
 - **הקו השלישי מוצף בדברים מיותרים.** הוא מקבל הכל, כולל שאלות שהתשובה עליהן בתיעוד: הפיתוח טובע בתמיכה, והתמיכה ממתינה לפיתוח.
 - **אין נתונים.** אי אפשר לומר כמה תקלות היו ואיפה באמת כואב: הקטגוריות ריקות או "אחר".
 - **מנהל התמיכה שוב מנתב** — בדיוק התפקיד שממנו פרשנו במאמר ["גבולות אחריות"](/he/blog/lead/support-lead-boundaries/).
-
-<!-- вилка: пример недели без триажа — что именно происходило с очередью и чем это закончилось. -->
 
 יחד זה שירות שאי אפשר לתכנן בו ואי אפשר להבטיח בו.
 
@@ -258,8 +248,6 @@ flowchart TD
 | נמוך | שאלה או קוסמטיקה, העבודה לפי התוכנית | תגובה לפי סדר התור |
 
 המספרים בטיימרים הם עניין של הסכמה, לא של יצירתיות של מנהל התמיכה. "תגובה ראשונה בתוך 30 דקות" ברמה קריטית אומר שמישהו חייב להיות במקום בזמן הזה, ו-{{L3 | קו תמיכה שלישי}} חייב לענות על חלקו בזמן דומה. טיימר שנשען רק על הקו הראשון הוא הבטחה שהקו הראשון לא יקיים לבדו.
-
-<!-- вилка: своя матрица и таймеры по уровням, согласованные с L3. -->
 
 ## ניתוב הפנייה
 

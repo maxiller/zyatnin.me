@@ -38,13 +38,14 @@ translations:
 <span class="cm"># Запуск воркера</span>
 <span class="fn">podman</span> run -d --pod jira-stack \
   --name worker \
-localhost/jira-worker:latest</code></pre>
+  localhost/jira-worker:latest</code></pre>
 
 <h2>Python Context Manager для жизненного цикла контейнера</h2>
 <p>Ключевой элемент паттерна — Python context manager, который управляет запуском и остановкой sidecar-контейнера. Это гарантирует корректную очистку ресурсов даже при возникновении ошибок.</p>
 
-<pre><code><span class="kw">import</span> subprocess
-<span class="kw">import</span> logging
+<pre><code><span class="kw">import</span> logging
+<span class="kw">import</span> subprocess
+<span class="kw">import</span> time
 
 logger = logging.getLogger(__name__)
 
@@ -79,7 +80,7 @@ logger = logging.getLogger(__name__)
             <span class="kw">if</span> result.returncode == <span class="num">0</span>:
                 <span class="kw">return</span>
             time.sleep(<span class="num">1</span>)
-<span class="kw">raise</span> TimeoutError(<span class="str">"Container health check failed"</span>)</code></pre>
+        <span class="kw">raise</span> TimeoutError(<span class="str">"Container health check failed"</span>)</code></pre>
 
 <h2>Использование в задачах RQ</h2>
 <p>Теперь мы можем использовать контекстный менеджер при обработке задач. Воркер запускает SSH-туннель перед выполнением задачи и гарантирует его остановку после завершения:</p>
@@ -134,13 +135,14 @@ logger = logging.getLogger(__name__)
 <span class="cm"># Start the worker</span>
 <span class="fn">podman</span> run -d --pod jira-stack \
   --name worker \
-localhost/jira-worker:latest</code></pre>
+  localhost/jira-worker:latest</code></pre>
 
 <h2>Python Context Manager for Container Lifecycle</h2>
 <p>The key element of this pattern is a Python context manager that handles starting and stopping the sidecar container. This guarantees proper resource cleanup even when errors occur.</p>
 
-<pre><code><span class="kw">import</span> subprocess
-<span class="kw">import</span> logging
+<pre><code><span class="kw">import</span> logging
+<span class="kw">import</span> subprocess
+<span class="kw">import</span> time
 
 logger = logging.getLogger(__name__)
 
@@ -175,7 +177,7 @@ logger = logging.getLogger(__name__)
             <span class="kw">if</span> result.returncode == <span class="num">0</span>:
                 <span class="kw">return</span>
             time.sleep(<span class="num">1</span>)
-<span class="kw">raise</span> TimeoutError(<span class="str">"Container health check failed"</span>)</code></pre>
+        <span class="kw">raise</span> TimeoutError(<span class="str">"Container health check failed"</span>)</code></pre>
 
 <h2>Usage in RQ Tasks</h2>
 <p>Now we can use the context manager when processing tasks. The worker starts the SSH tunnel before executing a task and guarantees its shutdown after completion:</p>
@@ -230,13 +232,14 @@ logger = logging.getLogger(__name__)
 <span class="cm"># הפעלת ה-worker</span>
 <span class="fn">podman</span> run -d --pod jira-stack \
   --name worker \
-localhost/jira-worker:latest</code></pre>
+  localhost/jira-worker:latest</code></pre>
 
 <h2>מנהל הקשר ב-Python למחזור החיים של הקונטיינר</h2>
 <p>לב התבנית הוא מנהל הקשר (context manager) ב-Python, שמפעיל ועוצר את קונטיינר ה-sidecar. כך המשאבים מתנקים כמו שצריך גם כשמתרחשות שגיאות.</p>
 
-<pre><code><span class="kw">import</span> subprocess
-<span class="kw">import</span> logging
+<pre><code><span class="kw">import</span> logging
+<span class="kw">import</span> subprocess
+<span class="kw">import</span> time
 
 logger = logging.getLogger(__name__)
 
@@ -271,7 +274,7 @@ logger = logging.getLogger(__name__)
             <span class="kw">if</span> result.returncode == <span class="num">0</span>:
                 <span class="kw">return</span>
             time.sleep(<span class="num">1</span>)
-<span class="kw">raise</span> TimeoutError(<span class="str">"Container health check failed"</span>)</code></pre>
+        <span class="kw">raise</span> TimeoutError(<span class="str">"Container health check failed"</span>)</code></pre>
 
 <h2>שימוש במשימות RQ</h2>
 <p>עכשיו אפשר להשתמש במנהל ההקשר בזמן עיבוד משימות. ה-worker מעלה את מנהרת ה-SSH לפני ביצוע המשימה ומבטיח שהיא תיעצר בסיומה:</p>

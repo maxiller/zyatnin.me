@@ -2,6 +2,7 @@
 slug: site-07-build-that-fails
 view: dev
 date: 2027-02-05
+draft: true
 tags: ["ci-cd", "automation"]
 series: site-build
 part: 7

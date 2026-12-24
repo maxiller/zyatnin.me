@@ -60,7 +60,7 @@ ssh-keyscan -H <span class="str">"$REMOTE_HOST"</span> >> /root/.ssh/known_hosts
 <p>Healthcheck через netcat проверяет, что локальный порт туннеля доступен. Это позволяет другим контейнерам в поде дождаться установления туннеля перед началом работы. Podman выставляет статус здоровья через podman healthcheck run.</p>
 
 <h2>Проброс портов (-L 0.0.0.0:port)</h2>
-<p>Важный момент — привязка к 0.0.0.0 вместо localhost. Внутри Podman-пода контейнеры общаются через общий сетевой namespace. Туннель, привязанный к 0.0.0.0, доступен всем контейнерам пода. При привязке к 127.0.0.1 — только самому контейнеру туннеля.</p>
+<p>У контейнеров одного Podman-пода общий сетевой namespace, поэтому им хватает привязки к 127.0.0.1: туннель доступен всему поду через localhost. Привязка к 0.0.0.0 нужна, когда порт публикуется наружу через <code>-p</code> или туннель открывают контейнеры вне пода. Если такого доступа не требуется, безопаснее 127.0.0.1.</p>
 
 <h2>Управление known_hosts</h2>
 <p>ssh-keyscan при запуске контейнера автоматически добавляет ключ удалённого хоста. Для повышения безопасности можно предоставить статический known_hosts через volume или Podman secret. StrictHostKeyChecking можно оставить yes при использовании предзагруженных ключей.</p>
@@ -117,7 +117,7 @@ ssh-keyscan -H <span class="str">"$REMOTE_HOST"</span> >> /root/.ssh/known_hosts
 <p>Netcat-based healthcheck verifies the tunnel's local port is accessible. This allows other containers in the pod to wait for tunnel establishment before starting work. Podman exposes health status via podman healthcheck run.</p>
 
 <h2>Port Forwarding (-L 0.0.0.0:port)</h2>
-<p>A critical detail — binding to 0.0.0.0 instead of localhost. Inside a Podman pod, containers communicate through a shared network namespace. A tunnel bound to 0.0.0.0 is accessible to all pod containers. Binding to 127.0.0.1 makes it available only to the tunnel container itself.</p>
+<p>Containers in one Podman pod share a network namespace, so binding to 127.0.0.1 is enough for them: the whole pod reaches the tunnel through localhost. Binding to 0.0.0.0 is needed when the port is published with <code>-p</code> or when containers outside the pod use the tunnel. If you don't need that access, 127.0.0.1 is safer.</p>
 
 <h2>known_hosts Management</h2>
 <p>ssh-keyscan at container startup automatically adds the remote host key. For enhanced security, provide a static known_hosts via volume or Podman secret. StrictHostKeyChecking can remain yes when using preloaded keys.</p>
@@ -174,7 +174,7 @@ ssh-keyscan -H <span class="str">"$REMOTE_HOST"</span> >> /root/.ssh/known_hosts
 <p>בדיקת תקינות (healthcheck) באמצעות netcat מוודאת שהפורט המקומי של המנהרה זמין. כך קונטיינרים אחרים בפוד יכולים להמתין עד שהמנהרה תקום לפני שהם מתחילים לעבוד. את מצב התקינות אפשר לבדוק עם podman healthcheck run.</p>
 
 <h2>העברת פורטים (-L 0.0.0.0:port)</h2>
-<p>נקודה חשובה היא האזנה על 0.0.0.0 ולא על localhost. בתוך פוד של Podman הקונטיינרים מתקשרים דרך network namespace משותף. מנהרה שמאזינה על 0.0.0.0 נגישה לכל הקונטיינרים בפוד; מנהרה שמאזינה על 127.0.0.1 נגישה רק לקונטיינר של המנהרה עצמו.</p>
+<p>לקונטיינרים באותו פוד של Podman יש network namespace משותף, ולכן מספיקה להם האזנה על 127.0.0.1: כל הפוד מגיע למנהרה דרך localhost. האזנה על 0.0.0.0 נדרשת כשהפורט מפורסם החוצה עם <code>-p</code> או כשקונטיינרים מחוץ לפוד משתמשים במנהרה. אם אין צורך בגישה כזו, 127.0.0.1 בטוח יותר.</p>
 
 <h2>ניהול known_hosts</h2>
 <p>הפקודה ssh-keyscan מוסיפה את מפתח המארח המרוחק אוטומטית בעליית הקונטיינר. לאבטחה טובה יותר אפשר לספק קובץ known_hosts סטטי דרך volume או Podman secret. כשהמפתחות נטענים מראש, אפשר להשאיר את StrictHostKeyChecking על yes.</p>

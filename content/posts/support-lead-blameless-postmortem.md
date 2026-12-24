@@ -2,6 +2,7 @@
 slug: support-lead-blameless-postmortem
 view: leader
 date: 2026-12-29
+draft: true
 tags: [process, team-leadership]
 series: support-strategy
 part: 21
@@ -71,8 +72,6 @@ flowchart TD
 
 Согласованная хронология не переписывается: уточнения добавляются отдельной строкой. Противоречия между участниками остаются в тексте — это факт о процессе, где информация не была общей.
 
-<!-- вилка: фрагмент своей хронологии — 3–5 строк «роль — событие — известное — решение» из реального разбора. -->
-
 ## Разобранный пример
 
 Типовой сценарий, техническая причина в котором скучная, а организационная — нет.
@@ -91,8 +90,6 @@ flowchart TD
 
 Основное время такого разбора уходит не на техническую причину, а на разговор о том, почему три команды не имели общей картины.
 
-<!-- вилка: свой инцидент — влияние, хронология в три строки, организационная причина, что сработало. -->
-
 ## Судьба действий
 
 Частая проблема разбора — не качество выводов, а то, что решения не выполняются.
@@ -100,8 +97,6 @@ flowchart TD
 - **Владелец — человек, срок — дата.** «Команда должна наладить мониторинг в следующем квартале» не обязывает никого.
 - **Действие живёт в общем трекере и их немного.** Отдельный документ про инциденты читают один раз; пять-семь строк на разбор — предел.
 - **Статус — на следующем разборе.** Просроченное обсуждается как организационная причина — срок был нереалистичный или приоритет не дан, — а не как вопрос дисциплины.
-
-<!-- вилка: как вы ведёте действия после разборов — где они лежат, как проверяется статус, что было с первым разбором. -->
 
 Разбор без имён не делает команду мягче — он делает её быстрее: люди приходят с фактами, а не с защитной версией событий. Что делать с причинами, которые нельзя исправить внутри поддержки, — в [«Карточке проблемы для продукта»](/ru/blog/lead/support-lead-problem-card/).
 
@@ -159,8 +154,6 @@ A record has four elements: the moment by system clocks, the event without evalu
 
 An agreed timeline is not rewritten: clarifications go on a separate line. Contradictions between participants stay in the text — they are a fact about a process where information was not shared.
 
-<!-- вилка: фрагмент своей хронологии — 3–5 строк «роль — событие — известное — решение» из реального разбора. -->
-
 ## A worked example
 
 A typical scenario whose technical cause is boring and whose organizational cause is not.
@@ -179,8 +172,6 @@ A typical scenario whose technical cause is boring and whose organizational caus
 
 Most of such a review goes not to the technical cause but to why three teams had no shared picture.
 
-<!-- вилка: свой инцидент — влияние, хронология в три строки, организационная причина, что сработало. -->
-
 ## The fate of actions
 
 The common problem with a review is not the quality of conclusions but that decisions do not get carried out.
@@ -188,8 +179,6 @@ The common problem with a review is not the quality of conclusions but that deci
 - **The owner is a person, the deadline is a date.** "The team should sort out monitoring next quarter" commits nobody.
 - **Actions live in the shared tracker, and there are few of them.** A separate incident document is read once; five to seven lines per review is the limit.
 - **Status is checked at the next review.** An overdue action is discussed as an organizational cause — the date was unrealistic or priority was never given — not as a matter of discipline.
-
-<!-- вилка: как вы ведёте действия после разборов — где они лежат, как проверяется статус, что было с первым разбором. -->
 
 A review without names does not make a team softer — it makes it faster: people arrive with facts instead of a defensive version of events. What to do with causes that cannot be fixed inside support is in ["A problem card for product"](/en/blog/lead/support-lead-problem-card/).
 
@@ -247,8 +236,6 @@ flowchart TD
 
 כרונולוגיה שסוכמה לא נכתבת מחדש: הבהרות מתווספות בשורה נפרדת. סתירות בין המשתתפים נשארות בטקסט — הן עובדה על תהליך שבו המידע לא היה משותף.
 
-<!-- вилка: фрагмент своей хронологии — 3–5 строк «роль — событие — известное — решение» из реального разбора. -->
-
 ## דוגמה מנותחת
 
 תרחיש טיפוסי שהסיבה הטכנית בו משעממת, והארגונית — לא.
@@ -267,8 +254,6 @@ flowchart TD
 
 רוב הזמן בניתוח כזה הולך לא על הסיבה הטכנית, אלא על השאלה למה לשלושה צוותים לא הייתה תמונה משותפת.
 
-<!-- вилка: свой инцидент — влияние, хронология в три строки, организационная причина, что сработало. -->
-
 ## גורל הפעולות
 
 הבעיה השכיחה בניתוח היא לא איכות המסקנות, אלא שההחלטות לא מבוצעות.
@@ -276,7 +261,5 @@ flowchart TD
 - **הבעלים הוא אדם, המועד הוא תאריך.** "הצוות צריך לסדר את הניטור ברבעון הבא" לא מחייב אף אחד.
 - **הפעולות יושבות בטראקר המשותף, ויש מעט מהן.** מסמך נפרד על תקלות קוראים פעם אחת; חמש־שבע שורות לניתוח הן הגבול.
 - **הסטטוס נבדק בניתוח הבא.** פעולה שאיחרה נדונה כסיבה ארגונית — המועד לא היה מציאותי או שלא ניתנה עדיפות — ולא כשאלת משמעת.
-
-<!-- вилка: как вы ведёте действия после разборов — где они лежат, как проверяется статус, что было с первым разбором. -->
 
 ניתוח בלי שמות לא עושה את הצוות רך יותר — הוא עושה אותו מהיר יותר: אנשים מגיעים עם עובדות ולא עם גרסה מגוננת. מה עושים עם סיבות שאי אפשר לתקן בתוך התמיכה — ב["כרטיס בעיה למוצר"](/he/blog/lead/support-lead-problem-card/).

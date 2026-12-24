@@ -2,6 +2,7 @@
 slug: site-03-three-languages-rtl
 view: dev
 date: 2027-01-20
+draft: true
 tags: ["i18n", "eleventy"]
 series: site-build
 part: 3

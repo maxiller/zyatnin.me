@@ -43,8 +43,6 @@ translations:
 - **Пачкой и по одним критериям.** Ни один вывод не делается по одной заявке, а критерии не меняются под случай.
 - **Читает не только лид.** Второй оценщик — самая дешёвая гарантия, что оценка не отражает ваши отношения с инженером. Вывод формулируется до встречи, а не в ходе неё.
 
-<!-- вилка: свой размер выборки и правила отбора — сколько заявок, откуда, кто ещё читает. -->
-
 ## Чек-лист шести критериев
 
 Каждая заявка оценивается по шести критериям по шкале 0/1/2: 0 — не сделано или пришлось бы переделывать, 1 — сделано с оговорками, 2 — можно показывать как пример. Шкала сознательно грубая: десятибалльная создаёт иллюзию точности и спор о единицах, а не о работе.
@@ -61,8 +59,6 @@ translations:
 Работа со знаниями — не количество написанных статей. {{KCS | Knowledge-Centered Service — подход, в котором статья пишется в момент решения задачи, а не после}} в выборке виден иначе: осталась ли в заявке ссылка, по которой следующий решит ту же проблему быстрее.
 
 Шесть, а не двадцать, потому что каждый критерий должен быть виден в заявке глазами. Двадцать требований никто не держит в голове, и оценка всё равно сводится к двум-трём, которые кажутся важными в этом месяце.
-
-<!-- вилка: сверьте формулировки шести критериев со §6.2 годового плана — здесь они даны в рабочем виде. -->
 
 Баллы не суммируются в одну цифру «качества»: сумма скрывает профиль. Инженер с отличной коммуникацией и слабым решением не «средний» — с его сильными и слабыми сторонами надо работать по-разному.
 
@@ -90,8 +86,6 @@ flowchart TD
 2. **Сверка расхождений** — обсуждаются не баллы, а случаи, где оценки сильно разошлись.
 3. **Одна-две заявки как пример, не как приговор.**
 4. **Один следующий шаг** — одно изменение в работе до следующей выборки, а не список из семи пунктов.
-
-<!-- вилка: обезличенный пример разговора — что было в выборке, что разошлось и чем закончилось. -->
 
 Оценка по наблюдаемым фактам — не аттестация, а инструмент развития. Если инженер впервые слышит о своих слабых местах, когда от него ждут цифру для пересмотра зарплаты, виновата не выборка, а то, что ею не пользовались весь год.
 
@@ -121,8 +115,6 @@ Rules without which sampling turns into a witch hunt:
 - **In batches, on the same criteria.** No conclusion is drawn from a single ticket, and the criteria don't shift to fit the case.
 - **Not only the lead reads.** A second reader is the cheapest guarantee that the assessment doesn't reflect your relationship with the engineer. The conclusion is formulated before the meeting, not during it.
 
-<!-- вилка: свой размер выборки и правила отбора — сколько заявок, откуда, кто ещё читает. -->
-
 ## The six-criteria checklist
 
 Each ticket is scored on six criteria on a 0/1/2 scale: 0 — not done or would have to be redone, 1 — done with caveats, 2 — could be shown as an example. The scale is deliberately coarse: a ten-point one creates an illusion of precision and an argument about units instead of work.
@@ -139,8 +131,6 @@ Each ticket is scored on six criteria on a 0/1/2 scale: 0 — not done or would 
 Working with knowledge isn't the number of articles written. {{KCS | Knowledge-Centered Service — an approach where the article is written while the problem is being solved, not afterwards}} shows up in a sample differently: is there a link in the ticket that lets the next person solve the same problem faster.
 
 Six rather than twenty, because each criterion has to be visible in the ticket by eye. Nobody holds twenty requirements in their head, and the assessment shrinks to the two or three that feel important this month anyway.
-
-<!-- вилка: сверьте формулировки шести критериев со §6.2 годового плана — здесь они даны в рабочем виде. -->
 
 The scores aren't summed into a single "quality" number: a sum hides the profile. An engineer with excellent communication and a weak solution isn't "average" — their strengths and weaknesses need different work.
 
@@ -168,8 +158,6 @@ An assessment exists so that something changes after it. The order that works fo
 2. **Reconciling the gaps** — what gets discussed isn't the scores but the cases where they diverged sharply.
 3. **One or two tickets as an example, not a verdict.**
 4. **One next step** — one change in the work before the next sample, not a list of seven items.
-
-<!-- вилка: обезличенный пример разговора — что было в выборке, что разошлось и чем закончилось. -->
 
 Assessment by observable facts isn't an appraisal; it's a development tool. If an engineer first hears about their weak spots when a number is expected for the salary review, the fault isn't the sample's but the fact that it wasn't used all year.
 
@@ -199,8 +187,6 @@ Assessment by observable facts isn't an appraisal; it's a development tool. If a
 - **בקבוצה ולפי אותם קריטריונים.** אף מסקנה לא נשענת על פנייה אחת, והקריטריונים לא משתנים לפי המקרה.
 - **לא רק מנהל התמיכה קורא.** קורא שני הוא ההבטחה הזולה ביותר שההערכה לא משקפת את היחסים שלכם עם המוקדן. המסקנה מנוסחת לפני הפגישה ולא תוך כדי.
 
-<!-- вилка: свой размер выборки и правила отбора — сколько заявок, откуда, кто ещё читает. -->
-
 ## רשימת שישה קריטריונים
 
 כל פנייה מוערכת לפי שישה קריטריונים בסולם 0/1/2: 0 — לא נעשה או שהיה צריך לעשות מחדש, 1 — נעשה עם הסתייגויות, 2 — אפשר להראות כדוגמה. הסולם גס במכוון: סולם של עשר יוצר אשליה של דיוק וויכוח על יחידות במקום על עבודה.
@@ -217,8 +203,6 @@ Assessment by observable facts isn't an appraisal; it's a development tool. If a
 עבודה עם ידע אינה מספר המאמרים שנכתבו. {{KCS | Knowledge-Centered Service — גישה שבה המאמר נכתב בזמן פתרון הבעיה ולא אחריו}} נראה בדגימה אחרת: האם נשארה בפנייה הפניה שתאפשר לבא אחריך לפתור את אותה בעיה מהר יותר.
 
 שישה ולא עשרים, כי כל קריטריון חייב להיות נראה בפנייה בעין. איש לא מחזיק עשרים דרישות בראש, וההערכה ממילא מצטמצמת לשניים־שלושה שנראים חשובים החודש.
-
-<!-- вилка: сверьте формулировки шести критериев со §6.2 годового плана — здесь они даны в рабочем виде. -->
 
 הציונים לא מתחברים למספר "איכות" אחד: הסכום מסתיר את הפרופיל. מוקדן עם תקשורת מצוינת ופתרון חלש אינו "בינוני" — עם החוזקות והחולשות שלו צריך לעבוד אחרת.
 
@@ -246,7 +230,5 @@ flowchart TD
 2. **סגירת פערים** — דנים לא בציונים אלא במקרים שבהם הפער ביניהם גדול.
 3. **פנייה אחת או שתיים כדוגמה, לא כפסק דין.**
 4. **צעד הבא אחד** — שינוי אחד בעבודה עד הדגימה הבאה, לא רשימה של שבעה סעיפים.
-
-<!-- вилка: обезличенный пример разговора — что было в выборке, что разошлось и чем закончилось. -->
 
 הערכה לפי עובדות נצפות אינה הערכת ביצועים אלא כלי פיתוח. אם מוקדן שומע לראשונה על נקודות החולשה שלו כשמצפים ממנו למספר לקראת בחינת השכר, האשמה אינה בדגימה אלא בכך שלא השתמשו בה כל השנה.

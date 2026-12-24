@@ -34,8 +34,6 @@ translations:
 - **Продукт — язык боли и язык масштаба.** Поддержка приходит с историями клиентов, продукт отвечает приоритетами квартала; у одних нет аргумента, кроме эмоций, у других — картины, сколько таких историй.
 - **Тестирование и эксплуатация — граница ответственности за качество.** Кто проверяет обходной путь, кто сообщает о плановых работах — в обычном режиме неважно, в инциденте критично и уже поздно.
 
-<!-- вилка: 2–3 своих примера трений — с кем, из-за чего, чем заканчивалось. -->
-
 Общий элемент один: у вопроса «кто решает» нет ответа, записанного до конфликта.
 
 ## Матрица взаимодействий
@@ -56,8 +54,6 @@ translations:
 
 Заполняю её не в одиночку: по каждой строке сажусь с владельцем с той стороны и спрашиваю, какие решения он принимает без меня, что ему нужно от поддержки, чтобы принимать их быстро, и какой артефакт останется после.
 
-<!-- вилка: своя матрица — контуры, владельцы, артефакты; что оказалось сюрпризом при заполнении. -->
-
 ## Правило «проект договорённости»
 
 «Мы согласовали, что заявки с такими симптомами идут сразу в разработку». Где, когда, кто, до какого срока? Без ответов через месяц у каждого своя добросовестная версия. Поэтому у договорённости должны быть срок, владелец и артефакт — иначе это проект, а не договорённость.
@@ -74,8 +70,6 @@ flowchart TD
     C -->|"да"| A["Записана и видна обеим сторонам"]:::good
     A --> R["Пересмотр в назначенный срок"]:::neutral
 ```
-
-<!-- вилка: пример провала без артефакта — что договорились, как рассыпалось, что изменили. -->
 
 На пересмотре три вопроса: работает ли, что изменилось, продолжаем или меняем. Без него договорённости живут годами после того, как перестали быть верными.
 
@@ -99,8 +93,6 @@ flowchart TD
 
 Матрица не заменяет доверия и разговоров, но убирает худший разговор — о том, кто вообще должен был решать. И она про распределение решений, а не вины: «владелец — продукт» не значит, что поддержка умывает руки, — за качество ответа клиенту по-прежнему отвечает она. Как только эта разница теряется, матрица становится способом отфутболивать заявки.
 
-<!-- вилка: как матрица живёт у вас — где лежит, как часто пересматривается, что изменилось после внедрения. -->
-
 <!-- lang:en -->
 
 ## Introduction
@@ -117,8 +109,6 @@ Over a couple of years I collected four recurring stories:
 - **{{L3 | third-line support}} and engineering — who holds the ball.** A ticket bounces back and forth: "cannot reproduce", logs, "we need a video". It ages, the client gets angry, and formally nobody misses a deadline — the timer doesn't run during a handover.
 - **Product — the language of pain and the language of scale.** Support brings client stories, product answers with quarterly priorities; one side has no argument beyond emotion, the other has no picture of how many such stories there are.
 - **Testing and operations — the boundary of responsibility for quality.** Who verifies the workaround, who announces maintenance — irrelevant in normal mode, critical in an incident, and too late by then.
-
-<!-- вилка: 2–3 своих примера трений — с кем, из-за чего, чем заканчивалось. -->
 
 The common element is one: the question "who decides" has no answer written down before the conflict.
 
@@ -140,8 +130,6 @@ In shape it resembles {{RACI | a responsibility matrix: who performs, who is acc
 
 I don't fill it in alone: for each row I sit down with the owner on the other side and ask which decisions they make without me, what they need from support to make them fast, and what artifact will be left behind.
 
-<!-- вилка: своя матрица — контуры, владельцы, артефакты; что оказалось сюрпризом при заполнении. -->
-
 ## The agreement-as-a-project rule
 
 "We agreed that tickets with these symptoms go straight to engineering." Where, when, who, until when? Without answers, in a month everyone has their own good-faith version. So an agreement needs a date, an owner and an artifact — otherwise it's a project, not an agreement.
@@ -158,8 +146,6 @@ flowchart TD
     C -->|"yes"| A["Recorded and visible to both sides"]:::good
     A --> R["Reviewed on the agreed date"]:::neutral
 ```
-
-<!-- вилка: пример провала без артефакта — что договорились, как рассыпалось, что изменили. -->
 
 The review has three questions: is it working, what has changed, do we continue or change it. Without it, agreements live for years after they stopped being true.
 
@@ -183,8 +169,6 @@ Nobody needs to be taught the matrix separately — that's the main sign it's al
 
 The matrix won't replace trust or conversations, but it removes the worst conversation — about who was even supposed to decide. And it distributes decisions, not blame: "owner: product" doesn't mean support washes its hands — it still answers for the quality of the reply to the client. Once that distinction is lost, the matrix becomes a way to bounce tickets.
 
-<!-- вилка: как матрица живёт у вас — где лежит, как часто пересматривается, что изменилось после внедрения. -->
-
 <!-- lang:he -->
 
 ## מבוא
@@ -201,8 +185,6 @@ The matrix won't replace trust or conversations, but it removes the worst conver
 - **{{L3 | קו תמיכה שלישי}} ופיתוח — אצל מי הכדור.** פנייה עוברת הלוך ושוב: "לא משתחזר", לוגים, "צריך סרטון". היא מזדקנת, הלקוח כועס, ורשמית אף אחד לא מפר SLA — בזמן ההעברה השעון לא רץ.
 - **מוצר — שפת הכאב מול שפת ההיקף.** התמיכה מביאה סיפורים של לקוחות, המוצר עונה בעדיפויות הרבעון; לצד אחד אין טיעון מלבד רגש, ולשני אין תמונה של כמה סיפורים כאלה יש.
 - **בדיקות ותפעול — גבול האחריות לאיכות.** מי בודק את המעקף, מי מודיע על עבודות מתוכננות — בשגרה זה לא משנה, בתקלה זה קריטי, וכבר מאוחר מדי.
-
-<!-- вилка: 2–3 своих примера трений — с кем, из-за чего, чем заканчивалось. -->
 
 המכנה המשותף אחד: לשאלה "מי מחליט" אין תשובה כתובה מלפני הקונפליקט.
 
@@ -224,8 +206,6 @@ The matrix won't replace trust or conversations, but it removes the worst conver
 
 אני לא ממלא אותה לבד: על כל שורה אני יושב עם הבעלים מהצד השני ושואל אילו החלטות הוא מקבל בלעדיי, מה הוא צריך מהתמיכה כדי להחליט מהר, ואיזה תוצר יישאר אחרי.
 
-<!-- вилка: своя матрица — контуры, владельцы, артефакты; что оказалось сюрпризом при заполнении. -->
-
 ## כלל "הסכם כפרויקט"
 
 "סיכמנו שפניות עם תסמינים כאלה עוברות ישר לפיתוח." איפה, מתי, מי, ועד מתי? בלי תשובות, בעוד חודש לכל אחד תהיה גרסה משלו, בתום לב. לכן להסכמה צריכים להיות תוקף, בעלים ותוצר — אחרת זה פרויקט ולא הסכם.
@@ -242,8 +222,6 @@ flowchart TD
     C -->|"כן"| A["רשום וגלוי לשני הצדדים"]:::good
     A --> R["בחינה מחדש במועד שנקבע"]:::neutral
 ```
-
-<!-- вилка: пример провала без артефакта — что договорились, как рассыпалось, что изменили. -->
 
 בבחינה מחדש שואלים שלוש שאלות: האם זה עובד, מה השתנה, ממשיכים או משנים. בלעדיה הסכמות ממשיכות לחיות שנים אחרי שהפסיקו להיות נכונות.
 
@@ -267,4 +245,4 @@ flowchart TD
 
 המטריצה לא מחליפה אמון ושיחות, אבל היא חוסכת את השיחה הגרועה מכולן — על מי בכלל היה אמור להחליט. והיא מחלקת החלטות, לא אשמה: "בעלים — מוצר" לא אומר שהתמיכה רוחצת בניקיון כפיה — היא עדיין אחראית לאיכות התשובה ללקוח. ברגע שההבחנה הזאת הולכת לאיבוד, המטריצה הופכת לדרך לגלגל פניות הלאה.
 
-<!-- вилка: как матрица живёт у вас — где лежит, как часто пересматривается, что изменилось после внедрения. -->
+

@@ -38,8 +38,6 @@ translations:
 
 Пакет отвечает на вопрос «что известно точно». Это не пересланное письмо клиента (в нём эмоции, но не проверки) и не ссылка на чат. Гипотезы прикладываются отдельно и помечаются как гипотезы, иначе третья линия начинает проверять чужие догадки.
 
-<!-- вилка: свой шаблон пакета эскалации — какие поля обязательны и где он живёт. -->
-
 ## OLA с разработкой
 
 Пакет решает половину проблемы, вторая половина — время. Здесь нужно то, что в ITIL 4 называется {{OLA | Operational Level Agreement — внутреннее соглашение об уровне обслуживания между командами, в отличие от SLA с клиентом}}. От {{SLA | Service Level Agreement — соглашение об уровне сервиса с клиентом}} оно отличается только стороной: обещание даётся соседней команде, а не клиенту.
@@ -51,8 +49,6 @@ translations:
 3. **Что при отказе.** Если {{L3 | третья линия поддержки}} не берёт задачу — кто и когда об этом сообщает и куда задача идёт дальше.
 
 Установить OLA проще всего цифрой: прийти к разработке с фактическим временем первого ответа за последний месяц и спросить, какое значение они готовы держать. Договорённость, названная самим исполнителем, живёт дольше спущенной сверху. Дальше её измеряют прозрачно для обеих сторон, а систематическое нарушение несут не в скандал по конкретному тикету, а в разговор о ресурсе на уровне руководителей.
-
-<!-- вилка: фактическое время первого ответа L3 и что было сделано с нарушениями. -->
 
 ## Правило владельца клиента
 
@@ -87,8 +83,6 @@ flowchart TD
 
 Чек-лист работает, пока у него есть внешний эффект: тикет без контрольной точки попадает в еженедельный разбор рисков из статьи [«Ни одного тихого нарушения SLA: еженедельный контроль очереди»](/ru/blog/lead/support-lead-no-silent-sla/).
 
-<!-- вилка: сколько сейчас тикетов в эскалации и сколько из них без контрольной точки. -->
-
 Такой порядок даёт не скорость третьей линии, а возможность в любой момент честно ответить клиенту. Поддержка перестаёт быть промежуточным звеном и становится владельцем клиента.
 
 <!-- lang:en -->
@@ -112,8 +106,6 @@ A package is the set of facts without which the third line can't start. It saves
 
 The package answers "what is known for certain". It isn't a forwarded customer email (that carries emotion, not checks) or a link to a chat. Hypotheses are attached separately and marked as hypotheses, otherwise the third line starts testing someone else's guesses.
 
-<!-- вилка: свой шаблон пакета эскалации — какие поля обязательны и где он живёт. -->
-
 ## The OLA with development
 
 The package solves half the problem; the other half is time. This is where the ITIL 4 concept of an {{OLA | Operational Level Agreement — an internal service commitment between teams, as opposed to an SLA with a customer}} comes in. It differs from an {{SLA | Service Level Agreement — the service commitment made to a customer}} only in the party: the promise is made to a neighboring team, not to the customer.
@@ -125,8 +117,6 @@ An OLA with development covers three things:
 3. **What happens on refusal.** If {{L3 | third-line support}} doesn't take the task — who says so, by when, and where the task goes next.
 
 An OLA is easiest to establish with a number: come to development with the actual first response time from last month and ask which value they're ready to hold. An agreement the executor names themselves outlives one handed down from above. After that it's measured openly for both sides, and a systematic breach goes not into a fight over one ticket but into a conversation about resources at management level.
-
-<!-- вилка: фактическое время первого ответа L3 и что было сделано с нарушениями. -->
 
 ## The customer owner rule
 
@@ -161,8 +151,6 @@ The most common mistake is "handed it to L3 and forgot". The antidote is a short
 
 The checklist works while it has an external effect: a ticket without a checkpoint lands in the weekly risk review from ["Not one silent SLA breach: weekly queue control"](/en/blog/lead/support-lead-no-silent-sla/).
 
-<!-- вилка: сколько сейчас тикетов в эскалации и сколько из них без контрольной точки. -->
-
 This discipline gives you not the third line's speed but the ability to answer the customer honestly at any moment. Support stops being an intermediary and becomes the owner of the customer.
 
 <!-- lang:he -->
@@ -186,8 +174,6 @@ This discipline gives you not the third line's speed but the ability to answer t
 
 החבילה עונה על השאלה "מה ידוע בוודאות". היא אינה מכתב מועבר של הלקוח (יש בו רגשות, לא בדיקות) ואינה קישור לצ'אט. השערות מצורפות בנפרד ומסומנות כהשערות, אחרת הקו השלישי מתחיל לבדוק ניחושים של אחרים.
 
-<!-- вилка: свой шаблон пакета эскалации — какие поля обязательны и где он живёт. -->
-
 ## OLA עם הפיתוח
 
 החבילה פותרת חצי מהבעיה, והחצי השני הוא הזמן. כאן נדרש מה שנקרא ב-ITIL 4 בשם {{OLA | Operational Level Agreement — הסכם פנימי על רמת שירות בין צוותים, להבדיל מ-SLA מול הלקוח}}. הוא נבדל מ-{{SLA | Service Level Agreement — הסכם רמת השירות עם הלקוח}} רק בצד שמקבל את ההבטחה: צוות שכן ולא הלקוח.
@@ -199,8 +185,6 @@ This discipline gives you not the third line's speed but the ability to answer t
 3. **מה קורה בסירוב.** אם {{L3 | קו תמיכה שלישי}} לא לוקח את המשימה — מי אומר על כך, מתי, ולאן המשימה ממשיכה.
 
 הכי קל לקבוע OLA במספר: לבוא לפיתוח עם זמן התגובה הראשונה בפועל מהחודש האחרון ולשאול איזה ערך הם מוכנים להחזיק. הסכמה שהמבצע עצמו נוקב בה מחזיקה יותר מזו שמורדת מלמעלה. מכאן מודדים אותה בשקיפות לשני הצדדים, והפרה שיטתית עוברת לא לשערורייה בפנייה מסוימת אלא לשיחה על משאבים ברמת הממונים.
-
-<!-- вилка: фактическое время первого ответа L3 и что было сделано с нарушениями. -->
 
 ## כלל בעל הלקוח
 
@@ -234,7 +218,5 @@ flowchart TD
 4. **דרך החזרה מוגדרת.** מה הלאה אם L3 מסרב או לא עומד בזמן.
 
 הרשימה עובדת כל עוד יש לה השפעה חיצונית: פנייה בלי נקודת בקרה נופלת לסקירת הסיכונים השבועית מהמאמר ["בלי הפרת SLA שקטה: בקרת תור שבועית"](/he/blog/lead/support-lead-no-silent-sla/).
-
-<!-- вилка: сколько сейчас тикетов в эскалации и сколько из них без контрольной точки. -->
 
 הסדר הזה נותן לא את המהירות של הקו השלישי, אלא את היכולת לענות ללקוח ביושר בכל רגע. התמיכה מפסיקה להיות חוליה מקשרת והופכת לבעלים של הלקוח.

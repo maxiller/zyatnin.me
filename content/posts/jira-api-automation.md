@@ -35,7 +35,7 @@ translations:
     jql = (<span class="str">'project = SUPPORT AND priority in (P1, P2) '</span>
            <span class="str">'AND status = Open AND assignee is EMPTY '</span>
            <span class="str">'ORDER BY priority ASC, created DESC'</span>)
-<span class="kw">return</span> jira.search_issues(jql, maxResults=<span class="num">50</span>)</code></pre>
+    <span class="kw">return</span> jira.search_issues(jql, maxResults=<span class="num">50</span>)</code></pre>
 
 <h2>Мониторинг задач</h2>
 <p>Демон периодически опрашивает Jira API, проверяя новые задачи, изменения статусов и просроченные {{SLA | Service Level Agreement — соглашение об уровне сервиса с клиентом}}. Для каждого типа события формируется соответствующее уведомление с контекстом — приоритет, время в очереди, назначенный инженер.</p>
@@ -51,7 +51,7 @@ translations:
         chat_id=channel,
         text=message,
         parse_mode=<span class="str">"HTML"</span>
-)</code></pre>
+    )</code></pre>
 
 <h2>Архитектура демона</h2>
 <p>Демон работает внутри Podman-пода вместе с Valkey для хранения состояния (какие задачи уже обработаны, когда было последнее оповещение). SSH-туннель к Jira запускается как sidecar-контейнер <a href="/ru/blog/dev/ephemeral-sidecar-podman-pods/">по паттерну эфемерных контейнеров</a>.</p>
@@ -72,7 +72,7 @@ podman run -d --pod jira-alert-pod --name valkey \
 podman run -d --pod jira-alert-pod --name alerter \
   -e JIRA_USER=bot@example.com \
   -e BOT_TOKEN=... \
-localhost/jira-alert-daemon:latest</code></pre>
+  localhost/jira-alert-daemon:latest</code></pre>
 
 <h2>Защита от дублирования</h2>
 <p>Valkey хранит хеш последних обработанных событий. Перед отправкой оповещения демон проверяет, не было ли оно уже отправлено. TTL на ключах автоматически очищает старые записи.</p>
@@ -100,7 +100,7 @@ localhost/jira-alert-daemon:latest</code></pre>
     jql = (<span class="str">'project = SUPPORT AND priority in (P1, P2) '</span>
            <span class="str">'AND status = Open AND assignee is EMPTY '</span>
            <span class="str">'ORDER BY priority ASC, created DESC'</span>)
-<span class="kw">return</span> jira.search_issues(jql, maxResults=<span class="num">50</span>)</code></pre>
+    <span class="kw">return</span> jira.search_issues(jql, maxResults=<span class="num">50</span>)</code></pre>
 
 <h2>Issue Monitoring</h2>
 <p>The daemon periodically polls the Jira API for new issues, status changes, and {{SLA | Service Level Agreement — the service commitment made to a customer}} breaches. Each event type gets its own notification with context: priority, time in queue, assigned engineer.</p>
@@ -116,7 +116,7 @@ localhost/jira-alert-daemon:latest</code></pre>
         chat_id=channel,
         text=message,
         parse_mode=<span class="str">"HTML"</span>
-)</code></pre>
+    )</code></pre>
 
 <h2>Daemon Architecture</h2>
 <p>The daemon runs inside a Podman pod alongside Valkey for state storage (which issues have been processed, when the last alert was sent). The SSH tunnel to Jira launches as a sidecar container <a href="/en/blog/dev/ephemeral-sidecar-podman-pods/">using the ephemeral container pattern</a>.</p>
@@ -137,7 +137,7 @@ podman run -d --pod jira-alert-pod --name valkey \
 podman run -d --pod jira-alert-pod --name alerter \
   -e JIRA_USER=bot@example.com \
   -e BOT_TOKEN=... \
-localhost/jira-alert-daemon:latest</code></pre>
+  localhost/jira-alert-daemon:latest</code></pre>
 
 <h2>Deduplication Protection</h2>
 <p>Valkey stores a hash of recently processed events. Before sending an alert, the daemon checks if it was already sent. TTL on keys automatically cleans old entries, preventing memory growth.</p>
@@ -165,7 +165,7 @@ localhost/jira-alert-daemon:latest</code></pre>
     jql = (<span class="str">'project = SUPPORT AND priority in (P1, P2) '</span>
            <span class="str">'AND status = Open AND assignee is EMPTY '</span>
            <span class="str">'ORDER BY priority ASC, created DESC'</span>)
-<span class="kw">return</span> jira.search_issues(jql, maxResults=<span class="num">50</span>)</code></pre>
+    <span class="kw">return</span> jira.search_issues(jql, maxResults=<span class="num">50</span>)</code></pre>
 
 <h2>ניטור משימות</h2>
 <p>ה-daemon פונה ל-Jira API במרווחים קבועים ובודק משימות חדשות, שינויי סטטוס וחריגות מ-{{SLA | Service Level Agreement — הסכם רמת השירות עם הלקוח}}. לכל סוג אירוע נבנית התראה מתאימה עם ההקשר: עדיפות, זמן המתנה בתור והמהנדס המטפל.</p>
@@ -181,7 +181,7 @@ localhost/jira-alert-daemon:latest</code></pre>
         chat_id=channel,
         text=message,
         parse_mode=<span class="str">"HTML"</span>
-)</code></pre>
+    )</code></pre>
 
 <h2>ארכיטקטורת ה-daemon</h2>
 <p>ה-daemon רץ בתוך פוד של Podman לצד Valkey, ששומר את המצב: אילו משימות כבר טופלו ומתי נשלחה ההתראה האחרונה. מנהרת ה-SSH ל-Jira עולה כקונטיינר sidecar <a href="/he/blog/dev/ephemeral-sidecar-podman-pods/">לפי תבנית הקונטיינרים הזמניים</a>.</p>
@@ -202,7 +202,7 @@ podman run -d --pod jira-alert-pod --name valkey \
 podman run -d --pod jira-alert-pod --name alerter \
   -e JIRA_USER=bot@example.com \
   -e BOT_TOKEN=... \
-localhost/jira-alert-daemon:latest</code></pre>
+  localhost/jira-alert-daemon:latest</code></pre>
 
 <h2>מניעת כפילויות</h2>
 <p>Valkey שומר hash של האירועים האחרונים שטופלו. לפני שליחת התראה ה-daemon בודק שהיא לא נשלחה כבר. TTL על המפתחות מנקה רשומות ישנות אוטומטית.</p>

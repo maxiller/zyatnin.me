@@ -58,8 +58,6 @@ flowchart TD
 
 Седьмой пункт — самый важный и чаще всего пропускаемый: письмо без просьб читается как сводка погоды. И два правила: не больше страницы, без «см. дашборд», если главное в дашборде, — всё, что не влезло, уходит в месячный обзор; письмо уходит в один и тот же день недели.
 
-<!-- вилка: свой шаблон письма — точные формулировки семи пунктов, куда и когда отправляется, кто читатели. -->
-
 ## Часовой месячный обзор
 
 Письмо хорошо для состояния, плохо для разговора. Раз в месяц нужен час с теми, кто принимает решения. Повестка всегда одна:
@@ -72,8 +70,6 @@ flowchart TD
 
 На обзоре присутствуют те, кто может решать, а не только те, кто хочет слушать, и каждый пункт заканчивается решением или осознанным «не делаем» в протоколе. Обзор без решений хуже его отсутствия: он занимает час и создаёт ощущение, что всё под контролем.
 
-<!-- вилка: своя повестка обзора — кто участвует, где ведётся протокол, что изменилось после первых обзоров. -->
-
 ## Как статус меняет решения
 
 Цель статуса — не информировать, а чтобы руководство смотрело на сервис вашими глазами и решало на тех же данных. Проверка простая: если за квартал ни одно решение руководства не опиралось на ваши письма, статус существует отдельно от управления.
@@ -84,8 +80,6 @@ flowchart TD
 - **История.** Письма складываются в хронологию: через полгода видно, когда появилась проблема и что делалось.
 
 Обзор рассылается до встречи, иначе первые двадцать минут уходят на чтение цифр. Письма и обзор — один контур: недельные письма складываются в месячную картину, а решения обзора возвращаются в письма как выполненные или сдвинувшиеся пункты.
-
-<!-- вилка: пример, когда статус изменил решение руководства — что было в письме, какое решение принято, к какому сроку. -->
 
 Статус нужен, чтобы руководство узнавало о проблеме раньше, чем она станет инцидентом, и решало, пока это ещё дёшево. Как просить эти решения — в следующей статье: [эскалация и запрос ресурсов по схеме, а не по эмоциям](/ru/blog/lead/support-lead-ask-for-decisions/).
 
@@ -130,8 +124,6 @@ The template doesn't change from week to week: within a month the manager rememb
 
 The seventh point is the most important and the most often dropped: a letter without asks reads like a weather report. And two rules: no more than a page, no "see the dashboard" when the important part is in the dashboard — whatever didn't fit goes to the monthly review; the letter goes out on the same day every week.
 
-<!-- вилка: свой шаблон письма — точные формулировки семи пунктов, куда и когда отправляется, кто читатели. -->
-
 ## The hour-long monthly review
 
 A letter is good for state, bad for conversation. Once a month you need an hour with the people who make decisions. The agenda is always the same:
@@ -144,8 +136,6 @@ A letter is good for state, bad for conversation. Once a month you need an hour 
 
 The review includes people who can decide, not only people who want to listen, and every item ends in a decision or a deliberate "we're not doing it" in the minutes. A review without decisions is worse than none: it takes an hour and creates a feeling that everything is under control.
 
-<!-- вилка: своя повестка обзора — кто участвует, где ведётся протокол, что изменилось после первых обзоров. -->
-
 ## How a status changes decisions
 
 The goal of a status isn't to inform but to have management look at the service with your eyes and decide on the same data. The test is simple: if in a quarter not one management decision rested on your letters, the status exists separately from management.
@@ -156,8 +146,6 @@ The goal of a status isn't to inform but to have management look at the service 
 - **History.** Letters add up to a chronology: six months later you can see when a problem appeared and what was done.
 
 The review goes out before the meeting; otherwise the first twenty minutes go to reading numbers. The letters and the review are one loop: weekly letters add up to a monthly picture, and decisions from the review come back in the letters as done or slipped items.
-
-<!-- вилка: пример, когда статус изменил решение руководства — что было в письме, какое решение принято, к какому сроку. -->
 
 A status exists so management learns about a problem before it becomes an incident, and decides while it's still cheap. How to ask for those decisions is the next article: [escalation and resource requests by a template, not by emotion](/en/blog/lead/support-lead-ask-for-decisions/).
 
@@ -202,8 +190,6 @@ flowchart TD
 
 הסעיף השביעי הוא החשוב ביותר וגם זה שהכי הרבה מדלגים עליו: מכתב בלי בקשות נקרא כמו תחזית מזג אוויר. ועוד שני כללים: לא יותר מעמוד, ובלי "ראו דשבורד" כשהעיקר נמצא בדשבורד — מה שלא נכנס עובר לסקירה החודשית; והמכתב יוצא באותו יום בכל שבוע.
 
-<!-- вилка: свой шаблон письма — точные формулировки семи пунктов, куда и когда отправляется, кто читатели. -->
-
 ## סקירה חודשית של שעה
 
 מכתב טוב לתמונת מצב, פחות לשיחה. פעם בחודש צריך שעה עם מי שמקבלים החלטות. סדר היום תמיד זהה:
@@ -216,8 +202,6 @@ flowchart TD
 
 בסקירה נוכחים מי שיכולים להחליט, לא רק מי שרוצים להקשיב, וכל סעיף מסתיים בהחלטה או ב"לא עושים" מודע בפרוטוקול. סקירה בלי החלטות גרועה מהיעדרה: היא לוקחת שעה ויוצרת תחושה שהכל בשליטה.
 
-<!-- вилка: своя повестка обзора — кто участвует, где ведётся протокол, что изменилось после первых обзоров. -->
-
 ## איך הסטטוס משנה החלטות
 
 המטרה של סטטוס היא לא לעדכן, אלא לגרום להנהלה לראות את השירות בעיניים שלך ולהחליט על סמך אותם נתונים. המבחן פשוט: אם ברבעון שלם אף החלטה של ההנהלה לא נשענה על המכתבים שלך, הסטטוס חי בנפרד מהניהול.
@@ -228,7 +212,5 @@ flowchart TD
 - **היסטוריה.** המכתבים מצטברים לכרונולוגיה: אחרי חצי שנה רואים מתי הבעיה הופיעה ומה נעשה.
 
 את הסקירה שולחים לפני הפגישה, אחרת עשרים הדקות הראשונות הולכות על קריאת מספרים. המכתבים והסקירה הם מעגל אחד: המכתבים השבועיים מצטברים לתמונה חודשית, וההחלטות מהסקירה חוזרות למכתבים כסעיפים שבוצעו או נדחו.
-
-<!-- вилка: пример, когда статус изменил решение руководства — что было в письме, какое решение принято, к какому сроку. -->
 
 סטטוס קיים כדי שההנהלה תדע על בעיה לפני שהיא הופכת לתקלה, ותחליט כל עוד זה עוד זול. איך לבקש את ההחלטות האלה — במאמר הבא: [הסלמה ובקשת משאבים לפי תבנית ולא לפי רגשות](/he/blog/lead/support-lead-ask-for-decisions/).

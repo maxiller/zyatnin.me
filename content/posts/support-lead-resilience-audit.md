@@ -2,6 +2,7 @@
 slug: support-lead-resilience-audit
 view: leader
 date: 2027-01-06
+draft: true
 tags: [process, team-leadership]
 series: support-strategy
 part: 24
@@ -54,8 +55,6 @@ flowchart TD
 
 Круглосуточный подхват — другая модель смен и другой штат; обещать его без ресурса значит заложить тихое нарушение в собственный регламент.
 
-<!-- вилка: ваш норматив подхвата — значение, часы работы, что считается подхватом и как фиксируется. -->
-
 ## Проверка нормативов расчётом
 
 Норматив проверяется расчётом из статьи [«Мощность вместо героизма»](/ru/blog/lead/support-lead-capacity-planning/): поток за период, умноженный на среднее время обработки, делённый на доступные часы команды. Аудит добавляет один вопрос: сходится ли расчёт, если вычесть одного человека?
@@ -66,8 +65,6 @@ flowchart TD
 
 Вторая проверка — по событиям: дни, когда ключевой человек отсутствовал, и заявки этих дней. Если сроки росли, а после его возвращения заявки переоткрывались, проблема в передаче контекста, а не в людях.
 
-<!-- вилка: свой расчёт — сколько заявок в неделю, среднее время, доступные часы, что показал вычет одного человека. -->
-
 ## Процедуры восстановления
 
 Каждый найденный риск получает процедуру на страницу, с владельцем и датой проверки:
@@ -76,8 +73,6 @@ flowchart TD
 - **Реестр доступов и аварийный вход** — с условиями применения и записью о нём.
 - **Резерв базы знаний** — владелец, периодичность, где копия. Проверка резерва — восстановление одной статьи, а не галочка.
 - **Ручной режим при отказе трекера** — куда пишут клиенты, кто разбирает входящее, как заявки потом переносятся в трекер.
-
-<!-- вилка: ваши процедуры — что уже написано, что проверялось на практике и чем закончилось. -->
 
 ## График аудита
 
@@ -94,8 +89,6 @@ flowchart TD
 ```
 
 Главная ловушка — театр: разыграть сценарий, убедиться, что «в целом все справились», и ничего не изменить. У каждого аудита должен быть видимый результат: обновлённая процедура, новый доступ, выгруженный резерв или снятый риск. Руководителя стоит позвать не для отчёта, а чтобы он увидел точки отказа своими глазами.
-
-<!-- вилка: результаты вашего аудита — какие точки риска нашли, что закрыли, что осталось открытым. -->
 
 Живучесть доказывает один факт: сервис работает, когда вас нет, и никто не выясняет по ходу дела, где лежит нужный доступ. С этого факта стоит начинать [годовой отчёт](/ru/blog/lead/support-lead-nine-mistakes/).
 
@@ -136,8 +129,6 @@ For the norm to hold without a specific person, you need:
 
 Round-the-clock pickup is a different shift model and different headcount; promising it without resources builds a quiet violation into your own process.
 
-<!-- вилка: ваш норматив подхвата — значение, часы работы, что считается подхватом и как фиксируется. -->
-
 ## Checking norms with a calculation
 
 The norm is checked with the calculation from ["Capacity instead of heroism"](/en/blog/lead/support-lead-capacity-planning/): flow volume over a period, times average handling time, divided by the team's available hours. The audit adds one question: does it still balance if you subtract one person?
@@ -148,8 +139,6 @@ The norm is checked with the calculation from ["Capacity instead of heroism"](/e
 
 The second check is by events: the days when the key person was away, and the tickets from those days. If times grew and tickets were reopened after they returned, the problem is in context handover, not in people.
 
-<!-- вилка: свой расчёт — сколько заявок в неделю, среднее время, доступные часы, что показал вычет одного человека. -->
-
 ## Recovery procedures
 
 Every risk found gets a one-page procedure with an owner and a check date:
@@ -158,8 +147,6 @@ Every risk found gets a one-page procedure with an owner and a check date:
 - **Access register and emergency entry** — with conditions of use and a record of each use.
 - **Knowledge base backup** — owner, frequency, where the copy lives. Checking the backup means restoring one article, not ticking a box.
 - **Manual mode during a tracker outage** — where clients write, who sorts incoming mail, how tickets are moved back into the tracker.
-
-<!-- вилка: ваши процедуры — что уже написано, что проверялось на практике и чем закончилось. -->
 
 ## The audit schedule
 
@@ -176,8 +163,6 @@ flowchart TD
 ```
 
 The main trap is theatre: play out the scenario, conclude that "on the whole everyone coped", and change nothing. Every audit needs a visible result: an updated procedure, new access, an exported backup or a risk taken off the list. Invite your manager not for a report but so they see the failure points with their own eyes.
-
-<!-- вилка: результаты вашего аудита — какие точки риска нашли, что закрыли, что осталось открытым. -->
 
 One fact proves resilience: the service works when you are not there, and nobody has to figure out on the fly where the needed access lives. That fact is where the [annual report](/en/blog/lead/support-lead-nine-mistakes/) should start.
 
@@ -218,8 +203,6 @@ flowchart TD
 
 איסוף מסביב לשעון הוא מודל משמרות אחר וכוח אדם אחר; להבטיח אותו בלי משאבים פירושו להכניס הפרה שקטה לנוהל של עצמכם.
 
-<!-- вилка: ваш норматив подхвата — значение, часы работы, что считается подхватом и как фиксируется. -->
-
 ## בדיקת התקנים בחישוב
 
 התקן נבדק בחישוב מהמאמר ["כושר נשיאה במקום גבורה"](/he/blog/lead/support-lead-capacity-planning/): היקף הזרימה בתקופה, כפול זמן הטיפול הממוצע, חלקי השעות הזמינות של הצוות. הביקורת מוסיפה שאלה אחת: האם החישוב עדיין מסתדר אם מחסירים אדם אחד?
@@ -230,8 +213,6 @@ flowchart TD
 
 הבדיקה השנייה היא לפי אירועים: הימים שבהם האדם המרכזי נעדר, והפניות מאותם ימים. אם הזמנים גדלו ואחרי שחזר פניות נפתחו מחדש, הבעיה בהעברת ההקשר, לא באנשים.
 
-<!-- вилка: свой расчёт — сколько заявок в неделю, среднее время, доступные часы, что показал вычет одного человека. -->
-
 ## נוהלי התאוששות
 
 כל סיכון שנמצא מקבל נוהל של עמוד אחד, עם בעלים ותאריך בדיקה:
@@ -240,8 +221,6 @@ flowchart TD
 - **מרשם גישות וכניסת חירום** — עם תנאי שימוש ורישום של כל שימוש.
 - **גיבוי בסיס הידע** — בעלים, תדירות, איפה נמצא העותק. בדיקת הגיבוי היא שחזור של מאמר אחד, לא וי בנוהל.
 - **מצב ידני כשמערכת הפניות נופלת** — לאן לקוחות כותבים, מי ממיין את הנכנס, ואיך הפניות חוזרות אחר כך למערכת.
-
-<!-- вилка: ваши процедуры — что уже написано, что проверялось на практике и чем закончилось. -->
 
 ## לוח הזמנים של הביקורת
 
@@ -258,7 +237,5 @@ flowchart TD
 ```
 
 המלכודת העיקרית היא תיאטרון: להריץ את התרחיש, לקבוע ש"בסך הכול כולם הסתדרו" ולא לשנות כלום. לכל ביקורת צריכה להיות תוצאה נראית: נוהל מעודכן, גישה חדשה, גיבוי מיוצא או סיכון שירד מהרשימה. את המנהל שלכם כדאי להזמין לא בשביל דוח, אלא כדי שיראה את נקודות הכשל במו עיניו.
-
-<!-- вилка: результаты вашего аудита — какие точки риска нашли, что закрыли, что осталось открытым. -->
 
 עמידות מוכיחה עובדה אחת: השירות עובד כשאתם לא שם, ואף אחד לא מברר תוך כדי איפה נמצאת הגישה הדרושה. מהעובדה הזאת כדאי להתחיל את [הדוח השנתי](/he/blog/lead/support-lead-nine-mistakes/).

@@ -29,8 +29,6 @@ translations:
 
 Одноточечный риск — критичный для сервиса навык в единственном экземпляре. Ломается он одинаково, отличается только повод: отпуск, больничный, увольнение, переход в другую команду. Сервис получает очередь без хозяина. Человек получает роль, из которой нельзя выйти: ни нормального отпуска, ни повышения без оговорки «его некем заменить».
 
-<!-- вилка: свои точки риска — навыки, которые держатся на одном человеке. -->
-
 Риском не считается редкий навык, который нужен раз в год и закрывается вендором или разработкой: держать второго эксперта дороже, чем изредка подождать.
 
 ## Матрица: навыки × люди × уровни
@@ -51,8 +49,6 @@ translations:
 - **Уровень — по готовности доверить работу.** Не «насколько ты хорош», а «могу ли я отдать тебе такую заявку без проверки».
 - **Заполнять вдвоём.** Инженер и лид ставят оценки независимо, обсуждается только расхождение.
 - **Не смешивать с оценкой результата.** Матрица — про возможности, а не про то, как человек отработал квартал.
-
-<!-- вилка: фрагмент своей матрицы — 4–6 навыков и 3–4 человека. -->
 
 Самое ценное — разговор при заполнении: почти каждый раз находится навык, где я был уверен в двух носителях, а один из них такие заявки ни разу не решал.
 
@@ -78,8 +74,6 @@ flowchart TD
     G -->|"нет"| N["Смотрим, что развивать дальше"]:::neutral
 ```
 
-<!-- вилка: пример ИПР из своей практики — навык, шаг, способ проверки. -->
-
 ## Пересмотр матрицы
 
 Раз в квартал матрицу сверяю: где появился второй носитель, где открылась новая дыра, где норматив выполнен только на бумаге. Если второго носителя редкого навыка вырастить не из кого, задача уходит в найм; иногда дыру закрывает хорошая инструкция, а не человек.
@@ -97,8 +91,6 @@ Since then I treat knowledge as a property of specific people: if a skill has on
 ## A single point of failure
 
 A single point of failure is a skill critical to the service that exists in one copy. It breaks the same way every time; only the trigger differs: vacation, sick leave, resignation, a move to another team. The service gets a queue without an owner. The person gets a role they can't leave: no normal vacation, no promotion without the caveat "there's nobody to replace them".
-
-<!-- вилка: свои точки риска — навыки, которые держатся на одном человеке. -->
 
 A rare skill needed once a year and covered by a vendor or engineering isn't a risk: keeping a second expert costs more than waiting occasionally.
 
@@ -120,8 +112,6 @@ To keep filling it in from becoming bureaucracy, I hold three rules:
 - **Level means willingness to hand over work.** Not "how good are you" but "can I give you that ticket without checking it".
 - **Fill it in together.** The engineer and the lead score independently; only the divergence gets discussed.
 - **Don't mix it with performance review.** The matrix is about capabilities, not about how someone did this quarter.
-
-<!-- вилка: фрагмент своей матрицы — 4–6 навыков и 3–4 человека. -->
 
 The most valuable part is the conversation while filling it in: nearly every time there's a skill where I was sure of two holders, and one of them had never handled such a ticket.
 
@@ -147,8 +137,6 @@ flowchart TD
     G -->|"no"| N["Look at what to grow next"]:::neutral
 ```
 
-<!-- вилка: пример ИПР из своей практики — навык, шаг, способ проверки. -->
-
 ## Reviewing the matrix
 
 Once a quarter I compare the matrix with reality: where a second holder appeared, where a new hole opened, where the standard is met only on paper. If there's nobody to grow into a second holder of a rare skill, the task moves to hiring; sometimes a good procedure closes the hole instead of a person.
@@ -166,8 +154,6 @@ The matrix isn't a document about people but about the service's ability to work
 ## נקודת כשל יחידה
 
 נקודת כשל יחידה היא כישור קריטי לשירות שקיים בעותק אחד. היא נשברת תמיד באותה צורה, ורק הסיבה משתנה: חופשה, מחלה, עזיבה, מעבר לצוות אחר. השירות נשאר עם תור בלי בעלים. האדם נתקע בתפקיד שאי אפשר לצאת ממנו: אין חופשה רגילה, ואין קידום בלי ההסתייגות "אין מי שיחליף אותו".
-
-<!-- вилка: свои точки риска — навыки, которые держатся на одном человеке. -->
 
 כישור נדיר שנדרש פעם בשנה ומכוסה על ידי ספק או צוות הפיתוח אינו סיכון: להחזיק מומחה שני עולה יותר מלחכות מדי פעם.
 
@@ -189,8 +175,6 @@ The matrix isn't a document about people but about the service's ability to work
 - **רמה נקבעת לפי הנכונות להעביר עבודה.** לא "כמה אתה טוב", אלא "האם אני יכול לתת לך פנייה כזאת בלי לבדוק".
 - **ממלאים ביחד.** הנציג ומנהל הצוות נותנים ציון כל אחד בנפרד, ודנים רק בפערים.
 - **לא מערבבים עם הערכת ביצועים.** המטריצה עוסקת ביכולות, לא בשאלה איך האדם עבד ברבעון.
-
-<!-- вилка: фрагмент своей матрицы — 4–6 навыков и 3–4 человека. -->
 
 החלק הכי שווה הוא השיחה בזמן המילוי: כמעט תמיד מתגלה כישור שבו הייתי בטוח שיש שני מחזיקים, ואחד מהם מעולם לא טיפל בפנייה כזאת.
 
@@ -215,8 +199,6 @@ flowchart TD
     R --> I
     G -->|"לא"| N["בודקים מה לפתח הלאה"]:::neutral
 ```
-
-<!-- вилка: пример ИПР из своей практики — навык, шаг, способ проверки. -->
 
 ## סקירת המטריצה
 

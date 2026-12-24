@@ -96,8 +96,6 @@ flowchart TD
 
 Отдельно про сезонность. Пик отпусков известен в январе, а перегрузка в июле каждый год выглядит как сюрприз. Календарь доступности на двенадцать месяцев — единственный способ увидеть провал заранее и либо сдвинуть инициативы, либо взять временный ресурс, либо честно предупредить о сроках.
 
-<!-- вилка: свой календарь доступности — как считаются отпуска, проектные обязательства и потери на переключение, какой коэффициент потерь получился по сверке. -->
-
 ## Нормативы внутри расчёта
 
 Внутренние нормативы — та часть картины, которую легко забыть, потому что они не про объём, а про форму обслуживания.
@@ -109,8 +107,6 @@ flowchart TD
 Первый: норматив и мощность — связанные величины, и менять надо одну из них. Если часов не хватает, вариантов ровно два — добавить часы или изменить норматив. Обещание сохранить норматив без часов выполняется героизмом конкретных людей, и героизм — не ресурс, потому что не масштабируется и заканчивается выгоранием.
 
 Второй: расчёт показывает, какие нормативы дороже всего. Иногда выясняется, что строгий таймер реакции на все типы заявок стоит больше, чем весь остальной сервис, — и сужение норматива до критичных категорий освобождает часы без найма и без потери качества там, где оно нужно.
-
-<!-- вилка: ваши нормативы — подхват, таймеры реакции — и сколько часов они стоят по расчёту; какие нормативы пересматривались. -->
 
 ## Запрос ресурсов по данным
 
@@ -129,8 +125,6 @@ flowchart TD
 Разговор с руководителем я строю как выбор из этих трёх, а не как просьбу о первом. Иногда выбирают второй вариант, и это нормальный результат: запрос ресурсов и запрос найма — разные вещи. Плохой исход только один — «оставим как есть» без изменения норматива: тогда решение принято, но ответственность за него не зафиксирована.
 
 И последнее, что делает запрос рабочим: дата пересмотра. «Возвращаемся к вопросу через квартал, смотрим, сдвинулся ли дефицит» — это часть решения, а не вежливость. Без неё разговор заканчивается согласием или отказом, а через полгода начинается заново с нуля и с теми же эмоциями.
-
-<!-- вилка: свой расчёт и пример запроса — что было на входе, какие варианты предложены, что выбрало руководство. -->
 
 Формула мощности не делает лида сильнее и не отменяет неприятных разговоров. Она делает другое: превращает нагрузку в предмет управления. Следующая статья серии — о том, как договориться с соседними командами, чтобы часть этого объёма вообще не доходила до поддержки: [взаимодействия без матрицы](/ru/blog/lead/support-lead-interaction-matrix/) держатся на личных договорённостях и памяти.
 
@@ -213,8 +207,6 @@ The last item is usually the most contested, and rightly so: it isn't visible in
 
 Seasonality deserves its own note. The vacation peak is known in January, yet the July overload looks like a surprise every year. A twelve-month availability calendar is the only way to see the dip in advance and either move initiatives, bring in temporary capacity, or honestly warn about the dates.
 
-<!-- вилка: свой календарь доступности — как считаются отпуска, проектные обязательства и потери на переключение, какой коэффициент потерь получился по сверке. -->
-
 ## Targets inside the calculation
 
 The internal targets are the part that is easy to forget, because they aren't about volume but about the shape of the service.
@@ -226,8 +218,6 @@ Two conclusions follow, and both change the hiring conversation.
 The first: a target and capacity are connected quantities, and one of them has to move. If the hours are short, there are exactly two options - add hours or change the target. Promising to keep the target without the hours is delivered through heroism by specific people, and heroism is not a resource: it doesn't scale and it ends in burnout.
 
 The second: the calculation shows which targets are the most expensive. Sometimes it turns out that a strict reaction timer on every ticket type costs more than the rest of the service combined - and narrowing the target to critical categories frees hours with no hiring and no loss of quality where quality is actually needed.
-
-<!-- вилка: ваши нормативы — подхват, таймеры реакции — и сколько часов они стоят по расчёту; какие нормативы пересматривались. -->
 
 ## Requesting resources with data
 
@@ -246,8 +236,6 @@ A request that works has three parts: data, consequence, options.
 I frame the conversation with management as a choice between those three, not as a plea for the first. Sometimes they pick the second, and that's a normal outcome: a resource request and a hiring request are different things. There is only one bad ending - "let's keep it as it is" with no change to the target: the decision then exists, but nobody owns its consequences.
 
 And the last thing that makes a request work: a review date. "We come back to this in a quarter and see whether the shortfall moved" is part of the decision, not a courtesy. Without it the conversation ends in a yes or a no, and six months later it restarts from zero with the same emotions.
-
-<!-- вилка: свой расчёт и пример запроса — что было на входе, какие варианты предложены, что выбрало руководство. -->
 
 The capacity formula doesn't make a lead stronger and doesn't remove difficult conversations. It does something else: it turns load into a subject of management. The next article in the series is about agreeing with neighboring teams so that part of this volume never reaches support at all: [interactions without a matrix](/en/blog/lead/support-lead-interaction-matrix/) rest on personal deals and memory.
 
@@ -330,8 +318,6 @@ flowchart TD
 
 על עונתיות בנפרד. שיא החופשות ידוע בינואר, ובכל שנה העומס ביולי נראה כמו הפתעה. לוח זמינות לשנים עשר חודש הוא הדרך היחידה לראות את השפל מראש ולבחור: להזיז יוזמות, להביא משאב זמני או להזהיר בכנות לגבי המועדים.
 
-<!-- вилка: свой календарь доступности — как считаются отпуска, проектные обязательства и потери на переключение, какой коэффициент потерь получился по сверке. -->
-
 ## תקנים בתוך החישוב
 
 תקנים פנימיים הם החלק שקל לשכוח, מפני שהם לא על נפח אלא על צורת השירות.
@@ -343,8 +329,6 @@ flowchart TD
 הראשונה: תקן וכושר נשיאה הם גדלים קשורים, ואחד מהם צריך לזוז. אם השעות חסרות, יש בדיוק שתי אפשרויות — להוסיף שעות או לשנות את התקן. הבטחה לשמור על התקן בלי השעות מתקיימת בגבורה של אנשים מסוימים, וגבורה היא לא משאב: היא לא מתרחבת ולקראת סופה באה שחיקה.
 
 השנייה: החישוב מראה אילו תקנים הם היקרים ביותר. לפעמים מתברר שטיימר תגובה מחמיר לכל סוגי הפניות עולה יותר מכל שאר השירות — וצמצום התקן לקטגוריות קריטיות משחרר שעות בלי גיוס ובלי אובדן איכות במקום שבו האיכות באמת נחוצה.
-
-<!-- вилка: ваши нормативы — подхват, таймеры реакции — и сколько часов они стоят по расчёту; какие нормативы пересматривались. -->
 
 ## בקשת משאבים לפי נתונים
 
@@ -363,7 +347,5 @@ flowchart TD
 את השיחה עם ההנהלה אני בונה כבחירה מבין השלוש, לא כבקשה שבעד הראשונה. לפעמים בוחרים בשנייה, וזו תוצאה סבירה: בקשת משאבים ובקשת גיוס הן דברים שונים. סוף רע יש רק אחד — "נשאיר כמו שזה" בלי שינוי התקן: אז ההחלטה קיימת, אבל האחריות עליה לא נרשמה באף מקום.
 
 והדבר האחרון שהופך בקשה לעובדת: תאריך בחינה. "נחזור לזה בעוד רבעון ונראה אם המחסור זז" הוא חלק מההחלטה ולא נימוס. בלעדיו השיחה נגמרת בכן או בלא, ובעוד חצי שנה היא מתחילה מאפס ועם אותן רגשות.
-
-<!-- вилка: свой расчёт и пример запроса — что было на входе, какие варианты предложены, что выбрало руководство. -->
 
 נוסחת כושר הנשיאה לא הופכת את מנהל התמיכה לחזק יותר ולא מבטלת שיחות לא נעימות. היא עושה משהו אחר: היא הופכת עומס לנושא לניהול. המאמר הבא בסדרה — על איך מסכמים עם צוותים שכנים שחלק מהנפח הזה בכלל לא יגיע לתמיכה: [אינטראקציות בלי מטריצה](/he/blog/lead/support-lead-interaction-matrix/) נשענות על הסדרים אישיים ועל זיכרון.

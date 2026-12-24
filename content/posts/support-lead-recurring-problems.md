@@ -59,8 +59,6 @@ flowchart TD
 
 Обратная стрелка — главное отличие записи от тикета: пока причина не исправлена, запись живёт и продолжает приносить пользу.
 
-<!-- вилка: как у вас работает правило трёх — кто замечает повторы, где ведётся список, что было до него. -->
-
 ## Анатомия записи о проблеме
 
 Запись — короткий документ, который живёт дольше любого обращения и читается теми, кто не участвовал в разборе. В ней шесть блоков: причина, владелец, масштаб, обходной путь, ссылка на статью КБ и путь в продукт. Ломаются обычно на двух.
@@ -69,23 +67,17 @@ flowchart TD
 
 **Владелец.** Имя, а не команда. Владелец не обязан чинить сам: у него есть полномочия решать, что делать с проблемой, и он помнит контекст. Запись без владельца — тот же тикет, только длиннее.
 
-<!-- вилка: пример вашей записи о проблеме — причина, владелец, обходной путь, чем закончилась. -->
-
 ## Что даёт владелец
 
 С владельцем у проблемы появляется будущее. В записи хранится проверенный обходной путь с границей «до какого момента он верен», и клиент получает одинаковый ответ от любого инженера. Лиду не приходится заново возвращаться к каждой повторной проблеме: решение принято один раз. А список активных проблем с владельцами и статусами честнее графика закрытых заявок отвечает руководству на вопрос «что происходит в поддержке».
 
 Владельца стоит брать из поддержки, а не из продукта: он знает клиентов и обход, решает в своих границах и держит проблему в поле зрения. У продукта другой ритм, и запись с владельцем оттуда умирает.
 
-<!-- вилка: сколько активных записей у вас одновременно и почему именно столько. -->
-
 ## Мост в продукт
 
 Запись живёт в поддержке, а решение лежит в продукте; без моста запись превращается в вечный обходной путь. Мост собирается из того, что уже есть в записи: причина, масштаб, обход. Из этого получается карточка для продукта — о ней в статье [«Карточка проблемы для продукта, которую не закрыть без статуса»](/ru/blog/lead/support-lead-problem-card/).
 
 Ключевое правило: запись не закрывается по факту «мы отправили». Она закрывается, когда у неё есть внешний статус — принято в работу, отклонено с причиной, запланировано на версию. Отсутствие статуса — тоже статус, и его надо называть вслух на разборе.
-
-<!-- вилка: пример пути от тикетов до карточки в продукте — что отправили, что ответили, чем закончилось. -->
 
 Сам список проблем живёт не в голове лида и не в чате, а там, где его видит любой инженер до того, как начнёт разбирать очередное похожее обращение.
 
@@ -131,8 +123,6 @@ flowchart TD
 
 The backward arrow is what sets a record apart from a ticket: until the cause is fixed, the record lives and keeps paying off.
 
-<!-- вилка: как у вас работает правило трёх — кто замечает повторы, где ведётся список, что было до него. -->
-
 ## The anatomy of a problem record
 
 A record is a short document that outlives any single request and is read by people who took no part in the analysis. It has six blocks: cause, owner, scale, workaround, a link to the KB article, and the route to product. Records usually break on two of them.
@@ -141,23 +131,17 @@ A record is a short document that outlives any single request and is read by peo
 
 **Owner.** A name, not a team. The owner doesn't have to fix things personally: they have the authority to decide what happens to the problem, and they remember the context. A record without an owner is the same ticket, only longer.
 
-<!-- вилка: пример вашей записи о проблеме — причина, владелец, обходной путь, чем закончилась. -->
-
 ## What an owner gives you
 
 With an owner the problem acquires a future. The record holds a verified workaround with the boundary "until when it holds", and the client gets the same answer from any engineer. The lead doesn't have to return to each recurring problem anew: the decision is made once. And a list of active problems with owners and statuses answers management's "what is happening in support" more honestly than a chart of closed tickets.
 
 The owner is better taken from support than from product: they know the clients and the workaround, decide within their own boundaries and keep the problem in sight. Product has a different rhythm, and a record owned from there dies.
 
-<!-- вилка: сколько активных записей у вас одновременно и почему именно столько. -->
-
 ## A bridge into product
 
 The record lives in support while the solution lives in product; without a bridge the record turns into a permanent workaround. The bridge is built from what the record already holds: cause, scale, workaround. That becomes a card for product — covered in ["A problem card for product that won't close without a status"](/en/blog/lead/support-lead-problem-card/).
 
 The key rule: a record doesn't close on "we sent it". It closes when it has an external status — accepted for work, rejected with a reason, scheduled for a version. No status is also a status, and it has to be said out loud at the review.
-
-<!-- вилка: пример пути от тикетов до карточки в продукте — что отправили, что ответили, чем закончилось. -->
 
 The list of problems itself lives not in the lead's head or a chat but where any engineer sees it before starting on the next similar request.
 
@@ -203,8 +187,6 @@ flowchart TD
 
 החץ האחורי הוא מה שמבדיל רשומה מפנייה: כל עוד הסיבה לא תוקנה, הרשומה חיה וממשיכה להועיל.
 
-<!-- вилка: как у вас работает правило трёх — кто замечает повторы, где ведётся список, что было до него. -->
-
 ## אנטומיה של רשומת תקלה
 
 רשומה היא מסמך קצר שחי יותר מכל פנייה ונקרא על ידי אנשים שלא השתתפו בפירוק. יש בה שישה בלוקים: סיבה, בעלים, היקף, מעקף, קישור למאמר בבסיס הידע ומסלול למוצר. רשומות נשברות בדרך כלל על שניים מהם.
@@ -213,22 +195,16 @@ flowchart TD
 
 **בעלים.** שם ולא צוות. הבעלים לא חייב לתקן בעצמו: יש לו סמכות להחליט מה קורה עם התקלה, והוא זוכר את ההקשר. רשומה בלי בעלים היא אותה פנייה, רק ארוכה יותר.
 
-<!-- вилка: пример вашей записи о проблеме — причина, владелец, обходной путь, чем закончилась. -->
-
 ## מה נותן הבעלים
 
 עם בעלים יש לתקלה עתיד. ברשומה נשמר מעקף שנבדק, עם גבול "עד מתי הוא תקף", והלקוח מקבל אותה תשובה מכל מוקדן. מנהל התמיכה לא צריך לחזור מחדש לכל תקלה חוזרת: ההחלטה מתקבלת פעם אחת. ורשימת תקלות פעילות עם בעלים וסטטוסים עונה לשאלת ההנהלה "מה קורה בתמיכה" ביושר רב יותר מגרף הפניות הסגורות.
 
 עדיף לקחת את הבעלים מהתמיכה ולא מהמוצר: הוא מכיר את הלקוחות ואת המעקף, מחליט בגבולות שלו ומחזיק את התקלה בשדה הראייה. למוצר קצב אחר, ורשומה שהבעלים שלה משם — מתה.
 
-<!-- вилка: сколько активных записей у вас одновременно и почему именно столько. -->
-
 ## גשר למוצר
 
 הרשומה חיה בתמיכה והפתרון נמצא במוצר; בלי גשר הרשומה הופכת למעקף נצחי. הגשר נבנה ממה שכבר יש ברשומה: סיבה, היקף, מעקף. מזה נוצר כרטיס למוצר — עליו במאמר ["כרטיס בעיה למוצר שאי אפשר לסגור בלי סטטוס"](/he/blog/lead/support-lead-problem-card/).
 
 הכלל המרכזי: רשומה לא נסגרת על "שלחנו". היא נסגרת כשיש לה סטטוס חיצוני — התקבל לעבודה, נדחה עם סיבה, תוכנן לגרסה. גם היעדר סטטוס הוא סטטוס, וצריך לומר אותו בקול בניתוח.
-
-<!-- вилка: пример пути от тикетов до карточки в продукте — что отправили, что ответили, чем закончилось. -->
 
 רשימת התקלות עצמה לא חיה בראש של מנהל התמיכה ולא בצ'אט, אלא במקום שבו כל מוקדן רואה אותה לפני שהוא מתחיל לפרק פנייה דומה.

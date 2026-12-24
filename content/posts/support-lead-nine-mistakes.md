@@ -2,6 +2,7 @@
 slug: support-lead-nine-mistakes
 view: leader
 date: 2027-01-09
+draft: true
 tags: [team-leadership, support-management]
 series: support-strategy
 part: 25
@@ -41,8 +42,6 @@ translations:
 | Перегрузка вместо расчёта | На каждой планёрке «мы перегружены», и ни одной формулы | Расчёт мощности и запрос ресурса по данным, с альтернативами |
 | Одноточечная зависимость | Отпуск одного человека — инцидент, уход — катастрофа | Норматив подхвата, второй носитель каждого навыка, аудит живучести |
 
-<!-- вилка: сверьте формулировки с §9 годового плана и добавьте 1–2 ошибки, которые встречались именно у вас. -->
-
 Если присмотреться, девять ошибок делятся на три семейства, и каждое закрывается своим типом работы.
 
 ```mermaid
@@ -66,8 +65,6 @@ mindmap
 
 И ещё одна общая черта: антидот не действие, а привычка. Выгрузка из трекера сделана один раз — это не точка А, а любопытство. Списки границ составлены один раз — это не границы, а документ, который устарел через месяц. Ошибки возвращаются каждый раз, когда сервис меняет масштаб, а привычка — то, что удерживает их за дверью.
 
-<!-- вилка: какие из девяти ошибок вы совершали и что помогло конкретно вам. -->
-
 ## Годовой обзор план/факт
 
 Годовой отчёт я понимаю не как презентацию достижений, а как сверку. В нём по каждому результату года видны четыре вещи: что планировали, что показал факт, чем объясняется расхождение и что из этого следует для следующего года. Если четвёртого пункта нет, отчёт превращается в исторический документ.
@@ -78,8 +75,6 @@ mindmap
 - **Числа из трекера, а не из памяти.** Отчёт, собранный по воспоминаниям о тяжёлых месяцах, всегда рассказывает более драматичную историю, чем было.
 - **Расхождение объясняется системой, а не людьми.** «Не хватило мощности», «цель была поставлена до измерения», «инициатива не имела критерия готовности» — это объяснения, с которыми можно работать. «Команда не вытянула» — нет.
 - **Несбывшееся в отчёте есть.** Отчёт без провалов читается как отчёт, в котором их спрятали, и обесценивает всё остальное.
-
-<!-- вилка: ваши результаты года — 3–5 показателей с планом и фактом и объяснением расхождения. -->
 
 Отчёт, который собирается за один вечер в конце декабря, почти всегда получается или хвалебным, или паническим — зависит от того, каким был последний месяц. Поэтому я собираю его по кускам в течение года: каждый квартальный обзор добавляет свой блок, и в декабре остаётся только свести их и написать выводы. Побочная выгода важнее: квартальная сверка показывает расхождение тогда, когда ещё можно что-то изменить, а не тогда, когда уже поздно.
 
@@ -101,8 +96,6 @@ flowchart TD
 ```
 
 Практически это выглядит скромнее, чем звучит. В план следующего года входит не больше четырёх-пяти результатов, у каждого есть владелец, срок и способ проверки. Всё, что не попало, живёт в списке «не сейчас» — и это нормально: план из четырёх пунктов, доведённых до конца, меняет сервис сильнее, чем план из девятнадцати, из которых не закрылся ни один.
-
-<!-- вилка: что вошло в ваш план следующего года и от какого факта вы отсчитывались. -->
 
 ## Что делать с несбывшимся
 
@@ -129,8 +122,6 @@ flowchart TD
 4. **Перенос без условия — это отмена.** Если пункт переехал в следующий год, у него есть новый срок и новое условие; без них он переехал не в план, а в привычку.
 
 И последнее правило этого раздела: разбор несбывшегося ведётся без имён. Как только в объяснении появляется конкретный человек, обсуждение перестаёт быть про систему: остальные начинают защищаться, а причины, которые действительно важно было найти, исчезают из разговора. Имена в такой разбор не входят ни в каком виде — включая своё.
-
-<!-- вилка: 2–3 пункта своего года, которые не сбылись, — что именно решили с каждым. -->
 
 ## Финал серии
 
@@ -205,8 +196,6 @@ This article closes the series, so it has two jobs. First, to present the nine m
 | Overload instead of calculation | Every stand-up says "we're overloaded" and there's not one formula | A capacity calculation and a resource request backed by data, with alternatives |
 | A single point of dependency | One person's vacation is an incident, their departure a catastrophe | A pickup norm, a second holder of every skill, a resilience audit |
 
-<!-- вилка: сверьте формулировки с §9 годового плана и добавьте 1–2 ошибки, которые встречались именно у вас. -->
-
 Look closely and the nine mistakes fall into three families, each closed by its own kind of work.
 
 ```mermaid
@@ -230,8 +219,6 @@ Measurement is about not knowing where we count from. Execution is about taking 
 
 One more shared feature: an antidote is a habit, not an action. A tracker export done once isn't a baseline, it's curiosity. Boundary lists written once aren't boundaries, they're a document that went stale in a month. The mistakes come back every time the service changes scale, and the habit is what keeps them outside the door.
 
-<!-- вилка: какие из девяти ошибок вы совершали и что помогло конкретно вам. -->
-
 ## The plan-versus-actual annual review
 
 I understand the annual report not as a presentation of achievements but as a reconciliation. For every result of the year it shows four things: what was planned, what the facts showed, what explains the gap, and what follows from it for next year. Without the fourth item, the report becomes a historical document.
@@ -242,8 +229,6 @@ The report's structure mirrors the year's: first the base frame (results, bounda
 - **Numbers from the tracker, not from memory.** A report assembled from memories of hard months always tells a more dramatic story than what happened.
 - **A gap is explained by the system, not by people.** "We lacked capacity", "the goal was set before the measurement", "the initiative had no definition of done" are explanations you can work with. "The team didn't deliver" is not.
 - **What didn't happen is in the report.** A report without failures reads as a report where they were hidden, and it devalues everything else in it.
-
-<!-- вилка: ваши результаты года — 3–5 показателей с планом и фактом и объяснением расхождения. -->
 
 A report assembled in one evening at the end of December almost always comes out either triumphant or panicky, depending on what the last month looked like. So I assemble it in pieces across the year: each quarterly review adds its block, and in December all that's left is to merge them and write the conclusions. The side benefit matters more: a quarterly reconciliation shows the gap while you can still do something about it, not after.
 
@@ -265,8 +250,6 @@ flowchart TD
 ```
 
 In practice this looks more modest than it sounds. Next year's plan holds no more than four or five results, each with an owner, a deadline, and a way to verify it. Everything that didn't make it lives on a "not now" list — and that's fine: a plan of four items carried to the end changes a service more than a plan of nineteen where not one closed.
-
-<!-- вилка: что вошло в ваш план следующего года и от какого факта вы отсчитывались. -->
 
 ## What to do with what didn't happen
 
@@ -293,8 +276,6 @@ The rules here:
 4. **Carrying over without a condition is canceling.** If an item moved to next year, it has a new deadline and a new condition; without them it moved not into the plan but into a habit.
 
 And the last rule of this section: the review of what didn't happen is held without names. The moment a specific person appears in the explanation, the discussion stops being about the system: everyone else starts defending themselves, and the causes that actually mattered disappear from the conversation. Names do not belong in such a review in any form — including your own.
-
-<!-- вилка: 2–3 пункта своего года, которые не сбылись, — что именно решили с каждым. -->
 
 ## Series finale
 
@@ -369,8 +350,6 @@ Thank you for reading to the end: a lead's year is built not from methods but fr
 | עומס במקום חישוב | בכל ישיבת צוות "אנחנו עמוסים", ואין אף נוסחה | חישוב כושר נשיאה ופנייה למשאבים לפי נתונים, עם חלופות |
 | תלות בנקודה אחת | חופשה של אדם אחד היא תקלה, עזיבה — אסון | תקן איסוף, מחזיק שני לכל כישור וביקורת עמידות |
 
-<!-- вилка: сверьте формулировки с §9 годового плана и добавьте 1–2 ошибки, которые встречались именно у вас. -->
-
 אם מסתכלים מקרוב, תשע הטעויות מתחלקות לשלוש משפחות, וכל אחת נסגרת בסוג עבודה משלה.
 
 ```mermaid
@@ -394,8 +373,6 @@ mindmap
 
 ועוד תכונה משותפת: תרופה היא הרגל ולא פעולה. ייצוא אחד מהמערכת אינו נקודת התחלה אלא סקרנות. רשימות גבולות שנכתבו פעם אחת אינן גבולות אלא מסמך שהתיישן תוך חודש. הטעויות חוזרות בכל פעם שהשירות משנה היקף, וההרגל הוא מה שמחזיק אותן מחוץ לדלת.
 
-<!-- вилка: какие из девяти ошибок вы совершали и что помогло конкретно вам. -->
-
 ## סקירת תוכנית מול ביצוע
 
 את הדוח השנתי אני מבין לא כמצגת הישגים אלא כהצלבת נתונים. בו, לכל תוצאה של השנה, רואים ארבעה דברים: מה תוכנן, מה הראו העובדות, מה מסביר את הפער ומה נובע מזה לשנה הבאה. בלי הסעיף הרביעי הדוח הופך למסמך היסטורי.
@@ -406,8 +383,6 @@ mindmap
 - **מספרים מהמערכת, לא מהזיכרון.** דוח שנאסף מזכרונות של חודשים קשים תמיד מספר סיפור דרמטי יותר ממה שהיה.
 - **פער מוסבר על ידי המערכת, לא על ידי אנשים.** "לא היה כוח אדם", "המטרה נקבעה לפני המדידה", "ליוזמה לא היה קריטריון סיום" — אלה הסברים שאפשר לעבוד איתם. "הצוות לא עמד בזה" — לא.
 - **מה שלא קרה נמצא בדוח.** דוח בלי כישלונות נקרא כדוח שבו הסתירו אותם, והוא מבטל את כל השאר.
-
-<!-- вилка: ваши результаты года — 3–5 показателей с планом и фактом и объяснением расхождения. -->
 
 דוח שנאסף בערב אחד בסוף דצמבר יוצא כמעט תמיד או מהלל או בהול — תלוי איך היה החודש האחרון. לכן אני אוסף אותו בחלקים במשך השנה: כל סקירה רבעונית מוסיפה את הבלוק שלה, ובדצמבר נשאר רק לאחד אותן ולכתוב את המסקנות. התועלת הצדדית חשובה יותר: סקירה רבעונית מראה את הפער כשעוד אפשר לעשות משהו, ולא אחרי.
 
@@ -429,8 +404,6 @@ flowchart TD
 ```
 
 בפועל זה נראה צנוע יותר ממה שזה נשמע. לתוכנית של השנה הבאה נכנסים לא יותר מארבע־חמש תוצאות, ולכל אחת יש בעלים, מועד ודרך בדיקה. כל מה שלא נכנס חי ברשימת "לא עכשיו" — וזה בסדר: תוכנית של ארבעה סעיפים שהושלמו משנה את השירות יותר מאשר תוכנית של תשעה־עשר שאף אחד מהם לא נסגר.
-
-<!-- вилка: что вошло в ваш план следующего года и от какого факта вы отсчитывались. -->
 
 ## מה עושים עם מה שלא קרה
 
@@ -457,8 +430,6 @@ flowchart TD
 4. **העברה בלי תנאי היא ביטול.** אם סעיף עבר לשנה הבאה, יש לו מועד חדש ותנאי חדש; בלי אלה הוא עבר לא לתוכנית אלא להרגל.
 
 והכלל האחרון של הסעיף: הניתוח של מה שלא קרה מתנהל בלי שמות. ברגע שנכנס הסבר עם אדם מסוים, הדיון מפסיק להיות על המערכת: האחרים מתחילים להתגונן, והסיבות שבאמת היה חשוב למצוא נעלמות מהשיחה. שמות לא נכנסים לניתוח כזה בשום צורה — כולל השם שלכם.
-
-<!-- вилка: 2–3 пункта своего года, которые не сбылись, — что именно решили с каждым. -->
 
 ## סיום הסדרה
 

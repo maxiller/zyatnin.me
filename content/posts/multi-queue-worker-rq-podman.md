@@ -38,7 +38,7 @@ queues:
   telegram:
     image: localhost/tg-worker:latest
     command: [<span class="str">"python"</span>, <span class="str">"tg_task.py"</span>]
-podman_args: []</code></pre>
+    podman_args: []</code></pre>
 
 <h2>RoundRobinWorker</h2>
 <p>Стандартный RQ Worker обрабатывает очереди по приоритету — первая очередь всегда имеет преимущество. Для равномерного распределения нагрузки мы используем кастомный RoundRobinWorker:</p>
@@ -50,7 +50,7 @@ podman_args: []</code></pre>
     <span class="kw">def</span> <span class="fn">reorder_queues</span>(self, reference_queue):
         <span class="cm"># Ротация очередей после каждой задачи</span>
         pos = self.queues.index(reference_queue)
-self.queues = self.queues[pos+<span class="num">1</span>:] + self.queues[:pos+<span class="num">1</span>]</code></pre>
+        self.queues = self.queues[pos+<span class="num">1</span>:] + self.queues[:pos+<span class="num">1</span>]</code></pre>
 
 <h2>Функция run_container_task</h2>
 <p>Центральная функция диспетчеризации принимает данные задачи и запускает соответствующий контейнер. Данные передаются через stdin в формате JSON, результат читается из stdout:</p>
@@ -76,7 +76,7 @@ self.queues = self.queues[pos+<span class="num">1</span>:] + self.queues[:pos+<s
     <span class="kw">if</span> result.returncode != <span class="num">0</span>:
         <span class="kw">raise</span> RuntimeError(result.stderr.decode())
 
-<span class="kw">return</span> json.loads(result.stdout)</code></pre>
+    <span class="kw">return</span> json.loads(result.stdout)</code></pre>
 
 <h2>Передача данных через stdin/stdout</h2>
 <p>Выбор stdin/stdout для обмена данными неслучаен. Этот подход обеспечивает полную изоляцию: контейнеру не нужен доступ к файловой системе или сети для получения задания. JSON-сериализация обеспечивает совместимость между различными языками и фреймворками внутри контейнеров.</p>
@@ -111,7 +111,7 @@ queues:
   telegram:
     image: localhost/tg-worker:latest
     command: [<span class="str">"python"</span>, <span class="str">"tg_task.py"</span>]
-podman_args: []</code></pre>
+    podman_args: []</code></pre>
 
 <h2>RoundRobinWorker</h2>
 <p>The standard RQ Worker processes queues by priority: the first queue always takes precedence. To spread the load evenly, we use a custom RoundRobinWorker:</p>
@@ -123,7 +123,7 @@ podman_args: []</code></pre>
     <span class="kw">def</span> <span class="fn">reorder_queues</span>(self, reference_queue):
         <span class="cm"># Rotate the queues after each task</span>
         pos = self.queues.index(reference_queue)
-self.queues = self.queues[pos+<span class="num">1</span>:] + self.queues[:pos+<span class="num">1</span>]</code></pre>
+        self.queues = self.queues[pos+<span class="num">1</span>:] + self.queues[:pos+<span class="num">1</span>]</code></pre>
 
 <h2>The run_container_task Function</h2>
 <p>The central dispatching function takes the task data and launches the corresponding container. Data is passed via stdin as JSON, and the result is read from stdout:</p>
@@ -149,7 +149,7 @@ self.queues = self.queues[pos+<span class="num">1</span>:] + self.queues[:pos+<s
     <span class="kw">if</span> result.returncode != <span class="num">0</span>:
         <span class="kw">raise</span> RuntimeError(result.stderr.decode())
 
-<span class="kw">return</span> json.loads(result.stdout)</code></pre>
+    <span class="kw">return</span> json.loads(result.stdout)</code></pre>
 
 <h2>Data Passing via stdin/stdout</h2>
 <p>The choice of stdin/stdout for data exchange is deliberate. This approach ensures complete isolation: the container doesn't need filesystem or network access to receive its assignment. JSON serialization ensures compatibility between different languages and frameworks inside containers.</p>
@@ -184,7 +184,7 @@ queues:
   telegram:
     image: localhost/tg-worker:latest
     command: [<span class="str">"python"</span>, <span class="str">"tg_task.py"</span>]
-podman_args: []</code></pre>
+    podman_args: []</code></pre>
 
 <h2>RoundRobinWorker</h2>
 <p>ה-Worker הרגיל של RQ מעבד תורים לפי עדיפות: התור הראשון תמיד קודם. כדי לחלק את העומס באופן שווה אנחנו משתמשים ב-RoundRobinWorker משלנו:</p>
@@ -196,7 +196,7 @@ podman_args: []</code></pre>
     <span class="kw">def</span> <span class="fn">reorder_queues</span>(self, reference_queue):
         <span class="cm"># סבב בין התורים אחרי כל משימה</span>
         pos = self.queues.index(reference_queue)
-self.queues = self.queues[pos+<span class="num">1</span>:] + self.queues[:pos+<span class="num">1</span>]</code></pre>
+        self.queues = self.queues[pos+<span class="num">1</span>:] + self.queues[:pos+<span class="num">1</span>]</code></pre>
 
 <h2>הפונקציה run_container_task</h2>
 <p>פונקציית הניתוב המרכזית מקבלת את נתוני המשימה ומפעילה את הקונטיינר המתאים. הנתונים מועברים דרך stdin בפורמט JSON, והתוצאה נקראת מ-stdout:</p>
@@ -222,7 +222,7 @@ self.queues = self.queues[pos+<span class="num">1</span>:] + self.queues[:pos+<s
     <span class="kw">if</span> result.returncode != <span class="num">0</span>:
         <span class="kw">raise</span> RuntimeError(result.stderr.decode())
 
-<span class="kw">return</span> json.loads(result.stdout)</code></pre>
+    <span class="kw">return</span> json.loads(result.stdout)</code></pre>
 
 <h2>העברת נתונים דרך stdin/stdout</h2>
 <p>הבחירה ב-stdin/stdout לא מקרית. הגישה הזאת מבטיחה בידוד מלא: הקונטיינר לא צריך גישה למערכת הקבצים או לרשת כדי לקבל את המשימה. סריאליזציה ל-JSON שומרת על תאימות בין שפות ו-frameworks שונים בתוך הקונטיינרים.</p>

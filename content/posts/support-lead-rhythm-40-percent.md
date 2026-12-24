@@ -33,8 +33,6 @@ translations:
 
 Из такого расклада видны две вещи. Половина строк — не работа лида, а работа, которую некому было взять. И ритуалов в нём нет отдельной строкой: обзор очереди превращается в разбор конкретной заявки, а встреча один на один — в статус по проекту. Ритуал, съеденный по дороге, не оставляет следа.
 
-<!-- вилка: свой расклад недели — 4–6 категорий и их доли. -->
-
 Если вести записи не хочется, есть косвенные признаки: календарь плотный, а вспомнить решение про качество за прошлую неделю невозможно; инженеры приносят проблемы, когда они уже случились; отчёт руководству собирается из переписки в последний вечер. Каждый из них значит одно: ритуалы стали тем, что делают, если останется время.
 
 Свободный слот в календаре не пустует — он заполняется входящим:
@@ -99,8 +97,6 @@ flowchart TD
 | Откуда берётся время сверх бюджета | Из изменений и людей | Ниоткуда: бюджет не растёт |
 | Что происходит в отпуске лида | Очередь встаёт | Ритуалы выполняет второй человек |
 
-<!-- вилка: своё расписание ритуалов — дни, длительность, кто подстраховывает в отпуске. -->
-
 И последнее: ритм, который держится только на вас, — ещё одна форма одноточечного риска. В расписании ритуалов сразу стоит записать второго человека: кто ведёт обзор очереди, собирает статус и читает выборку, когда вас нет. Проверка простая — уйдите в отпуск и посмотрите, что выжило.
 
 Правило 40 % не про то, чтобы работать меньше. Управление имеет цену, и её лучше платить регулярно небольшими порциями, чем однажды обнаружить, что год прошёл в диспетчеризации.
@@ -120,8 +116,6 @@ So my yearly plan carries a constraint: mandatory rituals take no more than 40% 
 Don't count from memory: by Friday it will serve up a week of fires and erase the four hours of meetings where you said nothing. At the end of each day I wrote three or four words on where the day went, and at the end of the week sorted them into categories: fires, team questions, approvals, other people's meetings, reports, and the thing the role exists for.
 
 Two things show up in that breakdown. Half the lines aren't a lead's work, but work nobody else picked up. And the rituals have no line of their own: the queue review turns into a dig into one ticket, the one-on-one into a project status. A ritual eaten along the way leaves no trace.
-
-<!-- вилка: свой расклад недели — 4–6 категорий и их доли. -->
 
 If you don't want to keep records, there are indirect signs: the calendar is packed, yet you can't recall a single quality decision from last week; engineers bring you problems after they've happened; the report to management gets assembled from chat history on the last evening. Each means the same thing: the rituals became what you do if there's time left.
 
@@ -187,8 +181,6 @@ The difference between a week with the rule and without it isn't how much gets d
 | Where over-budget time comes from | From change and from people | Nowhere: the budget doesn't grow |
 | What happens during the lead's vacation | The queue stalls | A second person runs the rituals |
 
-<!-- вилка: своё расписание ритуалов — дни, длительность, кто подстраховывает в отпуске. -->
-
 One last thing: a rhythm that rests only on you is another single point of failure. Write a second person into the ritual schedule right away: who runs the queue review, assembles the status and reads the sample when you're away. The check is simple — go on vacation and see what survived.
 
 The 40% rule isn't about working less. Management has a price, and it's better paid regularly in small portions than discovered all at once when the year has gone on dispatching.
@@ -208,8 +200,6 @@ The 40% rule isn't about working less. Management has a price, and it's better p
 לא סופרים מהזיכרון: ביום שישי הוא יזכור שריפות וימחק ארבע שעות של פגישות שבהן שתקתם. בסוף כל יום רשמתי שלוש־ארבע מילים על מה שהלך היום, ובסוף השבוע מיינתי לקטגוריות: שריפות, שאלות הצוות, אישורים, פגישות של אחרים, דוחות, ומה שבשבילו התפקיד קיים.
 
 מהפירוק הזה רואים שני דברים. חצי מהשורות אינן עבודה של מנהל תמיכה, אלא עבודה שאף אחד אחר לא לקח. ולטקסים אין בו שורה משלהם: סקירת התור הופכת לבירור של פנייה אחת, והשיחה האחת־על־אחד — לסטטוס של פרויקט. טקס שנבלע לא משאיר עקבות.
-
-<!-- вилка: свой расклад недели — 4–6 категорий и их доли. -->
 
 אם לא בא לכם לתעד, יש סימנים עקיפים: היומן צפוף, אבל אי אפשר להיזכר בהחלטה אחת על איכות מהשבוע שעבר; מוקדנים מביאים בעיות אחרי שהן כבר קרו; הדוח להנהלה מורכב מהתכתבות בערב האחרון. המשמעות: הטקסים הפכו למה שעושים אם נשאר זמן.
 
@@ -274,8 +264,6 @@ flowchart TD
 | מה רואים ביום שישי | רשימת פניות סגורות | מה השתנה בכללים |
 | מנין בא זמן מעל התקציב | משינוי ומאנשים | משום מקום: התקציב לא גדל |
 | מה קורה בחופשה של מנהל התמיכה | התור נעצר | אדם שני מבצע את הטקסים |
-
-<!-- вилка: своё расписание ритуалов — дни, длительность, кто подстраховывает в отпуске. -->
 
 ודבר אחרון: קצב שנשען רק עליכם הוא עוד צורה של נקודת כשל יחידה. רשמו מיד אדם שני: מי מנהל את סקירת התור, מרכיב את הסטטוס וקורא את הדגימה כשאתם לא שם. הבדיקה פשוטה — צאו לחופשה ותראו מה שרד.
 

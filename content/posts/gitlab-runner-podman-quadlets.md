@@ -59,7 +59,7 @@ systemctl --user status gitlab-runner</code></pre>
   [runners.docker]
     image = <span class="str">"python:3.12-slim"</span>
     privileged = <span class="kw">false</span>
-volumes = [<span class="str">"/cache"</span>]</code></pre>
+    volumes = [<span class="str">"/cache"</span>]</code></pre>
 
 <h2>Примеры пайплайнов</h2>
 <p>Типичный CI-пайплайн для Python-проекта включает этапы: lint (ruff), test (pytest), build (podman build), deploy (push в реестр). Каждый этап выполняется в изолированном контейнере.</p>
@@ -115,7 +115,7 @@ systemctl --user status gitlab-runner</code></pre>
   [runners.docker]
     image = <span class="str">"python:3.12-slim"</span>
     privileged = <span class="kw">false</span>
-volumes = [<span class="str">"/cache"</span>]</code></pre>
+    volumes = [<span class="str">"/cache"</span>]</code></pre>
 
 <h2>Pipeline Examples</h2>
 <p>A typical CI pipeline for a Python project includes stages: lint (ruff), test (pytest), build (podman build), and deploy (push to registry). Each stage runs in an isolated container.</p>
@@ -171,7 +171,7 @@ systemctl --user status gitlab-runner</code></pre>
   [runners.docker]
     image = <span class="str">"python:3.12-slim"</span>
     privileged = <span class="kw">false</span>
-volumes = [<span class="str">"/cache"</span>]</code></pre>
+    volumes = [<span class="str">"/cache"</span>]</code></pre>
 
 <h2>דוגמאות ל-pipelines</h2>
 <p>pipeline טיפוסי לפרויקט Python כולל את השלבים lint (ruff),‏ test (pytest),‏ build (podman build) ו-deploy (push ל-registry). כל שלב רץ בקונטיינר מבודד.</p>

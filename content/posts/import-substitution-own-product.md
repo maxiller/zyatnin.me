@@ -2,6 +2,7 @@
 slug: import-substitution-own-product
 view: leader
 date: 2027-01-15
+draft: true
 tags: [product, team-leadership]
 translations:
   ru:

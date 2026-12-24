@@ -2,6 +2,7 @@
 slug: site-05-tags-as-navigation
 view: dev
 date: 2027-01-28
+draft: true
 tags: ["eleventy", "process"]
 series: site-build
 part: 5

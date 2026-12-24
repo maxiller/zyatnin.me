@@ -2,6 +2,7 @@
 slug: site-06-publication-gate
 view: dev
 date: 2027-02-01
+draft: true
 tags: ["automation", "ci-cd"]
 series: site-build
 part: 6

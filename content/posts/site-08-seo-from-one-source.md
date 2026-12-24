@@ -2,6 +2,7 @@
 slug: site-08-seo-from-one-source
 view: dev
 date: 2027-02-09
+draft: true
 tags: ["seo", "eleventy"]
 series: site-build
 part: 8

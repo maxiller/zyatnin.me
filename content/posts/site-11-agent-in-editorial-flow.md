@@ -2,6 +2,7 @@
 slug: site-11-agent-in-editorial-flow
 view: dev
 date: 2027-02-21
+draft: true
 tags: ["automation", "ci-cd", "process"]
 series: site-build
 part: 11

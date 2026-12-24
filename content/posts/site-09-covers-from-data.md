@@ -2,6 +2,7 @@
 slug: site-09-covers-from-data
 view: dev
 date: 2027-02-13
+draft: true
 tags: ["eleventy", "seo"]
 series: site-build
 part: 9

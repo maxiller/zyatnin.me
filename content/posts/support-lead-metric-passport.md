@@ -2,6 +2,7 @@
 slug: support-lead-metric-passport
 view: leader
 date: 2027-01-04
+draft: true
 tags: [kpi, process]
 series: support-strategy
 part: 23
@@ -65,8 +66,6 @@ flowchart TD
 
 Паспорт пишет тот, кто будет действовать по метрике, а не тот, кто её собирает. Изменения формулы и порогов фиксируются с датой и причиной — иначе через год цифра та же, а считается иначе.
 
-<!-- вилка: пример одного своего паспорта целиком — формула, источник, окно, владелец, порог, действие. -->
-
 ## Набор метрик серии
 
 Одна метрика отвечает на свой вопрос; только набор показывает, быстро ли мы отвечаем, качественно ли решаем, растёт ли знание и не выгорает ли команда.
@@ -84,8 +83,6 @@ flowchart TD
 
 Метрик должно быть меньше, чем действий: из десяти чисел на дашборде живых обычно два-три. А MTTA и MTTR считаются раздельно по критичности — общая средняя смешивает минуты и недели. CSAT не читается без охвата: удовлетворённость без доли ответивших — оценка тех, у кого было настроение отвечать.
 
-<!-- вилка: какие метрики у вас на дашборде сейчас, какие из них действительно живые и какие данные есть в трекере. -->
-
 ## Старт с трёх метрик
 
 Собрать всё сразу — путь в тот же музей, только быстрее. Рабочий старт — три метрики, по одной на вопрос:
@@ -95,8 +92,6 @@ flowchart TD
 3. **Знание или люди.** Доля решений по базе знаний либо eNPS — растёт ли система, а не только её пропускная способность.
 
 Три паспорта на страницу каждый, точка А по тем же правилам, пороги — договорённые с командой, а не спущенные сверху. Через месяц проверяю главное: было ли хотя бы одно решение по этим числам? Если нет — не тот порог или не тот владелец. Четвёртая метрика появляется только после того, как три проживут квартал.
-
-<!-- вилка: свои паспорта трёх–пяти метрик и текущие значения — что стало действием в первый квартал. -->
 
 Живая метрика меняет не отчёт, а поведение. Какие из этих механизмов переживут ваш отпуск, проверяет [аудит живучести](/ru/blog/lead/support-lead-resilience-audit/).
 
@@ -148,8 +143,6 @@ A passport is a page per metric without which it cannot be interpreted the same 
 
 The passport is written by whoever will act on the metric, not by whoever collects it. Changes to the formula and thresholds are recorded with a date and a reason — otherwise a year later the number is the same but is counted differently.
 
-<!-- вилка: пример одного своего паспорта целиком — формула, источник, окно, владелец, порог, действие. -->
-
 ## The series' set of metrics
 
 One metric answers its own question; only a set shows whether we answer fast, resolve well, grow knowledge and keep the team from burning out.
@@ -167,8 +160,6 @@ One metric answers its own question; only a set shows whether we answer fast, re
 
 There should be fewer metrics than actions: out of ten numbers on a dashboard, usually two or three are alive. And MTTA and MTTR are counted separately by severity — an overall average mixes minutes and weeks. CSAT cannot be read without coverage: satisfaction without the response rate is the rating of those who were in the mood to answer.
 
-<!-- вилка: какие метрики у вас на дашборде сейчас, какие из них действительно живые и какие данные есть в трекере. -->
-
 ## Starting with three metrics
 
 Collecting everything at once leads to the same museum, only faster. A working start is three metrics, one per question:
@@ -178,8 +169,6 @@ Collecting everything at once leads to the same museum, only faster. A working s
 3. **Knowledge or people.** The share of knowledge-base resolutions or eNPS — whether the system grows, not just its throughput.
 
 Three one-page passports, a point A measured by the same rules, thresholds agreed with the team rather than handed down. A month later I check the main thing: was at least one decision made on these numbers? If not, the threshold or the owner is wrong. A fourth metric appears only after the three have lived through a quarter.
-
-<!-- вилка: свои паспорта трёх–пяти метрик и текущие значения — что стало действием в первый квартал. -->
 
 A live metric changes behavior, not the report. Which of these mechanizms will survive your vacation is what a [resilience audit](/en/blog/lead/support-lead-resilience-audit/) checks.
 
@@ -231,8 +220,6 @@ flowchart TD
 
 את הדרכון כותב מי שיפעל לפי המדד, לא מי שאוסף אותו. שינויים בנוסחה ובספים נרשמים עם תאריך וסיבה — אחרת בעוד שנה המספר אותו מספר, אבל נספר אחרת.
 
-<!-- вилка: пример одного своего паспорта целиком — формула, источник, окно, владелец, порог, действие. -->
-
 ## סט המדדים של הסדרה
 
 כל מדד עונה על השאלה שלו; רק סט מראה אם אנחנו עונים מהר, פותרים טוב, מגדילים את הידע ולא שורפים את הצוות.
@@ -250,8 +237,6 @@ flowchart TD
 
 מדדים צריכים להיות פחות מפעולות: מתוך עשרה מספרים בדאשבורד, חיים בדרך כלל שניים־שלושה. ואת MTTA ו־MTTR סופרים בנפרד לפי חומרה — ממוצע כללי מערבב דקות ושבועות. ואת CSAT אי אפשר לקרוא בלי כיסוי: שביעות רצון בלי שיעור המשיבים היא הציון של מי שהיה במצב רוח לענות.
 
-<!-- вилка: какие метрики у вас на дашборде сейчас, какие из них действительно живые и какие данные есть в трекере. -->
-
 ## להתחיל משלושה מדדים
 
 לאסוף הכול בבת אחת זו דרך לאותו מוזיאון, רק מהר יותר. התחלה שעובדת היא שלושה מדדים, אחד לכל שאלה:
@@ -261,7 +246,5 @@ flowchart TD
 3. **ידע או אנשים.** חלק הפתרונות עם הפניה למאמר או eNPS — האם המערכת גדלה, ולא רק התפוקה שלה.
 
 שלושה דרכונים של עמוד אחד, נקודת פתיחה שנמדדת באותם כללים, ספים שסוכמו עם הצוות ולא הונחתו מלמעלה. אחרי חודש אני בודק את העיקר: האם התקבלה לפחות החלטה אחת לפי המספרים האלה? אם לא — הסף לא נכון או הבעלים לא נכון. מדד רביעי נוסף רק אחרי ששלושת הראשונים שרדו רבעון.
-
-<!-- вилка: свои паспорта трёх–пяти метрик и текущие значения — что стало действием в первый квартал. -->
 
 מדד חי משנה התנהגות, לא דוח. אילו מהמנגנונים האלה ישרדו את החופשה שלכם — את זה בודקת [ביקורת עמידות](/he/blog/lead/support-lead-resilience-audit/).

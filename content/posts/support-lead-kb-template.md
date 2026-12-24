@@ -54,8 +54,6 @@ translations:
 - **Причина — механизм, а не ярлык.** «Просроченный сертификат на прокси» объясняет, почему помогло именно это решение, и позволяет узнать ту же причину в другом симптоме.
 - **Решение — шагами и с проверкой.** Последний шаг отвечает на вопрос «как понять, что получилось».
 
-<!-- вилка: ваши обязательные поля шаблона — что вы добавили к пяти блокам под свой продукт. -->
-
 ## Разобранный пример
 
 Шаблон легко принять на словах и трудно применить. Поэтому в обучении я показываю не пустой шаблон, а одну статью, разобранную до конца, — ту, на которую команда ссылается чаще всего: её читают в спешке, и ошибка формата в ней стоит дороже всего.
@@ -65,8 +63,6 @@ translations:
 - **Симптом и причина — разные вещи.** Поэтому статья находится по словам клиента, а не по названию технологии.
 - **Проверка результата отделена от шага.** «Перезапустить сервис» — шаг; «убедиться, что в журнале больше нет ошибки подключения» — проверка.
 - **Границы применимости названы.** Видно, в каком случае решение не поможет и что делать тогда.
-
-<!-- вилка: обезличенный реальный пример статьи КБ целиком по шаблону — одна статья из вашей базы, приведённая целиком. -->
 
 Разбор снимает и главный страх: по шаблону пишется быстрее, чем свободным текстом, потому что ответы на пять вопросов у автора уже есть.
 
@@ -79,8 +75,6 @@ translations:
 3. **Правки авторам.** Не переписать самому, а вернуть замечание: «в статье про VPN не хватает версии клиента, добавь, пожалуйста».
 
 Ключевое ограничение: кроме линии, у владельца не больше одной-двух задач. Если он одновременно «главный по базе» и «главный по эскалациям», база обрабатывается по остаточному принципу — то есть никогда. А решения о процессе, например требовать от команды отмечать полезность статей, остаются за лидом.
-
-<!-- вилка: частота ревизии и её формат — раз в неделю или раз в две, по какому списку, сколько времени занимает. -->
 
 Шаблон, разбор и владелец — три вещи, которые превращают черновики из тикетов в базу, которой пользуются.
 
@@ -121,8 +115,6 @@ Four rules on top of the table:
 - **Cause — a mechanizm, not a label.** "An expired certificate on the proxy" explains why this particular fix worked and lets the reader recognize the same cause behind a different symptom.
 - **Solution — as steps, with a check.** The last step answers "how do I know it worked".
 
-<!-- вилка: ваши обязательные поля шаблона — что вы добавили к пяти блокам под свой продукт. -->
-
 ## A worked example
 
 A template is easy to accept in words and hard to apply. So in training I show not an empty template but one article taken apart completely — the one the team references most often: everybody reads it in a hurry, and a format mistake there costs the most.
@@ -132,8 +124,6 @@ What a good example makes visible:
 - **Symptom and cause are different things.** That's why the article is found by the client's words rather than the name of the technology.
 - **The result check is separate from the step.** "Restart the service" is a step; "make sure the connection error is gone from the log" is a check.
 - **The limits of applicability are named.** You see in which case the solution won't help and what to do then.
-
-<!-- вилка: обезличенный реальный пример статьи КБ целиком по шаблону — одна статья из вашей базы, приведённая целиком. -->
 
 The example also removes the main fear: writing to the template is faster than free text, because the author already has the answers to the five questions.
 
@@ -146,8 +136,6 @@ The template solves structure but not time: articles age and get duplicated. In 
 3. **Edits handed back to authors.** Not rewriting personally but returning a remark: "the article about the VPN is missing the client version, please add it".
 
 The key constraint: besides the line, the owner has no more than one or two other duties. If they are both head of the base and head of escalations, the base gets handled on a leftover basis — that is, never. And process decisions, such as requiring the team to mark articles as helpful, stay with the lead.
-
-<!-- вилка: частота ревизии и её формат — раз в неделю или раз в две, по какому списку, сколько времени занимает. -->
 
 The template, the example and the owner are the three things that turn drafts from tickets into a base people use.
 
@@ -188,8 +176,6 @@ The template, the example and the owner are the three things that turn drafts fr
 - **סיבה — מנגנון ולא תווית.** "תעודה שפג תוקפה בפרוקסי" מסבירה למה דווקא הפתרון הזה עזר ומאפשרת לזהות את אותה סיבה מאחורי תסמין אחר.
 - **פתרון — בצעדים ועם בדיקה.** הצעד האחרון עונה על השאלה "איך יודעים שזה הצליח".
 
-<!-- вилка: ваши обязательные поля шаблона — что вы добавили к пяти блокам под свой продукт. -->
-
 ## דוגמה מפורקת
 
 קל להסכים לתבנית במילים וקשה ליישם אותה. לכן בהדרכה אני מראה לא תבנית ריקה אלא מאמר אחד שמפורק עד הסוף — זה שהצוות מפנה אליו הכי הרבה: כולם קוראים אותו בחופזה, וטעות פורמט בו עולה הכי ביוקר.
@@ -199,8 +185,6 @@ The template, the example and the owner are the three things that turn drafts fr
 - **תסמין וסיבה הם שני דברים שונים.** לכן המאמר נמצא לפי המילים של הלקוח ולא לפי שם הטכנולוגיה.
 - **בדיקת התוצאה נפרדת מהצעד.** "להפעיל מחדש את השירות" הוא צעד; "לוודא שאין יותר שגיאת חיבור ביומן" היא בדיקה.
 - **גבולות התחולה נקראים בשמם.** רואים באיזה מקרה הפתרון לא יעזור ומה לעשות אז.
-
-<!-- вилка: обезличенный реальный пример статьи КБ целиком по шаблону — одна статья из вашей базы, приведённая целиком. -->
 
 הדוגמה גם מורידה את הפחד העיקרי: לפי תבנית כותבים מהר יותר מאשר בטקסט חופשי, כי התשובות לחמש השאלות כבר נמצאות אצל הכותב.
 
@@ -213,7 +197,5 @@ The template, the example and the owner are the three things that turn drafts fr
 3. **תיקונים חזרה לכותבים.** לא לשכתב בעצמו אלא להחזיר הערה: "במאמר על ה-VPN חסרה גרסת הלקוח, בבקשה תוסיף".
 
 המגבלה העיקרית: מעבר לקו, לבעל הבסיס אין יותר מאחת־שתיים משימות נוספות. אם הוא גם ראש הבסיס וגם ראש ההסלמות, הבסיס יטופל לפי מה שנשאר — כלומר אף פעם. והחלטות על התהליך, למשל לדרוש מהצוות לסמן מאמרים כמועילים, נשארות אצל מנהל התמיכה.
-
-<!-- вилка: частота ревизии и её формат — раз в неделю или раз в две, по какому списку, сколько времени занимает. -->
 
 התבנית, הדוגמה והבעלים — שלושה דברים שהופכים טיוטות מפניות לבסיס שמשתמשים בו.

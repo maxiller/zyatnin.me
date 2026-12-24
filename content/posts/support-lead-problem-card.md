@@ -2,6 +2,7 @@
 slug: support-lead-problem-card
 view: leader
 date: 2026-12-31
+draft: true
 tags: [process, product]
 series: support-strategy
 part: 22
@@ -60,15 +61,11 @@ translations:
 
 Одна карточка — одна проблема: если внутри три причины, не движется ни одна. В карточке нет оценок людей, и всё записанное проверяется по трекеру.
 
-<!-- вилка: поля своей карточки — как называется, где лежит, что реально заполняется, а что приходится вытаскивать руками. -->
-
 ## Ежеквартальный отчёт топ-причин
 
 Раз в квартал я собираю страницу с топ-причинами для того, кто распределяет приоритеты продукта. По каждой причине: карточка и формулировка, масштаб, цена для поддержки, тренд, статус и что просим. Тренд важнее абсолютного числа: медленно растущая проблема через два квартала станет главной.
 
 В отчёт попадают только карточки с данными, сортировка — по цене для поддержки, а блок «что уже сделано» обязателен: без него встреча превращается в перечень претензий и теряет союзников. По каждой строке прошлого квартала нужен статус, а не повтор резолюции. «Вот двадцать проблем» разбирать никто не будет; «вот пять, две просим взять в квартал, по остальным — решение об отсрочке» заканчивается результатом.
-
-<!-- вилка: формат своего отчёта — кому идёт, какой объём, что из него попало в план продукта. -->
 
 ## Статусы и эскалация молчания
 
@@ -94,13 +91,9 @@ flowchart TD
 
 Карточка не должна становиться оружием в споре о том, кто виноват в задержке: тогда продукт начинает защищаться, а не читать данные, и канал закрывается.
 
-<!-- вилка: как у вас устроены статусы — кто их ставит, сколько живёт карточка без ответа, был ли случай эскалации. -->
-
 ## Что меняется, когда карточки работают
 
 Приоритет продукта перестаёт зависеть от громкости последнего письма: у очереди появляются основания — число клиентов и цена обхода. Поддержка перестаёт быть единственным местом, где знают о проблеме: у неё появляется владелец на той стороне, а у лида — способ показать руководству, что происходит с потоком, не пересказывая заявки по одной. Через год видно, какие проблемы решены, какие закрыты отказом, — это сильнейший аргумент в разговоре о ресурсах. А инженер первой линии перестаёт писать в пустоту: его наблюдения становятся данными с номером и статусом.
-
-<!-- вилка: история одной карточки — от записи до решения продукта: что было в данных, какой аргумент сработал, что изменилось после. -->
 
 Чтобы числа, на которых стоят карточки, кто-то действительно использовал для решений, нужен [паспорт метрики](/ru/blog/lead/support-lead-metric-passport/).
 
@@ -147,15 +140,11 @@ Three fields are filled in wrong most often.
 
 One card, one problem: if there are three causes inside, none of them moves. No judgments of people, and everything written can be checked against the tracker.
 
-<!-- вилка: поля своей карточки — как называется, где лежит, что реально заполняется, а что приходится вытаскивать руками. -->
-
 ## The quarterly report of top causes
 
 Once a quarter I put together a page of top causes for whoever sets product priorities. For each cause: the card and its wording, scale, cost to support, trend, status and what we ask for. The trend matters more than the absolute number: a slowly growing problem becomes the main one in two quarters.
 
 Only cards with data make it into the report, it is sorted by cost to support, and a "what has already been done" block is mandatory: without it the meeting becomes a list of grievances and loses allies. Every line from the previous quarter needs a status, not a repeated resolution. Nobody will go through "here are twenty problems"; "here are five, we ask you to take two this quarter and to decide on deferral for the rest" ends with a result.
-
-<!-- вилка: формат своего отчёта — кому идёт, какой объём, что из него попало в план продукта. -->
 
 ## Statuses and escalating silence
 
@@ -181,13 +170,9 @@ flowchart TD
 
 A card must not become a weapon in an argument about who is to blame for a delay: then product starts defending itself instead of reading the data, and the channel closes.
 
-<!-- вилка: как у вас устроены статусы — кто их ставит, сколько живёт карточка без ответа, был ли случай эскалации. -->
-
 ## What changes when cards work
 
 Product priority stops depending on how loud the last email was: the queue gets grounds — the number of clients and the cost of the workaround. Support stops being the only place that knows about the problem: it gets an owner on the other side, and the lead gets a way to show management what is happening with the flow without retelling tickets one by one. A year later you can see which problems were fixed and which were closed with a refusal, and that is the strongest argument in a conversation about resources. And a first-line engineer stops writing into the void: their observations become data with a number and a status.
-
-<!-- вилка: история одной карточки — от записи до решения продукта: что было в данных, какой аргумент сработал, что изменилось после. -->
 
 To make sure the numbers behind the cards are actually used for decisions, you need a [metric passport](/en/blog/lead/support-lead-metric-passport/).
 
@@ -234,15 +219,11 @@ To make sure the numbers behind the cards are actually used for decisions, you n
 
 כרטיס אחד — בעיה אחת: אם יש בו שלוש סיבות, אף אחת לא זזה. אין בו הערכות של אנשים, וכל מה שנכתב ניתן לבדיקה מול הטראקר.
 
-<!-- вилка: поля своей карточки — как называется, где лежит, что реально заполняется, а что приходится вытаскивать руками. -->
-
 ## דוח רבעוני של הסיבות המובילות
 
 פעם ברבעון אני מכין עמוד של הסיבות המובילות למי שקובע את סדרי העדיפויות של המוצר. לכל סיבה: הכרטיס והניסוח, קנה המידה, המחיר לתמיכה, המגמה, הסטטוס ומה אנחנו מבקשים. המגמה חשובה מהמספר המוחלט: בעיה שגדלה לאט תהפוך בתוך שני רבעונים לעיקרית.
 
 לדוח נכנסים רק כרטיסים עם נתונים, המיון הוא לפי המחיר לתמיכה, ובלוק "מה כבר נעשה" הוא חובה: בלעדיו הפגישה הופכת לרשימת טענות ומאבדת בעלי ברית. לכל שורה מהרבעון הקודם צריך סטטוס, לא חזרה על אותה החלטה. על "הנה עשרים בעיות" אף אחד לא יעבור; "הנה חמש, שתיים אנחנו מבקשים לקחת ברבעון הזה, ועל השאר — החלטה על דחייה" נגמר בתוצאה.
-
-<!-- вилка: формат своего отчёта — кому идёт, какой объём, что из него попало в план продукта. -->
 
 ## סטטוסים והסלמה של שתיקה
 
@@ -268,12 +249,8 @@ flowchart TD
 
 אסור שהכרטיס יהפוך לנשק בוויכוח על מי אשם בעיכוב: אז המוצר מתחיל להתגונן במקום לקרוא נתונים, והערוץ נסגר.
 
-<!-- вилка: как у вас устроены статусы — кто их ставит, сколько живёт карточка без ответа, был ли случай эскалации. -->
-
 ## מה משתנה כשהכרטיסים עובדים
 
 העדיפות של המוצר מפסיקה להיות תלויה בכמה רועש היה המייל האחרון: לתור יש בסיס — מספר הלקוחות ומחיר המעקף. התמיכה מפסיקה להיות המקום היחיד שיודע על הבעיה: יש לה בעלים בצד השני, ולמנהל התמיכה יש דרך להראות להנהלה מה קורה בזרימה בלי לספר על הפניות אחת־אחת. אחרי שנה רואים אילו בעיות נפתרו ואילו נסגרו בסירוב, וזה הטיעון החזק ביותר בשיחה על משאבים. והמוקדן בקו הראשון מפסיק לכתוב לחלל: התצפיות שלו הופכות לנתונים עם מספר וסטטוס.
-
-<!-- вилка: история одной карточки — от записи до решения продукта: что было в данных, какой аргумент сработал, что изменилось после. -->
 
 כדי שמישהו באמת ישתמש להחלטות במספרים שעליהם עומדים הכרטיסים, צריך [דרכון מדד](/he/blog/lead/support-lead-metric-passport/).

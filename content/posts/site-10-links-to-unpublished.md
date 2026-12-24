@@ -2,6 +2,7 @@
 slug: site-10-links-to-unpublished
 view: dev
 date: 2027-02-17
+draft: true
 tags: ["eleventy", "automation"]
 series: site-build
 part: 10

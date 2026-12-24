@@ -2,6 +2,7 @@
 slug: site-01-spec-before-code
 view: dev
 date: 2027-01-12
+draft: true
 tags: ["spec-driven-dev", "process"]
 series: site-build
 part: 1

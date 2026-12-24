@@ -2,6 +2,7 @@
 slug: site-02-two-views-one-content
 view: dev
 date: 2027-01-16
+draft: true
 tags: ["eleventy", "i18n"]
 series: site-build
 part: 2

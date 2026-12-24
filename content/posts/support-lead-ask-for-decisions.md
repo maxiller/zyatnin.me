@@ -2,6 +2,7 @@
 slug: support-lead-ask-for-decisions
 view: leader
 date: 2026-12-26
+draft: true
 tags: [team-leadership, support-management]
 series: support-strategy
 part: 20
@@ -68,8 +69,6 @@ flowchart TD
 
 Плохая версия начинается с фона и эмоций, перечисляет всё, что происходило, и заканчивается фразой «нам нужно что-то решать»: три страницы контекста, ни одного действия. Хорошая — строка факта с датой, абзац о сделанном, строка риска, одна просьба со сроком ответа; объём — треть от первой. Серьёзность проблемы та же, но читателю теперь есть что ответить.
 
-<!-- вилка: свои два письма — один и тот же кейс до и после перехода на шаблон. -->
-
 ## Чего не писать
 
 - **Обвинения.** «Разработка опять не ответила» — эмоция; замените сроками и попытками связаться.
@@ -131,8 +130,6 @@ A request is one page with the date an answer is needed by, plus an appendix wit
 
 The bad version opens with background and emotion, goes through everything that happened and ends with "we need to do something about it": three pages of context, not a single action. The good one is a line of fact with a date, a paragraph on what was done, a line of risk, one ask with an answer date; a third of the length. The problem is just as serious, but now the reader has something to answer.
 
-<!-- вилка: свои два письма — один и тот же кейс до и после перехода на шаблон. -->
-
 ## What not to write
 
 - **Accusations.** "Engineering ignored us again" is an emotion; replace it with dates and attempts to reach them.
@@ -193,8 +190,6 @@ flowchart TD
 ## רע וטוב על אותו מקרה
 
 הגרסה הרעה פותחת ברקע וברגשות, מפרטת את כל מה שקרה ומסתיימת ב"צריך לעשות משהו": שלושה עמודים של הקשר, אף פעולה. הגרסה הטובה — שורת עובדה עם תאריך, פסקה על מה שנעשה, שורת סיכון, בקשה אחת עם מועד לתשובה; שליש מהאורך. הבעיה רצינית באותה מידה, אבל עכשיו לקורא יש על מה לענות.
-
-<!-- вилка: свои два письма — один и тот же кейс до и после перехода на шаблон. -->
 
 ## מה לא לכתוב
 

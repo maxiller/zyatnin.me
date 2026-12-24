@@ -2,6 +2,7 @@
 slug: site-04-one-page-one-file
 view: dev
 date: 2027-01-24
+draft: true
 tags: ["eleventy", "automation"]
 series: site-build
 part: 4

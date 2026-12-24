@@ -2,6 +2,7 @@
 slug: support-lead-hr-in-technical-thread
 view: leader
 date: 2027-01-12
+draft: true
 tags: [team-leadership, hiring]
 series: support-strategy
 part: 26
@@ -24,8 +25,6 @@ translations:
 Сцена повторяется. Инженер и смежная команда — или инженер и клиентский менеджер — спорят по почте, чья это зона ответственности. Тема обрастает `RE:` и `FW:`, в письмах появляются «в очередной раз» и «мы уже обсуждали». И в какой-то момент в копии оказывается HR-менеджер.
 
 Со стороны это выглядит разумно: спор вышел за пределы техники, нужен свидетель. На практике почти всегда это ошибка — не потому, что HR плохой специалист, а потому, что у канала меняется назначение. Техническая переписка — канал фактов и решений. Как только в копии появляется человек, чья работа — оценивать людей, а не разбирать проблему, канал перестаёт производить правду.
-
-<!-- вилка: 2–3 собственных эпизода — кто и зачем поставил HR в копию. -->
 
 ## Три способа, которыми HR оказывается в копии
 
@@ -85,8 +84,6 @@ translations:
 
 Если HR уже в копии, не спорьте с фактом присутствия — это выглядит как эскалация. Сузьте предмет вслух («здесь фиксируем технические факты, вопросы ролей разберём отдельно»), перепишите свои формулировки без оценок себя и коллег и поговорите с лидом до, а не после.
 
-<!-- вилка: что из этого сработало у вас — и что вы бы сделали иначе. -->
-
 ## Заключение
 
 HR в копии не решает конфликт — он переносит его в письменный вид и делает дороже для всех: сотрудник теряет канал, где можно было говорить правду, компания получает документ без процедуры. Если HR понадобился в копии, значит, до этого не хватило лида.
@@ -98,8 +95,6 @@ HR в копии не решает конфликт — он переносит 
 The scene repeats. An engineer and an adjacent team — or an engineer and an account manager — argue by email about whose area of responsibility this is. The subject line collects `RE:` and `FW:`, and the messages start to include "yet again" and "we have already discussed this". And at some point an HR manager ends up in CC.
 
 From the outside it looks reasonable: the argument has gone beyond the technical, a witness is needed. In practice it is almost always a mistake — not because HR is bad at the job, but because the channel's purpose changes. A technical thread is a channel for facts and decisions. Once someone whose job is to assess people rather than analyze the problem appears in CC, the channel stops producing the truth.
-
-<!-- вилка: 2–3 собственных эпизода — кто и зачем поставил HR в копию. -->
 
 ## Three ways HR ends up in CC
 
@@ -159,8 +154,6 @@ Different subjects cannot share one channel:
 
 If HR is already in CC, don't argue with their presence — it looks like escalation. Narrow the subject out loud ("here we record technical facts; role questions we'll handle separately"), rewrite your own wording without judging yourself or colleagues, and talk to the lead before, not after.
 
-<!-- вилка: что из этого сработало у вас — и что вы бы сделали иначе. -->
-
 ## Conclusion
 
 HR in CC doesn't resolve a conflict — it moves it into writing and makes it more expensive for everyone: the employee loses the channel where they could tell the truth, the company gets a document without a procedure. If HR was needed in CC, the lead was missing before that.
@@ -172,8 +165,6 @@ HR in CC doesn't resolve a conflict — it moves it into writing and makes it mo
 הסצנה חוזרת. מהנדס וצוות סמוך — או מהנדס ומנהל לקוח — מתווכחים במייל של מי האחריות. שורת הנושא מתמלאת ב־`RE:` וב־`FW:`, ובמיילים מופיעים "שוב" ו"כבר דיברנו על זה". ובשלב מסוים מנהלת HR מופיעה בהעתקה.
 
 מבחוץ זה נראה הגיוני: הוויכוח יצא מגבולות הטכני, צריך עד. בפועל זו כמעט תמיד טעות — לא כי ה־HR לא מקצועי, אלא כי ייעוד הערוץ משתנה. התכתבות טכנית היא ערוץ של עובדות והחלטות. ברגע שבהעתקה מופיע מי שתפקידו להעריך אנשים ולא לנתח את הבעיה, הערוץ מפסיק לייצר אמת.
-
-<!-- вилка: 2–3 собственных эпизода — кто и зачем поставил HR в копию. -->
 
 ## שלוש דרכים שבהן ה־HR מגיע להעתקה
 
@@ -232,8 +223,6 @@ HR in CC doesn't resolve a conflict — it moves it into writing and makes it mo
 - **מילת עצירה.** אם ההתכתבות נעשתה רגשית, השיחה עוברת לטלפון, ולמייל חוזר רק הסיכום.
 
 אם ה־HR כבר בהעתקה, אל תתווכחו עם עצם הנוכחות — זה נראה כמו הסלמה. צמצמו את הנושא במפורש ("כאן מתעדים עובדות טכניות, שאלות של תפקידים נברר בנפרד"), נסחו מחדש את המשפטים שלכם בלי הערכות על עצמכם ועל עמיתים, ודברו עם המנהל לפני, לא אחרי.
-
-<!-- вилка: что из этого сработало у вас — и что вы бы сделали иначе. -->
 
 ## סיכום
 

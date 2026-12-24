@@ -2,6 +2,7 @@
 slug: site-12-what-id-do-differently
 view: dev
 date: 2027-02-25
+draft: true
 tags: ["process", "spec-driven-dev"]
 series: site-build
 part: 12

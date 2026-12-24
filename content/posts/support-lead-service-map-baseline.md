@@ -53,8 +53,6 @@ translations:
 
 На выходе — небольшая таблица по маршрутам: медиана и p90 первого ответа и решения, доля заявок без первого ответа вовсе. Здесь же обычно обнаруживается, что часть потока не имеет заявки: вопросы в общем чате, звонки на личный номер. Они невидимы для метрик, но занимают время команды.
 
-<!-- вилка: цифры фактической реакции по каналам — медиана и p90 первого ответа и решения, доля заявок без первого ответа. -->
-
 ## Baseline из трекера
 
 Полный список полей выгрузки — в статье [«Baseline раньше целей»](/ru/blog/lead/support-lead-baseline-first/). В первый месяц достаточно четырёх разрезов:
@@ -68,8 +66,6 @@ translations:
 
 Они дают масштаб и одну-две гипотезы об узком месте — с ними можно идти к команде с вопросом, а не с обвинением. Все цифры считаются за одно окно из одного источника, определения записаны рядом с таблицей: через квартал вопрос «а как считали тогда» должен иметь ответ в документе, а не в чьей-то памяти.
 
-<!-- вилка: собственные выгрузки первого месяца — какие разрезы взяли, за какой период, где лежит таблица. -->
-
 ## Перечень рисков
 
 Не реестр на сто строк, а короткий список того, что сломается первым. Пройдите по карте и задайте каждой точке три вопроса:
@@ -79,8 +75,6 @@ translations:
 - **Что будет, если откажет внешняя система?** Трекер, почтовый шлюз, телефония. Часть маршрутов после отказа теряет обращения.
 
 Получается три-пять позиций, у каждой — признак, что риск начал реализовываться, и первое действие. Разделите риски на те, что лечатся внутри поддержки, и те, что требуют решения вовне: первые идут в план команды, вторые — в разговор с руководством. Без этого разделения перечень остаётся списком жалоб.
-
-<!-- вилка: три главных риска из собственного перечня — что сломается первым при росте потока и почему. -->
 
 ## Артефакты первого месяца
 
@@ -134,8 +128,6 @@ The second step is to measure how long the customer actually waits: by events in
 
 The output is a small table per route: median and p90 for first response and resolution, and the share of tickets with no first response at all. This is also where you usually find that part of the flow has no ticket: questions in a shared chat, calls to a personal number. They're invisible to metrics but take the team's time.
 
-<!-- вилка: цифры фактической реакции по каналам — медиана и p90 первого ответа и решения, доля заявок без первого ответа. -->
-
 ## Baseline from the tracker
 
 The full field list is in ["Baseline before goals"](/en/blog/lead/support-lead-baseline-first/). In the first month four cuts are enough:
@@ -149,8 +141,6 @@ The full field list is in ["Baseline before goals"](/en/blog/lead/support-lead-b
 
 They give the scale and one or two hypotheses about the bottleneck — enough to go to the team with a question rather than an accusation. All numbers are counted over one window from one source, with definitions written next to the table: a quarter later, "how did we count back then" must be answered by a document, not someone's memory.
 
-<!-- вилка: собственные выгрузки первого месяца — какие разрезы взяли, за какой период, где лежит таблица. -->
-
 ## The risk list
 
 Not a hundred-line register but a short list of what breaks first. Walk the map and ask each point three questions:
@@ -160,8 +150,6 @@ Not a hundred-line register but a short list of what breaks first. Walk the map 
 - **What if an external system fails?** The tracker, the mail gateway, telephony. Some routes lose requests after a failure.
 
 You get three to five items, each with a signal that the risk has started to materialize and a first action. Split the risks into those fixed inside support and those that need decisions outside it: the first go into the team's plan, the second into the conversation with management. Without that split the list stays a list of complaints.
-
-<!-- вилка: три главных риска из собственного перечня — что сломается первым при росте потока и почему. -->
 
 ## Artifacts of the first month
 
@@ -215,8 +203,6 @@ The next step is for every request to land on its route at the first touch, not 
 
 התוצאה: טבלה קטנה לפי מסלולים — חציון ואחוזון 90 לתגובה ראשונה ולפתרון, וחלק הפניות שלא קיבלו תגובה ראשונה בכלל. כאן גם מתברר בדרך כלל שלחלק מהזרימה אין פנייה: שאלות בצ'אט משותף, שיחות למספר אישי. הן שקופות למדדים, אבל גוזלות את זמן הצוות.
 
-<!-- вилка: цифры фактической реакции по каналам — медиана и p90 первого ответа и решения, доля заявок без первого ответа. -->
-
 ## בסיס מהמערכת
 
 רשימת השדות המלאה נמצאת במאמר ["בסיס לפני מטרות"](/he/blog/lead/support-lead-baseline-first/). בחודש הראשון מספיקים ארבעה חתכים:
@@ -230,8 +216,6 @@ The next step is for every request to land on its route at the first touch, not 
 
 הם נותנים קנה מידה והשערה אחת או שתיים לגבי צוואר הבקבוק — מספיק כדי לבוא לצוות עם שאלה ולא עם האשמה. כל המספרים נספרים על אותו חלון מאותו מקור, וההגדרות כתובות ליד הטבלה: בעוד רבעון לשאלה "איך ספרנו אז" צריכה להיות תשובה במסמך, לא בזיכרון של מישהו.
 
-<!-- вилка: собственные выгрузки первого месяца — какие разрезы взяли, за какой период, где лежит таблица. -->
-
 ## רשימת הסיכונים
 
 לא מרשם של מאה שורות, אלא רשימה קצרה של מה שיישבר ראשון. עברו על המפה ושאלו כל נקודה שלוש שאלות:
@@ -241,8 +225,6 @@ The next step is for every request to land on its route at the first touch, not 
 - **מה יקרה אם מערכת חיצונית תיפול?** המערכת, שער הדואר, הטלפוניה. חלק מהמסלולים מאבדים פניות אחרי נפילה.
 
 יוצאות שלוש עד חמש שורות, ולכל אחת סימן שהסיכון התחיל להתממש ופעולה ראשונה. הפרידו בין סיכונים שמטופלים בתוך התמיכה לבין כאלה שדורשים החלטה מבחוץ: הראשונים נכנסים לתוכנית הצוות, האחרונים — לשיחה עם ההנהלה. בלי ההפרדה הזאת הרשימה נשארת רשימת תלונות.
-
-<!-- вилка: три главных риска из собственного перечня — что сломается первым при росте потока и почему. -->
 
 ## תוצרי החודש הראשון
 

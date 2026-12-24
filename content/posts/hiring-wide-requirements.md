@@ -36,8 +36,6 @@ translations:
 
 Каждый пункт по отдельности защитим. Вместе они описывают не вакансию, а команду из нескольких человек — и именно так кандидат её и читает: «здесь ищут супергероя, значит, критериев нет».
 
-<!-- вилка: реальный пример вакансии — сколько пунктов было в первой версии, что убрали после обсуждения с HR. -->
-
 ## Вакансий на самом деле две
 
 Если разложить список по источнику, видно развилку: сильный хард и сильный софт почти никогда не встречаются в одном резюме на одном уровне, и это не дефект рынка. Люди растут в одну сторону: либо в глубину диагностики, либо в сторону клиента и процессов. Отличник в обоих направлениях существует, но он уже занят и стоит дороже, чем весь бюджет вакансии.
@@ -77,8 +75,6 @@ flowchart TD
 - **Отказ с альтернативой.** Клиент просит включить то, что сломает ему же продукт. Сильный инженер говорит «нет» и предлагает другой путь; слабый — соглашается и потом объясняет последствия; третий — эскалирует лиду, потому что «это политика».
 - **Устойчивость к давлению без потери фактов.** В раздражённом разговоре часть людей начинает обещать сроки, которых не выдержит. Проверяю на кейсе: клиент требует дату, данных для оценки нет. Что скажет человек?
 - **Границы.** Прямой клиент — это соблазн делать всё, о чём попросят, включая то, что не входит в поддержку. Умение очертить зону и не выглядеть при этом бюрократом — отдельный навык, и он тренируется хуже остальных.
-
-<!-- вилка: один-два собственных эпизода — клиент, инженер и решение, которое дало разницу. -->
 
 ## Что происходит, когда одного не хватает
 
@@ -137,8 +133,6 @@ flowchart TD
 - **Обещания, которые не я даю.** HR обещает рост, грейд, «со временем — клиентский портфель». Эти обещания становятся моими, хотя я о них не знал. Договариваться о границах разговора про будущее нужно до первого оффера.
 - **Честность текста вакансии.** Мы регулярно спорим о том, писать ли про сложности прямым текстом. Я за: человек, который приходит на честный текст, реже уходит через три месяца, когда оно не совпадает с обещаниями.
 
-<!-- вилка: как это устроено у автора — какие этапы и кто в них участвует, где проходил разрыв между вакансией и ожиданиями HR. -->
-
 ## Что делаю я как нанимающий менеджер
 
 Порядок действий у меня теперь такой.
@@ -173,8 +167,6 @@ Requirements are almost never invented. They are assembled from four sources, an
 - **The team and the process.** What hurts the lead right now: that the person maintains the knowledge base, does not lose tickets in the tracker, escalates by the rules, does not argue about areas of responsibility. These are requirements for maturity, not for the profession.
 
 Each item is defensible on its own. Together they describe not a vacancy but a team of several people — and that is exactly how a candidate reads it: "they are looking for a superhero, so there are no criteria".
-
-<!-- вилка: реальный пример вакансии — сколько пунктов было в первой версии, что убрали после обсуждения с HR. -->
 
 ## There are actually two vacancies
 
@@ -215,8 +207,6 @@ The technologies follow from this list: if a person has traced incidents to root
 - **Saying no with an alternative.** The client asks to enable something that will break their own product. A strong engineer says no and offers another way; a weak one agrees and explains the consequences later; a third escalates to the lead because "that's policy".
 - **Holding steady under pressure without losing the facts.** In an irritated conversation some people start promising deadlines they cannot meet. I test it with a case: the client demands a date, there is no data to estimate from. What does the person say?
 - **Boundaries.** A direct client is a temptation to do everything that is asked, including what is not part of support. Drawing the line without looking like a bureaucrat is a separate skill, and it trains worse than the others.
-
-<!-- вилка: один-два собственных эпизода — клиент, инженер и решение, которое дало разницу. -->
 
 ## What happens when one of the two is missing
 
@@ -275,8 +265,6 @@ HR's main job on such a vacancy is not to find a candidate but to bring the requ
 - **Promises I did not make.** HR promises growth, a grade change, "a client portfolio in time". Those promises become mine although I did not know about them. Agreeing the boundaries of the conversation about the future has to happen before the first offer.
 - **Honesty in the vacancy text.** We argue regularly about whether to describe the difficulties plainly. I am for it: a person who joins on an honest text leaves less often after three months, when reality does not match the promises.
 
-<!-- вилка: как это устроено у автора — какие этапы и кто в них участвует, где проходил разрыв между вакансией и ожиданиями HR. -->
-
 ## What I do as the hiring manager
 
 My order of operations now looks like this.
@@ -311,8 +299,6 @@ A time bomb looks like saving decisions at the start and costs more than any re-
 - **הצוות והתהליך.** מה שכואב למנהל עכשיו: שהאדם יתחזק את בסיס הידע, לא יאבד פניות במערכת, יעשה אסקלציה לפי הכללים, לא יתווכח על גבולות אחריות. אלה דרישות לבגרות, לא למקצוע.
 
 כל סעיף בנפרד מוצדק. ביחד הם מתארים לא משרה אלא צוות של כמה אנשים — וכך בדיוק המועמד קורא את זה: «מחפשים גיבור־על, כלומר אין קריטריונים».
-
-<!-- вилка: реальный пример вакансии — сколько пунктов было в первой версии, что убрали после обсуждения с HR. -->
 
 ## בעצם יש שתי משרות
 
@@ -353,8 +339,6 @@ flowchart TD
 - **סירוב עם חלופה.** הלקוח מבקש להפעיל משהו שישבור לו את המוצר. מהנדס חזק אומר «לא» ומציע דרך אחרת; חלש מסכים ואחר כך מסביר את ההשלכות; שלישי מעביר למנהל כי «זו המדיניות».
 - **עמידה בלחץ בלי לאבד עובדות.** בשיחה עצבנית חלק מהאנשים מתחילים להבטיח מועדים שלא יעמדו בהם. אני בודק במקרה מבחן: הלקוח דורש תאריך, ואין נתונים להערכה. מה האדם יגיד?
 - **גבולות.** לקוח ישיר הוא פיתוי לעשות כל מה שמבקשים, כולל מה שאינו בתחום התמיכה. היכולת לשרטט את הגבול ובלי להיראות ביורוקרט היא כישור נפרד, והוא מתאמן גרוע יותר מאחרים.
-
-<!-- вилка: один-два собственных эпизода — клиент, инженер и решение, которое дало разницу. -->
 
 ## מה קורה כשאחד מהשניים חסר
 
@@ -412,8 +396,6 @@ flowchart TD
 - **התשובה «אין מועמדים בשוק».** בדרך כלל זה נכון לגבי הרשימה שלנו ולא נכון לגבי השוק. במקום להתווכח, כדאי לכווץ את החובה לחמישה סעיפים ולראות איך משתנה המשפך.
 - **הבטחות שאני לא נתתי.** ה־HR מבטיח צמיחה, שינוי דרגה, «בהמשך — תיק לקוחות». ההבטחות האלה הופכות לשלי, למרות שלא ידעתי עליהן. על גבולות השיחה על העתיד צריך להסכים לפני ההצעה הראשונה.
 - **יושר של טקסט המשרה.** אנחנו מתווכחים באופן קבוע אם לכתוב על הקשיים בפשטות. אני בעד: מי שמגיע על טקסט ישר עוזב פחות אחרי שלושה חודשים, כשהמציאות לא תואמת את ההבטחות.
-
-<!-- вилка: как это устроено у автора — какие этапы и кто в них участвует, где проходил разрыв между вакансией и ожиданиями HR. -->
 
 ## מה אני עושה כמנהל מגייס
 

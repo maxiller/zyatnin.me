@@ -61,8 +61,6 @@ translations:
 - Какой навык нужен, чтобы брать более сложные заявки, и что мешает начать?
 - Что в правилах команды кажется тебе устаревшим?
 
-<!-- вилка: 5–8 своих вопросов, которые реально работают в вашей команде. -->
-
 Не работают вопросы с готовой оценкой («тебе не кажется, что ты медленно закрываешь?») и вопросы-тесты («а как бы ты поступил на месте клиента?»).
 
 ## Граница личного
@@ -80,8 +78,6 @@ translations:
 - **Перенос можно, отмену — нет.** Перенос — это конкретный новый слот, предложенный сразу. «Ладно, на следующей неделе» слотом не является.
 - **Третий перенос подряд читается однозначно: встреча не важна.** Лучше сказать это словами и уменьшить частоту. Если переносит инженер, это тоже сигнал: разговор перестал быть для него полезным.
 - **Пропущенная встреча не удлиняет следующую.** Догоняющие двухчасовые встречи превращаются в тот самый отчёт.
-
-<!-- вилка: правила отмены в вашей практике — как часто переносили и что из этого следовало. -->
 
 Встреча один на один стоит дорого, но только на ней можно узнать о препятствии до того, как оно сорвало срок, и о выгорании — до заявления. Если этот час стабильно пропадает, начинать надо не с нового банка вопросов, а с правила отмены.
 
@@ -129,8 +125,6 @@ A good question has no ready answer in the tracker. I keep a bank of three group
 - Which skill do you need to take on harder tickets, and what stops you from starting?
 - What in the team's rules feels outdated to you?
 
-<!-- вилка: 5–8 своих вопросов, которые реально работают в вашей команде. -->
-
 What doesn't work: questions with the verdict built in ("don't you think you're closing tickets slowly?") and test questions ("what would you do in the client's place?").
 
 ## The boundary of the personal
@@ -148,8 +142,6 @@ The most common way to kill this ritual is to cancel it for a good reason. An in
 - **Moving is allowed, canceling isn't.** Moving means a specific new slot proposed right there. "Let's do next week" isn't a slot.
 - **A third move in a row reads one way: the meeting doesn't matter.** Better to say so out loud and reduce the frequency. If the engineer is the one moving it, that's a signal too: the conversation stopped being useful to them.
 - **A skipped meeting doesn't lengthen the next one.** Two-hour catch-ups turn into exactly the report we were escaping.
-
-<!-- вилка: правила отмены в вашей практике — как часто переносили и что из этого следовало. -->
 
 A one-on-one is expensive, but it's the only place where you learn about an obstacle before it breaks a deadline, and about burnout before the resignation letter. If that hour keeps disappearing, start not with a new question bank but with the cancellation rule.
 
@@ -197,8 +189,6 @@ A one-on-one is expensive, but it's the only place where you learn about an obst
 - איזה כישור דרוש לך כדי לקחת פניות מורכבות יותר, ומה מפריע להתחיל?
 - מה בכללי הצוות נראה לך מיושן?
 
-<!-- вилка: 5–8 своих вопросов, которые реально работают в вашей команде. -->
-
 לא עובדות שאלות עם הערכה מובנית ("לא נראה לך שאתה סוגר לאט?") ושאלות־מבחן ("מה היית עושה במקום הלקוח?").
 
 ## גבול האישי
@@ -216,7 +206,5 @@ A one-on-one is expensive, but it's the only place where you learn about an obst
 - **לדחות מותר, לבטל אסור.** דחייה פירושה חלון חדש וקונקרטי שמוצע מיד. "טוב, בשבוע הבא" אינו חלון.
 - **דחייה שלישית ברציפות נקראת חד־משמעית: השיחה לא חשובה.** עדיף לומר את זה במילים ולהוריד את התדירות. אם המוקדן הוא שדוחה, גם זה סימן: השיחה הפסיקה להועיל לו.
 - **שיחה שהוחמצה לא מאריכה את הבאה.** שיחות השלמה של שעתיים הופכות בדיוק לדוח שממנו ברחנו.
-
-<!-- вилка: правила отмены в вашей практике — как часто переносили и что из этого следовало. -->
 
 שיחה אחת־על־אחד יקרה, אבל רק בה אפשר לשמוע על מכשול לפני שהוא שבר מועד, ועל שחיקה לפני מכתב ההתפטרות. אם השעה הזאת נעלמת שוב ושוב, מתחילים לא מבנק שאלות חדש אלא מכלל הביטול.

@@ -83,8 +83,6 @@ flowchart TD
 
 Последняя стрелка в этой схеме — самая важная. Следующее обращение начинается с поиска, и качество этого поиска зависит от того, что осталось после предыдущего.
 
-<!-- вилка: как устроен Solve Loop в вашем трекере — где инженер ищет статью, где создаёт черновик, как отмечает, что статья помогла. -->
-
 ## Evolve Loop и владелец КБ
 
 У KCS есть второй цикл — Evolve Loop, цикл развития базы. Если Solve Loop отвечает на вопрос «как знание попадает в базу», то Evolve Loop — «что с базой происходит дальше». Статьи стареют, дублируются, обрастают противоречиями; структура категорий перестаёт совпадать с тем, о чём спрашивают клиенты. Без второго цикла первый работает в пустоту: чем активнее команда пишет, тем быстрее растёт свалка.
@@ -103,8 +101,6 @@ Evolve Loop опирается на сигналы использования, �
 Этим циклом кто-то должен заниматься. В моей практике это роль, а не отдельная ставка: владелец базы знаний — инженер, у которого есть выделенные часы в неделю и мандат менять чужие статьи. Что он делает: разбирает отметки «не помогло», сливает дубли, чистит устаревшее, следит, чтобы у статей были понятные названия, и возвращает авторам правки, которые те не успели внести.
 
 Роль без часов не работает. «Занимайся базой, когда есть время» — это ровно та формулировка, из которой вырос архив в первом разделе. Часы должны быть в календаре и защищены от очереди — так же, как время лида на изменения из статьи [«Ритм руководителя: правило 40 %»](/ru/blog/lead/support-lead-rhythm-40-percent/).
-
-<!-- вилка: ритм владельца КБ — сколько часов в неделю, какие сигналы смотрит, что чинит первым. -->
 
 ## Почему квоты убивают базу
 
@@ -134,8 +130,6 @@ Evolve Loop опирается на сигналы использования, �
 Как и любая метрика, эта живёт или умирает от определения. «Закрыто со ссылкой на статью» — не то же самое, что «закрыто по статье». В первом случае достаточно прикрепить ссылку, во втором нужно, чтобы статья действительно дала решение. Поэтому в определении фиксируются две вещи: что считается использованием и как это подтверждается — отметкой полезности, полем в тикете или выборочной проверкой. Без этого метрика измеряет дисциплину заполнения поля, а не зрелость знаний.
 
 Второе — с чем сравнивать. Абсолютное значение доли само по себе ничего не говорит: сервис с большим потоком типовых вопросов и сервис с индивидуальными инцидентами не сравнимы. Смысл появляется в динамике за квартал и в связке с другими показателями точки А — временем до решения, долей повторных обращений, долей эскалаций.
-
-<!-- вилка: динамика доли решений по КБ за квартал — значение на старте, текущее значение, что повлияло. -->
 
 Третье — кто смотрит на цифру и что делает. Метрика без действия остаётся картинкой. В моём ритме она разбирается раз в месяц вместе с сигналами Evolve Loop, и у разбора всегда есть один результат: что именно меняется в базе в следующем месяце — тема, формат, структура или ничего, потому что цифра в норме.
 
@@ -207,8 +201,6 @@ flowchart TD
 
 The last arrow in this diagram matters most. The next request starts with a search, and the quality of that search depends on what was left behind by the previous one.
 
-<!-- вилка: как устроен Solve Loop в вашем трекере — где инженер ищет статью, где создаёт черновик, как отмечает, что статья помогла. -->
-
 ## The Evolve Loop and the KB owner
 
 KCS has a second cycle — the Evolve Loop, the cycle of the base's development. If the Solve Loop answers "how knowledge gets into the base", the Evolve Loop answers "what happens to the base next". Articles age, get duplicated, accumulate contradictions; the category structure stops matching what clients actually ask about. Without the second cycle the first runs into a void: the more actively the team writes, the faster the dump grows.
@@ -227,8 +219,6 @@ The life cycle of an article in such a system looks like this:
 Someone has to own this cycle. In my practice it is a role rather than a separate headcount: the knowledge base owner is an engineer with dedicated hours per week and a mandate to change other people's articles. What they do: work through "did not help" marks, merge duplicates, clean out the obsolete, make sure article titles are understandable, and hand back to authors the edits those authors did not get to.
 
 A role without hours does not work. "Deal with the base when you have time" is exactly the wording the archive in the first section grew out of. The hours have to sit in the calendar and be protected from the queue — just like the lead's time for change in the article ["The lead's rhythm: the 40% rule"](/en/blog/lead/support-lead-rhythm-40-percent/).
-
-<!-- вилка: ритм владельца КБ — сколько часов в неделю, какие сигналы смотрит, что чинит первым. -->
 
 ## Why quotas kill the base
 
@@ -258,8 +248,6 @@ The main measure of a base's health is the share of resolutions from the KB: the
 Like any metric, this one lives or dies by its definition. "Closed with a link to an article" is not the same as "closed from an article". In the first case attaching a link is enough; in the second the article has to have actually produced the solution. So the definition fixes two things: what counts as use, and how it is confirmed — by a helpfulness mark, a field in the ticket, or a sample review. Without that the metric measures discipline in filling a field, not the maturity of knowledge.
 
 Second, what to compare against. The absolute value of the share says nothing on its own: a service with a large flow of routine questions and a service with individual incidents are not comparable. Meaning appears in the quarter-on-quarter movement and in combination with the other indicators of point A — time to resolution, the share of repeat requests, the escalation rate.
-
-<!-- вилка: динамика доли решений по КБ за квартал — значение на старте, текущее значение, что повлияло. -->
 
 Third, who looks at the number and what they do about it. A metric without an action stays a picture. In my rhythm it is reviewed once a month together with the Evolve Loop signals, and the review always produces one result: what exactly changes in the base next month — the topic, the format, the structure, or nothing at all, because the number is where it should be.
 
@@ -331,8 +319,6 @@ flowchart TD
 
 החץ האחרון בתרשים הוא החשוב ביותר. הפנייה הבאה מתחילה בחיפוש, ואיכות החיפוש הזה תלויה במה שהשאירה הפנייה הקודמת.
 
-<!-- вилка: как устроен Solve Loop в вашем трекере — где инженер ищет статью, где создаёт черновик, как отмечает, что статья помогла. -->
-
 ## Evolve Loop ובעל בסיס הידע
 
 ל-KCS יש מחזור שני — Evolve Loop, מחזור הפיתוח של הבסיס. אם Solve Loop עונה על השאלה "איך ידע נכנס לבסיס", Evolve Loop עונה על "מה קורה לבסיס אחר כך". מאמרים מתיישנים, משתכפלים, מצטברות בהם סתירות; מבנה הקטגוריות מפסיק להתאים למה שהלקוחות שואלים. בלי המחזור השני הראשון עובד אל תוך חלל ריק: ככל שהצוות כותב בחריצות רבה יותר, המזבלה גדלה מהר יותר.
@@ -351,8 +337,6 @@ Evolve Loop נשען על אותות שימוש, לא על דעה על איכו�
 מישהו צריך לעסוק במחזור הזה. אצלי זה תפקיד ולא משרה נפרדת: בעל בסיס הידע הוא מוקדן שיש לו שעות מוקצות בשבוע ומנדט לשנות מאמרים של אחרים. מה הוא עושה: מפרק סימונים של "לא עזר", מאחד כפילויות, מנקה מיושן, דואג שלמאמרים יהיו שמות מובנים, ומחזיר לכותבים תיקונים שלא הספיקו לעשות.
 
 תפקיד בלי שעות לא עובד. "תעסוק בבסיס כשיש זמן" זה בדיוק הניסוח שממנו צמח הארכיון בפרק הראשון. השעות חייבות להיות ביומן ומוגנות מהתור — בדיוק כמו הזמן של מנהל התמיכה לשינויים במאמר ["הקצב של מנהל התמיכה: כלל 40%"](/he/blog/lead/support-lead-rhythm-40-percent/).
-
-<!-- вилка: ритм владельца КБ — сколько часов в неделю, какие сигналы смотрит, что чинит первым. -->
 
 ## למה מכסות הורגות את הבסיס
 
@@ -382,8 +366,6 @@ Evolve Loop נשען על אותות שימוש, לא על דעה על איכו�
 כמו כל מדד, גם זה חי או מת לפי ההגדרה. "נסגר עם קישור למאמר" זה לא אותו דבר כמו "נסגר לפי מאמר". במקרה הראשון מספיק לצרף קישור, בשני המאמר צריך באמת לתת את הפתרון. לכן ההגדרה קובעת שני דברים: מה נחשב שימוש ואיך זה מאומת — בסימון "מועיל", בשדה בפנייה או בבדיקת מדגם. בלי זה המדד מודד משמעת במילוי שדה ולא בגרות של ידע.
 
 השני — עם מה להשוות. ערך מוחלט של החלק לא אומר כלום בפני עצמו: שירות עם זרימה גדולה של שאלות שגרתיות ושירות עם תקלות אינדיבידואליות אינם ניתנים להשוואה. המשמעות מופיעה בתנועה בין רבעונים ובשילוב עם שאר מדדי נקודת המוצא — זמן לפתרון, חלק הפניות החוזרות, שיעור ההסלמות.
-
-<!-- вилка: динамика доли решений по КБ за квартал — значение на старте, текущее значение, что повлияло. -->
 
 השלישי — מי מסתכל על המספר ומה הוא עושה איתו. מדד בלי פעולה נשאר תמונה. בקצב שלי הוא נבחן פעם בחודש יחד עם אותות Evolve Loop, ולבחינה תמיד יש תוצאה אחת: מה בדיוק משתנה בבסיס בחודש הבא — הנושא, הפורמט, המבנה, או כלום, כי המספר במקום הנכון.
 

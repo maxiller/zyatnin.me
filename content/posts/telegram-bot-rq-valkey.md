@@ -45,7 +45,7 @@ task_queue = Queue(<span class="str">'telegram'</span>, connection=redis_conn)
         text=message.text,
         reply_to=message.message_id
     )
-<span class="kw">await</span> message.reply(<span class="str">"⏳ Обрабатываю запрос..."</span>)</code></pre>
+    <span class="kw">await</span> message.reply(<span class="str">"⏳ Обрабатываю запрос..."</span>)</code></pre>
 
 <h2>Воркер: обработка и ответ</h2>
 
@@ -76,7 +76,7 @@ task_queue = Queue(<span class="str">'telegram'</span>, connection=redis_conn)
     <span class="kw">try</span>:
         loop.run_until_complete(coro)
     <span class="kw">finally</span>:
-loop.close()</code></pre>
+        loop.close()</code></pre>
 
 <h2>ValkeyPersistence для хранения состояния</h2>
 <p>Для отслеживания статуса задач мы используем Valkey (совместимый с Redis). FinishedJobRegistry позволяет боту периодически проверять завершённые задачи и уведомлять пользователей о результатах.</p>
@@ -118,7 +118,7 @@ task_queue = Queue(<span class="str">'telegram'</span>, connection=redis_conn)
         text=message.text,
         reply_to=message.message_id
     )
-<span class="kw">await</span> message.reply(<span class="str">"⏳ Processing your request..."</span>)</code></pre>
+    <span class="kw">await</span> message.reply(<span class="str">"⏳ Processing your request..."</span>)</code></pre>
 
 <h2>Worker: Processing and Responding</h2>
 
@@ -149,7 +149,7 @@ task_queue = Queue(<span class="str">'telegram'</span>, connection=redis_conn)
     <span class="kw">try</span>:
         loop.run_until_complete(coro)
     <span class="kw">finally</span>:
-loop.close()</code></pre>
+        loop.close()</code></pre>
 
 <h2>ValkeyPersistence for State Storage</h2>
 <p>To track task statuses, we use Valkey (Redis-compatible). FinishedJobRegistry allows the bot to periodically check completed tasks and notify users of results. The worker stores results with TTL to prevent memory bloat.</p>
@@ -191,7 +191,7 @@ task_queue = Queue(<span class="str">'telegram'</span>, connection=redis_conn)
         text=message.text,
         reply_to=message.message_id
     )
-<span class="kw">await</span> message.reply(<span class="str">"⏳ הבקשה בטיפול..."</span>)</code></pre>
+    <span class="kw">await</span> message.reply(<span class="str">"⏳ הבקשה בטיפול..."</span>)</code></pre>
 
 <h2>ה-worker: עיבוד ותשובה</h2>
 
@@ -222,7 +222,7 @@ task_queue = Queue(<span class="str">'telegram'</span>, connection=redis_conn)
     <span class="kw">try</span>:
         loop.run_until_complete(coro)
     <span class="kw">finally</span>:
-loop.close()</code></pre>
+        loop.close()</code></pre>
 
 <h2>ValkeyPersistence לשמירת מצב</h2>
 <p>למעקב אחר סטטוס המשימות אנחנו משתמשים ב-Valkey (תואם Redis). בעזרת FinishedJobRegistry הבוט בודק מדי פעם אילו משימות הסתיימו ומעדכן את המשתמשים בתוצאות.</p>

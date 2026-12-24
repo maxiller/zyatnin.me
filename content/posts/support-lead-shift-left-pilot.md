@@ -50,8 +50,6 @@ translations:
 
 Массовый сценарий, требующий административных прав или действий на нашей стороне, — не кандидат: его место в другом механизме.
 
-<!-- вилка: ваши сценарии-кандидаты — какие темы попали в топ по объёму и почему выбрали именно их. -->
-
 Обычно в топ попадают самые скучные вещи: восстановление доступа, статус заявки, забытые пароли. Самообслуживание начинается не с интересного, а с частого.
 
 ## Формат инструкции для клиента
@@ -76,8 +74,6 @@ flowchart TD
     B --> E["Расширять рано, наблюдать дальше"]:::neutral
 ```
 
-<!-- вилка: измерение до и после — какая метрика, за какое окно, что ещё менялось в этот период. -->
-
 Если эффект объясняется не инструкцией, это тоже результат: настоящая причина потока была в другом месте, и теперь её видно.
 
 ## Критерии продолжения пилота
@@ -89,8 +85,6 @@ flowchart TD
 - **поддержание посильно** — у кого-то есть часы на обновление инструкций при каждом изменении продукта.
 
 Если условие не выполнено, пилот не закрывается, а доводится до ума на текущих сценариях. Расширять раньше, чем отлажен первый цикл обновления, — самый частый способ получить мёртвый портал.
-
-<!-- вилка: критерии, по которым вы решали расширять или сворачивать пилот, и что в итоге сделали. -->
 
 Shift Left не отменяет поддержку, а переносит её туда, где она нужна: клиент, который сам восстановил доступ, приходит к нам с вопросом, на который мы действительно ответим лучше него.
 
@@ -127,8 +121,6 @@ The first step is not writing instructions but choosing what to write them for. 
 
 A massive scenario that needs admin rights or actions on our side is not a candidate: it belongs to a different mechanizm.
 
-<!-- вилка: ваши сценарии-кандидаты — какие темы попали в топ по объёму и почему выбрали именно их. -->
-
 Usually the top is occupied by the dullest things: restoring access, ticket status, forgotten passwords. Self-service starts with the frequent, not with the interesting.
 
 ## The instruction format for clients
@@ -153,8 +145,6 @@ flowchart TD
     B --> E["Too early to expand, keep watching"]:::neutral
 ```
 
-<!-- вилка: измерение до и после — какая метрика, за какое окно, что ещё менялось в этот период. -->
-
 If the instruction does not explain the effect, that is a result too: the real cause of the flow was elsewhere, and now you can see it.
 
 ## Criteria for continuing the pilot
@@ -166,8 +156,6 @@ The expansion decision is better stated before the numbers appear and you want t
 - **maintenance is affordable** — somebody has hours to update instructions on every product change.
 
 If a condition fails, the pilot does not close; it gets refined on the current scenarios. Expanding before the first update cycle is tuned is the most common way to end up with a dead portal.
-
-<!-- вилка: критерии, по которым вы решали расширять или сворачивать пилот, и что в итоге сделали. -->
 
 Shift left does not cancel support; it moves support to where it is needed. A client who restored access on their own comes to us with a question we genuinely can answer better than they can.
 
@@ -204,8 +192,6 @@ Shift left does not cancel support; it moves support to where it is needed. A cl
 
 תרחיש המוני שדורש הרשאות ניהול או פעולות בצד שלנו אינו מועמד: מקומו במנגנון אחר.
 
-<!-- вилка: ваши сценарии-кандидаты — какие темы попали в топ по объёму и почему выбрали именно их. -->
-
 בדרך כלל בראש הרשימה נמצאים הדברים המשעממים ביותר: שחזור גישה, סטטוס פנייה, סיסמאות שנשכחו. שירות עצמי מתחיל בתכוף ולא במעניין.
 
 ## פורמט ההוראה ללקוח
@@ -230,8 +216,6 @@ flowchart TD
     B --> E["מוקדם להרחיב, ממשיכים להסתכל"]:::neutral
 ```
 
-<!-- вилка: измерение до и после — какая метрика, за какое окно, что ещё менялось в этот период. -->
-
 אם ההוראה לא מסבירה את ההשפעה, גם זו תוצאה: הסיבה האמיתית של הזרימה היתה במקום אחר, ועכשיו רואים אותה.
 
 ## קריטריונים להמשך הפיילוט
@@ -243,7 +227,5 @@ flowchart TD
 - **התחזוקה בהישג יד** — למישהו יש שעות לעדכן הוראות בכל שינוי במוצר.
 
 אם תנאי לא מתקיים, הפיילוט לא נסגר אלא מלוטש על התרחישים הנוכחיים. להתרחב לפני שמחזור העדכון הראשון מכוון זו הדרך הנפוצה ביותר לקבל פורטל מת.
-
-<!-- вилка: критерии, по которым вы решали расширять или сворачивать пилот, и что в итоге сделали. -->
 
 Shift Left לא מבטל את התמיכה אלא מעביר אותה למקום שבו היא נדרשת: לקוח ששחזר גישה בעצמו מגיע אלינו עם שאלה שאנחנו באמת עונים עליה טוב יותר ממנו.
