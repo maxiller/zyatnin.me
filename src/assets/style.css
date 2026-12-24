@@ -74,7 +74,8 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 16px);
+  /* Exactly the header height: a gap would show a strip of the previous block. */
+  scroll-padding-top: var(--header-h);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -1277,8 +1278,6 @@ a.tag--active {
    two columns survive because width is generous. */
 @media (orientation: landscape) and (max-height: 500px) {
   :root { --header-h: 50px; }
-
-  html { scroll-padding-top: calc(var(--header-h) + 8px); }
 
   .hero__grid {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
