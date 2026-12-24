@@ -96,7 +96,7 @@
           {% for post in devPosts %}
           <li>
             <a class="tree__item tree__item--file {% if page.url == post.url %}tree__item--active{% endif %}" {% if page.url == post.url %}aria-current="page"{% endif %} href="{{ post.url }}">
-              <span class="tree__icon tree__icon--file" aria-hidden="true"></span>{{ post.data.slug }}.md
+              <span class="tree__icon tree__icon--file" aria-hidden="true"></span><span class="tree__name">{{ post.data.slug }}.md</span>
             </a>
           </li>
           {% endfor %}
@@ -111,7 +111,7 @@
           {% for proj in devProjects %}
           <li>
             <a class="tree__item tree__item--file {% if page.url == proj.url %}tree__item--active{% endif %}" {% if page.url == proj.url %}aria-current="page"{% endif %} href="{{ proj.url }}">
-              <span class="tree__icon tree__icon--file" aria-hidden="true"></span>{{ proj.data.slug }}/
+              <span class="tree__icon tree__icon--file" aria-hidden="true"></span><span class="tree__name">{{ proj.data.slug }}/</span>
             </a>
           </li>
           {% endfor %}

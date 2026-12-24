@@ -319,6 +319,12 @@ h1, h2, h3, h4, h5, h6 {
   border-radius: var(--radius-sm);
   color: var(--text-dim);
   white-space: nowrap;
+}
+
+.tree__name {
+  /* File names are Latin: on Hebrew pages cut the end, not the start */
+  direction: ltr;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
 }
