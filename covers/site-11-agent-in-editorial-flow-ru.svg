@@ -2,11 +2,11 @@
   <rect width="1200" height="630" fill="#0f1115"/>
 
   <text x="96" y="92" text-anchor="start" font-family="Inter" font-size="24" font-weight="700" letter-spacing="4" fill="#61afef">ИНЖЕНЕР</text>
-  <text x="1104" y="92" text-anchor="end" font-family="Inter" font-size="24" font-weight="400" fill="#9aa1ad">21 февраля 2027 г.</text>
+  <text x="1104" y="92" text-anchor="end" font-family="Inter" font-size="24" font-weight="400" fill="#9aa1ad">16 февраля 2027 г.</text>
   <rect x="96" y="112" width="72" height="6" rx="3" fill="#98c379"/>
 
-  <text x="96" y="208" text-anchor="start" font-family="Inter" font-size="66" font-weight="800" fill="#d7dbe2">Агент и SDD-стек в</text>
-  <text x="96" y="281" text-anchor="start" font-family="Inter" font-size="66" font-weight="800" fill="#d7dbe2">редакционном процессе</text>
+  <text x="96" y="208" text-anchor="start" font-family="Inter" font-size="66" font-weight="800" fill="#d7dbe2">Агент в редакции: что ему</text>
+  <text x="96" y="281" text-anchor="start" font-family="Inter" font-size="66" font-weight="800" fill="#d7dbe2">отдать, а что нет</text>
   <rect x="96.0" y="347" width="253.6" height="52" rx="26" fill="rgba(97, 175, 239, 0.14)"/>
   <text x="222.8" y="382" text-anchor="middle" font-family="Inter" font-size="26" font-weight="600" fill="#8ecbff">Автоматизация</text>
   <rect x="363.6" y="347" width="109.5" height="52" rx="26" fill="rgba(97, 175, 239, 0.14)"/>

@@ -2,179 +2,165 @@
 slug: sdd-01-constitution-and-specs
 view: dev
 date: 2026-04-10
+updated: 2026-12-26
 tags: ["spec-driven-dev", "ai-agents"]
 series: sdd-live
 part: 1
 translations:
   ru:
     title: "Зачем персональному проекту конституция и спеки"
-    excerpt: "Агент пишет код быстро, а проект разваливается. Как 11 спек и 305 требований вернули pet-проекту управляемость и предсказуемость."
+    excerpt: "Агент пишет код быстро и уверенно, а проект расползается. Как я поставил speckit в живой репозиторий и записал пять принципов, которые агент не нарушает."
   en:
     title: "Why a personal project needs a constitution and specs"
-    excerpt: "Agents write code fast and projects fall apart. How 11 specs and 305 requirements brought a pet project back under control."
+    excerpt: "An agent writes code quickly and confidently while the project falls apart. How I added speckit to a live repository and wrote five principles the agent keeps to."
   he:
     title: "למה פרויקט אישי צריך חוקה ומפרטים"
-    excerpt: "סוכני AI כותבים קוד מהר והפרויקט מתפרק. כך 11 מפרטים ו-305 דרישות החזירו לפרויקט האישי שליטה ויכולת חיזוי."
+    excerpt: "סוכן כותב קוד מהר ובביטחון, והפרויקט מתפורר. איך הוספתי את speckit למאגר חי וכתבתי חמישה עקרונות שהסוכן שומר עליהם."
 ---
 
 <!-- lang:ru -->
 
-## Проект, который живёт дольше, чем помнит его автор
+У меня есть pet-проект `uveonbot`: ассистент для Jira, который шлёт уведомления в Telegram и звонит по SIP. Внутри Podman-под, воркер с очередью и набор функций-агентов. Проекту несколько лет, открываю я его раз в несколько недель.
 
-У меня есть pet-проект `uveonbot`. Это Jira-ассистент: ходит в Jira по API, рассылает уведомления в Telegram, умеет звонить по телефону через SIP, а вся работа крутится в Podman-поде — приёмник событий, воркер с очередью заданий, набор функций-агентов, которые и делают всю полезную работу.
+Когда в нём появились LLM-агенты, он начал разваливаться быстрее, чем я успевал чинить:
 
-Проекту несколько лет. Он пережил три переезда инфраструктуры, две смены провайдера телефонии и бесконечное число «давай перепишем этот модуль по-человечески». Я открываю его раз в несколько недель, и каждый раз приходится заново вспоминать: где живёт конфиг, почему у задания есть `root_job_id`, кто принимает решение о следующем шаге.
+- просил добавить поле в событие, а получал ещё и переименованное поле в соседнем;
+- агент «улучшал» формат лога, и мой парсер переставал что-либо находить;
+- каждая функция заново решала, как сериализовать payload.
 
-Полгода назад в этот процесс пришли LLM-агенты. И именно тогда проект начал разваливаться быстрее, чем я успевал его чинить.
+Переписывать с нуля я не стал. Проект работает, а при прежних правилах новый развалился бы так же.
 
-## Симптом: «агент знает лучше»
+## Что добавляет speckit
 
-Проблема не в том, что агент пишет плохой код. Проблема в том, что он пишет *уверенный* код. Три повторяющихся сценария:
+`specify init` создаёт каталог `.specify/` с конституцией, шаблонами и скриптами. Код он не трогает, поэтому подходит и для старого репозитория. Каждая фича получает свой каталог: `specs/002-next-payload-trace/`.
 
-- **Молчаливое изменение контракта.** Прошу добавить поле в событие — получаю заодно переименованное поле в соседнем событии, потому что «так логичнее».
-- **Сломанное логирование.** Логи — это единственный способ понять, что происходит в проде. Агент «оптимизирует» формат записи, и вот уже парсер логов в моих же скриптах ничего не находит.
-- **Дублирование решений.** Каждая функция-агент заново решает, как сериализовать payload. Через полгода в кодовой базе пять разных способов — и ни одного правильного.
+Теперь у каждого вопроса есть один документ:
 
-Каждый такой случай в отдельности — мелочь на пятнадцать минут. Вместе они складываются в проект, который нельзя предсказать: я больше не могу сказать, что произойдёт, если попросить агента «добавить одну строчку».
-
-## Масштаб, который набрался незаметно
-
-К моменту, когда я начал эту серию, в репозитории лежало **11 спек и 305 функциональных требований**. Из них:
-
-| Что | Сколько |
+| Где | На что отвечает |
 | --- | --- |
-| Фич доведено до продакшена | 1 |
-| Фич распланировано до задач | 1 |
-| Модулей описано спеками | 9 |
+| Конституция | По каким правилам работаем |
+| `specs/<номер>/spec.md` | Что и зачем делаем в этой фиче |
+| `docs/CONTRACTS.md` | Как выглядят события и сообщения |
+| Код и тесты | Как это работает |
 
-Спеки появились как ответ на конкретную боль: агент без формальных требований каждый раз придумывает систему заново.
+Файл с контрактами был и раньше. Конституция сделала его главным: если код расходится с контрактом, дефект в коде.
 
-## Что я собираюсь показать в серии
+## Пять принципов
 
-Дальше будет полный spec-driven цикл на одной реальной фиче — от конституции проекта до отладки в проде. А потом — как из этого вырастает спека всего проекта, модуль за модулем. Spec-driven development придуман не для агентов, просто с ними он окупается быстрее.
+1. **Contracts First.** Внешнее поведение сначала меняется в контракте, потом в коде. Новое поле поднимает минорную версию, несовместимое изменение мажорную.
+2. **Configuration Is Data, Never Code.** Код один, инстансов много.
+3. **Offline-Testable By Default.** Тестам не нужны сеть и живые сервисы.
+4. **One Pod, Instance-Scoped Names.** Второй инстанс не перетрёт данные первого.
+5. **Durable Jobs, Observable Failures.** Задание не теряется молча, у любого падения есть след.
 
-Фича выбрана скучная и маленькая: в TRACE-режиме лог должен включать содержимое payload функций, которые выбирают следующее задание. «Добавить строчку в лог», не иначе.
+Первый и пятый нарушать нельзя вообще. Если задача этого требует, пересматриваем задачу.
 
-А закончится серия вот чем. Спека сказала, что событие будет. Прод показал, что события нет. Оказалось, спека была права, а прод — просто пустой. Но это будет [десятый пост](/ru/blog/dev/sdd-10-empty-event-investigation/), а пока — установка инструмента.
+Агент читает конституцию в начале сессии. Раньше просьба «добавь поле» могла закончиться переписанным событием, теперь он чаще сам предлагает сначала обновить `CONTRACTS.md`.
 
-## Три вопроса, на которые должна отвечать любая фича
+Пять принципов читаются за две минуты. Когда хочется добавить шестой, я сначала проверяю, не уточняет ли он один из пяти.
 
-Прежде чем перейти к инструментам — что будет проверяться всю серию. Любая фича в проекте должна давать три ответа:
+## Три вопроса к любой фиче
 
-1. **Что именно меняется снаружи?** Не «внутри кода стало чище», а конкретное событие, поле, поведение, которое можно наблюдать извне.
-2. **Как это проверить без живого Jira и телефонии?** Если проверка требует боевых данных — вы будете проверять её только в проде, и узнаете о дефекте оттуда же.
-3. **Что будет, если это не работает?** Не «вернём как было», а какой след останется в логах, чтобы починка была поиском, а не гаданием.
+1. Что изменится снаружи: какое событие, поле, поведение?
+2. Как проверить это без живой Jira и телефонии?
+3. Какой след останется в логах, если не сработает?
 
-Звучит как детский сад, пока не попробуешь ответить на эти три вопроса для «добавить строчку в лог». Ответы занимают несколько страниц — и именно они станут спекой.
-
----
-
-[Пост 2: вживляем speckit в существующий проект →](/ru/blog/dev/sdd-02-speckit-integration/)
+В следующей части я задаю их задаче [«добавить строчку в лог»](/ru/blog/dev/sdd-04-spec-for-one-log-line/).
 
 <!-- lang:en -->
 
-## A project that outlives its author's memory
+I have a pet project called `uveonbot`: a Jira assistant that sends notifications to Telegram and makes calls over SIP. Inside are a Podman pod, a worker with a queue, and a set of agent functions. The project is several years old, and I open it once every few weeks.
 
-I have a pet project called `uveonbot`. It is a Jira assistant: it talks to Jira over the API, sends notifications to Telegram, can place phone calls over SIP, and the whole thing runs in a Podman pod — an event receiver, a worker with a job queue, and a set of agent functions that do the actual work.
+When LLM agents arrived, it started falling apart faster than I could fix it:
 
-The project is several years old. It has survived three infrastructure moves, two telephony providers and an endless number of "let's rewrite this module properly". I open it every few weeks, and every single time I have to remember: where the config lives, why a job has a `root_job_id`, who decides what the next step is.
+- I asked for a new field in an event and also got a renamed field in the one next to it;
+- the agent "improved" the log format, and my parser stopped finding anything;
+- every function decided anew how to serialize the payload.
 
-Six months ago LLM agents entered that process. That is when the project started to fall apart faster than I could fix it.
+I didn't rewrite it from scratch. The project works, and under the same rules a new one would have fallen apart too.
 
-## The symptom: "the agent knows better"
+## What speckit adds
 
-The problem is not that the agent writes bad code. The problem is that it writes *confident* code. Three recurring scenarios:
+`specify init` creates a `.specify/` directory with a constitution, templates, and scripts. It doesn't touch the code, so it also suits an old repository. Each feature gets its own directory: `specs/002-next-payload-trace/`.
 
-- **Silent contract changes.** I ask to add a field to an event and get a renamed field in a neighboring event as a bonus, because "it makes more sense that way".
-- **Broken logging.** Logs are the only way to understand what is happening in production. The agent "optimizes" the record format, and the log parser in my own scripts finds nothing.
-- **Duplicated decisions.** Every agent function re-invents how to serialize a payload. Six months later the codebase has five different ways — and not one correct one.
+Now every question has one document:
 
-Each case alone is a fifteen-minute annoyance. Together they add up to a project you cannot predict: I can no longer say what will happen if I ask the agent to "add one line".
-
-## The scale that crept up unnoticed
-
-By the time I started this series, the repository held **11 specs and 305 functional requirements**. Of those:
-
-| Item | Count |
+| Where | What it answers |
 | --- | --- |
-| Features shipped to production | 1 |
-| Features planned down to tasks | 1 |
-| Modules described by specs | 9 |
+| Constitution | What rules we work by |
+| `specs/<number>/spec.md` | What we are doing in this feature and why |
+| `docs/CONTRACTS.md` | What events and messages look like |
+| Code and tests | How it works |
 
-The specs appeared as an answer to a concrete pain: without formal requirements the agent re-invents the system every time.
+The contracts file existed before. The constitution put it in charge: if the code differs from the contract, the defect is in the code.
 
-## What this series will show
+## Five principles
 
-What follows is a full spec-driven cycle on one real feature — from the project constitution to production debugging. And then how a whole-project spec grows out of it, module by module. Spec-driven development was not invented for agents; they just make it pay off faster.
+1. **Contracts First.** External behavior changes in the contract first, then in the code. A new field raises the minor version, an incompatible change the major one.
+2. **Configuration Is Data, Never Code.** One codebase, many instances.
+3. **Offline-Testable By Default.** Tests need neither a network nor live services.
+4. **One Pod, Instance-Scoped Names.** A second instance won't overwrite the first one's data.
+5. **Durable Jobs, Observable Failures.** A job is never lost silently, and every failure leaves a trace.
 
-The feature is boring and small: in TRACE mode the log must include the payload of the functions that pick the next job. "Add a line to the log", nothing more.
+The first and fifth can't be broken at all. If a task requires it, we reconsider the task.
 
-And here is how the series ends. The spec said the event would be there. Production showed no event. It turned out the spec was right and production was simply empty. But that is [post ten](/en/blog/dev/sdd-10-empty-event-investigation/); for now, installing the tool.
+The agent reads the constitution at the start of a session. Asking to "add a field" used to end with a rewritten event; now the agent more often suggests updating `CONTRACTS.md` first.
 
-## Three questions any feature must answer
+Five principles take two minutes to read. When I want to add a sixth, I first check whether it just clarifies one of the five.
 
-Before the tools — what this series will check throughout. Any feature in a project has to answer three questions:
+## Three questions for any feature
 
-1. **What changes on the outside?** Not "the code got cleaner", but a concrete event, field or behavior observable from outside.
-2. **How do we verify it without live Jira and telephony?** If verification needs production data, you will only verify in production — and learn about defects there too.
-3. **What happens if it does not work?** Not "we roll back", but what trace is left in the logs, so that fixing it is a search rather than a guess.
+1. What changes on the outside: which event, field, behavior?
+2. How can it be checked without a live Jira or telephony?
+3. What trace will be left in the logs if it doesn't work?
 
-It sounds trivial until you try answering those three questions for "add a line to the log". The answers take a few pages — and those pages become the spec.
-
----
-
-[Post 2: plugging speckit into an existing project →](/en/blog/dev/sdd-02-speckit-integration/)
+In the next part, I put them to the task ["add a line to the log"](/en/blog/dev/sdd-04-spec-for-one-log-line/).
 
 <!-- lang:he -->
 
-## פרויקט שחי יותר מהזיכרון של הכותב שלו
+יש לי פרויקט אישי בשם `uveonbot`: עוזר ל-Jira ששולח התראות לטלגרם ומתקשר ב-SIP. בפנים יש פוד של Podman, וורקר עם תור וסט של פונקציות-סוכנים. הפרויקט קיים כמה שנים, ואני פותח אותו פעם בכמה שבועות.
 
-יש לי פרויקט צד בשם `uveonbot`. זה עוזר Jira: פונה ל-Jira דרך ה-API, שולח התראות לטלגרם, יודע להתקשר דרך SIP, וכל המערכת רצה בפוד של Podman — מקבל אירועים, worker עם תור משימות וקבוצה של פונקציות סוכן שעושות את העבודה עצמה.
+כשהופיעו בו סוכני LLM, הוא התחיל להתפורר מהר יותר ממה שהספקתי לתקן:
 
-הפרויקט בן כמה שנים. הוא שרד שלושה מעברי תשתית, שני ספקי טלפוניה ומספר אינסופי של "בואו נכתוב את המודול הזה מחדש כמו שצריך". אני פותח אותו פעם בכמה שבועות, ובכל פעם צריך להיזכר מחדש: איפה הקונפיג, למה למשימה יש `root_job_id`, ומי מחליט מה הצעד הבא.
+- ביקשתי להוסיף שדה לאירוע, וקיבלתי גם שדה ששמו שונה באירוע השכן;
+- הסוכן «שיפר» את פורמט הלוג, והפרסר שלי הפסיק למצוא משהו;
+- כל פונקציה החליטה מחדש איך לעשות סריאליזציה ל-payload.
 
-לפני חצי שנה נכנסו סוכני LLM לתהליך הזה. ואז הפרויקט התחיל להתפרק מהר יותר משהייתי מספיק לתקן.
+לא כתבתי הכול מאפס. הפרויקט עובד, ועם אותם כללים גם חדש היה מתפורר.
 
-## הסימפטום: "הסוכן יודע טוב יותר"
+## מה speckit מוסיף
 
-הבעיה היא לא שהסוכן כותב קוד גרוע. הבעיה היא שהוא כותב קוד *בטוח בעצמו*. שלושה תרחישים חוזרים:
+`specify init` יוצר תיקיית `.specify/` עם חוקה, תבניות וסקריפטים. הוא לא נוגע בקוד, ולכן מתאים גם למאגר ישן. כל פיצ'ר מקבל תיקייה משלו: `specs/002-next-payload-trace/`.
 
-- **שינוי חוזה בשקט.** מבקש להוסיף שדה לאירוע — ומקבל גם שדה שמשונה שם באירוע שכן, כי "ככה יותר הגיוני".
-- **לוגים שבורים.** לוגים הם הדרך היחידה להבין מה קורה בפרודקשן. הסוכן "מייעל" את פורמט הרשומה, ועכשיו הפארסר של הלוגים בסקריפטים שלי לא מוצא כלום.
-- **החלטות משוכפלות.** כל פונקציית סוכן ממציאה מחדש איך לסדר payload. אחרי חצי שנה בקוד יש חמש דרכים שונות — ואף אחת לא נכונה.
+עכשיו לכל שאלה יש מסמך אחד:
 
-כל מקרה בנפרד הוא מטרד של רבע שעה. יחד הם מצטברים לפרויקט שאי אפשר לחזות: אני כבר לא יכול לומר מה יקרה אם אבקש מהסוכן "להוסיף שורה אחת".
-
-## ההיקף שהצטבר בלי ששמתי לב
-
-עד שפתחתי את הסדרה הזאת, במאגר היו **11 מפרטים ו-305 דרישות פונקציונליות**. מתוכן:
-
-| מה | כמה |
+| איפה | על מה הוא עונה |
 | --- | --- |
-| פיצ'רים שיצאו לפרודקשן | 1 |
-| פיצ'רים שתוכננו עד משימות | 1 |
-| מודולים שמתוארים במפרט | 9 |
+| חוקה | לפי אילו כללים עובדים |
+| `specs/<מספר>/spec.md` | מה עושים בפיצ'ר הזה ולמה |
+| `docs/CONTRACTS.md` | איך נראים אירועים והודעות |
+| קוד ובדיקות | איך זה עובד |
 
-המפרטים נולדו כתשובה לכאב קונקרטי: בלי דרישות פורמליות הסוכן ממציא את המערכת מחדש בכל פעם.
+קובץ החוזים היה קיים גם קודם. החוקה הפכה אותו לקובע: אם הקוד שונה מהחוזה, הפגם בקוד.
 
-## מה הסדרה תראה
+## חמישה עקרונות
 
-בהמשך יהיה מחזור spec-driven מלא על פיצ'ר אמיתי אחד — מהחוקה של הפרויקט ועד דיבאג בפרודקשן. ואחר כך איך מתוכו גדל המפרט של כל הפרויקט, מודול אחרי מודול. spec-driven development לא הומצא בשביל סוכנים, אבל איתם הוא משתלם מהר יותר.
+1. **Contracts First.** התנהגות חיצונית משתנה קודם בחוזה ואחר כך בקוד. שדה חדש מעלה גרסת minor, שינוי לא תואם מעלה major.
+2. **Configuration Is Data, Never Code.** קוד אחד, הרבה מופעים.
+3. **Offline-Testable By Default.** הבדיקות לא צריכות רשת או שירותים חיים.
+4. **One Pod, Instance-Scoped Names.** מופע שני לא ידרוס את הנתונים של הראשון.
+5. **Durable Jobs, Observable Failures.** משימה לא נעלמת בשקט, וכל נפילה משאירה עקבות.
 
-הפיצ'ר נבחר משעמם וקטן: במצב TRACE הלוג צריך לכלול את תוכן ה-payload של הפונקציות שבוחרות את המשימה הבאה. "להוסיף שורה ללוג", לא פחות ולא יותר.
+את הראשון והחמישי אסור להפר בכלל. אם משימה דורשת זאת, בוחנים מחדש את המשימה.
 
-ואיך הסדרה נגמרת: המפרט אמר שהאירוע יהיה. הפרודקשן הראה שאין אירוע. מתברר שהמפרט צדק, והפרודקשן פשוט ריק. אבל זה [הפוסט העשירי](/he/blog/dev/sdd-10-empty-event-investigation/); בינתיים — התקנת הכלי.
+הסוכן קורא את החוקה בתחילת כל סשן. פעם הבקשה «תוסיף שדה» יכלה להסתיים באירוע שנכתב מחדש, ועכשיו הוא מציע לעתים קרובות יותר לעדכן קודם את `CONTRACTS.md`.
 
-## שלוש שאלות שכל פיצ'ר חייב לענות עליהן
+חמישה עקרונות קוראים בשתי דקות. כשמתחשק לי להוסיף שישי, אני בודק קודם אם הוא רק מבהיר אחד מהחמישה.
 
-לפני הכלים — מה הסדרה בודקת לאורך כל הדרך. כל פיצ'ר בפרויקט צריך לתת שלוש תשובות:
+## שלוש שאלות לכל פיצ'ר
 
-1. **מה משתנה מבחוץ?** לא "הקוד נהיה מסודר יותר", אלא אירוע, שדה או התנהגות שאפשר לראות מבחוץ.
-2. **איך מאמתים בלי Jira וטלפוניה חיה?** אם האימות דורש נתוני ייצור — תאמתו רק בפרודקשן, ושם גם תגלו את התקלות.
-3. **מה יקרה אם זה לא עובד?** לא "נחזיר כמו שהיה", אלא איזה עקבות יישארו בלוגים כדי שהתיקון יהיה חיפוש ולא ניחוש.
+1. מה ישתנה מבחוץ: איזה אירוע, שדה, התנהגות?
+2. איך בודקים את זה בלי Jira חי ובלי טלפוניה?
+3. אילו עקבות יישארו בלוגים אם זה לא יעבוד?
 
-נשמע כמו דבר טריוויאלי, עד שמנסים לענות על שלוש השאלות האלה עבור "להוסיף שורה ללוג". התשובות תופסות כמה עמודים — והם הופכים למפרט.
-
----
-
-[פוסט 2: משתילים את speckit בפרויקט קיים →](/he/blog/dev/sdd-02-speckit-integration/)
+בחלק הבא אני שואל אותן על המשימה [«להוסיף שורה ללוג»](/he/blog/dev/sdd-04-spec-for-one-log-line/).

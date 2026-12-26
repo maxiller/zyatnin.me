@@ -1,445 +1,117 @@
 ---
 slug: site-01-spec-before-code
 view: dev
-date: 2027-01-12
-draft: true
+date: 2027-01-19
 tags: ["spec-driven-dev", "process"]
 series: site-build
 part: 1
 translations:
   ru:
-    title: "Спецификация — рамка, а не догма: с чего начался персональный сайт"
-    excerpt: "Первая статья серии: как SRS, написанная из анализа фактического состояния, стала рамкой проекта, а SDD-фреймворки — песочницей для проверки самого принципа."
+    title: "Сайт по спецификации: что окупилось, а что нет"
+    excerpt: "Я написал требования к личному сайту, когда он уже работал. Что нашёл первый разбор, какие решения окупились и где я переплатил."
   en:
-    title: "A spec is a frame, not a dogma: how this personal site began"
-    excerpt: "First article of the series: how a spec written from an audit of the actual state became the project's frame, and SDD frameworks a sandbox for the principle."
+    title: "A site built to a spec: what paid off and what didn't"
+    excerpt: "I wrote requirements for my personal site when it was already running. What the first review found, which decisions paid off, and where I overpaid."
   he:
-    title: "מפרט הוא מסגרת, לא כתבי קודש: כך התחיל האתר האישי"
-    excerpt: "המאמר הראשון בסדרה: איך מפרט שנכתב מניתוח המצב בפועל הפך למסגרת של הפרויקט, ופריימוורקים של SDD — לארגז חול לבדיקת העיקרון."
+    title: "אתר לפי מפרט: מה השתלם ומה לא"
+    excerpt: "כתבתי דרישות לאתר האישי שלי כשהוא כבר עבד. מה מצאה הבדיקה הראשונה, אילו החלטות השתלמו ואיפה שילמתי יותר מדי."
 ---
 
 <!-- lang:ru -->
 
-## Почему серия начинается не с кода
+Этот сайт начинался как визитка. Потом появились блог, второй вид для инженерных заметок, английский и иврит. Однажды я не смог ответить, какие страницы обязаны существовать и почему переключатель языка ведёт не туда.
 
-«Личный сайт» звучит как то, что делается за вечер: шаблон, страница «обо мне», пара ссылок. Мой сайт начинался так же, а стал проектом с тремя языками, автоматической публикацией и собственными проверками на расхождения.
+Тогда я написал {{SRS | Software Requirements Specification: документ с требованиями к программе}}. Начал с разбора того, что уже работает, и записывал дефект, только если видел его в коде или на собранной странице. Нашлось такое:
 
-Это первая статья серии «Персональный сайт на GitHub Pages: SDD, CD и прочие лайфхаки». Начинается она не с кода, а с документа, появившегося раньше следующей строчки кода: {{SRS | Software Requirements Specification — спецификация требований к программному обеспечению, основное задание на разработку}}. Тезис короткий: сайт — это проект, а проект живёт по требованиям, а не по памяти автора.
+- мобильное меню не открывается из-за разных имён класса в шаблоне и стилях;
+- даты в карточках пустые;
+- у всех статей одно и то же описание для поисковика;
+- без JavaScript часть главной не видна.
 
-## Сайт, который я собрал раньше, чем понял
+У каждого требования появился номер. Теперь можно написать «не выполняется FR-42 на ширине 375 пикселей» и понять, когда задача закончена. Номер попадает и в коммит, так что через полгода видно, зачем было изменение.
 
-Сначала была визитка. Потом блог. Потом второй вид сайта, для технических заметок. Потом английская версия и иврит — а иврит пишется справа налево и сразу ломает вёрстку, если не подумать заранее. Каждый шаг был понятен сам по себе; вместе они дали систему, о которой я не мог ответить на простые вопросы:
+## Что окупилось
 
-- какие страницы обязаны существовать, а какие просто получились из шаблона;
-- что считается «готово» для статьи;
-- почему переключатель языка падает не на ту страницу, когда перевода нет;
-- какие классы в разметке живые, а какие остались от прошлой версии дизайна.
+**Проверки в сборке.** Когда вид «Developer» переименовали в «Инженер», старое имя осталось в подписях страниц меток. Глазами я его не заметил. Теперь [сборка падает](/ru/blog/dev/site-07-build-that-fails/), если находит такое.
 
-Ответы существовали — в голове и частично в коде, который я уже не помнил, почему такой. Это и есть точка, где персональный проект начинает жить дольше памяти автора.
+**Один файл на страницу.** Раньше у каждой статьи было три файла, по одному на язык. [Их слияние](/ru/blog/dev/site-04-one-page-one-file/) убрало ошибку «дату поправил только в русском».
 
-## Спецификация по факту, а не по мечте
+## Где переплатил
 
-Обычный порядок в {{SDD | spec-driven development, разработка от спецификации}} — сначала требования, потом код. У меня код уже был. Писать спецификацию «как будто ничего нет» — упражнение в фантазии: она описывала бы сайт, который я хотел бы, а не тот, который работал.
+**Обложки.** Я поручил агенту решить, как их рисовать. Получился генератор SVG, отрисовка PNG при сборке и три исходника на каждую статью. Картинка в превью нужна, но хватило бы решения попроще. Сначала стоило назвать цену, на которую я согласен.
 
-Поэтому первый документ — не спецификация, а анализ фактического состояния. Метод скучный: инвентаризация файлов, маршрутов и зависимостей; чтение конфигурации генератора, шаблонов и данных локализации; сборка и проверка собранного HTML; сопоставление поведения с ожидаемым. Правило, которое я оставил и для спецификации: дефект считается дефектом, только если подтверждён кодом или собранной страницей.
+**Два вида и три языка.** Каждая новая подпись пишется трижды, каждая правка вёрстки проверяется ещё и справа налево. Я бы сделал это снова, но представлял работу меньшей.
 
-Что нашлось на тот момент:
+## Что не сделано
 
-| Что не так | Чем это видно |
-| --- | --- |
-| Даты публикаций в карточках пустые или в неверном формате | Собранный HTML карточек |
-| Мобильное меню не открывается | Рассинхронизация имени CSS-класса в шаблоне и стилях |
-| Мета-описание статьи игнорирует `excerpt` | Общий текст сайта во всех статьях |
-| Контраст акцентного цвета ниже WCAG AA | Светлая тема, расчёт контраста |
-| Часть контента скрыта при отключённом JavaScript | Главная и индекс блога без JS |
+Нет линтеров, тестов скриптов и замеров скорости. Статистики посещений тоже нет, поэтому я не знаю, что дали сайту английский и иврит.
 
-## SRS 1.0: документ, который стало не страшно править
+## Как было раньше
 
-Версия 1.0 от 27 октября 2026 года выросла прямо из анализа. Структура обычная, по IEEE 29148, но с одним решением, которое оказалось главным: у каждого утверждения есть номер.
-
-Требования разбиты на семейства, и это деление не украшение, а способ разговаривать:
-
-| Семейство | Что описывает | Сколько идентификаторов |
-| --- | --- | --- |
-| FR | Функциональное требование: что сайт делает | 111 |
-| NFR | Нефункциональное требование: скорость, доступность, безопасность сборки | 37 |
-| DR | Требование к данным: контент-файл, локализация, метки | 20 |
-| IR | Требование к интерфейсу: классы, состояния, клавиатура | 10 |
-| AC | Критерий приёмки, по которому изменение принимается | 22 |
-
-Номера дают возможность ссылаться: в коммите, в скрипте, в разговоре с самим собой. «Мобильное меню не открывается» — жалоба. «FR-42 не выполняется на ширине 375 пикселей» — задача, у которой есть критерий и конец.
-
-Вторая половина документа — приёмка и дорожная карта. Матрица трассировки связывает требование с критерием приёмки и этапом; этапы идут от P0 к P3, и у каждого таблица «задача — требования — критерий выхода». Этап закрывается не когда список сделан, а когда выполнены критерии выхода: P0 забрал дефекты из анализа, P1 — надёжность и SEO, P2 — качество и развитие, P3 остался «по запросу».
-
-## Версия вместо памяти
-
-Спецификация живёт вместе с проектом; на момент, когда я это пишу, — версия 1.24 от 1 декабря 2026 года, двадцать пять версий за месяц с небольшим. Каждая строка истории изменений говорит две вещи: что изменилось и какие требования это затронуло.
-
-Так выглядит одна строка, посвящённая отложенной публикации: статья с датой в будущем не собирается и отсутствует в коллекциях, индексах, лентах и карте сайта до наступления даты; шлюз — `lib/published.js`; заодно понадобился запуск сборки по расписанию, иначе сайт пересобирался бы только по push; добавлены требования FR-123, FR-124, критерий AC-21 и пункт в матрице трассировки.
-
-И это же попадает в коммит: `feat: hide scheduled and draft posts until they are published (SRS 1.17)`. Через полгода по такому заголовку можно вернуться к строке в документе и понять, зачем были шлюз и расписание.
-
-Читать историю подряд не нужно, она нужна точечно: открыл код — не понял, почему так — нашёл версию — прочитал строку — увидел требование.
-
-## Рамка, а не догма
-
-У такого документа две плохие крайности.
-
-**Догма.** Документ не меняется, меняется код. Через месяц он описывает сайт, которого уже нет. Так рождается текст, который все уважают и никто не открывает.
-
-**Декорация.** Документ есть, но живёт отдельно: сначала сделал, потом «причесал» под реальность. Формально всё совпадает, содержательно — это отчёт, а не требование.
-
-Рамка — третий вариант: менять можно всё, но в определённом порядке.
-
-```mermaid
-flowchart TD
-    A["Задача, дефект или идея"]:::neutral --> B{"Это уже описано требованием?"}:::neutral
-    B -->|"нет"| C["Сначала требование и критерий приёмки"]:::neutral
-    C --> D["Изменение в коде и контенте"]
-    B -->|"да"| D
-    D --> E["Проверка по критерию и сборка"]:::good
-    E --> F["Строка в истории изменений, новая версия SRS"]:::good
-    F --> A
-```
-
-Правило «сначала требование, потом изменение» не про порядок файлов: изменение формулируется словами до того, как становится кодом. Если сформулировать не удаётся — скорее всего, изменение не нужно или нужно другое.
-
-## Два случая, где рамка окупилась сразу
-
-### Отложенная публикация
-
-Серия из двенадцати статей выходит по расписанию, значит, лежит в репозитории заранее. Требование простое: статья с датой в будущем не существует для читателя. Следствий больше, чем слов:
-
-- нужен шлюз, который отсекает страницу до сборки, а не прячет её фильтром в шаблоне;
-- из шлюза само собой следует, что статья исчезает из индексов, лент и карты сайта;
-- и главное — сайт на GitHub Pages пересобирается по push, поэтому без запуска по расписанию отложенная статья не появилась бы в свой день вообще.
-
-Последний пункт я записал отдельным требованием. Начни я с кода — расписание всплыло бы через месяц, когда первая статья молча не вышла, и всплыло бы как загадка.
-
-### Ссылка на ещё не вышедшую статью
-
-Серия пишется заранее, и ссылаться на будущие части хочется сразу. Обычная ссылка на статью, которая выйдет позже, ломала сборку. Проверка ссылок при этом была права — неправильной была ситуация.
-
-Требование получилось такое: автор пишет обычную ссылку; пока цель не опубликована — остаётся только текст, в сборке с опубликованной целью та же разметка даёт рабочую ссылку без правки контента. Разбор показал, что это затрагивает загрузку модели: нужны два набора маршрутов — известные и опубликованные в этой сборке — и передача их в рендер без глобального состояния. Работы оказалось на день, но это был известный день, а не найденный в проде дефект.
-
-## Песочница для SDD-фреймворков
-
-Сайт оказался удобным полигоном для побочной задачи: посмотреть на известные SDD-фреймворки не в чужой статье, а в своём репозитории. Полный spec-driven цикл на одной реальной фиче я уже проходил в [отдельной серии](/ru/blog/dev/sdd-01-constitution-and-specs/) — от конституции проекта до отладки, — и здесь проверял уже не подход, а инструменты вокруг него. Проект маленький, цена ошибки — один неудачный коммит, а записанные требования есть с чем сверять.
-
-Первый заход — SpecKit, набор соглашений и команд для работы по спецификациям, второй — OpenSpec, на нём я и остановился.
-
-Оговорка, иначе получится реклама: ни один из этих инструментов не сделал проект управляемым. Управляемым его сделала спецификация, написанная до них. Фреймворки показали другое — дисциплину можно механизировать, а мои артефакты переживают смену инструмента, потому что это обычный Markdown в репозитории.
-
-## Инструмент выбирают по зрелости, а не по хайпу
-
-У персонального проекта неприятное свойство: инструмент живёт в нём дольше, чем внимание автора. Хайповая новинка требует обслуживания — обновлений, миграций, объяснений самому себе, зачем это здесь.
-
-Мой вывод после двух заходов: разница между фреймворками меньше разницы между «есть порядок» и «нет порядка».
-
-| Вопрос | Без дисциплины | С дисциплиной |
-| --- | --- | --- |
-| Почему изменение появилось | По коммиту не понять | Версия спецификации и требование |
-| Что считается готовым | «Выглядит нормально» | Критерий приёмки |
-| Где живёт решение | В переписке и в голове | В документе, у которого есть владелец |
-| Что будет через год | Неизвестно | История изменений и матрица трассировки |
-
-## Что рамка стоит и что даёт
-
-Стоит она времени: строчка в документе, номер, иногда новый критерий приёмки. Это минуты, но в момент, когда хочется просто поправить два шаблона, они кажутся лишними.
-
-Даёт она проверки, которые нельзя забыть. Сборка сайта — не «сборка», а исполняемая часть спецификации: проверяются модель контента и полнота языковых ветвей, целостность словаря локализации, соответствие SEO-артефактов страницам, существование внутренних ссылок. Расхождение роняет сборку до деплоя, а не в момент, когда читатель открыл пустую страницу. Требование без проверки живёт хуже; требование с проверкой перестаёт быть обещанием.
-
-## Что будет в серии дальше
-
-Дальше в серии: модель «одна страница — один файл» и три языка в одном документе; отложенная публикация и расписание сборки; обложки из заголовка и меток; SEO-артефакты из тех же данных, что и страницы; одно облако меток для статей и проектов; непрерывная поставка на GitHub Pages; отдельный разбор того, как здесь живут OpenSpec и рабочие заметки автора.
-
-## Итог первой статьи
-
-- Спецификация по фактическому состоянию честнее придуманной и сразу указывает на дефекты.
-- Идентификаторы и история изменений заменяют память.
-- Рамка работает, пока порядок обязателен: требование, изменение, проверка, строка в истории.
-- Фреймворк механизирует дисциплину, но не создаёт её.
+Я сохранил старые версии: [март](/archive/2026-03-portfolio/), [апрель](/archive/2026-04-eleventy/), [октябрь](/archive/2026-10-support-desk/) и [первую с двумя видами](/archive/2026-10-two-views/). В марте страницу собирал JavaScript в браузере, и без него она была пустой. В апреле тот же дизайн уже собирался заранее.
 
 <!-- lang:en -->
 
-## Why the series starts without code
+This site started as a business card. Then came a blog, a second view for engineering notes, English, and Hebrew. One day I couldn't say which pages were supposed to exist or why the language switch led to the wrong place.
 
-"Personal site" sounds like something you build in an evening: a template, an about page, a couple of links. Mine started that way and became a project with three languages, automatic publishing and its own consistency checks.
+So I wrote an {{SRS | Software Requirements Specification: a document with the requirements for a program}}. I started by reviewing what already worked, and recorded a defect only if I saw it in the code or on a built page. I found things like these:
 
-This is the first article of the series "A personal site on GitHub Pages: SDD, CD and other tricks". It starts not with code but with a document that appeared before the next line of code: {{SRS | Software Requirements Specification — the requirements document that states what the product must do and how it is verified}}. The thesis is short: a site is a project, and a project lives by requirements, not by its author's memory.
+- the mobile menu doesn't open because the class name differs between the template and the styles;
+- dates on the cards are empty;
+- all posts have the same description for search engines;
+- part of the home page is invisible without JavaScript.
 
-## The site I built before I understood it
+Every requirement got a number. Now I can write "FR-42 fails at a width of 375 pixels" and know when the task is finished. The number also goes into the commit, so six months later you can see why a change was made.
 
-First a business card. Then a blog. Then a second view of the site, for technical notes. Then the English version and Hebrew — and Hebrew is written right to left and breaks the layout at once if you do not think ahead. Every step made sense on its own; together they produced a system I could not answer simple questions about:
+## What paid off
 
-- which pages must exist and which merely fell out of a template;
-- what counts as done for an article;
-- why the language switcher lands on the wrong page when a translation is missing;
-- which classes in the markup are alive and which are left over from the previous design.
+**Checks in the build.** When the "Developer" view was renamed to "Engineer," the old name stayed in the captions of tag pages. I hadn't noticed it by eye. Now [the build fails](/en/blog/dev/site-07-build-that-fails/) if it finds one.
 
-The answers existed — in my head and partly in code I no longer remembered the reason for. That is the point where a personal project starts living longer than its author's memory.
+**One file per page.** Every post used to have three files, one per language. [Merging them](/en/blog/dev/site-04-one-page-one-file/) removed the mistake of correcting a date only in Russian.
 
-## A spec written from facts, not from wishes
+## Where I overpaid
 
-The usual order in {{SDD | spec-driven development — requirements first, code second}} is requirements first, code second. My code already existed. Writing a spec as if nothing existed is an exercise in imagination: it would describe the site I wanted, not the one that worked.
+**Covers.** I let the agent decide how to draw them. The result was an SVG generator, PNG rendering at build time, and three source files per post. A preview picture is needed, but something simpler would have been enough. I should have named the price I was willing to pay first.
 
-So the first document was not a spec but an audit of the actual state. The method is dull: an inventory of files, routes and dependencies; reading the generator configuration, templates and localization data; building the project and checking the produced HTML; comparing actual behavior with the expected one. The rule I kept for the spec as well: a defect is a defect only when confirmed by code or by a built page.
+**Two views and three languages.** Every new caption is written three times, and every layout change is also checked right to left. I would do it again, but I had imagined less work.
 
-What turned up at the time:
+## What isn't done
 
-| What is wrong | How it shows |
-| --- | --- |
-| Publication dates on cards are empty or in the wrong format | The built HTML of the cards |
-| The mobile menu does not open | A CSS class name out of sync between template and styles |
-| An article's meta description ignores `excerpt` | The generic site text on every article |
-| Accent color contrast below WCAG AA | Light theme, contrast calculation |
-| Part of the content is hidden with JavaScript off | Home page and blog index without JS |
+There are no linters, script tests, or speed measurements. There are no visit statistics either, so I don't know what English and Hebrew have given the site.
 
-## SRS 1.0: a document that stopped being scary to edit
+## How it used to be
 
-Version 1.0 of 27 October 2026 grew straight out of that audit. The structure is ordinary, following IEEE 29148, but with one decision that turned out to matter most: every statement has a number.
-
-Requirements are split into families, and the split is not decoration but a way of talking:
-
-| Family | What it describes | How many identifiers |
-| --- | --- | --- |
-| FR | Functional requirement: what the site does | 111 |
-| NFR | Non-functional requirement: speed, accessibility, build safety | 37 |
-| DR | Data requirement: content file, localization, tags | 20 |
-| IR | Interface requirement: classes, states, keyboard | 10 |
-| AC | Acceptance criterion that a change is accepted by | 22 |
-
-Numbers let you point at things: in a commit, in a script, in a conversation with yourself. The mobile menu does not open is a complaint. FR-42 fails at 375 pixels is a task with a criterion and an end.
-
-The second half of the document is acceptance and the roadmap. The traceability matrix ties a requirement to an acceptance criterion and a stage; stages run from P0 to P3, each with a table task — requirements — exit criterion. A stage closes not when the list is done but when the exit criteria hold: P0 took the audit defects, P1 reliability and SEO, P2 quality and growth, P3 stayed on request.
-
-## A version instead of memory
-
-The spec lives with the project; as I write this it is version 1.24 dated 1 December 2026, twenty-five versions in a little over a month. Every history line says two things: what changed and which requirements it touched.
-
-Here is one line, the one about scheduled publishing: an article dated in the future is not built and is absent from collections, indexes, feeds and the sitemap until its date arrives; the gate is `lib/published.js`; a scheduled build run also became necessary, otherwise the site would rebuild only on push; requirements FR-123 and FR-124, criterion AC-21 and a row in the traceability matrix were added.
-
-And the same thing lands in the commit: `feat: hide scheduled and draft posts until they are published (SRS 1.17)`. Half a year later that subject line takes you back to the line in the document and tells you why the gate and the schedule exist.
-
-The history is not read top to bottom; it is needed point by point: you open the code, you do not understand why it is like that, you find the version, you read the line, you see the requirement.
-
-## A frame, not a dogma
-
-A document like this has two bad extremes.
-
-**Dogma.** The document does not change, the code does. A month later it describes a site that no longer exists. That is how you get a text everybody respects and nobody opens.
-
-**Decor.** The document exists but lives apart: first you build it, then you tidy it up to match reality. Formally everything matches; in substance it is a report, not a requirement.
-
-A frame is the third option: you may change anything, but in a particular order.
-
-```mermaid
-flowchart TD
-    A["A task, a defect or an idea"]:::neutral --> B{"Is it already covered by a requirement?"}:::neutral
-    B -->|"no"| C["Requirement and acceptance criterion first"]:::neutral
-    C --> D["Change in code and content"]
-    B -->|"yes"| D
-    D --> E["Check against the criterion, then build"]:::good
-    E --> F["History line, new SRS version"]:::good
-    F --> A
-```
-
-The rule requirement first, change second is not about the order of files: a change is put into words before it becomes code. If you cannot put it into words, the change is probably unnecessary or a different one is needed.
-
-## Two cases where the frame paid off at once
-
-### Scheduled publishing
-
-A series of twelve articles goes out on a schedule, so it sits in the repository in advance. The requirement is simple: an article dated in the future does not exist for the reader. The consequences outnumbered the words:
-
-- a gate is needed that cuts the page before the build rather than hiding it with a filter in a template;
-- the gate implies by itself that the article disappears from indexes, feeds and the sitemap;
-- and above all, a site on GitHub Pages rebuilds on push, so without a scheduled run a future article would never appear on its day at all.
-
-I wrote the last point down as a separate requirement. Had I started with code, the schedule would have surfaced a month later when the first article silently failed to appear, and it would have surfaced as a mystery.
-
-### A link to an article not yet out
-
-The series is written in advance, and linking to future parts is tempting straight away. An ordinary link to an article that comes out later broke the build. The link check was right; the situation was wrong.
-
-The requirement came out like this: the author writes an ordinary link; while the target is unpublished only the text remains, and in a build where the target is published the same markup yields a working link without editing the content. The analysis showed this touches the content model load: two route sets are needed — the known ones and the ones actually published in this build — passed into the renderer without global state. It turned out to be a day of work, but a known day rather than a defect found in production.
-
-## A sandbox for SDD frameworks
-
-The site turned out to be a convenient proving ground for a side task: to look at well-known SDD frameworks not in somebody else's article but in my own repository. I had already been through a full spec-driven cycle on one real feature in [a separate series](/en/blog/dev/sdd-01-constitution-and-specs/) — from the project constitution to debugging — and here I was testing not the approach but the tools around it. The project is small, a mistake costs one bad commit, and the written requirements give something to compare against.
-
-The first attempt was SpecKit, a set of conventions and commands for working by specifications; the second was OpenSpec, and that is where I stopped.
-
-A caveat, otherwise this reads as an advert: neither tool made the project manageable. The spec, written before them, did that. The frameworks showed something else — discipline can be mechanized, and my artifacts survive a change of tool because they are ordinary Markdown in a repository.
-
-## Tools are chosen by maturity, not by hype
-
-A personal project has an unpleasant property: a tool lives in it longer than its author's attention. A hyped novelty demands maintenance — updates, migrations, explanations to yourself about why it is here.
-
-After two attempts my conclusion is this: the difference between frameworks is smaller than the difference between having an order and having none.
-
-| Question | Without discipline | With discipline |
-| --- | --- | --- |
-| Why the change appeared | Impossible to tell from the commit | A spec version and a requirement |
-| What counts as done | It looks fine | An acceptance criterion |
-| Where the decision lives | In a chat and in someone's head | In a document with an owner |
-| What happens in a year | Unknown | A history and a traceability matrix |
-
-## What the frame costs and what it gives
-
-It costs time: a line in the document, a number, sometimes a new acceptance criterion. That is minutes, but when you just want to fix two templates they feel unnecessary.
-
-What it gives is checks that cannot be forgotten. The site build is not a build but the executable part of the spec: it checks the content model and the completeness of language branches, the integrity of the localization dictionary, the match between SEO artifacts and pages, the existence of internal links. A mismatch fails the build before deployment, not at the moment a reader opens an empty page. A requirement without a check lives worse; a requirement with a check stops being a promise.
-
-## What comes next in the series
-
-Next in the series: the one page — one file model and three languages in one document; scheduled publishing and a scheduled build; covers generated from the title and tags; SEO artifacts produced from the same data as the pages; one tag cloud for articles and projects; continuous delivery to GitHub Pages; and a separate look at how OpenSpec and the author's working notes live here.
-
-## What the first article leaves behind
-
-- A spec written from the actual state is more honest than an invented one and points at defects straight away.
-- Identifiers and a history replace memory.
-- The frame works as long as the order is mandatory: requirement, change, check, a line in the history.
-- A framework mechanizes discipline; it does not create it.
+I kept the old versions: [March](/archive/2026-03-portfolio/), [April](/archive/2026-04-eleventy/), [October](/archive/2026-10-support-desk/), and [the first with two views](/archive/2026-10-two-views/). In March, JavaScript built the page in the browser, and without it the page was empty. In April, the same design was already built in advance.
 
 <!-- lang:he -->
 
-## למה הסדרה מתחילה בלי קוד
+האתר הזה התחיל ככרטיס ביקור. אחר כך הגיעו בלוג, תצוגה שנייה לרשימות הנדסיות, אנגלית ועברית. יום אחד לא ידעתי להגיד אילו עמודים חייבים להתקיים ולמה מתג השפה מוביל למקום הלא נכון.
 
-"אתר אישי" נשמע כמו משהו שמרימים בערב אחד: תבנית, עמוד "עליי", כמה קישורים. האתר שלי התחיל בדיוק כך והפך לפרויקט עם שלוש שפות, פרסום אוטומטי ובדיקות עקביות משלו.
+אז כתבתי {{SRS | Software Requirements Specification: מסמך עם הדרישות מהתוכנה}}. התחלתי מבדיקה של מה שכבר עובד, ורשמתי פגם רק אם ראיתי אותו בקוד או בעמוד בנוי. מצאתי דברים כאלה:
 
-זה המאמר הראשון בסדרה "אתר אישי ב-GitHub Pages: SDD, CD ועוד כמה טריקים". הוא לא מתחיל בקוד אלא במסמך שנולד לפני שורת הקוד הבאה: {{SRS | Software Requirements Specification — מסמך הדרישות שמגדיר מה המוצר חייב לעשות ואיך מאמתים אותו}}. התזה קצרה: אתר הוא פרויקט, ופרויקט חי לפי דרישות ולא לפי הזיכרון של הכותב.
+- התפריט בנייד לא נפתח, כי שם ה-class שונה בין התבנית לסגנונות;
+- התאריכים בכרטיסים ריקים;
+- לכל הפוסטים אותו תיאור למנועי חיפוש;
+- בלי JavaScript חלק מעמוד הבית לא נראה.
 
-## האתר שבניתי לפני שהבנתי אותו
+כל דרישה קיבלה מספר. עכשיו אפשר לכתוב «FR-42 לא מתקיימת ברוחב 375 פיקסלים» ולדעת מתי המשימה הסתיימה. המספר נכנס גם לקומיט, וכך אחרי חצי שנה רואים למה נעשה השינוי.
 
-בהתחלה היה כרטיס ביקור. אחר כך בלוג. אחר כך מראה שני של האתר, לרשומות טכניות. אחר כך הגרסאות באנגלית ובעברית — ועברית נכתבת מימין לשמאל ושוברת את הפריסה מיד אם לא חושבים על זה מראש. כל צעד היה הגיוני בפני עצמו; יחד הם יצרו מערכת שלא יכולתי לענות עליה על שאלות פשוטות:
+## מה השתלם
 
-- אילו עמודים חייבים להתקיים ואילו פשוט יצאו מהתבנית;
-- מה נחשב "גמור" לכתבה;
-- למה מחליף השפה נוחת על העמוד הלא נכון כשאין תרגום;
-- אילו מחלקות בסימון חיות ואילו נשארו מהגרסה הקודמת של העיצוב.
+**בדיקות בבנייה.** כשהתצוגה «Developer» קיבלה את השם «מהנדס», השם הישן נשאר בכיתובים של עמודי התגיות. בעין לא שמתי לב. עכשיו [הבנייה נופלת](/he/blog/dev/site-07-build-that-fails/) אם היא מוצאת דבר כזה.
 
-התשובות היו קיימות — בראש ובחלקו בקוד שכבר לא זכרתי למה הוא כזה. זו הנקודה שבה פרויקט אישי מתחיל לחיות יותר מהזיכרון של הכותב.
+**קובץ אחד לעמוד.** פעם לכל פוסט היו שלושה קבצים, אחד לכל שפה. [האיחוד שלהם](/he/blog/dev/site-04-one-page-one-file/) ביטל את הטעות של תיקון תאריך רק ברוסית.
 
-## מפרט לפי המצב בפועל, לא לפי החלום
+## איפה שילמתי יותר מדי
 
-הסדר המקובל ב-{{SDD | spec-driven development, פיתוח מתוך מפרט}} הוא קודם דרישות ואחר כך קוד. אצלי הקוד כבר היה קיים. לכתוב מפרט "כאילו כלום לא קיים" זה תרגיל בדמיון: הוא היה מתאר את האתר שרציתי, ולא את זה שעבד.
+**עטיפות.** נתתי לסוכן להחליט איך לצייר אותן. יצאו מחולל SVG, רינדור PNG בזמן הבנייה ושלושה קובצי מקור לכל פוסט. תמונה לתצוגה מקדימה נחוצה, אבל היה מספיק פתרון פשוט יותר. הייתי צריך להגיד קודם איזה מחיר מקובל עליי.
 
-לכן המסמך הראשון הוא לא מפרט אלא ניתוח המצב בפועל. השיטה משעממת: ספירת קבצים, מסלולים ותלויות; קריאת הגדרות המחולל, התבניות ונתוני הלוקליזציה; בנייה ובדיקת ה-HTML שנוצר; השוואת ההתנהגות בפועל לזו המצופה. הכלל ששמרתי גם למפרט: תקלה נחשבת תקלה רק אם היא מאושרת בקוד או בעמוד שנבנה.
+**שתי תצוגות ושלוש שפות.** כל כיתוב חדש נכתב שלוש פעמים, וכל שינוי בעיצוב נבדק גם מימין לשמאל. הייתי עושה את זה שוב, אבל דמיינתי פחות עבודה.
 
-מה נמצא אז:
+## מה לא נעשה
 
-| מה לא תקין | איך רואים את זה |
-| --- | --- |
-| תאריכי פרסום בכרטיסים ריקים או בפורמט שגוי | ה-HTML שנבנה של הכרטיסים |
-| התפריט הנייד לא נפתח | שם מחלקת CSS לא מסונכרן בין התבנית לסגנונות |
-| תיאור המטא של הכתבה מתעלם מ-`excerpt` | הטקסט הכללי של האתר בכל הכתבות |
-| ניגודיות צבע ההדגשה נמוכה מ-WCAG AA | ערכת נושא בהירה, חישוב ניגודיות |
-| חלק מהתוכן מוסתר ללא JavaScript | העמוד הראשי ומפתח הבלוג בלי JS |
+אין לינטרים, אין בדיקות לסקריפטים ואין מדידות מהירות. גם סטטיסטיקת ביקורים אין, ולכן אני לא יודע מה האנגלית והעברית נתנו לאתר.
 
-## SRS 1.0: מסמך שהפסיק להיות מפחיד לערוך
+## איך זה היה פעם
 
-גרסה 1.0 מ-27 באוקטובר 2026 צמחה ישירות מהניתוח הזה. המבנה רגיל, לפי IEEE 29148, אבל עם החלטה אחת שהתבררה כחשובה מכל: לכל קביעה יש מספר.
-
-הדרישות מחולקות למשפחות, והחלוקה הזאת אינה קישוט אלא דרך לדבר:
-
-| משפחה | מה היא מתארת | כמה מזהים |
-| --- | --- | --- |
-| FR | דרישה פונקציונלית: מה האתר עושה | 111 |
-| NFR | דרישה לא-פונקציונלית: מהירות, נגישות, בטיחות הבנייה | 37 |
-| DR | דרישה לנתונים: קובץ תוכן, לוקליזציה, תגיות | 20 |
-| IR | דרישה לממשק: מחלקות, מצבים, מקלדת | 10 |
-| AC | קריטריון קבלה שלפיו שינוי מתקבל | 22 |
-
-המספרים מאפשרים להצביע: בקומיט, בסקריפט, בשיחה עם עצמי. "התפריט הנייד לא נפתח" היא תלונה. "FR-42 לא מתקיים ברוחב 375 פיקסלים" היא משימה שיש לה קריטריון וסוף.
-
-המחצית השנייה של המסמך היא הקבלה ומפת הדרכים. מטריצת העקיבות קושרת דרישה לקריטריון קבלה ולשלב; השלבים הולכים מ-P0 עד P3, ולכל אחד טבלה "משימה — דרישות — קריטריון יציאה". שלב נסגר לא כשהרשימה מוכנה אלא כשקריטריוני היציאה מתקיימים: P0 לקח את תקלות הניתוח, P1 את האמינות וה-SEO, P2 את האיכות והפיתוח, ו-P3 נשאר "לפי בקשה".
-
-## גרסה במקום זיכרון
-
-המפרט חי יחד עם הפרויקט; ברגע שאני כותב את זה זו גרסה 1.24 מ-1 בדצמבר 2026, עשרים וחמש גרסאות במעט יותר מחודש. כל שורה בהיסטוריית השינויים אומרת שני דברים: מה השתנה ואילו דרישות זה נגע בהן.
-
-כך נראית שורה אחת, זו שמוקדשת לפרסום מתוזמן: כתבה עם תאריך בעתיד לא נבנית ואינה מופיעה באוספים, במפתחים, בפידים ובמפת האתר עד לתאריך שלה; השער הוא `lib/published.js`; בדרך התברר שצריך גם הרצת בנייה מתוזמנת, אחרת האתר היה נבנה מחדש רק ב-push; נוספו דרישות FR-123 ו-FR-124, קריטריון AC-21 ושורה במטריצת העקיבות.
-
-ואותו דבר נוחת בקומיט: `feat: hide scheduled and draft posts until they are published (SRS 1.17)`. כעבור חצי שנה הכותרת הזאת מחזירה אותך לשורה במסמך ומסבירה למה קיימים השער והתזמון.
-
-את ההיסטוריה לא קוראים ברצף; היא נחוצה נקודתית: פתחת את הקוד — לא הבנת למה כך — מצאת את הגרסה — קראת את השורה — ראית את הדרישה.
-
-## מסגרת, לא כתבי קודש
-
-למסמך כזה יש שני קצוות גרועים.
-
-**כתבי קודש.** המסמך לא משתנה, הקוד משתנה. כעבור חודש הוא מתאר אתר שכבר לא קיים. כך נולד טקסט שכולם מכבדים ואף אחד לא פותח.
-
-**קישוט.** המסמך קיים אבל חי בנפרד: קודם עשיתי, אחר כך "סידרתי" אותו לפי המציאות. פורמלית הכול תואם; מהותית זה דוח, לא דרישה.
-
-מסגרת היא האפשרות השלישית: מותר לשנות הכול, אבל בסדר מסוים.
-
-```mermaid
-flowchart TD
-    A["משימה, תקלה או רעיון"]:::neutral --> B{"זה כבר מתואר בדרישה?"}:::neutral
-    B -->|"לא"| C["קודם דרישה וקריטריון קבלה"]:::neutral
-    C --> D["שינוי בקוד ובתוכן"]
-    B -->|"כן"| D
-    D --> E["בדיקה לפי הקריטריון והבנייה"]:::good
-    E --> F["שורה בהיסטוריה, גרסת SRS חדשה"]:::good
-    F --> A
-```
-
-הכלל "קודם דרישה, אחר כך שינוי" אינו על סדר הקבצים: שינוי מנוסח במילים לפני שהוא הופך לקוד. אם לא מצליחים לנסח אותו — סביר שהשינוי לא נחוץ או שנחוץ אחר.
-
-## שני מקרים שבהם המסגרת השתלמה מיד
-
-### פרסום מתוזמן
-
-סדרה של שתים עשרה כתבות יוצאת לפי לוח זמנים, כלומר היא נמצאת במאגר מראש. הדרישה פשוטה: כתבה עם תאריך בעתיד לא קיימת בשביל הקורא. התוצאות התבררו כרבות מהמילים:
-
-- צריך שער שחותך את העמוד לפני הבנייה ולא מסתיר אותו במסנן בתבנית;
-- מהשער נובע מעצמו שהכתבה נעלמת ממפתחים, מפידים וממפת האתר;
-- והעיקר — אתר ב-GitHub Pages נבנה מחדש ב-push, ולכן בלי הרצה מתוזמנת כתבה עתידית לא הייתה מופיעה ביום שלה בכלל.
-
-את הנקודה האחרונה רשמתי כדרישה נפרדת. אילו התחלתי בקוד, התזמון היה עולה כעבור חודש, כשהכתבה הראשונה לא מופיעה בשקט, והיה עולה כתעלומה.
-
-### קישור לכתבה שטרם יצאה
-
-הסדרה נכתבת מראש, ורוצים לקשר לחלקים עתידיים מיד. קישור רגיל לכתבה שתיצא מאוחר יותר שבר את הבנייה. בדיקת הקישורים צדקה; המצב הוא שהיה שגוי.
-
-הדרישה יצאה כך: הכותב כותב קישור רגיל; כל עוד היעד לא פורסם — נשאר רק הטקסט, ובבנייה שבה היעד פורסם אותו סימון נותן קישור עובד בלי לערוך את התוכן. הניתוח הראה שזה נוגע בטעינת מודל התוכן: צריך שני סטים של מסלולים — הידועים ואלה שבאמת פורסמו בבנייה הזאת — והעברה שלהם לרינדור בלי מצב גלובלי. התברר כיום עבודה, אבל יום ידוע ולא תקלה שנמצאה בפרודקשן.
-
-## ארגז חול לפריימוורקים של SDD
-
-האתר התברר כמגרש ניסויים נוח למשימה צדדית: להסתכל על פריימוורקים מוכרים של SDD לא במאמר של מישהו אחר אלא במאגר שלי. מחזור spec-driven מלא על פיצ'ר אמיתי אחד כבר עברתי ב[סדרה נפרדת](/he/blog/dev/sdd-01-constitution-and-specs/) — מחוקת הפרויקט ועד דיבאג — וכאן בדקתי לא את הגישה אלא את הכלים סביבה. הפרויקט קטן, טעות עולה קומיט אחד, והדרישות הכתובות נותנות מול מה להשוות.
-
-הניסיון הראשון — SpecKit, סט של מוסכמות ופקודות לעבודה לפי מפרטים; השני — OpenSpec, ובו עצרתי.
-
-הסתייגות, אחרת זה ייראה כמו פרסומת: אף אחד מהכלים לא הפך את הפרויקט למנוהל. המפרט, שנכתב לפניהם, עשה את זה. הפריימוורקים הראו משהו אחר — אפשר למכן משמעת, והארטיפקטים שלי שורדים החלפת כלי כי הם סתם Markdown במאגר.
-
-## כלי נבחר לפי בגרות, לא לפי הייפ
-
-לפרויקט אישי יש תכונה לא נעימה: כלי חי בו יותר מהקשב של הכותב. חידוש אופנתי דורש תחזוקה — עדכונים, מיגרציות, הסברים לעצמי למה זה כאן.
-
-המסקנה שלי אחרי שני ניסיונות: ההבדל בין פריימוורקים קטן מההבדל בין "יש סדר" ל"אין סדר".
-
-| שאלה | בלי משמעת | עם משמעת |
-| --- | --- | --- |
-| למה השינוי הופיע | אי אפשר להבין מהקומיט | גרסת מפרט ודרישה |
-| מה נחשב גמור | "נראה נורמלי" | קריטריון קבלה |
-| איפה חי הפתרון | בצ'אט ובראש | במסמך שיש לו בעלים |
-| מה יהיה בעוד שנה | לא ידוע | היסטוריה ומטריצת עקיבות |
-
-## מה המסגרת עולה ומה היא נותנת
-
-היא עולה זמן: שורה במסמך, מספר, לפעמים קריטריון קבלה חדש. אלה דקות, אבל ברגע שרוצים רק לתקן שתי תבניות הן נראות מיותרות.
-
-מה שהיא נותנת אלה בדיקות שאי אפשר לשכוח. בניית האתר היא לא "בנייה" אלא החלק הניתן להרצה של המפרט: נבדקים מודל התוכן והשלמות של ענפי השפה, שלמות מילון הלוקליזציה, התאמת ארטיפקטי ה-SEO לעמודים, וקיום הקישורים הפנימיים. אי-התאמה מפילה את הבנייה לפני הפריסה, ולא ברגע שקורא פתח עמוד ריק. דרישה בלי בדיקה חיה פחות טוב; דרישה עם בדיקה מפסיקה להיות הבטחה.
-
-## מה הלאה בסדרה
-
-בהמשך הסדרה: מודל "עמוד אחד — קובץ אחד" ושלוש שפות במסמך אחד; פרסום מתוזמן ובנייה מתוזמנת; עטיפות מהכותרת ומהתגיות; ארטיפקטי SEO מאותם נתונים שמהם נבנים העמודים; ענן תגיות אחד לכתבות ולפרויקטים; משלוח רציף ל-GitHub Pages; וסקירה נפרדת של איך חיים כאן OpenSpec ורשומות העבודה של הכותב.
-
-## מה נשאר אחרי המאמר הראשון
-
-- מפרט לפי המצב בפועל כנה יותר ממפרט מומצא ומצביע מיד על תקלות.
-- מזהים והיסטוריה מחליפים זיכרון.
-- המסגרת עובדת כל עוד הסדר חובה: דרישה, שינוי, בדיקה, שורה בהיסטוריה.
-- פריימוורק ממכן משמעת, אבל לא יוצר אותה.
+שמרתי את הגרסאות הישנות: [מרץ](/archive/2026-03-portfolio/), [אפריל](/archive/2026-04-eleventy/), [אוקטובר](/archive/2026-10-support-desk/) ו[הראשונה עם שתי תצוגות](/archive/2026-10-two-views/). במרץ JavaScript בנה את העמוד בדפדפן, ובלעדיו הוא היה ריק. באפריל אותו עיצוב כבר נבנה מראש.

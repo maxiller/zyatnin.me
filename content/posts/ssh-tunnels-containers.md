@@ -2,188 +2,324 @@
 slug: ssh-tunnels-containers
 view: dev
 date: 2025-07-16
+updated: 2026-12-26
 tags: ["containers", "ssh", "networking"]
 series: podman-practice
-part: 1
+part: 2
 translations:
   ru:
-    title: "SSH-туннели в контейнерах: безопасный доступ к удалённым сервисам"
-    excerpt: "Контейнеризированные SSH-туннели для доступа к Asterisk ARI и базам данных."
+    title: "SSH-туннель как sidecar в поде Podman"
+    excerpt: "Туннель к закрытому сервису, который запускается вместе с задачей и гаснет после неё: Containerfile, скрипт переподключения и контекстный менеджер на Python."
   en:
-    title: "SSH Tunnels in Containers: Secure Access to Remote Services"
-    excerpt: "Containerized SSH tunnels for accessing Asterisk ARI, databases, and APIs."
+    title: "An SSH tunnel as a sidecar in a Podman pod"
+    excerpt: "A tunnel to a closed service that starts with a task and stops after it: a Containerfile, a reconnect script, and a Python context manager."
   he:
-    title: "מנהרות SSH בקונטיינרים: גישה מאובטחת לשירותים מרוחקים"
-    excerpt: "מנהרות SSH בקונטיינרים לגישה ל-Asterisk ARI, מסדי נתונים ו-API."
+    title: "מנהרת SSH כ-sidecar בפוד של Podman"
+    excerpt: "מנהרה לשירות סגור שעולה עם המשימה ונסגרת אחריה: Containerfile, סקריפט חיבור מחדש ו-context manager בפייתון."
 ---
 
 <!-- lang:ru -->
 
-<h2>Введение</h2>
-<p>Доступ к удалённым сервисам через SSH-туннели — стандартная практика в enterprise-среде. Контейнеризация этих туннелей добавляет изоляцию, упрощает управление и позволяет интегрировать их в инфраструктуру Podman-подов.</p>
+Jira, PostgreSQL или {{ARI | REST-интерфейс телефонии Asterisk}} часто доступны только через промежуточный сервер. Туннель я держу в отдельном контейнере в одном поде с воркером. Сеть у пода общая, поэтому воркер ходит на `localhost`, а хосту о туннеле знать не нужно.
 
-<h2>Containerfile для SSH-туннеля</h2>
+## Образ
 
-<pre><code><span class="kw">FROM</span> docker.io/library/alpine:3.19
-<span class="kw">RUN</span> apk add --no-cache openssh-client netcat-openbsd
-<span class="kw">COPY</span> tunnel.sh /tunnel.sh
-<span class="kw">COPY</span> ssh_config /etc/ssh/ssh_config
-<span class="kw">RUN</span> chmod +x /tunnel.sh
-<span class="kw">HEALTHCHECK</span> --interval=10s --timeout=5s --retries=3 \
-  CMD nc -z localhost 8088 || exit 1
-<span class="kw">ENTRYPOINT</span> ["/tunnel.sh"]</code></pre>
+```dockerfile
+FROM docker.io/library/alpine:3
+RUN apk add --no-cache openssh-client netcat-openbsd
+COPY tunnel.sh /tunnel.sh
+RUN chmod +x /tunnel.sh
+ENV LOCAL_PORT=8080
+HEALTHCHECK --interval=5s --timeout=3s CMD nc -z 127.0.0.1 "$LOCAL_PORT" || exit 1
+ENTRYPOINT ["/tunnel.sh"]
+```
 
-<h2>Скрипт туннеля (tunnel.sh)</h2>
+Собирайте с `--format docker`: в формате OCI, который Podman использует по умолчанию, `HEALTHCHECK` не сохраняется.
 
-<pre><code><span class="cm">#!/bin/sh</span>
-<span class="kw">set</span> -euo pipefail
+## Скрипт
 
-<span class="cm"># Добавляем ключ хоста</span>
-mkdir -p /root/.ssh
-ssh-keyscan -H <span class="str">"$REMOTE_HOST"</span> >> /root/.ssh/known_hosts <span class="num">2</span>>/dev/null
-
-<span class="cm"># Цикл переподключения</span>
-<span class="kw">while</span> true; <span class="kw">do</span>
-    echo <span class="str">"[$(date)] Connecting to $REMOTE_HOST..."</span>
-    ssh -N -o ServerAliveInterval=<span class="num">30</span> \
-        -o ServerAliveCountMax=<span class="num">3</span> \
+```sh
+#!/bin/sh
+while true; do
+    ssh -N \
+        -o ServerAliveInterval=30 -o ServerAliveCountMax=3 \
         -o ExitOnForwardFailure=yes \
-        -L 0.0.0.0:<span class="str">"$LOCAL_PORT"</span>:<span class="str">"$TARGET_HOST"</span>:<span class="str">"$TARGET_PORT"</span> \
-        -i /secrets/ssh_key \
-        <span class="str">"$SSH_USER"</span>@<span class="str">"$REMOTE_HOST"</span> || true
+        -o StrictHostKeyChecking=yes -o UserKnownHostsFile=/run/secrets/known_hosts \
+        -L "127.0.0.1:$LOCAL_PORT:$TARGET_HOST:$TARGET_PORT" \
+        -i /run/secrets/ssh_key "$SSH_USER@$REMOTE_HOST"
+    echo "tunnel closed, retry in 5s"
+    sleep 5
+done
+```
 
-    echo <span class="str">"[$(date)] Disconnected. Reconnecting in 5s..."</span>
-    sleep <span class="num">5</span>
-<span class="kw">done</span></code></pre>
+`ServerAlive*` замечает мёртвое соединение, `ExitOnForwardFailure` завершает ssh, если порт не пробросился, цикл подключается заново.
 
-<h2>Health Checks</h2>
-<p>Healthcheck через netcat проверяет, что локальный порт туннеля доступен. Это позволяет другим контейнерам в поде дождаться установления туннеля перед началом работы. Podman выставляет статус здоровья через podman healthcheck run.</p>
+Ключ хоста берите из заранее сохранённого `known_hosts`. Если получать его через `ssh-keyscan` при каждом старте, контейнер поверит любому серверу, который ответит. Привязки к `127.0.0.1` хватает всему поду, `0.0.0.0` нужен только для доступа снаружи.
 
-<h2>Проброс портов (-L 0.0.0.0:port)</h2>
-<p>У контейнеров одного Podman-пода общий сетевой namespace, поэтому им хватает привязки к 127.0.0.1: туннель доступен всему поду через localhost. Привязка к 0.0.0.0 нужна, когда порт публикуется наружу через <code>-p</code> или туннель открывают контейнеры вне пода. Если такого доступа не требуется, безопаснее 127.0.0.1.</p>
+## Под
 
-<h2>Управление known_hosts</h2>
-<p>ssh-keyscan при запуске контейнера автоматически добавляет ключ удалённого хоста. Для повышения безопасности можно предоставить статический known_hosts через volume или Podman secret. StrictHostKeyChecking можно оставить yes при использовании предзагруженных ключей.</p>
+```bash
+podman build --format docker -t localhost/ssh-tunnel .
+podman pod create --name jira-stack
+podman create --pod jira-stack --name ssh-tunnel \
+  --secret ssh_key,mode=0400 --secret known_hosts \
+  -e SSH_USER=tunnel -e REMOTE_HOST=bastion.example.com \
+  -e TARGET_HOST=jira.internal -e TARGET_PORT=8080 \
+  localhost/ssh-tunnel
+```
 
-<h2>Примеры использования</h2>
-<p>Мы используем контейнеризированные SSH-туннели для доступа к Asterisk {{ARI | REST-интерфейс телефонии}}, базам данных PostgreSQL в защищённых сетях и API-сервисам, доступным только из определённых сегментов сети.</p>
+## Включать на время задачи
 
-<h2>Автоматическое переподключение</h2>
-<p>Бесконечный цикл while true с sleep обеспечивает автоматическое восстановление при разрыве соединения. ServerAliveInterval и ServerAliveCountMax обнаруживают "мёртвые" соединения. ExitOnForwardFailure гарантирует корректный выход при невозможности проброса порта.</p>
+Держать туннель открытым постоянно необязательно. Контекстный менеджер поднимает его перед задачей, ждёт проверки и гасит даже при ошибке:
 
-<h2>Заключение</h2>
-<p>Контейнеризированные SSH-туннели — надёжный и удобный способ обеспечения безопасного доступа к удалённым сервисам. Healthcheck, автопереподключение и интеграция с Podman-подами делают это решение production-ready.</p>
+```python
+import subprocess
+import time
+
+
+class Sidecar:
+    def __init__(self, name: str, wait_s: int = 30):
+        self.name = name
+        self.wait_s = wait_s
+
+    def __enter__(self):
+        subprocess.run(["podman", "start", self.name], check=True, capture_output=True)
+        try:
+            self._wait_healthy()
+        except BaseException:
+            self._stop()
+            raise
+        return self
+
+    def __exit__(self, *exc):
+        self._stop()
+
+    def _stop(self):
+        subprocess.run(["podman", "stop", "-t", "5", self.name], capture_output=True)
+
+    def _wait_healthy(self):
+        for _ in range(self.wait_s):
+            check = subprocess.run(
+                ["podman", "healthcheck", "run", self.name], capture_output=True
+            )
+            if check.returncode == 0:
+                return
+            time.sleep(1)
+        raise TimeoutError(f"{self.name} is not healthy")
+
+
+def process_jira_task(issue_key):
+    with Sidecar("ssh-tunnel"):
+        ...  # Jira отвечает на http://localhost:8080
+```
+
+## На что обратить внимание
+
+- Проверка через `nc` видит только открытый порт. Доступен ли сам сервис за туннелем, узнаете по первому запросу.
+- Процессу с этим кодом нужен доступ к `podman`. Если воркер сам в контейнере, ему придётся отдать сокет, а с ним и права пользователя.
+- Две задачи с одним туннелем помешают друг другу: первая закончит и погасит его. Нужен либо один воркер, либо свой контейнер на задачу.
+- Если воркер убили, `__exit__` не выполнится. При старте воркера останавливайте туннели, оставшиеся с прошлого раза.
 
 <!-- lang:en -->
 
-<h2>Introduction</h2>
-<p>Accessing remote services through SSH tunnels is standard practice in enterprise environments. Containerizing these tunnels adds isolation, simplifies management, and enables integration into Podman pod infrastructure.</p>
+Jira, PostgreSQL, or {{ARI | the REST interface of the Asterisk telephony server}} are often reachable only through a bastion host. I keep the tunnel in a separate container in the same pod as the worker. The pod shares one network, so the worker talks to `localhost`, and the host doesn't need to know about the tunnel.
 
-<h2>Containerfile for SSH Tunnel</h2>
+## The image
 
-<pre><code><span class="kw">FROM</span> docker.io/library/alpine:3.19
-<span class="kw">RUN</span> apk add --no-cache openssh-client netcat-openbsd
-<span class="kw">COPY</span> tunnel.sh /tunnel.sh
-<span class="kw">COPY</span> ssh_config /etc/ssh/ssh_config
-<span class="kw">RUN</span> chmod +x /tunnel.sh
-<span class="kw">HEALTHCHECK</span> --interval=10s --timeout=5s --retries=3 \
-  CMD nc -z localhost 8088 || exit 1
-<span class="kw">ENTRYPOINT</span> ["/tunnel.sh"]</code></pre>
+```dockerfile
+FROM docker.io/library/alpine:3
+RUN apk add --no-cache openssh-client netcat-openbsd
+COPY tunnel.sh /tunnel.sh
+RUN chmod +x /tunnel.sh
+ENV LOCAL_PORT=8080
+HEALTHCHECK --interval=5s --timeout=3s CMD nc -z 127.0.0.1 "$LOCAL_PORT" || exit 1
+ENTRYPOINT ["/tunnel.sh"]
+```
 
-<h2>Tunnel Script (tunnel.sh)</h2>
+Build with `--format docker`: the OCI format, which Podman uses by default, doesn't keep `HEALTHCHECK`.
 
-<pre><code><span class="cm">#!/bin/sh</span>
-<span class="kw">set</span> -euo pipefail
+## The script
 
-<span class="cm"># Add the host key</span>
-mkdir -p /root/.ssh
-ssh-keyscan -H <span class="str">"$REMOTE_HOST"</span> >> /root/.ssh/known_hosts <span class="num">2</span>>/dev/null
-
-<span class="cm"># Reconnect loop</span>
-<span class="kw">while</span> true; <span class="kw">do</span>
-    echo <span class="str">"[$(date)] Connecting to $REMOTE_HOST..."</span>
-    ssh -N -o ServerAliveInterval=<span class="num">30</span> \
-        -o ServerAliveCountMax=<span class="num">3</span> \
+```sh
+#!/bin/sh
+while true; do
+    ssh -N \
+        -o ServerAliveInterval=30 -o ServerAliveCountMax=3 \
         -o ExitOnForwardFailure=yes \
-        -L 0.0.0.0:<span class="str">"$LOCAL_PORT"</span>:<span class="str">"$TARGET_HOST"</span>:<span class="str">"$TARGET_PORT"</span> \
-        -i /secrets/ssh_key \
-        <span class="str">"$SSH_USER"</span>@<span class="str">"$REMOTE_HOST"</span> || true
+        -o StrictHostKeyChecking=yes -o UserKnownHostsFile=/run/secrets/known_hosts \
+        -L "127.0.0.1:$LOCAL_PORT:$TARGET_HOST:$TARGET_PORT" \
+        -i /run/secrets/ssh_key "$SSH_USER@$REMOTE_HOST"
+    echo "tunnel closed, retry in 5s"
+    sleep 5
+done
+```
 
-    echo <span class="str">"[$(date)] Disconnected. Reconnecting in 5s..."</span>
-    sleep <span class="num">5</span>
-<span class="kw">done</span></code></pre>
+`ServerAlive*` notices a dead connection, `ExitOnForwardFailure` ends ssh if the port wasn't forwarded, and the loop reconnects.
 
-<h2>Health Checks</h2>
-<p>Netcat-based healthcheck verifies the tunnel's local port is accessible. This allows other containers in the pod to wait for tunnel establishment before starting work. Podman exposes health status via podman healthcheck run.</p>
+Take the host key from a `known_hosts` file saved in advance. If you fetch it with `ssh-keyscan` at every start, the container will trust any server that answers. Binding to `127.0.0.1` is enough for the whole pod; `0.0.0.0` is needed only for access from outside.
 
-<h2>Port Forwarding (-L 0.0.0.0:port)</h2>
-<p>Containers in one Podman pod share a network namespace, so binding to 127.0.0.1 is enough for them: the whole pod reaches the tunnel through localhost. Binding to 0.0.0.0 is needed when the port is published with <code>-p</code> or when containers outside the pod use the tunnel. If you don't need that access, 127.0.0.1 is safer.</p>
+## The pod
 
-<h2>known_hosts Management</h2>
-<p>ssh-keyscan at container startup automatically adds the remote host key. For enhanced security, provide a static known_hosts via volume or Podman secret. StrictHostKeyChecking can remain yes when using preloaded keys.</p>
+```bash
+podman build --format docker -t localhost/ssh-tunnel .
+podman pod create --name jira-stack
+podman create --pod jira-stack --name ssh-tunnel \
+  --secret ssh_key,mode=0400 --secret known_hosts \
+  -e SSH_USER=tunnel -e REMOTE_HOST=bastion.example.com \
+  -e TARGET_HOST=jira.internal -e TARGET_PORT=8080 \
+  localhost/ssh-tunnel
+```
 
-<h2>Use Cases</h2>
-<p>We use containerized SSH tunnels for accessing Asterisk {{ARI | telephony REST interface}}, PostgreSQL databases in secured networks, and API services accessible only from specific network segments.</p>
+## Turning it on for a task
 
-<h2>Automatic Reconnection</h2>
-<p>The infinite while true loop with sleep provides automatic recovery on connection loss. ServerAliveInterval and ServerAliveCountMax detect "dead" connections. ExitOnForwardFailure ensures clean exit when port forwarding fails.</p>
+The tunnel doesn't have to stay open all the time. A context manager starts it before a task, waits for the check, and stops it even on error:
 
-<h2>Conclusion</h2>
-<p>Containerized SSH tunnels are a reliable and convenient way to provide secure access to remote services. Health checks, auto-reconnection, and Podman pod integration make this solution production-ready.</p>
+```python
+import subprocess
+import time
+
+
+class Sidecar:
+    def __init__(self, name: str, wait_s: int = 30):
+        self.name = name
+        self.wait_s = wait_s
+
+    def __enter__(self):
+        subprocess.run(["podman", "start", self.name], check=True, capture_output=True)
+        try:
+            self._wait_healthy()
+        except BaseException:
+            self._stop()
+            raise
+        return self
+
+    def __exit__(self, *exc):
+        self._stop()
+
+    def _stop(self):
+        subprocess.run(["podman", "stop", "-t", "5", self.name], capture_output=True)
+
+    def _wait_healthy(self):
+        for _ in range(self.wait_s):
+            check = subprocess.run(
+                ["podman", "healthcheck", "run", self.name], capture_output=True
+            )
+            if check.returncode == 0:
+                return
+            time.sleep(1)
+        raise TimeoutError(f"{self.name} is not healthy")
+
+
+def process_jira_task(issue_key):
+    with Sidecar("ssh-tunnel"):
+        ...  # Jira answers at http://localhost:8080
+```
+
+## What to watch for
+
+- The `nc` check sees only an open port. Whether the service behind the tunnel is available, you will learn from the first request.
+- The process running this code needs access to `podman`. If the worker is itself in a container, you will have to give it the socket, and the user's rights with it.
+- Two tasks sharing one tunnel will interfere: the first one finishes and shuts it down. Use either one worker or a separate container per task.
+- If the worker is killed, `__exit__` won't run. When the worker starts, stop any tunnels left from last time.
 
 <!-- lang:he -->
 
-<h2>מבוא</h2>
-<p>גישה לשירותים מרוחקים דרך מנהרות SSH היא פרקטיקה מקובלת בסביבות ארגוניות. הרצת המנהרות בקונטיינרים מוסיפה בידוד, מפשטת את הניהול ומאפשרת לשלב אותן בתשתית שמבוססת על פודים של Podman.</p>
+ל-Jira, ל-PostgreSQL או ל-{{ARI | ממשק REST של מרכזיית Asterisk}} אפשר לא פעם להגיע רק דרך שרת ביניים. את המנהרה אני מחזיק בקונטיינר נפרד באותו פוד עם הוורקר. לפוד יש רשת משותפת, ולכן הוורקר פונה ל-`localhost`, והמארח לא צריך לדעת על המנהרה.
 
-<h2>Containerfile למנהרת SSH</h2>
+## האימג'
 
-<pre><code><span class="kw">FROM</span> docker.io/library/alpine:3.19
-<span class="kw">RUN</span> apk add --no-cache openssh-client netcat-openbsd
-<span class="kw">COPY</span> tunnel.sh /tunnel.sh
-<span class="kw">COPY</span> ssh_config /etc/ssh/ssh_config
-<span class="kw">RUN</span> chmod +x /tunnel.sh
-<span class="kw">HEALTHCHECK</span> --interval=10s --timeout=5s --retries=3 \
-  CMD nc -z localhost 8088 || exit 1
-<span class="kw">ENTRYPOINT</span> ["/tunnel.sh"]</code></pre>
+```dockerfile
+FROM docker.io/library/alpine:3
+RUN apk add --no-cache openssh-client netcat-openbsd
+COPY tunnel.sh /tunnel.sh
+RUN chmod +x /tunnel.sh
+ENV LOCAL_PORT=8080
+HEALTHCHECK --interval=5s --timeout=3s CMD nc -z 127.0.0.1 "$LOCAL_PORT" || exit 1
+ENTRYPOINT ["/tunnel.sh"]
+```
 
-<h2>סקריפט המנהרה (tunnel.sh)</h2>
+בנו עם `--format docker`: בפורמט OCI, ש-Podman משתמש בו כברירת מחדל, `HEALTHCHECK` לא נשמר.
 
-<pre><code><span class="cm">#!/bin/sh</span>
-<span class="kw">set</span> -euo pipefail
+## הסקריפט
 
-<span class="cm"># הוספת מפתח המארח</span>
-mkdir -p /root/.ssh
-ssh-keyscan -H <span class="str">"$REMOTE_HOST"</span> >> /root/.ssh/known_hosts <span class="num">2</span>>/dev/null
-
-<span class="cm"># לולאת התחברות מחדש</span>
-<span class="kw">while</span> true; <span class="kw">do</span>
-    echo <span class="str">"[$(date)] Connecting to $REMOTE_HOST..."</span>
-    ssh -N -o ServerAliveInterval=<span class="num">30</span> \
-        -o ServerAliveCountMax=<span class="num">3</span> \
+```sh
+#!/bin/sh
+while true; do
+    ssh -N \
+        -o ServerAliveInterval=30 -o ServerAliveCountMax=3 \
         -o ExitOnForwardFailure=yes \
-        -L 0.0.0.0:<span class="str">"$LOCAL_PORT"</span>:<span class="str">"$TARGET_HOST"</span>:<span class="str">"$TARGET_PORT"</span> \
-        -i /secrets/ssh_key \
-        <span class="str">"$SSH_USER"</span>@<span class="str">"$REMOTE_HOST"</span> || true
+        -o StrictHostKeyChecking=yes -o UserKnownHostsFile=/run/secrets/known_hosts \
+        -L "127.0.0.1:$LOCAL_PORT:$TARGET_HOST:$TARGET_PORT" \
+        -i /run/secrets/ssh_key "$SSH_USER@$REMOTE_HOST"
+    echo "tunnel closed, retry in 5s"
+    sleep 5
+done
+```
 
-    echo <span class="str">"[$(date)] Disconnected. Reconnecting in 5s..."</span>
-    sleep <span class="num">5</span>
-<span class="kw">done</span></code></pre>
+`ServerAlive*` מזהה חיבור מת, `ExitOnForwardFailure` מסיים את ssh אם הפורט לא הועבר, והלולאה מתחברת מחדש.
 
-<h2>בדיקות תקינות</h2>
-<p>בדיקת תקינות (healthcheck) באמצעות netcat מוודאת שהפורט המקומי של המנהרה זמין. כך קונטיינרים אחרים בפוד יכולים להמתין עד שהמנהרה תקום לפני שהם מתחילים לעבוד. את מצב התקינות אפשר לבדוק עם podman healthcheck run.</p>
+את מפתח המארח קחו מקובץ `known_hosts` שנשמר מראש. אם מביאים אותו עם `ssh-keyscan` בכל הפעלה, הקונטיינר יאמין לכל שרת שיענה. קישור ל-`127.0.0.1` מספיק לכל הפוד, ו-`0.0.0.0` נחוץ רק לגישה מבחוץ.
 
-<h2>העברת פורטים (-L 0.0.0.0:port)</h2>
-<p>לקונטיינרים באותו פוד של Podman יש network namespace משותף, ולכן מספיקה להם האזנה על 127.0.0.1: כל הפוד מגיע למנהרה דרך localhost. האזנה על 0.0.0.0 נדרשת כשהפורט מפורסם החוצה עם <code>-p</code> או כשקונטיינרים מחוץ לפוד משתמשים במנהרה. אם אין צורך בגישה כזו, 127.0.0.1 בטוח יותר.</p>
+## הפוד
 
-<h2>ניהול known_hosts</h2>
-<p>הפקודה ssh-keyscan מוסיפה את מפתח המארח המרוחק אוטומטית בעליית הקונטיינר. לאבטחה טובה יותר אפשר לספק קובץ known_hosts סטטי דרך volume או Podman secret. כשהמפתחות נטענים מראש, אפשר להשאיר את StrictHostKeyChecking על yes.</p>
+```bash
+podman build --format docker -t localhost/ssh-tunnel .
+podman pod create --name jira-stack
+podman create --pod jira-stack --name ssh-tunnel \
+  --secret ssh_key,mode=0400 --secret known_hosts \
+  -e SSH_USER=tunnel -e REMOTE_HOST=bastion.example.com \
+  -e TARGET_HOST=jira.internal -e TARGET_PORT=8080 \
+  localhost/ssh-tunnel
+```
 
-<h2>דוגמאות שימוש</h2>
-<p>אנחנו משתמשים במנהרות SSH בקונטיינרים כדי לגשת ל-Asterisk {{ARI | ממשק ה-REST של מערכת הטלפוניה}}, למסדי נתונים של PostgreSQL ברשתות מאובטחות ולשירותי API שזמינים רק ממקטעי רשת מסוימים.</p>
+## להפעיל לזמן המשימה
 
-<h2>התחברות מחדש אוטומטית</h2>
-<p>לולאת while true אינסופית עם sleep מחדשת את החיבור אוטומטית כשהוא נופל. ServerAliveInterval ו-ServerAliveCountMax מזהים חיבורים «מתים», ו-ExitOnForwardFailure מבטיח יציאה מסודרת כשאי אפשר להעביר את הפורט.</p>
+לא חייבים להחזיק את המנהרה פתוחה כל הזמן. context manager מעלה אותה לפני המשימה, מחכה לבדיקה ומכבה אותה גם בשגיאה:
 
-<h2>סיכום</h2>
-<p>מנהרות SSH בקונטיינרים הן דרך אמינה ונוחה לספק גישה מאובטחת לשירותים מרוחקים. בדיקות תקינות, התחברות מחדש אוטומטית ושילוב בפודים של Podman הופכים את הפתרון למוכן לסביבת ייצור.</p>
+```python
+import subprocess
+import time
+
+
+class Sidecar:
+    def __init__(self, name: str, wait_s: int = 30):
+        self.name = name
+        self.wait_s = wait_s
+
+    def __enter__(self):
+        subprocess.run(["podman", "start", self.name], check=True, capture_output=True)
+        try:
+            self._wait_healthy()
+        except BaseException:
+            self._stop()
+            raise
+        return self
+
+    def __exit__(self, *exc):
+        self._stop()
+
+    def _stop(self):
+        subprocess.run(["podman", "stop", "-t", "5", self.name], capture_output=True)
+
+    def _wait_healthy(self):
+        for _ in range(self.wait_s):
+            check = subprocess.run(
+                ["podman", "healthcheck", "run", self.name], capture_output=True
+            )
+            if check.returncode == 0:
+                return
+            time.sleep(1)
+        raise TimeoutError(f"{self.name} is not healthy")
+
+
+def process_jira_task(issue_key):
+    with Sidecar("ssh-tunnel"):
+        ...  # Jira עונה בכתובת http://localhost:8080
+```
+
+## על מה לשים לב
+
+- הבדיקה עם `nc` רואה רק פורט פתוח. אם השירות שמאחורי המנהרה זמין תדעו מהבקשה הראשונה.
+- לתהליך שמריץ את הקוד צריכה להיות גישה ל-`podman`. אם הוורקר עצמו בקונטיינר, תצטרכו לתת לו את הסוקט ואיתו את הרשאות המשתמש.
+- שתי משימות עם מנהרה אחת יפריעו זו לזו: הראשונה תסיים ותכבה אותה. צריך וורקר אחד או קונטיינר נפרד לכל משימה.
+- אם הוורקר נהרג, `__exit__` לא ירוץ. בהפעלת הוורקר עצרו מנהרות שנשארו מהפעם הקודמת.

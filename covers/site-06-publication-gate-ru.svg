@@ -2,16 +2,15 @@
   <rect width="1200" height="630" fill="#0f1115"/>
 
   <text x="96" y="92" text-anchor="start" font-family="Inter" font-size="24" font-weight="700" letter-spacing="4" fill="#61afef">ИНЖЕНЕР</text>
-  <text x="1104" y="92" text-anchor="end" font-family="Inter" font-size="24" font-weight="400" fill="#9aa1ad">1 февраля 2027 г.</text>
+  <text x="1104" y="92" text-anchor="end" font-family="Inter" font-size="24" font-weight="400" fill="#9aa1ad">2 февраля 2027 г.</text>
   <rect x="96" y="112" width="72" height="6" rx="3" fill="#98c379"/>
 
-  <text x="96" y="208" text-anchor="start" font-family="Inter" font-size="66" font-weight="800" fill="#d7dbe2">Шлюз публикации: дата,</text>
-  <text x="96" y="281" text-anchor="start" font-family="Inter" font-size="66" font-weight="800" fill="#d7dbe2">черновик и пересборка по</text>
-  <text x="96" y="354" text-anchor="start" font-family="Inter" font-size="66" font-weight="800" fill="#d7dbe2">расписанию</text>
-  <rect x="96.0" y="420" width="253.6" height="52" rx="26" fill="rgba(97, 175, 239, 0.14)"/>
-  <text x="222.8" y="455" text-anchor="middle" font-family="Inter" font-size="26" font-weight="600" fill="#8ecbff">Автоматизация</text>
-  <rect x="363.6" y="420" width="109.5" height="52" rx="26" fill="rgba(97, 175, 239, 0.14)"/>
-  <text x="418.3" y="455" text-anchor="middle" font-family="Inter" font-size="26" font-weight="600" fill="#8ecbff">CI/CD</text>
+  <text x="96" y="208" text-anchor="start" font-family="Inter" font-size="66" font-weight="800" fill="#d7dbe2">Отложенная статья и</text>
+  <text x="96" y="281" text-anchor="start" font-family="Inter" font-size="66" font-weight="800" fill="#d7dbe2">ссылки на неё</text>
+  <rect x="96.0" y="347" width="253.6" height="52" rx="26" fill="rgba(97, 175, 239, 0.14)"/>
+  <text x="222.8" y="382" text-anchor="middle" font-family="Inter" font-size="26" font-weight="600" fill="#8ecbff">Автоматизация</text>
+  <rect x="363.6" y="347" width="109.5" height="52" rx="26" fill="rgba(97, 175, 239, 0.14)"/>
+  <text x="418.3" y="382" text-anchor="middle" font-family="Inter" font-size="26" font-weight="600" fill="#8ecbff">CI/CD</text>
 
   <text x="96" y="556" text-anchor="start" font-family="Inter" font-size="24" font-weight="700" fill="#61afef">zyatnin.me</text>
   <text x="96" y="588" text-anchor="start" font-family="Inter" font-size="22" font-weight="400" fill="#9aa1ad">/ru/blog/dev/site-06-publication-gate/</text>

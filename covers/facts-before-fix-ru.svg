@@ -5,14 +5,15 @@
   <text x="1104" y="92" text-anchor="end" font-family="Inter" font-size="24" font-weight="400" fill="#9aa1ad">14 декабря 2026 г.</text>
   <rect x="96" y="112" width="72" height="6" rx="3" fill="#98c379"/>
 
-  <text x="96" y="208" text-anchor="start" font-family="Inter" font-size="66" font-weight="800" fill="#d7dbe2">Найти причину, а не</text>
-  <text x="96" y="281" text-anchor="start" font-family="Inter" font-size="66" font-weight="800" fill="#d7dbe2">правдоподобную догадку</text>
-  <rect x="96.0" y="347" width="109.5" height="52" rx="26" fill="rgba(97, 175, 239, 0.14)"/>
-  <text x="150.8" y="382" text-anchor="middle" font-family="Inter" font-size="26" font-weight="600" fill="#8ecbff">CI/CD</text>
-  <rect x="219.5" y="347" width="139.7" height="52" rx="26" fill="rgba(97, 175, 239, 0.14)"/>
-  <text x="289.4" y="382" text-anchor="middle" font-family="Inter" font-size="26" font-weight="600" fill="#8ecbff">Podman</text>
-  <rect x="373.2" y="347" width="108.5" height="52" rx="26" fill="rgba(97, 175, 239, 0.14)"/>
-  <text x="427.4" y="382" text-anchor="middle" font-family="Inter" font-size="26" font-weight="600" fill="#8ecbff">Сети</text>
+  <text x="96" y="208" text-anchor="start" font-family="Inter" font-size="66" font-weight="800" fill="#d7dbe2">Сначала факт, потом</text>
+  <text x="96" y="281" text-anchor="start" font-family="Inter" font-size="66" font-weight="800" fill="#d7dbe2">правка: разбор упавшего</text>
+  <text x="96" y="354" text-anchor="start" font-family="Inter" font-size="66" font-weight="800" fill="#d7dbe2">пайплайна</text>
+  <rect x="96.0" y="420" width="109.5" height="52" rx="26" fill="rgba(97, 175, 239, 0.14)"/>
+  <text x="150.8" y="455" text-anchor="middle" font-family="Inter" font-size="26" font-weight="600" fill="#8ecbff">CI/CD</text>
+  <rect x="219.5" y="420" width="139.7" height="52" rx="26" fill="rgba(97, 175, 239, 0.14)"/>
+  <text x="289.4" y="455" text-anchor="middle" font-family="Inter" font-size="26" font-weight="600" fill="#8ecbff">Podman</text>
+  <rect x="373.2" y="420" width="108.5" height="52" rx="26" fill="rgba(97, 175, 239, 0.14)"/>
+  <text x="427.4" y="455" text-anchor="middle" font-family="Inter" font-size="26" font-weight="600" fill="#8ecbff">Сети</text>
 
   <text x="96" y="556" text-anchor="start" font-family="Inter" font-size="24" font-weight="700" fill="#61afef">zyatnin.me</text>
   <text x="96" y="588" text-anchor="start" font-family="Inter" font-size="22" font-weight="400" fill="#9aa1ad">/ru/blog/dev/facts-before-fix/</text>
