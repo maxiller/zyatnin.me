@@ -2,119 +2,105 @@
 slug: sdd-06-spec-wave-postmortem
 view: dev
 date: 2026-06-05
+updated: 2026-12-26
 tags: ["spec-driven-dev", "ai-agents"]
 series: sdd-live
-part: 6
+part: 4
 translations:
   ru:
-    title: "Пост-мортем по волне спек: что я узнал задним числом"
-    excerpt: "Девять спек за сессию: что задумано, что вышло и какие дефекты процесса проявились только когда всё легло в одну папку."
+    title: "Девять спек за одну сессию: что не сработало"
+    excerpt: "Я описал спеками все модули проекта за раз: 241 требование. Что это дало, какие ошибки остались незамеченными и чем закончилась серия о SDD."
   en:
-    title: "Post-mortem on the spec wave: what I learned in hindsight"
-    excerpt: "Nine specs in one session: what was planned, what came out, and which process defects only showed up once everything sat in one folder."
+    title: "Nine specs in one session: what didn't work"
+    excerpt: "I wrote specs for every module of the project at once: 241 requirements. What that gave me, which mistakes went unnoticed, and how the SDD series ended."
   he:
-    title: "פוסט-מורטם על גל המפרטים: מה למדתי בדיעבד"
-    excerpt: "תשעה מפרטים בסשן אחד: מה תוכנן, מה יצא, ואילו פגמי תהליך התגלו רק כשהכל שכב בתיקייה אחת."
+    title: "תשעה מפרטים בסשן אחד: מה לא עבד"
+    excerpt: "כתבתי בבת אחת מפרטים לכל המודולים של הפרויקט: 241 דרישות. מה זה נתן, אילו טעויות לא נראו ואיך הסתיימה הסדרה על SDD."
 ---
 
 <!-- lang:ru -->
 
-## Что было задумано и как делал
+У проекта давно лежал набор документов `docs/SRS/`, по одному на модуль. Он описывал систему так, как она задумывалась, и за год разошёлся с кодом в мелочах. После удачной [спеки на одну строчку](/ru/blog/dev/sdd-04-spec-for-one-log-line/) я решил описать все модули сразу.
 
-Разложить систему на спеки так, чтобы не противоречить `docs/SRS/`, не дублировать схемы из `docs/CONTRACTS.md` и получить артефакт, по которому можно брать в работу любой модуль. Порядок: перечитал `001` и `002` как эталон стиля, прочитал весь корпус SRS, `ARCHITECTURE.md` и конституцию, дал каждой спеке раздел «Контекст и источники» со ссылками на **конкретные** разделы и прогнал программную проверку ссылок.
+За одну сессию вышло девять спек и 241 требование: инфраструктура пода, конфигурация, брокер заданий, воркер, функции, адаптеры провайдеров, планировщик, наблюдаемость, документация.
 
-Итог: девять спек и девять чек-листов, **83 относительные ссылки — 0 битых файлов, 0 битых анкоров**.
+## Что получилось
+
+Каждая спека ссылается на один раздел SRS, а форматы сообщений не пересказывает и отсылает к `docs/CONTRACTS.md`. Скрипт проверил 83 ссылки, битых не нашлось.
+
+Когда все модули описаны одинаково, видны нестыковки. Два из них описывали одну и ту же проверку входящих сообщений. Ещё два по-разному отвечали, кто знает про инстанс.
+
+Планов и задач для этих модулей я не делал. План устареет раньше, чем до модуля дойдёт работа.
 
 ## Что не сработало
 
-**Линтер, который нельзя запустить локально, — иллюзия качества.** `markdownlint` в проекте не установлен, есть только конфиг, а проверка живёт в CI. Мелкие нарушения вокруг заголовков и лишние пустые строки всплывают уже после коммита, когда работу считаешь готовой.
+- **Линтер жил только в CI.** Локально `markdownlint` не стоял, и мелкие ошибки всплывали после коммита.
+- **Указатель застрял.** `.specify/feature.json` продолжал показывать на старую фичу, и команды смотрели не туда.
+- **Версия контракта уехала.** Спеки ссылались на 4.11, а параллельная фича подняла контракт до 4.12.
+- **Спеки не попали в git.** Девять каталогов остались неотслеживаемыми. Их нельзя ревьюить, и агент не увидит их в истории.
 
-**Указатель на «текущую» фичу потерял фокус.** `.specify/feature.json` до сих пор указывает на `002`: при пакетном создании спек текущей фичи нет, и агент молча считает текущей старую. Из-за этого команды смотрели не туда.
+Битые ссылки находит скрипт. Противоречие между двумя спеками я нашёл, только когда прочитал их подряд.
 
-**Унаследованный дефект `002` остался.** В его спеке нет раздела `## Out of Scope`. Я записал это в долг, но не тронул: правка старого документа в волне из девяти новых — расширение скоупа.
+## Чем закончилась серия
 
-**Версия контракта дрейфует.** Спеки волны цитируют **v4.11**, а `002` позже поднял контракт до **v4.12**. Каждая спека была верна на момент написания; дефект — в отсутствии привычки сверять версию перед публикацией и планированием.
+`/speckit.converge` в конце сверил код фичи со спекой и расхождений не нашёл. Архитектуру за это время пришлось поменять один раз, когда вызов [переехал из диспетчера в функции](/ru/blog/dev/sdd-10-empty-event-investigation/).
 
-| Что задумано | Что вышло | Что делаем иначе |
-| --- | --- | --- |
-| Не противоречить SRS | Ссылки на конкретные разделы, 83 проверки | Запускать проверку ссылок в каждом PR |
-| Не дублировать контракты | Ссылки на арбитра вместо копий схем | Держать правило в конституции явно |
-| Можно брать модуль в работу | Только `spec.md` + чек-лист, планов нет | Планировать поштучно, а не пачкой |
-| Линт по проекту | CI-only, локально не запускается | Поставить lint в devDependencies |
-| Один источник фокуса | `feature.json` застрял на `002` | Обновлять указатель при каждой фиче |
-
-## Вывод
-
-Пост-мортем по документам нужен так же, как по инциденту. Самый дорогой дефект волны — не битая ссылка (её нашёл скрипт), а незамеченное противоречие между спеками: его не находит ни один линтер, только чтение.
-
----
-
-[← Пост 5: девять модульных спек](/ru/blog/dev/sdd-05-nine-module-specs/) · [Пост 7: `/speckit.plan` →](/ru/blog/dev/sdd-07-plan-research-contract/)
+Второй раз я сделал бы по-другому две вещи. Описывал бы модуль перед тем, как за него взяться, а не девять сразу. И проверял бы данные в проде раньше, чем код.
 
 <!-- lang:en -->
 
-## What was planned and how
+The project had long had a set of documents in `docs/SRS/`, one per module. They described the system as it was meant to be, and in a year they had drifted from the code in small ways. After the successful [spec for one line](/en/blog/dev/sdd-04-spec-for-one-log-line/), I decided to describe all modules at once.
 
-Split the system into specs so that they do not contradict `docs/SRS/`, do not duplicate schemas from `docs/CONTRACTS.md`, and give an artifact you can start any module from. The sequence: re-read `001` and `002` as the style reference, read the whole SRS corpus, `ARCHITECTURE.md` and the constitution, gave every spec a "Context and sources" section linking to **specific** sections, and ran a programmatic link check.
+One session produced nine specs and 241 requirements: pod infrastructure, configuration, the job broker, the worker, functions, provider adapters, the scheduler, observability, documentation.
 
-Result: nine specs and nine checklists, **83 relative links — 0 broken files, 0 broken anchors**.
+## What worked
 
-## What did not work
+Each spec refers to one SRS section. It doesn't retell message formats but points to `docs/CONTRACTS.md`. A script checked 83 links and found none broken.
 
-**A linter you cannot run locally is an illusion of quality.** `markdownlint` is not installed in the project; only the config exists, and the check lives in CI. Small issues around headings and stray blank lines surface after the commit, when you consider the work done.
+When all modules are described the same way, mismatches become visible. Two of them described the same validation of incoming messages. Two others gave different answers about who knows the instance.
 
-**The "current feature" pointer lost focus.** `.specify/feature.json` still points at `002`: with batch spec creation there is no current feature, and the agent silently treats the old one as current. Because of that, commands looked the wrong way.
+I didn't make plans or tasks for these modules. A plan goes out of date before work on the module starts.
 
-**An inherited defect in `002` stayed.** Its spec has no `## Out of Scope` section. I recorded it as debt but did not touch it: editing an old document in a wave of nine new ones is scope creep.
+## What didn't work
 
-**The contract version drifts.** Specs in the wave quote **v4.11**, while `002` later bumped the contract to **v4.12**. Each spec was correct when written; the defect is the missing habit of re-checking the version before publication and planning.
+- **The linter lived only in CI.** `markdownlint` wasn't installed locally, and small mistakes surfaced after the commit.
+- **The pointer got stuck.** `.specify/feature.json` still pointed to an old feature, and commands looked in the wrong place.
+- **The contract version moved on.** The specs referred to 4.11, while a parallel feature raised the contract to 4.12.
+- **The specs didn't get into git.** Nine directories stayed untracked. They can't be reviewed, and the agent won't see them in the history.
 
-| What was planned | What came out | What we do differently |
-| --- | --- | --- |
-| Not contradict SRS | Links to concrete sections, 83 checks | Run the link check in every PR |
-| Not duplicate contracts | References to the arbiter instead of copied schemas | Keep the rule in the constitution explicitly |
-| Any module can be started | Only `spec.md` + checklist, no plans | Plan one at a time, not in batches |
-| Lint across the project | CI-only, not runnable locally | Add lint to devDependencies |
-| A single focus source | `feature.json` stuck at `002` | Update the pointer with every feature |
+A script finds broken links. I found the contradiction between two specs only by reading them one after the other.
 
-## Conclusion
+## How the series ended
 
-A post-mortem on documents is as necessary as one on an incident. The most expensive defect of the wave was not a broken link (a script found those) but an unnoticed contradiction between specs: no linter finds that, only reading.
+At the end, `/speckit.converge` compared the feature's code with the spec and found no differences. The architecture had to change once along the way, when the call [moved from the dispatcher to the functions](/en/blog/dev/sdd-10-empty-event-investigation/).
 
----
-
-[← Post 5: nine module specs](/en/blog/dev/sdd-05-nine-module-specs/) · [Post 7: `/speckit.plan` →](/en/blog/dev/sdd-07-plan-research-contract/)
+I would do two things differently next time. I would describe a module right before working on it, not nine at once. And I would check production data before checking the code.
 
 <!-- lang:he -->
 
-## מה תוכנן ואיך
+לפרויקט היה מזמן אוסף מסמכים ב-`docs/SRS/`, אחד לכל מודול. הם תיארו את המערכת כפי שתוכננה, ותוך שנה התרחקו מהקוד בפרטים קטנים. אחרי [מפרט מוצלח לשורה אחת](/he/blog/dev/sdd-04-spec-for-one-log-line/) החלטתי לתאר את כל המודולים בבת אחת.
 
-לפרק את המערכת למפרטים כך שלא יסתרו את `docs/SRS/`, לא יכפילו סכמות מ-`docs/CONTRACTS.md`, וייתנו ארטיפקט שאפשר להתחיל ממנו כל מודול. הסדר: קראתי מחדש את `001` ו-`002` כסטנדרט סגנון, קראתי את כל קורפוס ה-SRS, את `ARCHITECTURE.md` ואת החוקה, נתתי לכל מפרט סעיף "הקשר ומקורות" עם הפניות ל**סעיפים ספציפיים**, והרצתי בדיקת קישורים אוטומטית.
+בסשן אחד יצאו תשעה מפרטים ו-241 דרישות: תשתית הפוד, קונפיגורציה, ברוקר משימות, וורקר, פונקציות, מתאמי ספקים, מתזמן, ניטור, תיעוד.
 
-התוצאה: תשעה מפרטים ותשעה צ'ק-ליסטים, **83 קישורים יחסיים — 0 קבצים שבורים, 0 עוגנים שבורים**.
+## מה הצליח
+
+כל מפרט מפנה לסעיף אחד ב-SRS, ולא מספר מחדש את פורמט ההודעות אלא מפנה ל-`docs/CONTRACTS.md`. סקריפט בדק 83 קישורים ולא מצא שבורים.
+
+כשכל המודולים מתוארים באותה צורה, רואים אי-התאמות. שניים מהם תיארו את אותה בדיקה של הודעות נכנסות. שניים אחרים ענו אחרת על השאלה מי יודע על המופע.
+
+תוכניות ומשימות למודולים האלה לא הכנתי. תוכנית מתיישנת לפני שמגיעים לעבוד על המודול.
 
 ## מה לא עבד
 
-**לינטר שאי אפשר להריץ מקומית הוא אשליית איכות.** `markdownlint` לא מותקן בפרויקט, יש רק קונפיג, והבדיקה חיה ב-CI. ליקויים קטנים סביב כותרות ושורות ריקות מיותרות צצים אחרי ה-commit, כשכבר נראה שהעבודה גמורה.
+- **הלינטר חי רק ב-CI.** `markdownlint` לא היה מותקן מקומית, וטעויות קטנות צפו אחרי הקומיט.
+- **המצביע נתקע.** `.specify/feature.json` המשיך להצביע על פיצ'ר ישן, והפקודות הסתכלו במקום הלא נכון.
+- **גרסת החוזה התקדמה.** המפרטים הפנו ל-4.11, ופיצ'ר מקביל העלה את החוזה ל-4.12.
+- **המפרטים לא נכנסו ל-git.** תשע תיקיות נשארו מחוץ למעקב. אי אפשר לעשות להן review, והסוכן לא יראה אותן בהיסטוריה.
 
-**מצביע "הפיצ'ר הנוכחי" איבד פוקוס.** `.specify/feature.json` עדיין מצביע על `002`: ביצירת מפרטים בכמות אין פיצ'ר נוכחי, והסוכן בשקט ממשיך להתייחס לישן כנוכחי. בגלל זה פקודות הסתכלו לכיוון הלא נכון.
+קישורים שבורים מוצא סקריפט. את הסתירה בין שני מפרטים מצאתי רק כשקראתי אותם זה אחר זה.
 
-**פגם שעבר בירושה ב-`002` נשאר.** במפרט שלו אין סעיף `## Out of Scope`. רשמתי את זה כחוב ולא נגעתי: עריכת מסמך ישן בתוך גל של תשעה חדשים היא הרחבת סקופ.
+## איך הסתיימה הסדרה
 
-**גרסת החוזה נסחפת.** המפרטים בגל מצטטים **v4.11**, ואילו `002` העלה אחר כך את החוזה ל-**v4.12**. כל מפרט היה נכון בזמן הכתיבה; הפגם הוא בהיעדר הרגל לבדוק את הגרסה לפני פרסום ותכנון.
+בסוף `/speckit.converge` השווה את קוד הפיצ'ר למפרט ולא מצא הבדלים. את הארכיטקטורה היה צריך לשנות בדרך פעם אחת, כשהקריאה [עברה מה-dispatcher לפונקציות](/he/blog/dev/sdd-10-empty-event-investigation/).
 
-| מה תוכנן | מה יצא | מה עושים אחרת |
-| --- | --- | --- |
-| לא לסתור את SRS | הפניות לסעיפים קונקרטיים, 83 בדיקות | להריץ בדיקת קישורים בכל PR |
-| לא להכפיל חוזים | הפניות לבורר במקום סכמות מועתקות | לקבוע את הכלל בחוקה במפורש |
-| אפשר להתחיל מכל מודול | רק `spec.md` + צ'ק-ליסט, אין תוכניות | לתכנן אחד-אחד, לא בכמות |
-| לינט בכל הפרויקט | רק ב-CI, לא ניתן להרצה מקומית | להוסיף lint ל-devDependencies |
-| מקור פוקוס אחד | `feature.json` תקוע על `002` | לעדכן את המצביע בכל פיצ'ר |
-
-## מסקנה
-
-פוסט-מורטם על מסמכים נחוץ בדיוק כמו על תקלה. הפגם היקר ביותר בגל הוא לא קישור שבור (אותו מצא סקריפט) אלא סתירה בין מפרטים שאיש לא הבחין בה: אותה לא מוצא שום לינטר, רק קריאה.
-
----
-
-[← פוסט 5: תשעה מפרטי מודול](/he/blog/dev/sdd-05-nine-module-specs/) · [פוסט 7: `/speckit.plan` →](/he/blog/dev/sdd-07-plan-research-contract/)
+בפעם הבאה הייתי עושה שני דברים אחרת. הייתי מתאר מודול רגע לפני שעובדים עליו, ולא תשעה בבת אחת. והייתי בודק את הנתונים בפרודקשן לפני הקוד.

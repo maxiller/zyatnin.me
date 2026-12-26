@@ -5,15 +5,14 @@
   <text x="1104" y="92" text-anchor="end" font-family="Inter" font-size="24" font-weight="400" fill="#5f6d80">10 November 2026</text>
   <rect x="96" y="112" width="72" height="6" rx="3" fill="#2b5fb0"/>
 
-  <text x="96" y="208" text-anchor="start" font-family="Inter" font-size="66" font-weight="800" fill="#182231">Baseline before goals: why</text>
-  <text x="96" y="281" text-anchor="start" font-family="Inter" font-size="66" font-weight="800" fill="#182231">annual plans collapse at the</text>
-  <text x="96" y="354" text-anchor="start" font-family="Inter" font-size="66" font-weight="800" fill="#182231">start</text>
-  <rect x="96.0" y="420" width="168.8" height="52" rx="26" fill="rgba(43, 95, 176, 0.09)"/>
-  <text x="180.4" y="455" text-anchor="middle" font-family="Inter" font-size="26" font-weight="600" fill="#1f4a91">Processes</text>
-  <rect x="278.8" y="420" width="84.8" height="52" rx="26" fill="rgba(43, 95, 176, 0.09)"/>
-  <text x="321.2" y="455" text-anchor="middle" font-family="Inter" font-size="26" font-weight="600" fill="#1f4a91">KPI</text>
-  <rect x="377.6" y="420" width="134.5" height="52" rx="26" fill="rgba(43, 95, 176, 0.09)"/>
-  <text x="444.9" y="455" text-anchor="middle" font-family="Inter" font-size="26" font-weight="600" fill="#1f4a91">Support</text>
+  <text x="96" y="208" text-anchor="start" font-family="Inter" font-size="66" font-weight="800" fill="#182231">Measure first: a baseline and</text>
+  <text x="96" y="281" text-anchor="start" font-family="Inter" font-size="66" font-weight="800" fill="#182231">metrics you act on</text>
+  <rect x="96.0" y="347" width="168.8" height="52" rx="26" fill="rgba(43, 95, 176, 0.09)"/>
+  <text x="180.4" y="382" text-anchor="middle" font-family="Inter" font-size="26" font-weight="600" fill="#1f4a91">Processes</text>
+  <rect x="278.8" y="347" width="84.8" height="52" rx="26" fill="rgba(43, 95, 176, 0.09)"/>
+  <text x="321.2" y="382" text-anchor="middle" font-family="Inter" font-size="26" font-weight="600" fill="#1f4a91">KPI</text>
+  <rect x="377.6" y="347" width="134.5" height="52" rx="26" fill="rgba(43, 95, 176, 0.09)"/>
+  <text x="444.9" y="382" text-anchor="middle" font-family="Inter" font-size="26" font-weight="600" fill="#1f4a91">Support</text>
 
   <text x="96" y="556" text-anchor="start" font-family="Inter" font-size="24" font-weight="700" fill="#2b5fb0">zyatnin.me</text>
   <text x="96" y="588" text-anchor="start" font-family="Inter" font-size="22" font-weight="400" fill="#5f6d80">/en/blog/lead/support-lead-baseline-first/</text>

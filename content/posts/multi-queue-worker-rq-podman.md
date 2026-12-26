@@ -2,236 +2,492 @@
 slug: multi-queue-worker-rq-podman
 view: dev
 date: 2025-12-08
+updated: 2026-12-26
 tags: ["python", "queues", "podman"]
 series: podman-practice
-part: 6
+part: 3
 translations:
   ru:
-    title: "Мульти-очередной воркер с RQ и Podman"
-    excerpt: "Архитектура единого RQ-воркера, слушающего несколько очередей и диспетчеризующего задачи в контейнеры."
+    title: "Jira и Telegram через очередь RQ и контейнеры Podman"
+    excerpt: "Уведомления о срочных заявках и Telegram-бот на одной очереди: бот только ставит задачу, воркер запускает под неё контейнер. Рабочий код целиком."
   en:
-    title: "Building a Multi-Queue Worker with RQ and Podman"
-    excerpt: "Architecture for a single RQ worker listening to multiple queues and dispatching tasks to different containers."
+    title: "Jira and Telegram through an RQ queue and Podman containers"
+    excerpt: "Urgent ticket alerts and a Telegram bot on one queue: the bot only enqueues a task, and the worker starts a container for it. The full working code."
   he:
-    title: "Worker אחד לכמה תורים עם RQ ו-Podman"
-    excerpt: "ארכיטקטורה של worker יחיד ב-RQ שמאזין לכמה תורים ומפעיל כל משימה בקונטיינר המתאים."
+    title: "Jira וטלגרם דרך תור RQ וקונטיינרים של Podman"
+    excerpt: "התראות על פניות דחופות ובוט טלגרם על תור אחד: הבוט רק מכניס משימה, והוורקר מריץ בשבילה קונטיינר. כל הקוד העובד."
 ---
 
 <!-- lang:ru -->
 
-<h2>Введение</h2>
-<p>В системах с несколькими источниками задач — Jira, Asterisk, Telegram — возникает потребность в централизованной обработке через единый воркер. {{RQ | Redis Queue}} предоставляет элегантный механизм мульти-очередного прослушивания, который мы комбинируем с контейнерной диспетчеризацией через Podman.</p>
+Уведомления Jira тонут в почте, а бот, который сам выполняет тяжёлую работу, перестаёт отвечать. Я развёл это на три части: источники ставят задачи в очередь, воркер их разбирает, каждая задача выполняется в своём контейнере.
 
-<h2>Структура конфигурации</h2>
-<p>Вся маршрутизация задач определяется в config.yaml. Каждая очередь сопоставлена с конкретным контейнерным образом и командой:</p>
+В одном поде живут Valkey, бот и опрос Jira. Очередь ведёт {{RQ | Redis Queue: очередь задач на Python, работает и с Valkey}}. Воркер запущен на хосте от обычного пользователя, чтобы мог вызывать `podman`.
 
-<pre><code><span class="cm"># config.yaml</span>
-queues:
+## Настройки: какая очередь какой контейнер запускает
+
+```yaml
+# config.yaml
+runners:
   jira:
     image: localhost/jira-processor:latest
-    command: [<span class="str">"python"</span>, <span class="str">"process.py"</span>]
-    podman_args: [<span class="str">"--pod"</span>, <span class="str">"jira-stack"</span>]
-  asterisk:
-    image: localhost/asterisk-handler:latest
-    command: [<span class="str">"python"</span>, <span class="str">"handle_call.py"</span>]
-    podman_args: [<span class="str">"--pod"</span>, <span class="str">"voip-stack"</span>]
+    command: ["python", "process.py"]
+    podman_args: ["--pod", "jira-stack", "--secret", "jira-token"]
+    timeout: 300
   telegram:
     image: localhost/tg-worker:latest
-    command: [<span class="str">"python"</span>, <span class="str">"tg_task.py"</span>]
-podman_args: []</code></pre>
+    command: ["python", "tg_task.py"]
+    podman_args: ["--secret", "bot-token"]
+    timeout: 60
+```
 
-<h2>RoundRobinWorker</h2>
-<p>Стандартный RQ Worker обрабатывает очереди по приоритету — первая очередь всегда имеет преимущество. Для равномерного распределения нагрузки мы используем кастомный RoundRobinWorker:</p>
+Чтобы добавить новый вид задач, хватает образа и нескольких строк здесь.
 
-<pre><code><span class="kw">from</span> rq <span class="kw">import</span> Worker
-<span class="kw">from</span> itertools <span class="kw">import</span> cycle
+## Диспетчер
 
-<span class="kw">class</span> <span class="fn">RoundRobinWorker</span>(Worker):
-    <span class="kw">def</span> <span class="fn">reorder_queues</span>(self, reference_queue):
-        <span class="cm"># Ротация очередей после каждой задачи</span>
-        pos = self.queues.index(reference_queue)
-self.queues = self.queues[pos+<span class="num">1</span>:] + self.queues[:pos+<span class="num">1</span>]</code></pre>
+Контейнер получает JSON на stdin и отвечает JSON в stdout. Логи он пишет в stderr.
 
-<h2>Функция run_container_task</h2>
-<p>Центральная функция диспетчеризации принимает данные задачи и запускает соответствующий контейнер. Данные передаются через stdin в формате JSON, результат читается из stdout:</p>
+```python
+# tasks.py
+import json
+import subprocess
+import uuid
 
-<pre><code><span class="kw">import</span> json, subprocess
+import yaml
 
-<span class="kw">def</span> <span class="fn">run_container_task</span>(queue_name, task_data):
-    config = load_config()
-    runner = config[<span class="str">'queues'</span>][queue_name]
 
-    cmd = [<span class="str">"podman"</span>, <span class="str">"run"</span>, <span class="str">"--rm"</span>, <span class="str">"-i"</span>]
-    cmd.extend(runner.get(<span class="str">'podman_args'</span>, []))
-    cmd.append(runner[<span class="str">'image'</span>])
-    cmd.extend(runner.get(<span class="str">'command'</span>, []))
+def run_container_task(runner_name: str, payload: dict) -> dict:
+    with open("config.yaml") as f:
+        runner = yaml.safe_load(f)["runners"][runner_name]
 
-    result = subprocess.run(
-        cmd,
-        input=json.dumps(task_data).encode(),
-        capture_output=<span class="kw">True</span>,
-        timeout=<span class="num">300</span>
+    name = f"task-{uuid.uuid4().hex[:8]}"
+    cmd = ["podman", "run", "--rm", "-i", "--name", name]
+    cmd += runner.get("podman_args", [])
+    cmd += [runner["image"], *runner.get("command", [])]
+    try:
+        result = subprocess.run(
+            cmd,
+            input=json.dumps(payload).encode(),
+            capture_output=True,
+            timeout=runner.get("timeout", 300),
+        )
+    finally:
+        # после тайм-аута контейнер продолжает работать, удаляем его сами
+        subprocess.run(["podman", "rm", "-f", "--ignore", name], capture_output=True)
+
+    if result.returncode != 0:
+        raise RuntimeError(result.stderr.decode(errors="replace"))
+    return json.loads(result.stdout)
+```
+
+## Воркер
+
+Обычный воркер RQ всегда начинает с первой очереди, и при потоке из Jira до Telegram дело не дойдёт. В RQ есть готовый `RoundRobinWorker`, он берёт задачи по кругу:
+
+```python
+# worker.py
+from redis import Redis
+from rq import Queue
+from rq.worker import RoundRobinWorker
+
+conn = Redis(host="localhost", port=6379)
+queues = [Queue(name, connection=conn) for name in ("jira", "telegram")]
+RoundRobinWorker(queues, connection=conn).work()
+```
+
+## Источник первый: Jira
+
+Скрипт раз в минуту спрашивает неназначенные срочные заявки. Чтобы не присылать одну и ту же дважды, он ставит в Valkey метку на сутки.
+
+```python
+# poll_jira.py
+import os
+import time
+
+from jira import JIRA
+from redis import Redis
+from rq import Queue
+
+JQL = (
+    "project = SUPPORT AND priority in (P1, P2) "
+    "AND status = Open AND assignee is EMPTY ORDER BY priority ASC"
+)
+
+jira = JIRA(server="https://jira.example.com", token_auth=os.environ["JIRA_TOKEN"])
+conn = Redis(host="localhost", port=6379)
+queue = Queue("jira", connection=conn)
+
+while True:
+    for issue in jira.search_issues(JQL, maxResults=50):
+        if conn.set(f"alerted:{issue.key}", 1, nx=True, ex=86400):
+            queue.enqueue(
+                "tasks.run_container_task",
+                "jira",
+                {"key": issue.key, "summary": issue.fields.summary},
+                job_timeout=330,
+            )
+    time.sleep(60)
+```
+
+`token_auth` подходит для Jira Data Center, в облаке нужен `basic_auth` с почтой и токеном.
+
+## Источник второй: бот
+
+```python
+# bot.py
+import asyncio
+import os
+
+from aiogram import Bot, Dispatcher, types
+from redis import Redis
+from rq import Queue
+
+dp = Dispatcher()
+queue = Queue("telegram", connection=Redis(host="localhost", port=6379))
+
+
+@dp.message()
+async def handle(message: types.Message):
+    queue.enqueue(
+        "tasks.run_container_task",
+        "telegram",
+        {"chat_id": message.chat.id, "text": message.text, "reply_to": message.message_id},
+        job_timeout=90,
     )
+    await message.reply("Принял, отвечу здесь же")
 
-    <span class="kw">if</span> result.returncode != <span class="num">0</span>:
-        <span class="kw">raise</span> RuntimeError(result.stderr.decode())
 
-<span class="kw">return</span> json.loads(result.stdout)</code></pre>
+asyncio.run(dp.start_polling(Bot(os.environ["BOT_TOKEN"])))
+```
 
-<h2>Передача данных через stdin/stdout</h2>
-<p>Выбор stdin/stdout для обмена данными неслучаен. Этот подход обеспечивает полную изоляцию: контейнеру не нужен доступ к файловой системе или сети для получения задания. JSON-сериализация обеспечивает совместимость между различными языками и фреймворками внутри контейнеров.</p>
+Ответ отправляет контейнер. Ему передан номер исходного сообщения, поэтому ответ встаёт под нужным вопросом, даже если задач несколько:
 
-<h2>Обработка ошибок</h2>
-<p>Каждый этап имеет свои механизмы обработки ошибок. RQ обеспечивает повторные попытки на уровне очереди, контейнер изолирует сбои от основного воркера, а subprocess.run с timeout предотвращает зависание при проблемах внутри контейнера.</p>
+```python
+await bot.send_message(
+    chat_id, result, reply_parameters=types.ReplyParameters(message_id=reply_to)
+)
+```
 
-<h2>Логирование</h2>
-<p>Структурированное логирование с контекстом задачи позволяет отслеживать весь путь обработки — от поступления в очередь до завершения в контейнере. Мы используем JSON-формат логов для удобства парсинга и агрегации.</p>
+## На что обратить внимание
 
-<h2>Заключение</h2>
-<p>Мульти-очередной RQ-воркер с контейнерной диспетчеризацией — мощный паттерн для обработки разнородных задач. Конфигурация через YAML обеспечивает гибкость, Podman — изоляцию, а RoundRobinWorker — равномерное распределение нагрузки.</p>
+- `job_timeout` в RQ по умолчанию три минуты. Он должен быть больше тайм-аута контейнера, иначе RQ прервёт задачу раньше.
+- Повторов по умолчанию нет. Если они нужны, передайте `retry=Retry(max=3)` и проверьте, что повторная задача ничего не испортит.
+- Порт Valkey нужен воркеру на хосте. Публикуйте его как `-p 127.0.0.1:6379:6379`, чтобы он не был виден из сети.
+
+Если контейнеру нужен закрытый сервис, в под добавляется [SSH-туннель](/ru/blog/dev/ssh-tunnels-containers/).
 
 <!-- lang:en -->
 
-<h2>Introduction</h2>
-<p>Systems with several task sources, such as Jira, Asterisk, and Telegram, need centralized processing through a single worker. {{RQ | Redis Queue}} has an elegant mechanizm for listening to multiple queues, which we combine with container dispatching via Podman.</p>
+Jira notifications drown in email, and a bot that does heavy work itself stops responding. I split this into three parts: sources put tasks in a queue, a worker takes them, and each task runs in its own container.
 
-<h2>Configuration Structure</h2>
-<p>All task routing is defined in config.yaml. Each queue is mapped to a specific container image and command:</p>
+Valkey, the bot, and the Jira poller live in one pod. The queue is {{RQ | Redis Queue: a task queue in Python that also works with Valkey}}. The worker runs on the host as a regular user, so that it can call `podman`.
 
-<pre><code><span class="cm"># config.yaml</span>
-queues:
+## Settings: which queue starts which container
+
+```yaml
+# config.yaml
+runners:
   jira:
     image: localhost/jira-processor:latest
-    command: [<span class="str">"python"</span>, <span class="str">"process.py"</span>]
-    podman_args: [<span class="str">"--pod"</span>, <span class="str">"jira-stack"</span>]
-  asterisk:
-    image: localhost/asterisk-handler:latest
-    command: [<span class="str">"python"</span>, <span class="str">"handle_call.py"</span>]
-    podman_args: [<span class="str">"--pod"</span>, <span class="str">"voip-stack"</span>]
+    command: ["python", "process.py"]
+    podman_args: ["--pod", "jira-stack", "--secret", "jira-token"]
+    timeout: 300
   telegram:
     image: localhost/tg-worker:latest
-    command: [<span class="str">"python"</span>, <span class="str">"tg_task.py"</span>]
-podman_args: []</code></pre>
+    command: ["python", "tg_task.py"]
+    podman_args: ["--secret", "bot-token"]
+    timeout: 60
+```
 
-<h2>RoundRobinWorker</h2>
-<p>The standard RQ Worker processes queues by priority: the first queue always takes precedence. To spread the load evenly, we use a custom RoundRobinWorker:</p>
+To add a new kind of task, you need an image and a few lines here.
 
-<pre><code><span class="kw">from</span> rq <span class="kw">import</span> Worker
-<span class="kw">from</span> itertools <span class="kw">import</span> cycle
+## The dispatcher
 
-<span class="kw">class</span> <span class="fn">RoundRobinWorker</span>(Worker):
-    <span class="kw">def</span> <span class="fn">reorder_queues</span>(self, reference_queue):
-        <span class="cm"># Rotate the queues after each task</span>
-        pos = self.queues.index(reference_queue)
-self.queues = self.queues[pos+<span class="num">1</span>:] + self.queues[:pos+<span class="num">1</span>]</code></pre>
+The container receives JSON on stdin and answers with JSON on stdout. It writes logs to stderr.
 
-<h2>The run_container_task Function</h2>
-<p>The central dispatching function takes the task data and launches the corresponding container. Data is passed via stdin as JSON, and the result is read from stdout:</p>
+```python
+# tasks.py
+import json
+import subprocess
+import uuid
 
-<pre><code><span class="kw">import</span> json, subprocess
+import yaml
 
-<span class="kw">def</span> <span class="fn">run_container_task</span>(queue_name, task_data):
-    config = load_config()
-    runner = config[<span class="str">'queues'</span>][queue_name]
 
-    cmd = [<span class="str">"podman"</span>, <span class="str">"run"</span>, <span class="str">"--rm"</span>, <span class="str">"-i"</span>]
-    cmd.extend(runner.get(<span class="str">'podman_args'</span>, []))
-    cmd.append(runner[<span class="str">'image'</span>])
-    cmd.extend(runner.get(<span class="str">'command'</span>, []))
+def run_container_task(runner_name: str, payload: dict) -> dict:
+    with open("config.yaml") as f:
+        runner = yaml.safe_load(f)["runners"][runner_name]
 
-    result = subprocess.run(
-        cmd,
-        input=json.dumps(task_data).encode(),
-        capture_output=<span class="kw">True</span>,
-        timeout=<span class="num">300</span>
+    name = f"task-{uuid.uuid4().hex[:8]}"
+    cmd = ["podman", "run", "--rm", "-i", "--name", name]
+    cmd += runner.get("podman_args", [])
+    cmd += [runner["image"], *runner.get("command", [])]
+    try:
+        result = subprocess.run(
+            cmd,
+            input=json.dumps(payload).encode(),
+            capture_output=True,
+            timeout=runner.get("timeout", 300),
+        )
+    finally:
+        # after a timeout the container keeps running, so remove it ourselves
+        subprocess.run(["podman", "rm", "-f", "--ignore", name], capture_output=True)
+
+    if result.returncode != 0:
+        raise RuntimeError(result.stderr.decode(errors="replace"))
+    return json.loads(result.stdout)
+```
+
+## The worker
+
+A regular RQ worker always starts with the first queue, so with a steady flow from Jira it never gets to Telegram. RQ has a ready-made `RoundRobinWorker` that takes tasks in turn:
+
+```python
+# worker.py
+from redis import Redis
+from rq import Queue
+from rq.worker import RoundRobinWorker
+
+conn = Redis(host="localhost", port=6379)
+queues = [Queue(name, connection=conn) for name in ("jira", "telegram")]
+RoundRobinWorker(queues, connection=conn).work()
+```
+
+## Source one: Jira
+
+Once a minute, the script asks for unassigned urgent tickets. To avoid sending the same one twice, it puts a mark in Valkey for a day.
+
+```python
+# poll_jira.py
+import os
+import time
+
+from jira import JIRA
+from redis import Redis
+from rq import Queue
+
+JQL = (
+    "project = SUPPORT AND priority in (P1, P2) "
+    "AND status = Open AND assignee is EMPTY ORDER BY priority ASC"
+)
+
+jira = JIRA(server="https://jira.example.com", token_auth=os.environ["JIRA_TOKEN"])
+conn = Redis(host="localhost", port=6379)
+queue = Queue("jira", connection=conn)
+
+while True:
+    for issue in jira.search_issues(JQL, maxResults=50):
+        if conn.set(f"alerted:{issue.key}", 1, nx=True, ex=86400):
+            queue.enqueue(
+                "tasks.run_container_task",
+                "jira",
+                {"key": issue.key, "summary": issue.fields.summary},
+                job_timeout=330,
+            )
+    time.sleep(60)
+```
+
+`token_auth` suits Jira Data Center; the cloud needs `basic_auth` with an email and a token.
+
+## Source two: the bot
+
+```python
+# bot.py
+import asyncio
+import os
+
+from aiogram import Bot, Dispatcher, types
+from redis import Redis
+from rq import Queue
+
+dp = Dispatcher()
+queue = Queue("telegram", connection=Redis(host="localhost", port=6379))
+
+
+@dp.message()
+async def handle(message: types.Message):
+    queue.enqueue(
+        "tasks.run_container_task",
+        "telegram",
+        {"chat_id": message.chat.id, "text": message.text, "reply_to": message.message_id},
+        job_timeout=90,
     )
+    await message.reply("Got it, I'll answer here")
 
-    <span class="kw">if</span> result.returncode != <span class="num">0</span>:
-        <span class="kw">raise</span> RuntimeError(result.stderr.decode())
 
-<span class="kw">return</span> json.loads(result.stdout)</code></pre>
+asyncio.run(dp.start_polling(Bot(os.environ["BOT_TOKEN"])))
+```
 
-<h2>Data Passing via stdin/stdout</h2>
-<p>The choice of stdin/stdout for data exchange is deliberate. This approach ensures complete isolation: the container doesn't need filesystem or network access to receive its assignment. JSON serialization ensures compatibility between different languages and frameworks inside containers.</p>
+The container sends the answer. It is given the number of the original message, so the answer lands under the right question even with several tasks running:
 
-<h2>Error Handling</h2>
-<p>Each stage has its own error handling. RQ provides retries at the queue level, the container isolates failures from the main worker, and subprocess.run with a timeout prevents hangs when something goes wrong inside the container.</p>
+```python
+await bot.send_message(
+    chat_id, result, reply_parameters=types.ReplyParameters(message_id=reply_to)
+)
+```
 
-<h2>Logging Patterns</h2>
-<p>Structured logging with task context allows tracing the entire processing path — from queue entry to container completion. We use JSON-formatted logs for easy parsing and aggregation by monitoring systems.</p>
+## What to watch for
 
-<h2>Conclusion</h2>
-<p>A multi-queue RQ worker with container dispatching is a powerful pattern for processing heterogeneous tasks. YAML configuration provides flexibility, Podman provides isolation, and the RoundRobinWorker ensures even load distribution across all task sources.</p>
+- RQ's default `job_timeout` is three minutes. It must be longer than the container's timeout, or RQ will interrupt the task first.
+- There are no retries by default. If you need them, pass `retry=Retry(max=3)` and make sure a repeated task won't break anything.
+- The worker on the host needs the Valkey port. Publish it as `-p 127.0.0.1:6379:6379`, so that it isn't visible from the network.
+
+If a container needs a closed service, an [SSH tunnel](/en/blog/dev/ssh-tunnels-containers/) is added to the pod.
 
 <!-- lang:he -->
 
-<h2>מבוא</h2>
-<p>במערכות שבהן משימות מגיעות מכמה מקורות, למשל Jira,‏ Asterisk ו-Telegram, צריך לרכז את העיבוד ב-worker אחד. ל-{{RQ | Redis Queue}} יש מנגנון אלגנטי להאזנה לכמה תורים, ואנחנו משלבים אותו עם הפעלת קונטיינרים דרך Podman.</p>
+התראות של Jira טובעות במייל, ובוט שמבצע בעצמו עבודה כבדה מפסיק לענות. חילקתי את זה לשלושה חלקים: המקורות מכניסים משימות לתור, הוורקר לוקח אותן, וכל משימה רצה בקונטיינר משלה.
 
-<h2>מבנה התצורה</h2>
-<p>כל ניתוב המשימות מוגדר ב-config.yaml. לכל תור מותאמים אימג' ופקודה:</p>
+בפוד אחד חיים Valkey, הבוט והסקריפט ששואל את Jira. את התור מנהל {{RQ | Redis Queue: תור משימות בפייתון, עובד גם עם Valkey}}. הוורקר רץ על המארח כמשתמש רגיל, כדי שיוכל לקרוא ל-`podman`.
 
-<pre><code><span class="cm"># config.yaml</span>
-queues:
+## הגדרות: איזה תור מפעיל איזה קונטיינר
+
+```yaml
+# config.yaml
+runners:
   jira:
     image: localhost/jira-processor:latest
-    command: [<span class="str">"python"</span>, <span class="str">"process.py"</span>]
-    podman_args: [<span class="str">"--pod"</span>, <span class="str">"jira-stack"</span>]
-  asterisk:
-    image: localhost/asterisk-handler:latest
-    command: [<span class="str">"python"</span>, <span class="str">"handle_call.py"</span>]
-    podman_args: [<span class="str">"--pod"</span>, <span class="str">"voip-stack"</span>]
+    command: ["python", "process.py"]
+    podman_args: ["--pod", "jira-stack", "--secret", "jira-token"]
+    timeout: 300
   telegram:
     image: localhost/tg-worker:latest
-    command: [<span class="str">"python"</span>, <span class="str">"tg_task.py"</span>]
-podman_args: []</code></pre>
+    command: ["python", "tg_task.py"]
+    podman_args: ["--secret", "bot-token"]
+    timeout: 60
+```
 
-<h2>RoundRobinWorker</h2>
-<p>ה-Worker הרגיל של RQ מעבד תורים לפי עדיפות: התור הראשון תמיד קודם. כדי לחלק את העומס באופן שווה אנחנו משתמשים ב-RoundRobinWorker משלנו:</p>
+כדי להוסיף סוג משימה חדש מספיקים אימג' וכמה שורות כאן.
 
-<pre><code><span class="kw">from</span> rq <span class="kw">import</span> Worker
-<span class="kw">from</span> itertools <span class="kw">import</span> cycle
+## ה-dispatcher
 
-<span class="kw">class</span> <span class="fn">RoundRobinWorker</span>(Worker):
-    <span class="kw">def</span> <span class="fn">reorder_queues</span>(self, reference_queue):
-        <span class="cm"># סבב בין התורים אחרי כל משימה</span>
-        pos = self.queues.index(reference_queue)
-self.queues = self.queues[pos+<span class="num">1</span>:] + self.queues[:pos+<span class="num">1</span>]</code></pre>
+הקונטיינר מקבל JSON ב-stdin ועונה ב-JSON ב-stdout. את הלוגים הוא כותב ל-stderr.
 
-<h2>הפונקציה run_container_task</h2>
-<p>פונקציית הניתוב המרכזית מקבלת את נתוני המשימה ומפעילה את הקונטיינר המתאים. הנתונים מועברים דרך stdin בפורמט JSON, והתוצאה נקראת מ-stdout:</p>
+```python
+# tasks.py
+import json
+import subprocess
+import uuid
 
-<pre><code><span class="kw">import</span> json, subprocess
+import yaml
 
-<span class="kw">def</span> <span class="fn">run_container_task</span>(queue_name, task_data):
-    config = load_config()
-    runner = config[<span class="str">'queues'</span>][queue_name]
 
-    cmd = [<span class="str">"podman"</span>, <span class="str">"run"</span>, <span class="str">"--rm"</span>, <span class="str">"-i"</span>]
-    cmd.extend(runner.get(<span class="str">'podman_args'</span>, []))
-    cmd.append(runner[<span class="str">'image'</span>])
-    cmd.extend(runner.get(<span class="str">'command'</span>, []))
+def run_container_task(runner_name: str, payload: dict) -> dict:
+    with open("config.yaml") as f:
+        runner = yaml.safe_load(f)["runners"][runner_name]
 
-    result = subprocess.run(
-        cmd,
-        input=json.dumps(task_data).encode(),
-        capture_output=<span class="kw">True</span>,
-        timeout=<span class="num">300</span>
+    name = f"task-{uuid.uuid4().hex[:8]}"
+    cmd = ["podman", "run", "--rm", "-i", "--name", name]
+    cmd += runner.get("podman_args", [])
+    cmd += [runner["image"], *runner.get("command", [])]
+    try:
+        result = subprocess.run(
+            cmd,
+            input=json.dumps(payload).encode(),
+            capture_output=True,
+            timeout=runner.get("timeout", 300),
+        )
+    finally:
+        # אחרי timeout הקונטיינר ממשיך לרוץ, לכן מוחקים אותו בעצמנו
+        subprocess.run(["podman", "rm", "-f", "--ignore", name], capture_output=True)
+
+    if result.returncode != 0:
+        raise RuntimeError(result.stderr.decode(errors="replace"))
+    return json.loads(result.stdout)
+```
+
+## הוורקר
+
+וורקר רגיל של RQ מתחיל תמיד מהתור הראשון, וכשיש זרם קבוע מ-Jira הוא לא יגיע לטלגרם. ב-RQ יש `RoundRobinWorker` מוכן, שלוקח משימות בסבב:
+
+```python
+# worker.py
+from redis import Redis
+from rq import Queue
+from rq.worker import RoundRobinWorker
+
+conn = Redis(host="localhost", port=6379)
+queues = [Queue(name, connection=conn) for name in ("jira", "telegram")]
+RoundRobinWorker(queues, connection=conn).work()
+```
+
+## מקור ראשון: Jira
+
+פעם בדקה הסקריפט שואל על פניות דחופות בלי אחראי. כדי לא לשלוח את אותה פנייה פעמיים הוא שם ב-Valkey סימון ליממה.
+
+```python
+# poll_jira.py
+import os
+import time
+
+from jira import JIRA
+from redis import Redis
+from rq import Queue
+
+JQL = (
+    "project = SUPPORT AND priority in (P1, P2) "
+    "AND status = Open AND assignee is EMPTY ORDER BY priority ASC"
+)
+
+jira = JIRA(server="https://jira.example.com", token_auth=os.environ["JIRA_TOKEN"])
+conn = Redis(host="localhost", port=6379)
+queue = Queue("jira", connection=conn)
+
+while True:
+    for issue in jira.search_issues(JQL, maxResults=50):
+        if conn.set(f"alerted:{issue.key}", 1, nx=True, ex=86400):
+            queue.enqueue(
+                "tasks.run_container_task",
+                "jira",
+                {"key": issue.key, "summary": issue.fields.summary},
+                job_timeout=330,
+            )
+    time.sleep(60)
+```
+
+`token_auth` מתאים ל-Jira Data Center, ובענן צריך `basic_auth` עם מייל וטוקן.
+
+## מקור שני: הבוט
+
+```python
+# bot.py
+import asyncio
+import os
+
+from aiogram import Bot, Dispatcher, types
+from redis import Redis
+from rq import Queue
+
+dp = Dispatcher()
+queue = Queue("telegram", connection=Redis(host="localhost", port=6379))
+
+
+@dp.message()
+async def handle(message: types.Message):
+    queue.enqueue(
+        "tasks.run_container_task",
+        "telegram",
+        {"chat_id": message.chat.id, "text": message.text, "reply_to": message.message_id},
+        job_timeout=90,
     )
+    await message.reply("קיבלתי, אענה כאן")
 
-    <span class="kw">if</span> result.returncode != <span class="num">0</span>:
-        <span class="kw">raise</span> RuntimeError(result.stderr.decode())
 
-<span class="kw">return</span> json.loads(result.stdout)</code></pre>
+asyncio.run(dp.start_polling(Bot(os.environ["BOT_TOKEN"])))
+```
 
-<h2>העברת נתונים דרך stdin/stdout</h2>
-<p>הבחירה ב-stdin/stdout לא מקרית. הגישה הזאת מבטיחה בידוד מלא: הקונטיינר לא צריך גישה למערכת הקבצים או לרשת כדי לקבל את המשימה. סריאליזציה ל-JSON שומרת על תאימות בין שפות ו-frameworks שונים בתוך הקונטיינרים.</p>
+את התשובה שולח הקונטיינר. הוא מקבל את מספר ההודעה המקורית, ולכן התשובה מופיעה מתחת לשאלה הנכונה גם כשיש כמה משימות:
 
-<h2>טיפול בשגיאות</h2>
-<p>לכל שלב יש מנגנון משלו לטיפול בשגיאות. RQ מנסה שוב ברמת התור, הקונטיינר מבודד את הכשלים מה-worker הראשי, ו-subprocess.run עם timeout מונע תקיעה כשמשהו משתבש בתוך הקונטיינר.</p>
+```python
+await bot.send_message(
+    chat_id, result, reply_parameters=types.ReplyParameters(message_id=reply_to)
+)
+```
 
-<h2>לוגים</h2>
-<p>לוגים מובנים שכוללים את הקשר המשימה מאפשרים לעקוב אחרי כל מסלול העיבוד, מהכניסה לתור ועד הסיום בקונטיינר. אנחנו כותבים לוגים ב-JSON כדי שיהיה נוח לנתח ולרכז אותם.</p>
+## על מה לשים לב
 
-<h2>סיכום</h2>
-<p>worker של RQ שמאזין לכמה תורים ומפעיל קונטיינרים הוא תבנית חזקה לעיבוד משימות מסוגים שונים. תצורת YAML נותנת גמישות, Podman נותן בידוד, ו-RoundRobinWorker מחלק את העומס באופן שווה.</p>
+- ברירת המחדל של `job_timeout` ב-RQ היא שלוש דקות. הוא חייב להיות ארוך מה-timeout של הקונטיינר, אחרת RQ יקטע את המשימה קודם.
+- כברירת מחדל אין ניסיונות חוזרים. אם צריך, העבירו `retry=Retry(max=3)` וודאו שמשימה חוזרת לא תקלקל כלום.
+- הוורקר על המארח צריך את הפורט של Valkey. פרסמו אותו כ-`-p 127.0.0.1:6379:6379`, כדי שלא יהיה גלוי ברשת.
+
+אם קונטיינר צריך שירות סגור, מוסיפים לפוד [מנהרת SSH](/he/blog/dev/ssh-tunnels-containers/).

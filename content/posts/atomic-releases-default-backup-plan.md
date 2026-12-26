@@ -2,296 +2,147 @@
 slug: atomic-releases-default-backup-plan
 view: dev
 date: 2026-11-09
+updated: 2026-12-26
 tags: ["linux", "desktop"]
 series: linux-desktop
-part: 3
+part: 2
 translations:
   ru:
-    title: "Atomic-релизы как бекап-план по умолчанию"
-    excerpt: "Fedora Kinoite 45 как пример: почему монолитная сборка слоями делает систему безопаснее, а откат — делом одного перезапуска."
+    title: "Atomic-релиз: откат системы за одну перезагрузку"
+    excerpt: "Почему я перевёл рабочий ноутбук на Fedora Kinoite: обновление приезжает целым образом, а прошлая версия остаётся в меню загрузчика. Команды, цена и границы."
   en:
-    title: "Atomic releases as the default backup plan"
-    excerpt: "Fedora Kinoite 45 as an example: why a monolithic build made of layers makes the system safer and a rollback one reboot away."
+    title: "Atomic releases: roll back the system in one reboot"
+    excerpt: "Why I moved my work laptop to Fedora Kinoite: an update arrives as a whole image, and the previous version stays in the boot menu. Commands, cost, and limits."
   he:
-    title: "שחרורים אטומיים כגיבוי ברירת מחדל"
-    excerpt: "Fedora Kinoite 45 כדוגמה: למה בנייה מונוליטית בשכבות הופכת את המערכת לבטוחה יותר, ואת החזרה לאחור לעניין של אתחול אחד."
+    title: "מהדורת atomic: חזרה לגרסה קודמת באתחול אחד"
+    excerpt: "למה העברתי את המחשב הנייד מהעבודה ל-Fedora Kinoite: עדכון מגיע כאימג' שלם, והגרסה הקודמת נשארת בתפריט האתחול. פקודות, מחיר ומגבלות."
 ---
 
 <!-- lang:ru -->
 
-## Введение
+Рабочий ноутбук я перевёл на Fedora Kinoite 45, это atomic-редакция Fedora с KDE Plasma. Главная причина в обновлениях: если новое не работает, я перезагружаюсь в прошлую версию.
 
-Рабочий ноутбук я перевёл на Fedora Kinoite 45 — atomic-редакцию Fedora с KDE Plasma. Причина не в рабочем столе и не в Flatpak. Причина в модели обновления: система ставится не набором пакетов, которые правятся по одному на живой машине, а цельным образом, собранным из слоёв. У этой модели есть следствие, которое для меня важнее любых настроек: бекап-план перестаёт быть процедурой, которую надо не забыть выполнить. Он становится свойством системы.
+## Как это устроено
 
-## Как устроен atomic-релиз
+Обычный дистрибутив обновляет пакеты по одному прямо на работающей системе. Atomic-система получает готовый образ и разворачивает его рядом с текущим. Каждая такая копия называется deployment, выбирает между ними загрузчик.
 
-Atomic-система собирается как образ. Снизу — базовый слой Fedora, на нём слой рабочего стола, выше — слой дополнительных пакетов, которые вы добавили сами. Слои собираются на сервере, подписываются и приезжают на машину целиком. Внутри образа `/usr` доступен только для чтения: на работающей системе никто не переписывает системные файлы по одному.
+- `/usr` доступен только для чтения.
+- `/var` вместе с домашними каталогами общий для всех версий.
+- `/etc` у каждой версии свой: при обновлении ваши правки переносятся в новую. Если после обновления вы что-то поменяли в `/etc` и откатились, этих правок в старой версии не будет.
 
-Каждое обновление — это новый deployment: полный набор слоёв, отдельная загрузочная запись и отдельный каталог в `/ostree/deploy`. Предыдущий deployment остаётся на диске, пока его не уберут или не закрепят. Выбор между ними делает загрузчик, а не пакетный менеджер.
-
-Как выглядит путь от слоёв до работающей системы:
-
-```mermaid
-flowchart TD
-    B["Базовый слой Fedora 45"]:::neutral --> D["Слой KDE Plasma"]:::neutral
-    D --> P["Слой пакетов rpm-ostree"]:::neutral
-    P --> N["Новый deployment: /usr только для чтения"]:::good
-    N --> R["Перезагрузка"]:::neutral
-    R --> OK{"Система работает?"}:::neutral
-    OK -->|да| K["Новый deployment становится текущим"]:::good
-    OK -->|нет| O["Предыдущий deployment в меню загрузчика"]:::good
-    O --> W["Рабочая система через минуту"]:::good
-```
-
-Изменяемые каталоги — `/etc` и `/var` — общие для всех deployments. Конфигурация, состояние сервисов и домашние каталоги при переключении остаются на месте. Поэтому возврат на предыдущую версию возвращает систему, а не стирает работу.
-
-Главное отличие от привычной схемы — где происходят изменения. В обычном дистрибутиве обновление — это сотни операций над живой системой: каждый пакет ставится по отдельности, и между первой и последней операцией машина находится в неизвестном состоянии. В atomic-модели всё, что касается системы, происходит на сборочном сервере: там монтируется дерево, накатываются слои, получается один подписанный образ. На машину приезжает результат, а не процесс.
-
-Побочный выигрыш — проверяемость. Подпись и идентификатор сборки позволяют ответить на вопрос, откуда взялась система, а неизменяемый `/usr` мешает тихо изменить бинарник или подложить библиотеку в системный путь. Это не замена антивирусу и не защита от root, но заметно сокращает незаметный дрейф.
-
-## Право на ошибку
-
-Дальше начинается то, ради чего это всё. Пользователь, у которого всегда есть предыдущая версия системы, ошибается спокойнее — и, что важнее, ошибается чаще и полезнее: пробует, откатывается, пробует иначе.
-
-Сломался драйвер после обновления ядра — перезагрузка, предыдущая запись в меню загрузчика, работа продолжается. Не понравился новый Plasma или перестал запускаться виджет — то же самое. Поставили экспериментальный пакет слоем, получили конфликт — `rpm-ostree uninstall` возвращает прежний набор слоёв, а если проблема пришла с обновлением, `rpm-ostree rollback` переключает на предыдущий deployment.
-
-Повседневные команды выглядят так:
+## Команды
 
 ```bash
-rpm-ostree status                     # текущий и предыдущие deployments
-sudo rpm-ostree upgrade               # скачать и подготовить новый
-sudo rpm-ostree rollback              # вернуться на предыдущий
-sudo rpm-ostree deploy 45.20261028.0  # конкретная версия
-sudo rpm-ostree pin 0                 # закрепить рабочий deployment
+rpm-ostree status          # что установлено и к чему можно вернуться
+sudo rpm-ostree upgrade    # подготовить новую версию
+sudo rpm-ostree rollback   # вернуться на прошлую
+sudo ostree admin pin 0    # закрепить текущую, чтобы её не удалили
 ```
 
-Закрепление — недооценённая деталь. Перед рискованным экспериментом достаточно `pin`: рабочий deployment не будет вычищен сборщиком мусора, и вернуться к нему можно спустя недели.
+Обновления и откат вступают в силу после перезагрузки. Закреплять версию полезно перед рискованным экспериментом: обычно система хранит только две последние.
 
-Разница с обычным дистрибутивом видна на конкретных ситуациях:
+Эксперименты я держу в Toolbx или Distrobox, приложения во Flatpak. В саму систему добавляю пакеты, только если иначе нельзя.
 
-| Ситуация | Обычный дистрибутив | Atomic-релиз |
-| --- | --- | --- |
-| Сбой после обновления | Диагностика, chroot, снапшот или переустановка | Выбор предыдущей записи в загрузчике |
-| Прерванное обновление | Половинчатое состояние пакетов | Недоприменённого состояния нет |
-| Эксперимент с пакетом | Откат по журналу транзакций | Удаление слоя или возврат deployment |
-| Время на возврат | От часа до вечера | Один перезапуск |
+С тех пор я перестал откладывать обновления.
 
-Побочный эффект, который я не ожидал: я перестал откладывать обновления «на потом, когда будет время разбираться». Обновление теперь не событие с риском, а обычная операция с известной ценой отката.
+## Чего это не спасает
 
-Отдельный выигрыш — разделение экспериментов и системы. Всё, что нужно попробовать «по-настоящему», живёт в контейнерах Toolbx или Distrobox, в Flatpak и в проектных окружениях, а не в базовой системе. Рабочий стол при этом остаётся чистым: эксперимент удалили — и от него не осталось хвостов в виде библиотек и зависимостей.
+Откат возвращает систему. Удалённый файл в `/home` он не вернёт, поэтому домашний каталог нужно копировать отдельно.
 
-Оговорка, без которой статья была бы нечестной: atomic-релиз защищает систему, а не данные. `/home` — обычная файловая система, и `rm -rf` в ней атомарность не остановит. Домашний каталог, git-репозитории и заметки надо бэкапить отдельно. Atomic снимает риск «сломалась ОС», но не риск «потерялись файлы».
+Есть и другая цена:
 
-## Что это даёт администратору
+- каждый добавленный пакет заново накладывается при обновлении и иногда конфликтует;
+- сторонние драйверы и модули ядра надо проверять на каждой версии;
+- Flatpak обновляется отдельно.
 
-Для администратора парка машин выгода не в красоте идеи, а в сокращении классов инцидентов.
+## Если машин много
 
-1. **Одна версия на всех.** Версия — одно число, а не «у всех по-разному, потому что кто-то обновился в марте». Ответ на вопрос «на какой вы версии?» даёт вывод `rpm-ostree status`, и он же прикладывается к заявке.
-2. **Первая линия поддержки без root.** Инструкция «в меню загрузчика выберите предыдущую запись» работает у любого пользователя: без sudo, без удалённого доступа, без выезда. Это снимает самый дорогой класс обращений — «ноутбук не загружается после обновления».
-3. **Предсказуемое расследование.** Известны версия, набор слоёв и история deployments. Точка отсчёта «до обновления работало, после нет» получается одной командой, а не археологией по логам.
-4. **Управляемый темп обновлений.** Новый образ можно скачать и не применять; можно проверить его на пилотной машине, а при необходимости вернуть конкретную сборку через `rpm-ostree deploy`, а не «последнюю, какая получится».
-5. **Меньше дрейфа конфигурации.** `/usr` неизменяем, а изменения системы явные — слой пакета или правка в `/etc`. «Кто-то что-то доустановил полгода назад» видно в `rpm-ostree status`, а не обнаруживается при следующем крупном обновлении.
+Первой линии поддержки такая система упрощает работу. Инструкцию «выберите прошлую запись в меню загрузки» пользователь выполнит сам, без root и удалённого доступа. Вывод `rpm-ostree status` можно приложить к заявке: в нём видны версия и всё, что добавили поверх.
 
-Как это выглядит при раскатке на парк:
-
-```mermaid
-flowchart TD
-    I["Официальный образ Fedora Kinoite 45"]:::neutral --> T["Пилот на одной машине"]:::neutral
-    T --> Q{"Регрессий нет?"}:::neutral
-    Q -->|да| F["Раскатка на парк: rpm-ostree upgrade"]:::good
-    Q -->|нет| H["Задержка обновления и разбор"]:::bad
-    F --> S["Пользователь применяет обновление перезагрузкой"]:::neutral
-    S --> E["Сбой на месте: возврат на предыдущий deployment"]:::good
-```
-
-У подхода есть цена, и её лучше знать заранее. Каждый добавленный слой приходится пересобирать на каждом обновлении базы, а конфликты слоёв — это реальная работа, а не редкий случай. Сторонние драйверы и модули DKMS нужно проверять на каждой версии. Flatpak обновляется отдельно и в образ не входит. Названия команд и флагов могут меняться от релиза к релизу — устойчива модель, а не синтаксис. Если нужны корпоративные настройки внутри `/usr`, появляется своя сборка образа и отдельный пайплайн; если нет — хватает официального образа плюс управляемых слоёв. И самое главное: решение о модели надо принять до того, как парк разъехался, а не после.
-
-## Итог
-
-Atomic-релиз не делает систему безотказной. Он делает отказ дешёвым. Любое обновление, эксперимент или ошибка в настройке стоят одного перезапуска. Пользователь получает право ошибаться без последствий, администратор — предсказуемый парк и первую линию поддержки, которой не нужны права root. Поэтому в моём списке бекап-планов atomic-релиз стоит первым, а не последним.
+Новую версию сначала ставьте на несколько пробных машин и раскатывайте на остальные, если за несколько дней ничего не сломалось.
 
 <!-- lang:en -->
 
-## Introduction
+I moved my work laptop to Fedora Kinoite 45, the atomic edition of Fedora with KDE Plasma. The main reason is updates: if the new version doesn't work, I reboot into the previous one.
 
-I moved my work laptop to Fedora Kinoite 45 — the atomic edition of Fedora with KDE Plasma. The reason is neither the desktop nor Flatpak. The reason is the update model: the system is not installed as a set of packages patched one by one on a live machine, but as a complete image assembled from layers. That model has a consequence I value more than any setting: a backup plan stops being a procedure you must remember to perform. It becomes a property of the system.
+## How it works
 
-## How an atomic release works
+A regular distribution updates packages one by one on a running system. An atomic system receives a ready image and deploys it next to the current one. Each such copy is called a deployment, and the boot loader chooses between them.
 
-An atomic system is built as an image. At the bottom is the Fedora base layer, on top of it the desktop layer, and above that the layer of extra packages you added yourself. The layers are assembled on a server, signed, and delivered to the machine as a whole. Inside the image `/usr` is read-only: nothing rewrites system files one by one on a running system.
+- `/usr` is read-only.
+- `/var`, together with home directories, is shared by all versions.
+- Each version has its own `/etc`: during an update, your changes are carried over to the new one. If you changed something in `/etc` after the update and then rolled back, those changes won't be in the old version.
 
-Every update is a new deployment: a full set of layers, its own boot entry and its own directory under `/ostree/deploy`. The previous deployment stays on disk until it is removed or pinned. The bootloader chooses between them, not the package manager.
-
-This is the path from layers to a running system:
-
-```mermaid
-flowchart TD
-    B["Fedora 45 base layer"]:::neutral --> D["KDE Plasma layer"]:::neutral
-    D --> P["rpm-ostree package layer"]:::neutral
-    P --> N["New deployment: /usr read-only"]:::good
-    N --> R["Reboot"]:::neutral
-    R --> OK{"Does the system work?"}:::neutral
-    OK -->|yes| K["New deployment becomes current"]:::good
-    OK -->|no| O["Previous deployment in the boot menu"]:::good
-    O --> W["Working system within a minute"]:::good
-```
-
-The mutable directories — `/etc` and `/var` — are shared by all deployments. Configuration, service state and home directories survive the switch. That is why going back to the previous version returns the system without erasing your work.
-
-The main difference from the familiar scheme is where the changes happen. On a classic distribution an update is hundreds of operations on a live system: each package is installed separately, and between the first and the last one the machine is in an unknown state. In the atomic model everything about the system happens on the build server: a tree is mounted there, layers are applied, and one signed image comes out. The machine receives the result, not the process.
-
-A side benefit is verifiability. The signature and the build ID answer the question of where the system came from, and a read-only `/usr` makes it hard to quietly replace a binary or drop a library into a system path. It is not a substitute for antivirus and not protection against root, but it noticeably reduces silent drift.
-
-## Room for error
-
-This is where the payoff starts. A user who always has a previous system version makes mistakes more calmly — and, more importantly, makes them more often and more usefully: tries, rolls back, tries differently.
-
-A driver broke after a kernel update? Reboot, pick the previous entry in the boot menu, keep working. The new Plasma does not appeal to you, or a widget stopped launching? Same. You installed an experimental package as a layer and hit a conflict? `rpm-ostree uninstall` restores the previous set of layers, and if the problem came with an update, `rpm-ostree rollback` switches to the previous deployment.
-
-The everyday commands look like this:
+## Commands
 
 ```bash
-rpm-ostree status                     # current and previous deployments
-sudo rpm-ostree upgrade               # download and stage a new one
-sudo rpm-ostree rollback              # return to the previous one
-sudo rpm-ostree deploy 45.20261028.0  # a specific version
-sudo rpm-ostree pin 0                 # pin a known-good deployment
+rpm-ostree status          # what is installed and what you can return to
+sudo rpm-ostree upgrade    # prepare a new version
+sudo rpm-ostree rollback   # return to the previous one
+sudo ostree admin pin 0    # pin the current one so it isn't removed
 ```
 
-Pinning is an underrated detail. Before a risky experiment, one `pin` is enough: garbage collection will not reclaim the working deployment, and you can return to it weeks later.
+Updates and rollbacks take effect after a reboot. Pinning a version is useful before a risky experiment: the system usually keeps only the last two.
 
-The difference from a classic distribution shows up in concrete situations:
+I keep experiments in Toolbx or Distrobox and applications in Flatpak. I add packages to the system itself only when there is no other way.
 
-| Situation | Classic distribution | Atomic release |
-| --- | --- | --- |
-| Failure after an update | Diagnosis, chroot, snapshot or reinstall | Pick the previous boot entry |
-| Interrupted update | Half-applied package state | There is no half-applied state |
-| Package experiment | Rollback via the transaction log | Remove the layer or revert the deployment |
-| Time to recover | An hour to an evening | One reboot |
+Since then I have stopped postponing updates.
 
-A side effect I did not expect: I stopped postponing updates for “later, when there is time to deal with it”. An update is no longer an event with risk but a routine operation with a known rollback cost.
+## What it doesn't save
 
-A separate benefit is keeping experiments apart from the system. Anything you want to try “for real” lives in Toolbx or Distrobox containers, in Flatpak and in project environments, not in the base system. The desktop stays clean: delete the experiment and it leaves no trail of libraries and dependencies behind.
+A rollback returns the system. It won't return a deleted file in `/home`, so the home directory has to be backed up separately.
 
-One caveat, without which the article would be dishonest: an atomic release protects the system, not your data. `/home` is an ordinary filesystem, and atomicity will not stop an `rm -rf` inside it. Your home directory, git repositories and notes need a separate backup. Atomicity removes the “OS broke” risk, not the “files are gone” risk.
+There are other costs too:
 
-## What an administrator gets
+- every added package is layered again at each update and sometimes conflicts;
+- third-party drivers and kernel modules have to be checked on every version;
+- Flatpak is updated separately.
 
-For someone running a fleet, the benefit is not the elegance of the idea but fewer incident classes.
+## If you have many machines
 
-1. **One version everywhere.** The version is a single number, not “everyone is on something different because someone updated in March”. The answer to “what version are you on?” is `rpm-ostree status`, and it goes straight into the ticket.
-2. **First-line support without root.** “Pick the previous entry in the boot menu” works for any user: no sudo, no remote access, no site visit. That removes the most expensive class of tickets — “the laptop does not boot after an update”.
-3. **Predictable investigation.** The version, the set of layers and the deployment history are known. The “it worked before the update and not after” baseline comes from one command instead of log archaeology.
-4. **Controlled update pace.** A new image can be downloaded and not applied; it can be tested on a pilot machine, and a specific build can be brought back with `rpm-ostree deploy` rather than “whatever latest turns out to be”.
-5. **Less configuration drift.** `/usr` is immutable, and system changes are explicit — a package layer or an edit in `/etc`. “Someone installed something six months ago” shows up in `rpm-ostree status` instead of surfacing during the next major upgrade.
+Such a system makes first-line support easier. Users can follow "choose the previous entry in the boot menu" themselves, without root or remote access. The output of `rpm-ostree status` can be attached to a ticket: it shows the version and everything added on top.
 
-This is what a fleet rollout looks like:
-
-```mermaid
-flowchart TD
-    I["Official Fedora Kinoite 45 image"]:::neutral --> T["Pilot on one machine"]:::neutral
-    T --> Q{"Any regressions?"}:::neutral
-    Q -->|no| F["Fleet rollout: rpm-ostree upgrade"]:::good
-    Q -->|yes| H["Hold the update and investigate"]:::bad
-    F --> S["User applies the update by rebooting"]:::neutral
-    S --> E["Failure on site: back to the previous deployment"]:::good
-```
-
-The approach has a cost, and it is better to know it in advance. Every added layer has to be rebuilt on every base update, and layer conflicts are real work rather than a rare case. Third-party drivers and DKMS modules need testing on every version. Flatpak updates separately and is not part of the image. Command names and flags may change from release to release — the model is what lasts, not the syntax. If you need corporate settings inside `/usr`, you get your own image build and a separate pipeline; if not, the official image plus managed layers is enough. And most importantly: decide on the model before the fleet has drifted apart, not after.
-
-## Conclusion
-
-An atomic release does not make a system failure-proof. It makes failure cheap. Any update, experiment or configuration mistake costs one reboot. The user gets room to err without consequences, the administrator gets a predictable fleet and a first line of support that needs no root. That is why, in my list of backup plans, the atomic release sits first rather than last.
+Install a new version on a few test machines first, and roll it out to the rest if nothing breaks in several days.
 
 <!-- lang:he -->
 
-## מבוא
+את המחשב הנייד מהעבודה העברתי ל-Fedora Kinoite 45, מהדורת atomic של Fedora עם KDE Plasma. הסיבה העיקרית היא העדכונים: אם החדש לא עובד, אני מאתחל לגרסה הקודמת.
 
-העברתי את המחשב הנייד שלי לעבודה ל-Fedora Kinoite 45 — המהדורה האטומית של Fedora עם KDE Plasma. הסיבה אינה שולחן העבודה ואינה Flatpak. הסיבה היא מודל העדכון: המערכת אינה מותקנת כאוסף חבילות שמתוקנות אחת-אחת על מכונה פעילה, אלא כאימג' שלם שנבנה משכבות. למודל הזה יש תוצאה שחשובה לי יותר מכל הגדרה: תוכנית הגיבוי מפסיקה להיות נוהל שצריך לזכור לבצע. היא הופכת לתכונה של המערכת.
+## איך זה בנוי
 
-## איך בנוי שחרור אטומי
+הפצה רגילה מעדכנת חבילות אחת אחת על מערכת רצה. מערכת atomic מקבלת אימג' מוכן ופורסת אותו ליד הנוכחי. כל עותק כזה נקרא deployment, ומנהל האתחול בוחר ביניהם.
 
-מערכת אטומית נבנית כאימג'. למטה שכבת הבסיס של Fedora, מעליה שכבת שולחן העבודה, ומעליהן שכבת החבילות הנוספות שהוספתם בעצמכם. השכבות נבנות בשרת, נחתמות ומועברות למכונה כשלם. בתוך האימג' הספרייה `/usr` היא לקריאה בלבד: שום דבר לא כותב מחדש קבצי מערכת אחד-אחד במערכת פעילה.
+- `/usr` לקריאה בלבד.
+- `/var`, כולל תיקיות הבית, משותף לכל הגרסאות.
+- לכל גרסה יש `/etc` משלה: בעדכון השינויים שלכם עוברים לחדשה. אם שיניתם משהו ב-`/etc` אחרי העדכון ואז חזרתם אחורה, השינויים האלה לא יהיו בגרסה הישנה.
 
-כל עדכון הוא פריסה חדשה (deployment): סט שלם של שכבות, רשומת אתחול נפרדת ותיקייה נפרדת תחת `/ostree/deploy`. הפריסה הקודמת נשארת בדיסק עד שמסירים אותה או מצמידים אותה. הבחירה ביניהן נעשית על ידי מנהל האתחול, לא על ידי מנהל החבילות.
-
-כך נראה הנתיב משכבות למערכת פעילה:
-
-```mermaid
-flowchart TD
-    B["שכבת הבסיס של Fedora 45"]:::neutral --> D["שכבת KDE Plasma"]:::neutral
-    D --> P["שכבת חבילות rpm-ostree"]:::neutral
-    P --> N["פריסה חדשה: /usr לקריאה בלבד"]:::good
-    N --> R["אתחול"]:::neutral
-    R --> OK{"המערכת עובדת?"}:::neutral
-    OK -->|כן| K["הפריסה החדשה הופכת לנוכחית"]:::good
-    OK -->|לא| O["הפריסה הקודמת בתפריט האתחול"]:::good
-    O --> W["מערכת עובדת תוך דקה"]:::good
-```
-
-התיקיות הניתנות לשינוי — `/etc` ו-`/var` — משותפות לכל הפריסות. תצורה, מצב שירותים ותיקיות בית נשארים במקומם בעת המעבר. לכן חזרה לגרסה הקודמת מחזירה את המערכת ואינה מוחקת את העבודה.
-
-ההבדל המרכזי מהסכמה המוכרת הוא היכן מתרחשים השינויים. בהפצה רגילה עדכון הוא מאות פעולות על מערכת חיה: כל חבילה מותקנת בנפרד, ובין הפעולה הראשונה לאחרונה המכונה נמצאת במצב לא ידוע. במודל האטומי כל מה שקשור למערכת קורה בשרת הבנייה: שם מרכיבים עץ, מחילים שכבות ומקבלים אימג' חתום אחד. המכונה מקבלת תוצאה, לא תהליך.
-
-רווח צדדי — יכולת אימות. החתימה ומזהה הבנייה עונים על השאלה מאין הגיעה המערכת, ו-`/usr` שאינו ניתן לשינוי מקשה להחליף קובץ הרצה בשקט או להניח ספרייה בנתיב מערכת. זה לא תחליף לאנטי-וירוס ולא הגנה מפני root, אבל זה מצמצם בבירור סחיפה שקטה.
-
-## הזכות לטעות
-
-מכאן מתחיל מה שכל זה נועד בשבילו. משתמש שתמיד יש לו גרסה קודמת של המערכת טועה בשקט נפשי — וזה חשוב יותר: הוא טועה לעתים קרובות יותר ובדרך שימושית יותר. מנסה, חוזר אחורה, מנסה אחרת.
-
-דרייבר נשבר אחרי עדכון ליבה? אתחול, בחירת הרשומה הקודמת בתפריט האתחול, ממשיכים לעבוד. ה-Plasma החדש לא מוצא חן בעיניכם או שווידג'ט הפסיק לעלות? אותו דבר. התקנתם חבילה ניסיונית כשכבה ונתקלתם בהתנגשות? `rpm-ostree uninstall` מחזיר את סט השכבות הקודם, ואם הבעיה הגיעה עם עדכון, `rpm-ostree rollback` מעביר לפריסה הקודמת.
-
-הפקודות היומיומיות נראות כך:
+## פקודות
 
 ```bash
-rpm-ostree status                     # הפריסה הנוכחית והקודמות
-sudo rpm-ostree upgrade               # הורדה והכנת פריסה חדשה
-sudo rpm-ostree rollback              # חזרה לפריסה הקודמת
-sudo rpm-ostree deploy 45.20261028.0  # גרסה מסוימת
-sudo rpm-ostree pin 0                 # הצמדת פריסה עובדת
+rpm-ostree status          # מה מותקן ולאן אפשר לחזור
+sudo rpm-ostree upgrade    # להכין גרסה חדשה
+sudo rpm-ostree rollback   # לחזור לקודמת
+sudo ostree admin pin 0    # לקבע את הנוכחית כדי שלא תימחק
 ```
 
-הצמדה היא פרט שאולי לא מעריכים מספיק. לפני ניסוי מסוכן מספיק `pin` אחד: איסוף האשפה לא יפנה את הפריסה העובדת, וניתן לחזור אליה גם אחרי שבועות.
+עדכון וחזרה נכנסים לתוקף אחרי אתחול. כדאי לקבע גרסה לפני ניסוי מסוכן: בדרך כלל המערכת שומרת רק את שתי האחרונות.
 
-ההבדל מהפצה רגילה נראה במצבים קונקרטיים:
+ניסויים אני מחזיק ב-Toolbx או ב-Distrobox, ויישומים ב-Flatpak. למערכת עצמה אני מוסיף חבילות רק כשאין דרך אחרת.
 
-| מצב | הפצה רגילה | שחרור אטומי |
-| --- | --- | --- |
-| כשל אחרי עדכון | אבחון, chroot, snapshot או התקנה מחדש | בחירת רשומת האתחול הקודמת |
-| עדכון שנקטע | מצב חבילות חלקי | אין מצב חלקי כלל |
-| ניסוי עם חבילה | חזרה לאחור לפי יומן הטרנזקציות | הסרת השכבה או חזרה לפריסה קודמת |
-| זמן התאוששות | משעה ועד ערב | אתחול אחד |
+מאז הפסקתי לדחות עדכונים.
 
-תופעת לוואי שלא ציפיתי לה: הפסקתי לדחות עדכונים ל"אחר כך, כשיהיה זמן להתעסק בזה". עדכון אינו עוד אירוע עם סיכון אלא פעולה שגרתית עם מחיר חזרה ידוע.
+## מה זה לא מציל
 
-רווח נפרד — הפרדה בין ניסויים למערכת. כל מה שצריך לנסות "ברצינות" חי בקונטיינרים של Toolbx או Distrobox, ב-Flatpak ובסביבות פרויקט, ולא במערכת הבסיס. שולחן העבודה נשאר נקי: מחקתם את הניסוי — ולא נשארו אחריו שאריות של ספריות ותלויות.
+החזרה משחזרת את המערכת. קובץ שנמחק ב-`/home` היא לא תחזיר, ולכן את תיקיית הבית צריך לגבות בנפרד.
 
-הסתייגות שבלעדיה המאמר לא יהיה ישר: שחרור אטומי מגן על המערכת, לא על הנתונים. `/home` היא מערכת קבצים רגילה, ואטומיות לא תעצור `rm -rf` בתוכה. תיקיית הבית, מאגרי git וההערות צריכים גיבוי נפרד. אטומיות מסירה את הסיכון "מערכת ההפעלה נשברה", אבל לא את הסיכון "הקבצים אבדו".
+יש גם מחיר נוסף:
 
-## מה מקבל מנהל המערכת
+- כל חבילה שהוספתם מולבשת מחדש בכל עדכון ולפעמים מתנגשת;
+- דרייברים ומודולי ליבה של צד שלישי צריך לבדוק בכל גרסה;
+- Flatpak מתעדכן בנפרד.
 
-למי שמנהל מערך מחשבים התועלת אינה ביופי של הרעיון אלא בצמצום מחלקות התקלות.
+## אם יש הרבה מחשבים
 
-1. **גרסה אחת לכולם.** הגרסה היא מספר אחד, לא "לכל אחד משהו אחר, כי מישהו עדכן במארס". התשובה לשאלה "באיזו גרסה אתה?" היא הפלט של `rpm-ostree status`, והוא מצורף לפנייה.
-2. **קו תמיכה ראשון בלי root.** ההוראה "בחר את הרשומה הקודמת בתפריט האתחול" עובדת אצל כל משתמש: בלי sudo, בלי גישה מרחוק, בלי הגעה פיזית. זה מסיר את מחלקת הפניות היקרה ביותר — "המחשב לא עולה אחרי עדכון".
-3. **חקירה צפויה מראש.** הגרסה, סט השכבות והיסטוריית הפריסות ידועים. נקודת ההתייחסות "לפני העדכון עבד, אחרי לא" מתקבלת בפקודה אחת ולא בארכיאולוגיה של לוגים.
-4. **קצב עדכונים נשלט.** אפשר להוריד אימג' חדש ולא להחיל אותו; אפשר לבדוק אותו על מכונת פיילוט, ובמידת הצורך להחזיר בנייה מסוימת באמצעות `rpm-ostree deploy` ולא "את האחרונה שיצאה".
-5. **פחות סחיפת תצורה.** `/usr` אינו ניתן לשינוי, והשינויים במערכת מפורשים — שכבת חבילה או עריכה ב-`/etc`. "מישהו התקין משהו לפני חצי שנה" נראה ב-`rpm-ostree status` ולא מתגלה בשדרוג הגדול הבא.
+מערכת כזאת מקלה על הקו הראשון של התמיכה. את ההוראה «בחרו את הרשומה הקודמת בתפריט האתחול» המשתמש יבצע לבד, בלי root ובלי גישה מרחוק. את הפלט של `rpm-ostree status` אפשר לצרף לפנייה: רואים בו את הגרסה ואת כל מה שהוסיפו מעליה.
 
-כך נראית פריסה במערך:
-
-```mermaid
-flowchart TD
-    I["האימג' הרשמי של Fedora Kinoite 45"]:::neutral --> T["פיילוט על מכונה אחת"]:::neutral
-    T --> Q{"יש רגרסיות?"}:::neutral
-    Q -->|לא| F["פריסה במערך: rpm-ostree upgrade"]:::good
-    Q -->|כן| H["עצירת העדכון ובדיקה"]:::bad
-    F --> S["המשתמש מחיל את העדכון באתחול"]:::neutral
-    S --> E["כשל בשטח: חזרה לפריסה הקודמת"]:::good
-```
-
-לגישה יש מחיר, וכדאי להכיר אותו מראש. כל שכבה שהוספתם צריכה להיבנות מחדש בכל עדכון בסיס, והתנגשויות שכבות הן עבודה אמיתית ולא מקרה נדיר. דרייברים של צד שלישי ומודולי DKMS דורשים בדיקה בכל גרסה. Flatpak מתעדכן בנפרד ואינו חלק מהאימג'. שמות הפקודות והדגלים עשויים להשתנות בין מהדורות — המודל הוא שנשאר, לא התחביר. אם דרושים לכם הגדרות ארגוניות בתוך `/usr`, מופיעה בנייה עצמאית של אימג' ו-pipeline נפרד; אם לא — די באימג' הרשמי ובעוד שכבות מנוהלות. והעיקר: את ההחלטה על המודל צריך לקבל לפני שמערך המחשבים התפזר, ולא אחרי.
-
-## סיכום
-
-שחרור אטומי לא הופך מערכת לחסינה לתקלות. הוא הופך כשל לזול. כל עדכון, ניסוי או טעות בתצורה עולים אתחול אחד. המשתמש מקבל זכות לטעות בלי השלכות, ומנהל המערכת מקבל מערך צפוי וקו תמיכה ראשון שלא צריך הרשאות root. לכן ברשימת תוכניות הגיבוי שלי השחרור האטומי נמצא ראשון ולא אחרון.
+גרסה חדשה התקינו קודם על כמה מחשבי ניסיון, והפיצו לשאר אם כמה ימים שום דבר לא נשבר.

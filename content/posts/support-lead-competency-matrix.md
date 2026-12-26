@@ -2,224 +2,135 @@
 slug: support-lead-competency-matrix
 view: leader
 date: 2026-12-15
+updated: 2026-12-26
 tags: [team-leadership, hiring, process]
 series: support-strategy
-part: 16
+part: 8
 translations:
   ru:
-    title: "Матрица компетенций: закрываем одноточечные риски"
-    excerpt: "Матрица компетенций делает одноточечный риск видимым: навыки, люди, уровни — и норматив «критичный навык уровня 3+ минимум у двух»."
+    title: "Что сломается, когда человека нет"
+    excerpt: "Как найти навыки, которые держатся на одном инженере, подготовить ему замену и проверить команду до того, как он уйдёт в отпуск."
   en:
-    title: "The competency matrix: closing single points of failure"
-    excerpt: "A competency matrix makes single points of failure visible: skills, people, levels — and the standard of at least two people at level 3+ for every critical skill."
+    title: "What breaks when someone is away"
+    excerpt: "How to find skills that depend on a single engineer, prepare a backup, and test the team before that person goes on vacation."
   he:
-    title: "מטריצת כישורים: סוגרים נקודות כשל יחידות"
-    excerpt: "מטריצת כישורים חושפת נקודות כשל יחידות: כישורים, אנשים ורמות — ותקן של לפחות שני אנשים ברמה 3 ומעלה לכל כישור קריטי."
+    title: "מה נשבר כשמישהו לא נמצא"
+    excerpt: "איך למצוא מיומנויות שתלויות במהנדס אחד, להכין לו מחליף ולבדוק את הצוות לפני שהוא יוצא לחופשה."
 ---
 
 <!-- lang:ru -->
 
-## Введение
+Пока единственный знаток интеграции на месте, проблемы не видно. Она появляется в день его отпуска, когда по интеграции приходит критическая заявка. Найти такие места можно заранее, для этого хватит одной таблицы.
 
-Первый раз это случилось в самый неудачный момент: единственный человек, который знал один из продуктов, ушёл в отпуск. Через двадцать минут выяснилось, что никто не может ни воспроизвести проблему, ни объяснить клиенту, что происходит. Очередь встала не из-за нагрузки, а из-за отсутствия одного человека.
+## Таблица навыков
 
-С тех пор я считаю знание свойством конкретных людей: если у навыка один носитель, это не компетенция, а зависимость. Матрица компетенций — таблица «навыки × люди × уровни» — делает эту зависимость видимой до того, как она сработает.
+По строкам запишите навыки из реальной работы: продукты, типы проблем, инструменты. По столбцам людей. В клетках уровень:
 
-## Одноточечный риск
+| Уровень | Что человек может |
+| --- | --- |
+| 1 | Решает простое по инструкции, под проверкой |
+| 2 | Сам решает типовые заявки |
+| 3 | Сам решает нестандартные и может объяснить другому |
+| 4 | Развивает направление |
 
-Одноточечный риск — критичный для сервиса навык в единственном экземпляре. Ломается он одинаково, отличается только повод: отпуск, больничный, увольнение, переход в другую команду. Сервис получает очередь без хозяина. Человек получает роль, из которой нельзя выйти: ни нормального отпуска, ни повышения без оговорки «его некем заменить».
+Пусть вы и инженер поставите уровни отдельно, а потом обсудите расхождения. Задайте себе вопрос: «Отдам ли я ему такую заявку без проверки?» Для оценки работы эту таблицу не используйте, иначе уровни начнут завышать.
 
-<!-- вилка: свои точки риска — навыки, которые держатся на одном человеке. -->
+Для каждого важного навыка нужны двое с уровнем не ниже третьего. Редкий навык, который нужен раз в год, проще закрыть договором с вендором.
 
-Риском не считается редкий навык, который нужен раз в год и закрывается вендором или разработкой: держать второго эксперта дороже, чем изредка подождать.
+## Как вырастить замену
 
-## Матрица: навыки × люди × уровни
+Рассказа недостаточно. Будущая замена берёт настоящие сложные заявки, а знаток проверяет. Поставьте цель, которую видно в трекере: «закрыть три сложные заявки и разобрать одну с командой». Одному человеку хватит одного-двух навыков за раз, и время на них должно быть в плане обоих.
 
-По строкам — навыки, по столбцам — люди, в клетках — уровень. Без уровней матрица превращается в список галочек, поэтому шкала нужна, но простая.
+Если растить некого, это повод для найма. Иногда хватает хорошей инструкции.
 
-| Уровень | Что значит | Что можно поручить |
-| --- | --- | --- |
-| 1 | Знает теорию, нужна поддержка | Простые заявки по инструкции, под проверкой |
-| 2 | Решает типовое сам | Типовой поток и дежурства |
-| 3 | Решает нестандартное и объясняет другому | Сложные заявки и наставничество |
-| 4 | Владеет направлением и задаёт правила | Развитие навыка в команде и решения по нему |
+## Проверка раз в квартал
 
-Навыки берутся из работы, а не из должностной инструкции: продукты, типы проблем, инструменты, письменная коммуникация. Список из тридцати пунктов заполнят за неделю и забудут через месяц; рабочий размер — тот, где каждый навык кто-то действительно может потерять.
+Каждый квартал берите один сценарий и проигрывайте его.
 
-Чтобы заполнение не стало бюрократией, я держу три правила:
+**Нет ключевого человека.** Посмотрите его прошлый отпуск: выросли ли сроки, открывали ли потом заявки повторно? Хватает ли часов, если вычесть его из расписания? Проделайте то же с собой.
 
-- **Уровень — по готовности доверить работу.** Не «насколько ты хорош», а «могу ли я отдать тебе такую заявку без проверки».
-- **Заполнять вдвоём.** Инженер и лид ставят оценки независимо, обсуждается только расхождение.
-- **Не смешивать с оценкой результата.** Матрица — про возможности, а не про то, как человек отработал квартал.
+**Не работает трекер.** Куда пишут клиенты, кто разбирает входящие, как потом перенести заявки обратно?
 
-<!-- вилка: фрагмент своей матрицы — 4–6 навыков и 3–4 человека. -->
+**Пропала база знаний.** Где копия и кто умеет её восстановить? Восстановите одну статью и убедитесь, что это получается.
 
-Самое ценное — разговор при заполнении: почти каждый раз находится навык, где я был уверен в двух носителях, а один из них такие заявки ни разу не решал.
+После проверки должно что-то измениться: выдан доступ, написана инструкция, назначен второй человек. Для каждого риска хватит страницы с владельцем и датой следующей проверки.
 
-## Норматив «уровень 3+ у двух человек»
-
-У каждого критичного навыка должно быть не меньше двух человек уровня 3 и выше. Не два человека вообще, а два, которые решают нестандартное без моего участия. Два — минимум, чтобы пережить отсутствие одного; третий уровень — граница самостоятельности: первому и второму в аварии нужен кто-то, кто проверит. Второй носитель заодно проверяет первого — единственного эксперта некому поправить.
-
-Неприятное следствие: норматив требует времени от сильных. Второй носитель появляется не после рассказа, а когда сам решает несколько сложных заявок под проверкой первого. Это работа со страховкой, и её надо планировать в нагрузке.
-
-## ИПР на 1–2 навыка
-
-ИПР — индивидуальный план развития — получается из матрицы сам, если держать три ограничения. Один-два навыка: план из семи пунктов не выполнить при восьми часах заявок в день. Проверка работой: не «изучить продукт», а «самостоятельно закрыть три сложные заявки и разобрать одну на общем разборе». Роли: инженер, наставник из носителей навыка и лид, который отвечает за время и заявки нужного типа.
-
-```mermaid
-flowchart TD
-    M["Матрица заполнена"]:::neutral --> G{"Есть критичный навык с одним носителем?"}:::neutral
-    G -->|"да"| I["ИПР на один-два навыка"]:::good
-    I --> W["Практика на реальных заявках с проверкой"]:::neutral
-    W --> C{"Второй носитель подтверждён?"}:::neutral
-    C -->|"да"| M
-    C -->|"нет"| R["Пересматриваем способ развития"]:::neutral
-    R --> I
-    G -->|"нет"| N["Смотрим, что развивать дальше"]:::neutral
-```
-
-<!-- вилка: пример ИПР из своей практики — навык, шаг, способ проверки. -->
-
-## Пересмотр матрицы
-
-Раз в квартал матрицу сверяю: где появился второй носитель, где открылась новая дыра, где норматив выполнен только на бумаге. Если второго носителя редкого навыка вырастить не из кого, задача уходит в найм; иногда дыру закрывает хорошая инструкция, а не человек.
-
-Матрица — не документ про людей, а про способность сервиса работать без конкретного человека. Уровень 1 не значит «слабый», а единственный носитель уровня 4 создаёт риск независимо от квалификации.
+Две вещи подготовьте сразу: шаблон передачи дел перед отпуском и список аварийных доступов. Доступ выдавайте роли, чтобы дежурному не пришлось искать того, кто знает пароль.
 
 <!-- lang:en -->
 
-## Introduction
+While the only integration expert is around, the problem is invisible. It appears on the day they go on vacation and a critical integration ticket arrives. You can find such spots in advance, and one table is enough.
 
-It first happened at the worst possible moment: the only person who knew one of the products went on vacation. Twenty minutes later it turned out nobody could reproduce the problem or explain to a client what was going on. The queue stalled not from load but from the absence of one person.
+## A skills table
 
-Since then I treat knowledge as a property of specific people: if a skill has one holder, that isn't competency, it's a dependency. The competency matrix — a skills × people × levels table — makes that dependency visible before it fires.
+In the rows, list skills from actual work: products, types of problems, tools. In the columns, people. In the cells, a level:
 
-## A single point of failure
+| Level | What the person can do |
+| --- | --- |
+| 1 | Solves simple things by the instructions, with review |
+| 2 | Solves typical tickets alone |
+| 3 | Solves unusual ones alone and can explain them to others |
+| 4 | Develops the area |
 
-A single point of failure is a skill critical to the service that exists in one copy. It breaks the same way every time; only the trigger differs: vacation, sick leave, resignation, a move to another team. The service gets a queue without an owner. The person gets a role they can't leave: no normal vacation, no promotion without the caveat "there's nobody to replace them".
+You and the engineer should set the levels separately and then discuss the differences. Ask yourself: "Would I give them this kind of ticket without review?" Don't use the table for performance assessment, or the levels will creep up.
 
-<!-- вилка: свои точки риска — навыки, которые держатся на одном человеке. -->
+Every important skill needs two people at level three or above. A rare skill needed once a year is easier to cover with a vendor contract.
 
-A rare skill needed once a year and covered by a vendor or engineering isn't a risk: keeping a second expert costs more than waiting occasionally.
+## How to train a backup
 
-## The matrix: skills × people × levels
+Explaining isn't enough. The future backup takes real difficult tickets, and the expert reviews them. Set a goal that is visible in the tracker: "close three difficult tickets and walk the team through one." One or two skills at a time is enough for one person, and the time for them must be in both people's plans.
 
-Skills down the rows, people across the columns, levels in the cells. Without levels the matrix becomes a checklist, so a scale is needed — but a simple one.
+If there is no one to train, that is a reason to hire. Sometimes a good set of instructions is enough.
 
-| Level | What it means | What can be handed over |
-| --- | --- | --- |
-| 1 | Knows the theory, needs support | Simple tickets by the book, under review |
-| 2 | Handles routine work alone | Routine flow and duty shifts |
-| 3 | Solves the non-standard and explains it to others | Hard tickets and mentoring |
-| 4 | Owns the domain and sets the rules | Developing the skill in the team and decisions about it |
+## A check every quarter
 
-Skills come from the work, not from a job description: products, problem types, tools, written communication. A thirty-item list gets filled in a week and forgotten in a month; the workable size is one where somebody could actually lose each skill.
+Each quarter, take one scenario and play it out.
 
-To keep filling it in from becoming bureaucracy, I hold three rules:
+**A key person is away.** Look at their last vacation: did response times grow, were tickets reopened afterward? Are there enough hours if you take them off the schedule? Do the same for yourself.
 
-- **Level means willingness to hand over work.** Not "how good are you" but "can I give you that ticket without checking it".
-- **Fill it in together.** The engineer and the lead score independently; only the divergence gets discussed.
-- **Don't mix it with performance review.** The matrix is about capabilities, not about how someone did this quarter.
+**The tracker is down.** Where do clients write, who handles incoming requests, and how do the tickets get back into the tracker later?
 
-<!-- вилка: фрагмент своей матрицы — 4–6 навыков и 3–4 человека. -->
+**The knowledge base is gone.** Where is the copy, and who can restore it? Restore one article and make sure it works.
 
-The most valuable part is the conversation while filling it in: nearly every time there's a skill where I was sure of two holders, and one of them had never handled such a ticket.
+Something should change after a check: access granted, instructions written, a second person assigned. A page per risk is enough, with an owner and the date of the next check.
 
-## The "level 3+ in two people" standard
-
-Every critical skill should have at least two people at level 3 or higher. Not two people in general, but two who solve the non-standard without my involvement. Two is the minimum to survive one absence; level 3 is the line of independence: levels 1 and 2 need someone to review them during an incident. A second holder also checks the first — a sole expert has nobody to correct them.
-
-The unpleasant consequence: the standard demands time from the strongest people. A second holder appears not after an explanation but after solving several hard tickets under the first one's review. That's supervised work, and it has to be planned into the load.
-
-## Development plans on one or two skills
-
-An individual development plan (IDP) falls out of the matrix by itself if you keep three limits. One or two skills: a seven-item plan won't survive eight hours of tickets a day. Verification by work: not "learn the product" but "close three hard tickets alone and present one at the general review". Roles: the engineer, a mentor among the skill's holders, and the lead, who is responsible for time and the right kind of tickets.
-
-```mermaid
-flowchart TD
-    M["The matrix is filled in"]:::neutral --> G{"Is there a critical skill with one holder?"}:::neutral
-    G -->|"yes"| I["A plan on one or two skills"]:::good
-    I --> W["Practice on real tickets with review"]:::neutral
-    W --> C{"A second holder confirmed?"}:::neutral
-    C -->|"yes"| M
-    C -->|"no"| R["Rethink how the skill is developed"]:::neutral
-    R --> I
-    G -->|"no"| N["Look at what to grow next"]:::neutral
-```
-
-<!-- вилка: пример ИПР из своей практики — навык, шаг, способ проверки. -->
-
-## Reviewing the matrix
-
-Once a quarter I compare the matrix with reality: where a second holder appeared, where a new hole opened, where the standard is met only on paper. If there's nobody to grow into a second holder of a rare skill, the task moves to hiring; sometimes a good procedure closes the hole instead of a person.
-
-The matrix isn't a document about people but about the service's ability to work without a specific person. Level 1 doesn't mean "weak", and a sole level-4 holder creates risk regardless of how good they are.
+Prepare two things right away: a handover template for vacations and a list of emergency access. Grant access to a role, so that the person on duty doesn't have to look for whoever knows the password.
 
 <!-- lang:he -->
 
-## מבוא
+כל עוד המומחה היחיד לאינטגרציה נמצא, הבעיה לא נראית. היא מופיעה ביום שהוא יוצא לחופשה ומגיעה פנייה קריטית על האינטגרציה. אפשר למצוא מקומות כאלה מראש, ומספיקה לזה טבלה אחת.
 
-זה קרה בפעם הראשונה ברגע הכי לא מתאים: האדם היחיד שהכיר את אחד המוצרים יצא לחופשה. אחרי עשרים דקות התברר שאף אחד לא יכול לשחזר את הבעיה או להסביר ללקוח מה קורה. התור נעצר לא בגלל עומס, אלא בגלל היעדרות של אדם אחד.
+## טבלת מיומנויות
 
-מאז אני רואה בידע תכונה של אנשים מסוימים: אם לכישור יש מחזיק אחד, זו לא מיומנות של הצוות אלא תלות. מטריצת כישורים — טבלה של כישורים × אנשים × רמות — חושפת את התלות הזאת לפני שהיא מתפוצצת.
+בשורות רשמו מיומנויות מהעבודה האמיתית: מוצרים, סוגי בעיות, כלים. בעמודות אנשים. בתאים רמה:
 
-## נקודת כשל יחידה
+| רמה | מה האדם יכול |
+| --- | --- |
+| 1 | פותר דברים פשוטים לפי הוראות, תחת בקרה |
+| 2 | פותר לבד פניות טיפוסיות |
+| 3 | פותר לבד פניות חריגות ויכול להסביר לאחרים |
+| 4 | מפתח את התחום |
 
-נקודת כשל יחידה היא כישור קריטי לשירות שקיים בעותק אחד. היא נשברת תמיד באותה צורה, ורק הסיבה משתנה: חופשה, מחלה, עזיבה, מעבר לצוות אחר. השירות נשאר עם תור בלי בעלים. האדם נתקע בתפקיד שאי אפשר לצאת ממנו: אין חופשה רגילה, ואין קידום בלי ההסתייגות "אין מי שיחליף אותו".
+אתם והמהנדס תקבעו את הרמות בנפרד ואז תדברו על ההבדלים. שאלו את עצמכם: «האם אתן לו פנייה כזאת בלי בקרה?» אל תשתמשו בטבלה להערכת עובדים, אחרת הרמות יתחילו לעלות באופן מלאכותי.
 
-<!-- вилка: свои точки риска — навыки, которые держатся на одном человеке. -->
+לכל מיומנות חשובה צריך שני אנשים ברמה שלוש ומעלה. מיומנות נדירה שנדרשת פעם בשנה קל יותר לכסות בחוזה עם הספק.
 
-כישור נדיר שנדרש פעם בשנה ומכוסה על ידי ספק או צוות הפיתוח אינו סיכון: להחזיק מומחה שני עולה יותר מלחכות מדי פעם.
+## איך מכשירים מחליף
 
-## המטריצה: כישורים × אנשים × רמות
+הסבר לא מספיק. המחליף העתידי לוקח פניות קשות אמיתיות, והמומחה בודק. קבעו יעד שרואים במערכת: «לסגור שלוש פניות קשות ולהציג אחת לצוות». לאדם אחד מספיקות מיומנות או שתיים בכל פעם, והזמן לכך חייב להופיע בתוכנית של שניהם.
 
-בשורות — כישורים, בעמודות — אנשים, בתאים — רמה. בלי רמות המטריצה הופכת לרשימת סימונים, ולכן צריך סולם, אבל פשוט.
+אם אין את מי להכשיר, זו סיבה לגייס. לפעמים מספיקות הוראות טובות.
 
-| רמה | מה פירושה | מה אפשר להעביר |
-| --- | --- | --- |
-| 1 | מכיר את התאוריה, נדרשת תמיכה | פניות פשוטות לפי הוראה, בבדיקה |
-| 2 | פותר שגרתי לבד | זרימה שגרתית ותורנויות |
-| 3 | פותר לא־שגרתי ומסביר לאחר | פניות מורכבות וחונכות |
-| 4 | בעל התחום וקובע הכללים | פיתוח הכישור בצוות והחלטות בו |
+## בדיקה פעם ברבעון
 
-את הכישורים לוקחים מהעבודה, לא מתיאור התפקיד: מוצרים, סוגי בעיות, כלים, תקשורת בכתב. רשימה של שלושים סעיפים ממלאים בשבוע ושוכחים בתוך חודש; הגודל הנכון הוא כזה שבו כל כישור באמת יכול ללכת לאיבוד.
+בכל רבעון קחו תרחיש אחד ותרגלו אותו.
 
-כדי שהמילוי לא יהפוך לבירוקרטיה, אני שומר על שלושה כללים:
+**אדם מפתח לא נמצא.** בדקו את החופשה האחרונה שלו: האם הזמנים התארכו, האם נפתחו אחר כך פניות מחדש? האם יש מספיק שעות אם מורידים אותו מהלוח? עשו אותו דבר עם עצמכם.
 
-- **רמה נקבעת לפי הנכונות להעביר עבודה.** לא "כמה אתה טוב", אלא "האם אני יכול לתת לך פנייה כזאת בלי לבדוק".
-- **ממלאים ביחד.** הנציג ומנהל הצוות נותנים ציון כל אחד בנפרד, ודנים רק בפערים.
-- **לא מערבבים עם הערכת ביצועים.** המטריצה עוסקת ביכולות, לא בשאלה איך האדם עבד ברבעון.
+**מערכת הפניות לא עובדת.** לאן לקוחות כותבים, מי מטפל בנכנסות ואיך מחזירים אחר כך את הפניות למערכת?
 
-<!-- вилка: фрагмент своей матрицы — 4–6 навыков и 3–4 человека. -->
+**בסיס הידע נעלם.** איפה העותק ומי יודע לשחזר אותו? שחזרו מאמר אחד וודאו שזה עובד.
 
-החלק הכי שווה הוא השיחה בזמן המילוי: כמעט תמיד מתגלה כישור שבו הייתי בטוח שיש שני מחזיקים, ואחד מהם מעולם לא טיפל בפנייה כזאת.
+אחרי הבדיקה משהו צריך להשתנות: ניתנה הרשאה, נכתבו הוראות, מונה אדם שני. לכל סיכון מספיק עמוד עם אחראי ועם מועד הבדיקה הבאה.
 
-## התקן: רמה 3 ומעלה אצל שני אנשים
-
-לכל כישור קריטי צריכים להיות לפחות שני אנשים ברמה 3 ומעלה. לא סתם שני אנשים, אלא שניים שפותרים את הלא־שגרתי בלי שאתערב. שניים הם המינימום כדי לשרוד היעדרות של אחד; רמה 3 היא גבול העצמאות: ברמות 1 ו־2 צריך מישהו שיבדוק בזמן תקלה. המחזיק השני גם בודק את הראשון — למומחה יחיד אין מי שיתקן אותו.
-
-המחיר הלא נעים: התקן דורש זמן מהחזקים ביותר. מחזיק שני לא נולד מהסבר, אלא מכמה פניות קשות שהוא פותר בעצמו תחת בדיקה של הראשון. זו עבודה עם רשת ביטחון, וצריך לתכנן אותה בתוך העומס.
-
-## תוכנית פיתוח על כישור אחד או שניים
-
-תוכנית פיתוח אישית נגזרת מהמטריצה כמעט מעצמה, אם שומרים על שלוש מגבלות. כישור אחד או שניים: תוכנית של שבעה סעיפים לא תשרוד שמונה שעות של פניות ביום. בדיקה דרך העבודה: לא "ללמוד את המוצר", אלא "לסגור לבד שלוש פניות קשות ולהציג אחת מהן בתחקיר הצוות". תפקידים: הנציג, חונך מבין מחזיקי הכישור, ומנהל הצוות שאחראי על זמן ועל פניות מהסוג הנכון.
-
-```mermaid
-flowchart TD
-    M["המטריצה מולאה"]:::neutral --> G{"יש כישור קריטי עם נושא יחיד?"}:::neutral
-    G -->|"כן"| I["תוכנית על כישור אחד או שניים"]:::good
-    I --> W["תרגול על פניות אמיתיות עם בדיקה"]:::neutral
-    W --> C{"נושא שני אושר?"}:::neutral
-    C -->|"כן"| M
-    C -->|"לא"| R["בודקים מחדש את דרך הפיתוח"]:::neutral
-    R --> I
-    G -->|"לא"| N["בודקים מה לפתח הלאה"]:::neutral
-```
-
-<!-- вилка: пример ИПР из своей практики — навык, шаг, способ проверки. -->
-
-## סקירת המטריצה
-
-פעם ברבעון אני משווה את המטריצה למציאות: איפה הופיע מחזיק שני, איפה נפתח חור חדש, ואיפה התקן מתקיים רק על הנייר. אם אין את מי לפתח למחזיק שני של כישור נדיר, המשימה עוברת לגיוס; לפעמים הוראת עבודה טובה סוגרת את החור במקום אדם.
-
-המטריצה אינה מסמך על אנשים, אלא על היכולת של השירות לעבוד בלי אדם מסוים. רמה 1 לא אומרת "חלש", ומחזיק יחיד ברמה 4 יוצר סיכון בלי קשר לכמה שהוא טוב.
+שני דברים הכינו מיד: תבנית העברת עבודה לפני חופשה ורשימת הרשאות חירום. תנו את הגישה לתפקיד, כדי שהתורן לא יצטרך לחפש מי יודע את הסיסמה.

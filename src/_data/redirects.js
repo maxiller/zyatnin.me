@@ -1,5 +1,5 @@
 // Redirect stubs for addresses the site no longer serves. Consumed by
-// src/redirects.njk (FR-114, FR-136).
+// src/redirects.njk (FR-114, FR-136, FR-142).
 //
 // 2026-12: the language root became the landing page and the content moved
 // into two sections split by view: /{lang}/blog/{lead|dev}/… and
@@ -31,6 +31,60 @@ const movedPosts = [
   "universal-container-dispatcher"
 ];
 
+// Posts merged into another post or removed when the blogs were shortened
+// (FR-142): slug → slug of the post that covers the topic now, or null when
+// none does and the address leads to the section index. Only posts that had
+// been published are listed; every other removed file never had an address.
+const mergedPosts = {
+  leader: {
+    "ai-agents-in-support": null,
+    "project-based-hiring": "hiring-wide-requirements",
+    "support-lead-ask-for-decisions": "support-lead-capacity-planning",
+    "support-lead-facts-based-assessment": "support-lead-one-on-one",
+    "support-lead-interaction-matrix": "support-lead-boundaries",
+    "support-lead-kb-template": "support-lead-kcs-workflow",
+    "support-lead-l3-escalation": "support-lead-triage-first-touch",
+    "support-lead-management-status": "support-lead-capacity-planning",
+    "support-lead-no-silent-sla": "support-lead-triage-first-touch",
+    "support-lead-rhythm-40-percent": "support-lead-five-results",
+    "support-lead-service-map-baseline": "support-lead-baseline-first",
+    "support-lead-shift-left-pilot": "support-lead-kcs-workflow",
+    "support-lead-year-roadmap": "support-lead-five-results"
+  },
+  dev: {
+    "container-image-consistency": null,
+    "ephemeral-sidecar-podman-pods": "ssh-tunnels-containers",
+    "gitlab-runner-podman-quadlets": null,
+    "jira-api-automation": "multi-queue-worker-rq-podman",
+    "kde-plasma-6-enterprise-hardware": "freebsd-desktop-vs-fedora",
+    "kvm-bridge-networking": null,
+    "sdd-02-speckit-integration": "sdd-01-constitution-and-specs",
+    "sdd-03-constitution-five-principles": "sdd-01-constitution-and-specs",
+    "sdd-05-nine-module-specs": "sdd-06-spec-wave-postmortem",
+    "sdd-07-plan-research-contract": "sdd-04-spec-for-one-log-line",
+    "sdd-08-tasks-and-tdd": "sdd-04-spec-for-one-log-line",
+    "sdd-09-analyze-findings": "sdd-04-spec-for-one-log-line",
+    "sdd-11-emission-moves-to-functions": "sdd-10-empty-event-investigation",
+    "sdd-12-converge-and-series-postmortem": "sdd-06-spec-wave-postmortem",
+    "telegram-bot-rq-valkey": "multi-queue-worker-rq-podman",
+    "universal-container-dispatcher": "multi-queue-worker-rq-podman"
+  }
+};
+
+// Tag pages that lost their last post in the same cut. The stub exists only
+// while the tag has no page: a new post with the tag brings the page back.
+const emptiedTags = {
+  leader: ["ai-agents", "l2"],
+  dev: ["automation", "gitlab", "jira", "systemd", "telegram", "virtualization"]
+};
+
+// Current address of a post, following a merge if there was one.
+const postUrl = (view, lang, slug) => {
+  if (!(slug in mergedPosts[view])) return pageUrl("posts", view, lang, slug);
+  const target = mergedPosts[view][slug];
+  return target ? pageUrl("posts", view, lang, target) : sectionUrl("posts", view, lang);
+};
+
 module.exports = () => {
   const { pages, tagPages, projectTagPages } = contentModel.load();
   const out = new Map();
@@ -46,7 +100,20 @@ module.exports = () => {
     add(`/${lang}/dev/blog/`, sectionUrl("posts", "dev", lang));
     add(`/${lang}/dev/projects/`, sectionUrl("projects", "dev", lang));
     for (const slug of movedPosts) {
-      add(`/${lang}/blog/${slug}/`, pageUrl("posts", "dev", lang, slug));
+      add(`/${lang}/blog/${slug}/`, postUrl("dev", lang, slug));
+    }
+    for (const view of VIEWS) {
+      for (const slug of Object.keys(mergedPosts[view])) {
+        const to = postUrl(view, lang, slug);
+        add(pageUrl("posts", view, lang, slug), to);
+        add(`/${lang}/${OLD_VIEW_DIRS[view]}blog/${slug}/`, to);
+      }
+      for (const tag of emptiedTags[view]) {
+        if (tagPages.some((t) => t.view === view && t.lang === lang && t.tag === tag)) continue;
+        const to = sectionUrl("posts", view, lang);
+        add(tagUrl(view, lang, tag), to);
+        add(`/${lang}/${OLD_VIEW_DIRS[view]}tags/${tag}/`, to);
+      }
     }
   }
   for (const page of pages) {

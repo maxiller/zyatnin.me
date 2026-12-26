@@ -2,152 +2,174 @@
 slug: sdd-04-spec-for-one-log-line
 view: dev
 date: 2026-05-14
+updated: 2026-12-26
 tags: ["spec-driven-dev", "ai-agents"]
 series: sdd-live
-part: 4
+part: 2
 translations:
   ru:
-    title: "/speckit.specify: спека на «всего лишь добавить строчку в лог»"
-    excerpt: "Задача звучала как одна строчка. Спека выросла до 18 требований и трёх user story — и это не бюрократия, а карта граблей."
+    title: "18 требований на одну строчку в логе"
+    excerpt: "Полный цикл speckit на маленькой фиче: какие требования всплыли, что решил план, зачем тесты до кода и какую дыру нашла сверка документов."
   en:
-    title: "/speckit.specify: a spec for «just one line in the log»"
-    excerpt: "The task sounded like a single line. The spec grew to 18 requirements and three user stories — and that is a map of the pitfalls, not bureaucracy."
+    title: "18 requirements for one log line"
+    excerpt: "The full speckit cycle on a small feature: what requirements surfaced, what the plan decided, why tests came before code, and what gap the document check found."
   he:
-    title: "/speckit.specify: מפרט ל«עוד שורה אחת בלוג»"
-    excerpt: "המשימה נשמעה כמו שורה אחת. המפרט גדל ל-18 דרישות ולשלוש user stories — וזו מפת מלכודות, לא ביורוקרטיה."
+    title: "18 דרישות לשורה אחת בלוג"
+    excerpt: "מחזור speckit מלא על פיצ'ר קטן: אילו דרישות צפו, מה החליטה התוכנית, למה הבדיקות לפני הקוד ואיזה חור מצאה הצלבת המסמכים."
 ---
 
 <!-- lang:ru -->
 
-## Задача на одну строчку
+Задача звучала так: «в TRACE-режиме лог должен включать payload следующих заданий». Функции `next_*` решают, что запускать дальше, и хочется видеть, что они выбрали. На вид это один вызов `logger.trace(...)`.
 
-Формулировка звучала так: «в TRACE-режиме лог должен включать содержимое payload функций next».
+`/speckit.specify` выдал три пользовательских сценария и 18 требований.
 
-Функции `next_*` смотрят на текущее задание и решают, что запускать дальше. Хочется видеть в логе, какой payload они выбрали. Казалось бы: вставить `logger.trace(...)` в диспетчер — полчаса работы.
+## Что всплыло
 
-`/speckit.specify` выдал на это `specs/002-next-payload-trace/spec.md`: **3 user story** с приоритетами P1–P3, **18 функциональных требований**, edge cases и критерии успеха. Выглядит как раздувание, но почти каждое требование закрывает случай, который «однострочная» реализация сломала бы молча.
+**FR-005.** Событие пишется для каждого выбранного задания, даже если дедупликация не пустила его в очередь. Лог показывает решения функции.
 
-## Требования, которые всплыли
+**FR-007.** Если функция ничего не выбрала, события нет.
 
-> **FR-005.** Событие пишется для каждого следующего задания, даже если дедупликация подавляет повторную постановку в очередь.
+**FR-008.** На INFO и DEBUG событие не пишется и ничего не замедляет. Payload сериализуется целиком, это дорого.
 
-Лог — про решения функции, а не про то, что выжило после фильтра. Если писать событие только для реально поставленных задач, из лога пропадут задания, которые функция всё-таки выбрала.
+**FR-011.** Payload не усекается и не маскируется. Обрезанный бесполезен при расследовании, а полный содержит чужие данные, поэтому TRACE включаем на время и никуда не выкладываем.
 
-> **FR-008.** При уровне логирования INFO или DEBUG событие не пишется и не замедляет горячий путь.
+**FR-014.** Событие пишется и при успехе, и при ошибке.
 
-TRACE сериализует payload целиком. Где-то он включён постоянно, где-то — на десять минут для расследования. Вторым нельзя платить за первое.
+Формулировка «лог должен быть информативным» тестом не проверяется. «Каждая запись содержит `next_function`, `next_job_id` и `payload`» проверяется одним `assert`.
 
-> **FR-011.** Payload пишется целиком, без усечения и маскировки.
+## Что решил план
 
-Усечённый payload в расследовании бесполезен: по нему не отличить «JQL короткий» от «мы его сами обрезали». Этот пункт потом поднимет вопрос безопасности.
+`/speckit.plan` заставил выбрать место для вызова: одно в диспетчере или по одному в каждой из пяти функций. План выбрал диспетчер, потому что одну точку труднее забыть. Решение оказалось неудачным, но причина была записана, и пересмотреть его было легко.
 
-> **FR-014.** Событие пишется во всех ветвях выполнения функции: успех, пустой результат, ошибка.
+До первой строки кода событие попало в контракт, версия выросла до 4.12:
 
-На этапе спеки оно выглядело естественным, а позже станет самым спорным и приведёт к смене архитектуры ([пост 11](/ru/blog/dev/sdd-11-emission-moves-to-functions/)).
+```json
+{
+  "event": "function_next_payload",
+  "next_function": "fetch_jira_issue",
+  "next_job_id": "4f1c9a24-...",
+  "payload": { "issue_key": "PROJ-1042", "fields": ["summary", "status"] },
+  "level": "TRACE"
+}
+```
 
-## Почему требований восемнадцать, а не три
+## Задачи: сначала тесты
 
-Соблазн был написать три: пишем событие, пишем в TRACE, пишем payload. Но каждое требование должно быть проверяемым:
+`/speckit.tasks` разложил план по порядку: контракт и документация, тесты, код, общий прогон. Тесты писались на функцию, которой ещё не было. Среди них единый формат для всех пяти функций, длинный payload без усечения, пустой список заданий.
 
-- «Лог должен быть информативным» — не проверяется никаким тестом.
-- «Каждая запись события содержит `next_function`, `next_job_id` и `payload`» — проверяется одним assert'ом.
+Без этого порядка я бы вставил вызов, проверил руками на одной функции и через месяц узнал, что в других он не работает.
 
-Первое остаётся в голове автора и исчезает при первой переделке. Второе превращается в тест, а тест — в защиту от регрессии. Такая спека нужна сразу трём читателям: агенту в спорном случае, мне через полгода и ревью, где по чек-листу видно, закрыто ли требование тестом.
+## Дыра, которую нашёл analyze
 
-## Сколько это заняло
+`/speckit.analyze` сверяет спеку, план и задачи между собой. Он нашёл, что для ветки с ошибкой из FR-014 нет теста. Ещё спека говорила «при выборе задания», а описание данных «при постановке в очередь». В коде это два разных места.
 
-Несколько часов чтения кода и вопросов себе «а что будет, если…». Сравните с ценой расследования из [поста 10](/ru/blog/dev/sdd-10-empty-event-investigation/): искать, почему события нет в проде, дороже, чем заранее решить, когда оно должно быть.
+Я вынес два правила. Запускать сверку до кода: потом любую находку хочется отложить, раз всё и так работает. Серьёзную находку закрывать тестом, а не переписыванием требования.
 
----
+## Итог
 
-[← Пост 3: конституция](/ru/blog/dev/sdd-03-constitution-five-principles/) · [Пост 5: девять модульных спек →](/ru/blog/dev/sdd-05-nine-module-specs/)
+Один коммит на 22 файла: контракт, документация, спека, шестнадцать новых тестов и код. Полный прогон дал 747 пройденных тестов. А в проде события [не оказалось](/ru/blog/dev/sdd-10-empty-event-investigation/).
 
 <!-- lang:en -->
 
-## A one-line task
+The task was: "in TRACE mode the log should include the payload of the next jobs." The `next_*` functions decide what to run next, and I wanted to see what they chose. It looks like one `logger.trace(...)` call.
 
-The wording was: "in TRACE mode the log must include the payload of the next functions".
+`/speckit.specify` produced three user stories and 18 requirements.
 
-The `next_*` functions look at the current job and decide what to run next. I want to see in the log which payload they picked. Surely: drop `logger.trace(...)` into the dispatcher, half an hour of work.
+## What surfaced
 
-`/speckit.specify` answered with `specs/002-next-payload-trace/spec.md`: **3 user stories** with priorities P1–P3, **18 functional requirements**, edge cases and success criteria. It looks inflated, but almost every requirement closes a case that a "one-line" implementation would break silently.
+**FR-005.** The event is written for every chosen job, even if deduplication kept it out of the queue. The log shows the function's decisions.
 
-## Requirements that surfaced
+**FR-007.** If the function chose nothing, there is no event.
 
-> **FR-005.** The event is written for every next job, even when deduplication suppresses the repeated enqueue.
+**FR-008.** At INFO and DEBUG the event isn't written and slows nothing down. The whole payload is serialized, which is expensive.
 
-The log is about the function's decisions, not about what survived the filter. If the event were written only for jobs actually enqueued, the log would lose jobs the function did pick.
+**FR-011.** The payload is neither truncated nor masked. A truncated one is useless in an investigation, and a full one contains other people's data, so we turn TRACE on temporarily and never publish it.
 
-> **FR-008.** At INFO or DEBUG level the event is not written and does not slow down the hot path.
+**FR-014.** The event is written on both success and error.
 
-TRACE serializes the payload in full. Some installations keep it on permanently, others for ten minutes during an investigation. The latter must not pay for the former.
+No test can check "the log should be informative." One `assert` checks "every entry contains `next_function`, `next_job_id`, and `payload`."
 
-> **FR-011.** The payload is written in full, without truncation or masking.
+## What the plan decided
 
-A truncated payload is useless in an investigation: you cannot tell "the JQL was short" from "we cut it ourselves". This item later raises the security question.
+`/speckit.plan` made me choose where to put the call: once in the dispatcher or once in each of the five functions. The plan chose the dispatcher, because a single point is harder to forget. It turned out to be a poor decision, but the reason was written down, so it was easy to revisit.
 
-> **FR-014.** The event is written in all branches of function execution: success, empty result, error.
+Before the first line of code, the event went into the contract, whose version rose to 4.12:
 
-At the spec stage it looked natural; later it becomes the most contested requirement and leads to an architecture change ([post 11](/en/blog/dev/sdd-11-emission-moves-to-functions/)).
+```json
+{
+  "event": "function_next_payload",
+  "next_function": "fetch_jira_issue",
+  "next_job_id": "4f1c9a24-...",
+  "payload": { "issue_key": "PROJ-1042", "fields": ["summary", "status"] },
+  "level": "TRACE"
+}
+```
 
-## Why eighteen requirements, not three
+## Tasks: tests first
 
-The temptation was to write three: write the event, write in TRACE, write the payload. But every requirement has to be verifiable:
+`/speckit.tasks` put the plan in order: contract and documentation, tests, code, a full run. The tests were written for a function that didn't exist yet. They cover a single format for all five functions, a long payload without truncation, and an empty list of jobs.
 
-- "The log must be informative" — no test can check it.
-- "Every event record contains `next_function`, `next_job_id` and `payload`" — one assert checks it.
+Without this order, I would have added the call, checked one function by hand, and learned a month later that it didn't work in others.
 
-The first stays in the author's head and disappears at the first rework. The second becomes a test, and a test becomes protection against regressions. Such a spec serves three readers at once: the agent in a disputed case, me in six months, and the review, where the checklist shows whether a requirement is covered by a test.
+## The gap analyze found
 
-## How long it took
+`/speckit.analyze` compares the spec, the plan, and the tasks. It found that the error branch from FR-014 had no test. Also, the spec said "when a job is chosen" while the data description said "when it is put in the queue." In code, those are two different places.
 
-A few hours of reading code and asking myself "what if…". Compare that with the cost of the investigation in [post 10](/en/blog/dev/sdd-10-empty-event-investigation/): finding out why an event is missing in production costs more than deciding in advance when it should be there.
+I took away two rules. Run the check before writing code: afterward you want to postpone every finding because things already work. Close a serious finding with a test, not by rewriting the requirement.
 
----
+## The result
 
-[← Post 3: the constitution](/en/blog/dev/sdd-03-constitution-five-principles/) · [Post 5: nine module specs →](/en/blog/dev/sdd-05-nine-module-specs/)
+One commit across 22 files: the contract, documentation, the spec, sixteen new tests, and code. The full run gave 747 passing tests. And in production the event [wasn't there](/en/blog/dev/sdd-10-empty-event-investigation/).
 
 <!-- lang:he -->
 
-## משימה של שורה אחת
+המשימה הייתה: «במצב TRACE הלוג צריך לכלול את ה-payload של המשימות הבאות». הפונקציות `next_*` מחליטות מה להריץ הלאה, ורציתי לראות מה הן בחרו. זה נראה כמו קריאה אחת ל-`logger.trace(...)`.
 
-הניסוח היה: "במצב TRACE הלוג צריך לכלול את תוכן ה-payload של פונקציות ה-next".
+`/speckit.specify` הוציא שלושה תרחישי משתמש ו-18 דרישות.
 
-פונקציות `next_*` מסתכלות על המשימה הנוכחית ומחליטות מה להריץ הלאה. אני רוצה לראות בלוג איזה payload הן בחרו. לכאורה: לדחוף `logger.trace(...)` ל-dispatcher, חצי שעה עבודה.
+## מה צף
 
-`/speckit.specify` ענה בקובץ `specs/002-next-payload-trace/spec.md`: **3 user stories** עם עדיפויות P1–P3, **18 דרישות פונקציונליות**, edge cases וקריטריוני הצלחה. זה נראה מנופח, אבל כמעט כל דרישה סוגרת מקרה שמימוש "בשורה אחת" היה שובר בשקט.
+**FR-005.** האירוע נכתב לכל משימה שנבחרה, גם אם מניעת הכפילויות לא הכניסה אותה לתור. הלוג מראה את ההחלטות של הפונקציה.
 
-## דרישות שצצו
+**FR-007.** אם הפונקציה לא בחרה כלום, אין אירוע.
 
-> **FR-005.** האירוע נכתב עבור כל משימה הבאה, גם כשה-deduplication מדכא הצבה חוזרת לתור.
+**FR-008.** ברמות INFO ו-DEBUG האירוע לא נכתב ולא מאט דבר. ה-payload עובר סריאליזציה מלאה, וזה יקר.
 
-הלוג עוסק בהחלטות של הפונקציה, לא במה ששרד את הסינון. אם האירוע נכתב רק למשימות שבאמת נכנסו לתור, הלוג מאבד משימות שהפונקציה כן בחרה.
+**FR-011.** ה-payload לא נחתך ולא מוסווה. קטוע הוא חסר תועלת בחקירה, ומלא מכיל נתונים של אחרים, לכן מפעילים TRACE זמנית ולא מפרסמים אותו בשום מקום.
 
-> **FR-008.** ברמת INFO או DEBUG האירוע לא נכתב ולא מאט את ה-hot path.
+**FR-014.** האירוע נכתב גם בהצלחה וגם בשגיאה.
 
-TRACE מסדר את ה-payload במלואו. בהתקנות מסוימות הוא דלוק קבוע, באחרות — לעשר דקות של חקירה. האחרונות לא צריכות לשלם על הראשונות.
+את הניסוח «הלוג צריך להיות אינפורמטיבי» שום בדיקה לא תבדוק. את «כל רשומה מכילה `next_function`, `next_job_id` ו-`payload`» בודק `assert` אחד.
 
-> **FR-011.** ה-payload נכתב במלואו, בלי קיצור ובלי מיסוך.
+## מה החליטה התוכנית
 
-payload מקוצץ חסר תועלת בחקירה: אי אפשר להבדיל בין "ה-JQL היה קצר" ל"קיצצנו אותו בעצמנו". הסעיף הזה יעלה אחר כך את שאלת האבטחה.
+`/speckit.plan` אילץ אותי לבחור מקום לקריאה: פעם אחת ב-dispatcher או פעם בכל אחת מחמש הפונקציות. התוכנית בחרה ב-dispatcher, כי נקודה אחת קשה יותר לשכוח. ההחלטה התבררה כלא מוצלחת, אבל הסיבה הייתה כתובה והיה קל לבחון אותה מחדש.
 
-> **FR-014.** האירוע נכתב בכל ענפי ההרצה של הפונקציה: הצלחה, תוצאה ריקה, שגיאה.
+לפני שורת הקוד הראשונה האירוע נכנס לחוזה, והגרסה עלתה ל-4.12:
 
-בשלב המפרט היא נראתה טבעית; אחר כך היא תהיה הדרישה השנויה ביותר במחלוקת ותוביל לשינוי ארכיטקטורה ([פוסט 11](/he/blog/dev/sdd-11-emission-moves-to-functions/)).
+```json
+{
+  "event": "function_next_payload",
+  "next_function": "fetch_jira_issue",
+  "next_job_id": "4f1c9a24-...",
+  "payload": { "issue_key": "PROJ-1042", "fields": ["summary", "status"] },
+  "level": "TRACE"
+}
+```
 
-## למה שמונה-עשרה דרישות ולא שלוש
+## משימות: קודם בדיקות
 
-הפיתוי היה לכתוב שלוש: לכתוב אירוע, לכתוב ב-TRACE, לכתוב payload. אבל כל דרישה צריכה להיות ניתנת לבדיקה:
+`/speckit.tasks` סידר את התוכנית: חוזה ותיעוד, בדיקות, קוד, הרצה מלאה. הבדיקות נכתבו לפונקציה שעוד לא הייתה קיימת. בין השאר הן מכסות פורמט אחיד לכל חמש הפונקציות, payload ארוך בלי חיתוך ורשימת משימות ריקה.
 
-- "הלוג צריך להיות אינפורמטיבי" — שום טסט לא בודק את זה.
-- "כל רשומת אירוע מכילה `next_function`, `next_job_id` ו-`payload`" — assert אחד בודק את זה.
+בלי הסדר הזה הייתי מוסיף את הקריאה, בודק ידנית פונקציה אחת ומגלה אחרי חודש שבאחרות היא לא עובדת.
 
-הראשון נשאר בראש של הכותב ונעלם בשינוי הראשון. השני הופך לטסט, וטסט — להגנה מפני רגרסיות. מפרט כזה משרת שלושה קוראים בבת אחת: את הסוכן במקרה שנוי במחלוקת, אותי בעוד חצי שנה, ואת ה-review, שבו הצ'ק-ליסט מראה אם דרישה מכוסה בטסט.
+## החור ש-analyze מצא
 
-## כמה זה לקח
+`/speckit.analyze` משווה בין המפרט, התוכנית והמשימות. הוא מצא שלענף השגיאה מ-FR-014 אין בדיקה. בנוסף, המפרט אמר «כשנבחרת משימה», ותיאור הנתונים אמר «כשהיא נכנסת לתור». בקוד אלה שני מקומות שונים.
 
-כמה שעות של קריאת קוד ושאלות לעצמי "ומה אם…". השוו לעלות החקירה ב[פוסט 10](/he/blog/dev/sdd-10-empty-event-investigation/): לברר למה אין אירוע בפרודקשן יקר יותר מלהחליט מראש מתי הוא אמור להופיע.
+למדתי שני כללים. להריץ את ההשוואה לפני הקוד: אחר כך רוצים לדחות כל ממצא, כי הכול כבר עובד. ממצא רציני סוגרים בבדיקה ולא בניסוח מחדש של הדרישה.
 
----
+## התוצאה
 
-[← פוסט 3: החוקה](/he/blog/dev/sdd-03-constitution-five-principles/) · [פוסט 5: תשעה מפרטי מודול →](/he/blog/dev/sdd-05-nine-module-specs/)
+קומיט אחד על 22 קבצים: חוזה, תיעוד, מפרט, שש עשרה בדיקות חדשות וקוד. בהרצה המלאה עברו 747 בדיקות. ובפרודקשן האירוע [לא הופיע](/he/blog/dev/sdd-10-empty-event-investigation/).

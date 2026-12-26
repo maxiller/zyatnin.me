@@ -5,11 +5,12 @@
   <text x="96" y="92" text-anchor="start" font-family="Noto Sans Hebrew" font-size="24" font-weight="400" fill="#5f6d80">‫31 במרץ 2026‬</text>
   <rect x="1032" y="112" width="72" height="6" rx="3" fill="#2b5fb0"/>
 
-  <text x="1104" y="208" text-anchor="end" font-family="Noto Sans Hebrew" font-size="66" font-weight="800" fill="#182231">חמש התוצאות של מנהל התמיכה</text>
-  <rect x="958.1" y="274" width="145.9" height="52" rx="26" fill="rgba(43, 95, 176, 0.09)"/>
-  <text x="1031.0" y="309" text-anchor="middle" font-family="Noto Sans Hebrew" font-size="26" font-weight="600" fill="#1f4a91">מנהיגות</text>
-  <rect x="859.3" y="274" width="84.8" height="52" rx="26" fill="rgba(43, 95, 176, 0.09)"/>
-  <text x="901.7" y="309" text-anchor="middle" font-family="Noto Sans Hebrew" font-size="26" font-weight="600" fill="#1f4a91">KPI</text>
+  <text x="1104" y="208" text-anchor="end" font-family="Noto Sans Hebrew" font-size="66" font-weight="800" fill="#182231">חמש תוצאות של עבודת מנהל</text>
+  <text x="1104" y="281" text-anchor="end" font-family="Noto Sans Hebrew" font-size="66" font-weight="800" fill="#182231">תמיכה</text>
+  <rect x="958.1" y="347" width="145.9" height="52" rx="26" fill="rgba(43, 95, 176, 0.09)"/>
+  <text x="1031.0" y="382" text-anchor="middle" font-family="Noto Sans Hebrew" font-size="26" font-weight="600" fill="#1f4a91">מנהיגות</text>
+  <rect x="859.3" y="347" width="84.8" height="52" rx="26" fill="rgba(43, 95, 176, 0.09)"/>
+  <text x="901.7" y="382" text-anchor="middle" font-family="Noto Sans Hebrew" font-size="26" font-weight="600" fill="#1f4a91">KPI</text>
 
   <text x="1104" y="556" text-anchor="end" font-family="Inter" font-size="24" font-weight="700" fill="#2b5fb0">zyatnin.me</text>
   <text x="1104" y="588" text-anchor="end" font-family="Inter" font-size="22" font-weight="400" fill="#5f6d80">/he/blog/lead/support-lead-five-results/</text>

@@ -5,8 +5,8 @@
   <text x="1104" y="92" text-anchor="end" font-family="Inter" font-size="24" font-weight="400" fill="#5f6d80">18 November 2026</text>
   <rect x="96" y="112" width="72" height="6" rx="3" fill="#2b5fb0"/>
 
-  <text x="96" y="208" text-anchor="start" font-family="Inter" font-size="66" font-weight="800" fill="#182231">Triage at first touch:</text>
-  <text x="96" y="281" text-anchor="start" font-family="Inter" font-size="66" font-weight="800" fill="#182231">category, priority, route</text>
+  <text x="96" y="208" text-anchor="start" font-family="Inter" font-size="66" font-weight="800" fill="#182231">A ticket's path: triage,</text>
+  <text x="96" y="281" text-anchor="start" font-family="Inter" font-size="66" font-weight="800" fill="#182231">deadline control, escalation</text>
   <rect x="96.0" y="347" width="168.8" height="52" rx="26" fill="rgba(43, 95, 176, 0.09)"/>
   <text x="180.4" y="382" text-anchor="middle" font-family="Inter" font-size="26" font-weight="600" fill="#1f4a91">Processes</text>
   <rect x="278.8" y="347" width="134.5" height="52" rx="26" fill="rgba(43, 95, 176, 0.09)"/>

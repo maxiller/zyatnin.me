@@ -2,431 +2,157 @@
 slug: hiring-wide-requirements
 view: leader
 date: 2026-11-25
+updated: 2026-12-26
 tags: [hiring, team-leadership]
-series: hiring
-part: 2
 translations:
   ru:
-    title: "Найм на двадцать пунктов: инфраструктурный продукт, прямой клиент и цена компромисса"
-    excerpt: "Почему вакансия с длинным списком требований не находит никого: как отделить харды от софтов, какие компромиссы допустимы, а какие становятся замедленной миной."
+    title: "Найм инженера поддержки: общая вакансия, личный разговор"
+    excerpt: "Вакансию можно писать общими разделами, а вопросы готовить по резюме. Как выбрать обязательное, разговорить кандидата и решить, на чём можно уступить."
   en:
-    title: "Hiring for twenty requirements: an infrastructure product, a direct client, and the price of compromise"
-    excerpt: "Why a vacancy with a long requirements list finds nobody: how to separate hard skills from soft ones, which compromises are acceptable and which are time bombs."
+    title: "Hiring a support engineer: a general vacancy, a personal conversation"
+    excerpt: "The vacancy can stay general while the questions come from the resume. How to choose the must-haves, get a candidate talking, and decide where you can compromise."
   he:
-    title: "גיוס לפי עשרים סעיפים: מוצר תשתיות, לקוח ישיר ומחיר הפשרה"
-    excerpt: "למה משרה עם רשימת דרישות ארוכה לא מוצאת אף אחד: איך להפריד כישורים קשים מרכים, אילו פשרות מקובלות ואילו הופכות למוקש מתקתק."
+    title: "גיוס מהנדס תמיכה: מודעה כללית, שיחה אישית"
+    excerpt: "המודעה יכולה להיות כללית, והשאלות מגיעות מקורות החיים. איך לבחור דרישות חובה, לפתוח את המועמד לשיחה ולהחליט על מה אפשר להתפשר."
 ---
 
 <!-- lang:ru -->
 
-## Введение
+Вакансию инженера поддержки я пишу общими разделами. Вопросы к собеседованию готовлю отдельно для каждого, по резюме. Знания кандидата можно проверить только в живой беседе, шаблонный опросник этого не покажет.
 
-Заявка на инженера поддержки инфраструктурного продукта выглядит безобидно, пока её не начинают писать. Продукт сложный: контейнеры, сеть, виртуализация, свои сборки, чужая инфраструктура у клиента. Клиенты прямые: не через аккаунт-менеджера, а в переписке и на звонке — со мной и с инженером. И вот в требованиях уже полтора десятка строк, каждая из которых по отдельности абсолютно разумна.
+## С чего начать вакансию
 
-Мой тезис: проблема такой вакансии не в том, что требования завышены, а в том, что они из разных профессий. Один список описывает человека, который держит инфраструктурный продукт на уровне диагностики, — и человека, который держит отношения с раздражённым клиентом на уровне переговоров. Иногда это один человек. Но когда мы пишем вакансию так, будто это обязательно один и тот же человек, мы получаем не строгий отбор, а пустой рынок и вежливые отказы HR.
+Сначала разложите работу на три вопроса:
 
-## Откуда берётся длинный список
+- что нужно сделать в ближайшие три-шесть месяцев;
+- какие ограничения уже есть: сроки по SLA, требования регулятора, инфраструктура клиента;
+- что будет потом: команда продолжит поддерживать систему или передаст её.
 
-Требования почти никогда не выдумывают. Их складывают из четырёх источников, и каждый дописывает своё.
+Из ответов получится короткий список обязательного. Для инфраструктурного продукта с прямыми клиентами я бы оставил пять пунктов: находит первопричину, умеет работать без полного доступа, понимает цену изменения в продакшене, пишет клиенту понятно и со сроком, умеет отказать и предложить другой путь. Остальному можно научить, и в вакансии это стоит так и назвать.
 
-- **Инфраструктура.** Что команда реально чинит каждый день: сеть, контейнеры, KVM, очереди, systemd, свои скрипты. Здесь требования честные и проверяемые — но их много, потому что продукт действительно широкий.
-- **Продукт вендора.** Знать нужно не «контейнеры вообще», а конкретный продукт: как он ведёт себя на пределе, при каких версиях ломается апгрейд, где заканчивается поддержка и начинается доработка, что уже записано в известных проблемах. Этого нет ни в одном общем курсе — знание живёт в базе знаний, в трекере и в головах двух старожилов.
-- **Клиент.** Что нужно, чтобы говорить с ним напрямую: письменная речь, переговоры о сроках, устойчивость к давлению, умение сказать «нет» с альтернативой, а не с извинением.
-- **Команда и процесс.** То, что болит у лида прямо сейчас: чтобы человек вёл базу знаний, не терял заявки в трекере, эскалировал по правилам, не спорил о зонах ответственности. Это требования к зрелости, а не к профессии.
+Список из двадцати требований отпугивает людей, которые подходят по пятнадцати. А HR начинает отбирать резюме по названиям технологий, потому что больше сравнивать не с чем.
 
-Каждый пункт по отдельности защитим. Вместе они описывают не вакансию, а команду из нескольких человек — и именно так кандидат её и читает: «здесь ищут супергероя, значит, критериев нет».
+## Как превратить резюме в вопросы
 
-<!-- вилка: реальный пример вакансии — сколько пунктов было в первой версии, что убрали после обсуждения с HR. -->
+Берите строку из резюме и просите рассказать, что за ней стоит.
 
-## Вакансий на самом деле две
+| В резюме | О чём спросить |
+| --- | --- |
+| «Администрировал Podman» | Какой сбой был самым непонятным? Какая первая версия оказалась неверной? |
+| «Поддерживал клиентов на их инфраструктуре» | К чему не было доступа? Как вы искали причину без него? |
+| «Общался с заказчиками» | Клиент требует дату, а данных для оценки нет. Что вы ему напишете? |
+| «Внедрил базу знаний» | Кто пользовался статьями через полгода? Что пришлось переделать? |
 
-Если разложить список по источнику, видно развилку: сильный хард и сильный софт почти никогда не встречаются в одном резюме на одном уровне, и это не дефект рынка. Люди растут в одну сторону: либо в глубину диагностики, либо в сторону клиента и процессов. Отличник в обоих направлениях существует, но он уже занят и стоит дороже, чем весь бюджет вакансии.
+Дальше разговор ведёт ответ. Человек, который сам разбирал инцидент, помнит, что проверял и почему передумал. Уточняющий вопрос здесь полезнее следующего пункта из списка.
 
-```mermaid
-flowchart TD
-    A["Список требований на две роли"]:::neutral --> B["Ищем одного обладателя всего"]
-    A --> C["Берём перекос в харды"]
-    A --> D["Берём перекос в клиента"]
-    B:::bad --> E["Вакансия висит месяцами, сильные кандидаты отсеиваются на скрининге"]:::bad
-    C:::neutral --> F["Клиент говорит с инженером, который отвечает фактами без фильтра"]:::neutral
-    D:::neutral --> G["Инцидент в продакшене упирается в границу знаний"]:::neutral
-    F --> H["Нужен второй контур: лид или аккаунт-менеджер на клиента"]:::good
-    G --> I["Нужен второй контур: L3 или наставник в команде"]:::good
-```
+Спросите и о том, чего кандидат хочет через год и что его выматывает. Если выматывает именно то, из чего состоит работа, лучше выяснить это до оффера.
 
-Практический вывод из этой схемы простой: компромисс неизбежен, вопрос только в том, признан он вслух или нет. Непризнанный компромисс через полгода всплывает как «мы не то наняли».
+## На чём можно уступить
 
-## Харды: что проверять вместо названий технологий
+Человек, одинаково сильный в диагностике и в разговоре с клиентом, встречается редко. Поэтому заранее решите, чего вам может не хватать.
 
-Названия технологий в вакансии нужны, чтобы кандидат себя узнал, а не чтобы отбирать. Отбирать ими бессмысленно: «знает Podman» и «разбирал инцидент с сетью в чужих контейнерах до первопричины» пишутся одинаково коротко и означают совершенно разное.
+Уступить можно там, где пробел закрывается за квартал: незнакомый продукт, другой гипервизор, нет привычки писать статьи в базу знаний. Для каждого пробела назначьте наставника и дату проверки.
 
-Что я реально проверяю на хард-этапе:
+Опаснее три варианта:
 
-- **Границу между диагностикой и догадкой.** Прошу рассказать инцидент, где первая версия оказалась неверной. Смотрю, как человек менял гипотезу: по фактам или по интуиции.
-- **Чтение системы, а не только логов.** Умеет ли он смотреть на сеть, на диск, на лимиты, на то, что происходит *вокруг* сервиса. Инфраструктурная поддержка — это в основном «почему оно не работает там, где я не смотрел».
-- **Работу в чужом контуре.** Клиентская инфраструктура — это ограничения: нет рута, нет доступа к журналу, нельзя перезапустить. Проверяю, есть ли опыт ремонта в таких условиях, а не только на своём стенде.
-- **Гигиену изменений.** Понимает ли человек, что в продакшене клиента каждое действие имеет цену и откат.
+- **Сильный технарь, который научится говорить с клиентом сам.** Без наставника он начнёт избегать переписки, и она вернётся к лиду.
+- **Приятный собеседник, который подтянет технику на месте.** Сложные случаи уйдут в третью линию, и её нагрузка вырастет.
+- **Временный человек, пока не нашли нужного.** Второй поиск придётся вести одновременно с исправлением первого.
 
-Технологии из этого списка выводятся: если человек разбирал инциденты до первопричины на похожем классе систем, конкретный гипервизор или движок контейнеров он догонит за месяц. Если не разбирал — не догонит никогда, и это как раз необучаемая часть.
+## О чём договориться с HR
 
-## Софты для прямого клиента — это не «коммуникабельность»
-
-«Коммуникабельность» в вакансии — слово-пустышка. За ним скрывается конкретный набор навыков, и он проверяется кейсом, а не беседой о хобби.
-
-- **Письменная речь.** Прямой клиент судит о продукте по письму инженера. Проверяю не грамотность, а структуру: есть ли в ответе что происходит, что делаем, когда узнаем результат. Ответ «разбираемся» без срока — это не софт-скилл, это отсутствие навыка.
-- **Отказ с альтернативой.** Клиент просит включить то, что сломает ему же продукт. Сильный инженер говорит «нет» и предлагает другой путь; слабый — соглашается и потом объясняет последствия; третий — эскалирует лиду, потому что «это политика».
-- **Устойчивость к давлению без потери фактов.** В раздражённом разговоре часть людей начинает обещать сроки, которых не выдержит. Проверяю на кейсе: клиент требует дату, данных для оценки нет. Что скажет человек?
-- **Границы.** Прямой клиент — это соблазн делать всё, о чём попросят, включая то, что не входит в поддержку. Умение очертить зону и не выглядеть при этом бюрократом — отдельный навык, и он тренируется хуже остальных.
-
-<!-- вилка: один-два собственных эпизода — клиент, инженер и решение, которое дало разницу. -->
-
-## Что происходит, когда одного не хватает
-
-Недостаток — не абстракция, у него есть срок проявления.
-
-| Профиль | Что получаем сразу | Что происходит через полгода |
-| --- | --- | --- |
-| Сильный хард, слабый клиент | Инциденты закрываются быстро, лид разгружен по технике | Клиент просит заменить инженера или уходит на аккаунт-менеджера; лид тратит время на переписку вместо работы |
-| Сильный клиент, слабый хард | Клиент доволен тоном и скоростью ответа | Сложные случаи висят, эскалации растут, лид становится единственной точкой решения |
-| Среднее в обоих | Он никого не раздражает и никого не спасает | Нагрузка распределяется на сильных коллег, те уходят первыми |
-| Сильный хард, сильный клиент | Всё хорошо | Человек упирается в потолок роли и уходит туда, где есть следующий шаг |
-
-Последняя строка — та, о которой забывают. Идеальный кандидат — самый вероятный кандидат на уход через год, если в вакансии не описано, что будет после.
-
-## Компромиссы, которые я считаю допустимыми
-
-Допустимый компромисс — тот, у которого есть владелец и срок закрытия.
-
-- **Технология вместо опыта класса систем.** Человек разбирал инциденты до первопричины на других системах, но не работал с нашим стеком. Обучаемо за месяц-два при наличии наставника. Условие: наставник назначен, а не подразумевается.
-- **Незнание продукта вендора.** Самый частый и самый безопасный компромисс из всех. Условие одно: должно быть где взять правду — база знаний, доступ к известным проблемам, наставник.
-- **Чужая инфраструктура вместо своей.** Опыт работы только на своём стенде с полным доступом. Компенсируется процедурой и первым месяцем в паре с тем, кто умеет работать в ограничениях.
-- **Клиентский опыт вместо клиентской уверенности.** Человек не вёл переговоры, но писал понятные письма. Разница между «не умеет» и «не пробовал» — обычно в практике и в праве сказать «я не знаю, отвечу через час».
-- **Отсутствие одного пункта из процесса.** {{KCS | Knowledge-Centered Service — подход, при котором статья базы знаний пишется в момент решения}}, ITIL-процессы, работа с базой знаний — это навык, который ставится в первые недели, если в команде есть образец. Если образца нет, компромисс недопустим: человек не изобретёт процесс в одиночку.
-
-Общее правило: допустимо то, что можно закрыть обучением и наставничеством внутри квартала. Всё, что требует смены типа личности или многолетней привычки, — не обучаемо, и компромисс здесь только по имени.
-
-## Компромиссы, которые становятся замедленной миной
-
-Замедленная мина отличается от ошибки тем, что первые месяцы всё хорошо. А потом обходные пути становятся нормой, и цена возвращается сразу.
-
-```mermaid
-flowchart TD
-    S["Приняли компромисс на входе и не назвали его"]:::neutral --> T1["Месяцы 1–3: человек старается, всё выглядит нормально"]:::good
-    T1 --> T2["Месяцы 3–6: вокруг слабого места появляются обходные пути"]:::neutral
-    T2 --> T3["Месяцы 6–12: обходной путь стал нормой, исходное решение никто не помнит"]:::bad
-    T3 --> T4["Первый серьёзный инцидент: лид обнаруживает, что держит всё сам"]:::bad
-```
-
-Мои четыре мины, на которые я наступал или видел вблизи.
-
-**«Наймём сильного технаря и научим говорить с клиентом».** Работает, если обучение — это чья-то задача с часами в календаре. Не работает, когда «научится сам»: инженер начинает избегать клиента, клиент это замечает, лид забирает переписку себе — и возвращается к роли единственного говорящего, от которой пытался уйти.
-
-**«Наймём клиентского человека, технику догонит на месте».** Хуже предыдущей мины, потому что технику нельзя компенсировать энтузиазмом. Месяц-два человек учится, потом начинает отвечать «это в L3». {{L3 | третья линия поддержки}} — это два человека в команде, и один из них через полгода пишет заявление.
-
-**«Разделим роль на двух людей».** Разумно на бумаге и опасно в жизни: клиент получает мяч, который перебрасывают между двумя. Пока клиент ждёт, ответственность не принадлежит никому. Разделение работает только с явной передачей: кто отвечает клиенту в конкретном обращении и кто в итоге решает.
-
-**«Пока возьмём кого-то, а потом найдём нужного».** Самая дорогая мина, потому что второй найм идёт уже на фоне первого. Команда оценивает «планку» по человеку, которого взяли по компромиссу, а неудачный найм отнимает время у лида именно в тот период, когда его нужно тратить на следующего.
-
-## С чем приходится иметь дело HR
-
-Основная работа HR в такой вакансии — не найти кандидата, а привести требования к виду, на который рынок вообще отвечает. Это неудобно, потому что выглядит как торг.
-
-- **Вакансия с двадцатью пунктами отсеивает сильных.** Человек, который проходит по пятнадцати пунктам, не откликается на двадцать: он считает, что ему откажут. Первыми уходят не слабые, а те, кто точно умеет читать такие списки.
-- **Скрининг становится невыполнимым.** HR не может оценить «работал с сетью в чужих контейнерах» по резюме и начинает фильтровать по ключевым словам — то есть по названиям технологий, ровно по тому, что мы договорились не использовать.
-- **Ответ «кандидатов на рынке нет».** Обычно это правда про наш список и неправда про рынок. Полезно вместо спора пересобрать must-have до пяти пунктов и посмотреть, как меняется воронка.
-- **Обещания, которые не я даю.** HR обещает рост, грейд, «со временем — клиентский портфель». Эти обещания становятся моими, хотя я о них не знал. Договариваться о границах разговора про будущее нужно до первого оффера.
-- **Честность текста вакансии.** Мы регулярно спорим о том, писать ли про сложности прямым текстом. Я за: человек, который приходит на честный текст, реже уходит через три месяца, когда оно не совпадает с обещаниями.
-
-<!-- вилка: как это устроено у автора — какие этапы и кто в них участвует, где проходил разрыв между вакансией и ожиданиями HR. -->
-
-## Что делаю я как нанимающий менеджер
-
-Порядок действий у меня теперь такой.
-
-1. **Свожу must-have к пяти пунктам.** В них входят три харда (диагностика до первопричины, работа в ограниченном контуре, понимание цены изменения) и два софта (письменный ответ со сроком, отказ с альтернативой). Всё остальное — nice-to-have и разговор об обучении.
-2. **Называю владельца каждого компромисса.** Не «догонит на месте», а «наставник ведёт его первые инциденты в чужом контуре, разбор через четыре недели». Если владельца нет, компромисс не проходит.
-3. **Развожу два интервью по навыку.** Хард-этап — разбор реального инцидента до первопричины. Клиентский этап — кейс: раздражённый клиент требует дату, данных нет. Второй этап я провожу сам, потому что именно эти решения потом принимаю я.
-4. **Пишу в вакансии, что будет через год.** Иначе сильный кандидат уходит не от сложности, а от отсутствия горизонта.
-5. **Фиксирую отказ быстро.** Долгое ожидание сильного кандидата — это способ его потерять и одновременно способ потерять репутацию на рынке.
-
-## Заключение
-
-Длинный список требований — не признак строгого отбора, а признак того, что мы не решили, кого ищем. Сложный инфраструктурный продукт и прямой клиент действительно требуют двух сильных наборов навыков, но не требуют, чтобы они были в одном человеке и в полном объёме. Моя задача — выбрать явный перекос, назвать компромисс, назначить ему владельца и срок проверки.
-
-Замедленная мина выглядит как экономия решений на входе и стоит дороже любого повторного найма: она возвращается первым серьёзным инцидентом, уходом клиента или уходом сильного коллеги, который всё это держал.
+Договоритесь о трёх вещах до публикации: какие пункты обязательны, что HR может обещать о росте и деньгах, что в вакансии сказано о трудностях работы. Первичный отбор HR ведёт по обязательным пунктам, а знания проверяет тот, кто будет с человеком работать.
 
 <!-- lang:en -->
 
-## Introduction
+I write a support engineer vacancy in general sections. Interview questions I prepare separately for each person, from their resume. You can test what a candidate knows only in a live conversation; a template questionnaire won't show it.
 
-A job description for a support engineer on an infrastructure product looks harmless until you start writing it. The product is complex: containers, networking, virtualization, in-house builds, someone else's infrastructure at the client site. The clients are direct: not through an account manager, but in writing and on calls — with me and with the engineer. And the requirements list is already fifteen lines long, each one entirely reasonable on its own.
+## Where to start with the vacancy
 
-My point: the problem with such a vacancy is not that the bar is set too high, but that the requirements come from different professions. One list describes a person who owns an infrastructure product at the level of diagnosis, and a person who owns the relationship with an irritated client at the level of negotiation. Sometimes that is one person. But when we write the vacancy as if it must be the same person, we get not a strict filter but an empty market and polite rejections from HR.
+First, break the work down into three questions:
 
-## Where the long list comes from
+- what has to be done in the next three to six months;
+- what constraints already exist: SLA deadlines, regulatory requirements, the client's infrastructure;
+- what happens next: the team keeps supporting the system or hands it over.
 
-Requirements are almost never invented. They are assembled from four sources, and each one adds its own.
+The answers give you a short list of must-haves. For an infrastructure product with direct clients, I would keep five: finds the root cause, can work without full access, understands the cost of a change in production, writes to clients clearly and with a date, can say no and offer another way. The rest can be taught, and the vacancy should say so.
 
-- **Infrastructure.** What the team really fixes every day: networking, containers, KVM, queues, systemd, in-house scripts. These requirements are honest and testable — but there are many of them, because the product really is broad.
-- **The vendor's product.** What you need to know is not "containers in general" but this specific product: how it behaves at its limits, which versions break the upgrade path, where support ends and development begins, what is already written down as a known issue. No general course covers this — the knowledge lives in the knowledge base, in the tracker and in the heads of two long-standing team members.
-- **The client.** What it takes to talk to them directly: writing, negotiating deadlines, staying steady under pressure, saying "no" with an alternative instead of an apology.
-- **The team and the process.** What hurts the lead right now: that the person maintains the knowledge base, does not lose tickets in the tracker, escalates by the rules, does not argue about areas of responsibility. These are requirements for maturity, not for the profession.
+A list of twenty requirements scares off people who meet fifteen. And HR starts filtering resumes by technology names, because there is nothing else to compare.
 
-Each item is defensible on its own. Together they describe not a vacancy but a team of several people — and that is exactly how a candidate reads it: "they are looking for a superhero, so there are no criteria".
+## How to turn a resume into questions
 
-<!-- вилка: реальный пример вакансии — сколько пунктов было в первой версии, что убрали после обсуждения с HR. -->
+Take a line from the resume and ask what is behind it.
 
-## There are actually two vacancies
+| In the resume | What to ask |
+| --- | --- |
+| "Administered Podman" | Which failure was the most puzzling? Which first theory turned out to be wrong? |
+| "Supported clients on their infrastructure" | What did you have no access to? How did you look for the cause without it? |
+| "Communicated with customers" | The client demands a date and you have no data for an estimate. What do you write? |
+| "Introduced a knowledge base" | Who was using the articles six months later? What had to be redone? |
 
-If you sort the list by source, a split becomes visible: strong hard skills and strong soft skills almost never meet in one CV at the same level, and that is not a market defect. People grow in one direction: either into diagnostic depth, or toward the client and process work. A top performer in both directions exists, but they are already employed and cost more than the whole vacancy budget.
+From there, the answer leads the conversation. Someone who investigated an incident personally remembers what they checked and why they changed their mind. A follow-up question is more useful here than the next item on a list.
 
-```mermaid
-flowchart TD
-    A["A requirements list for two roles"]:::neutral --> B["Looking for one person who has it all"]
-    A --> C["Go for the hard-skills tilt"]
-    A --> D["Go for the client-facing tilt"]
-    B:::bad --> E["The vacancy hangs for months, strong candidates drop out at screening"]:::bad
-    C:::neutral --> F["The client talks to an engineer who answers with unedited facts"]:::neutral
-    D:::neutral --> G["A production incident hits the edge of their knowledge"]:::neutral
-    F --> H["A second line is needed: the lead or an account manager faces the client"]:::good
-    G --> I["A second line is needed: L3 or a mentor inside the team"]:::good
-```
+Ask also what the candidate wants to be doing in a year and what wears them out. If it is exactly what the job consists of, better to learn that before the offer.
 
-The practical conclusion is simple: compromise is unavoidable, the only question is whether it is acknowledged out loud. An unacknowledged compromise resurfaces six months later as "we hired the wrong person".
+## Where you can compromise
 
-## Hard skills: what to test instead of technology names
+A person equally strong in diagnostics and in talking to clients is rare. So decide in advance what you can do without.
 
-Technology names in a vacancy are there so the candidate recognizes themselves, not so you can select on them. Selecting on them is pointless: "knows Podman" and "traced a networking incident to its root cause inside someone else's containers" are written with the same brevity and mean completely different things.
+You can compromise where the gap closes within a quarter: an unfamiliar product, a different hypervisor, no habit of writing knowledge base articles. Assign a mentor and a review date for each gap.
 
-What I actually test at the hard-skills stage:
+Three options are riskier:
 
-- **The line between diagnosis and guessing.** I ask for an incident where the first hypothesis was wrong. I watch how the person changed it: on evidence or on intuition.
-- **Reading the system, not just the logs.** Can they look at networking, at the disk, at limits, at what happens *around* the service. Infrastructure support is mostly "why does it not work where I did not look".
-- **Working inside someone else's environment.** Client infrastructure means constraints: no root, no access to the log, no permission to restart. I check for experience of fixing things under those conditions, not only on their own test bench.
-- **Change hygiene.** Do they understand that in a client's production every action has a price and a rollback.
+- **A strong technician who will learn to talk to clients on their own.** Without a mentor they will start avoiding correspondence, and it will come back to the lead.
+- **A pleasant communicator who will pick up the technology on the job.** Difficult cases will go to the third line, and its workload will grow.
+- **Someone temporary until the right person is found.** You will have to run a second search while fixing the first one.
 
-The technologies follow from this list: if a person has traced incidents to root cause on a similar class of systems, they will pick up this particular hypervisor or container engine in a month. If they have not, they never will — and that is exactly the part that cannot be taught.
+## What to agree on with HR
 
-## Soft skills for a direct client are not "communication skills"
-
-"Communication skills" in a vacancy is an empty word. Behind it sits a specific set of abilities, and it is tested with a case, not with a conversation about hobbies.
-
-- **Writing.** A direct client judges the product by the engineer's email. I test structure, not grammar: does the answer contain what is happening, what we are doing, and when we will know the result. "We're looking into it" with no date is not a soft skill — it is a missing skill.
-- **Saying no with an alternative.** The client asks to enable something that will break their own product. A strong engineer says no and offers another way; a weak one agrees and explains the consequences later; a third escalates to the lead because "that's policy".
-- **Holding steady under pressure without losing the facts.** In an irritated conversation some people start promising deadlines they cannot meet. I test it with a case: the client demands a date, there is no data to estimate from. What does the person say?
-- **Boundaries.** A direct client is a temptation to do everything that is asked, including what is not part of support. Drawing the line without looking like a bureaucrat is a separate skill, and it trains worse than the others.
-
-<!-- вилка: один-два собственных эпизода — клиент, инженер и решение, которое дало разницу. -->
-
-## What happens when one of the two is missing
-
-A shortcoming is not an abstraction; it has a timeline.
-
-| Profile | What we get right away | What happens within six months |
-| --- | --- | --- |
-| Strong hard skills, weak client skills | Incidents close fast, the lead is unloaded on technical work | The client asks for a replacement or goes to the account manager; the lead spends time on email instead of work |
-| Strong client skills, weak hard skills | The client is happy with the tone and the response time | Difficult cases stall, escalations grow, the lead becomes the only decision point |
-| Mediocre at both | They irritate nobody and save nobody | The load lands on stronger colleagues, and they leave first |
-| Strong hard skills, strong client skills | Everything is fine | The person hits the ceiling of the role and leaves for somewhere with a next step |
-
-The last row is the one people forget. The ideal candidate is the most likely candidate to leave within a year if the vacancy does not describe what comes after.
-
-## Compromises I consider acceptable
-
-An acceptable compromise is one that has an owner and a closing date.
-
-- **A technology instead of experience with a class of systems.** The person traced incidents to root cause on other systems but has not worked with our stack. Learnable in a month or two with a mentor. The condition: the mentor is assigned, not implied.
-- **Not knowing the vendor's product.** The most common and the safest compromise of all. One condition: there must be somewhere to get the truth — the knowledge base, access to known issues, a mentor.
-- **Someone else's infrastructure instead of your own.** Experience only on your own bench with full access. Compensated by procedure and by pairing with someone who can work within constraints during the first month.
-- **Client experience instead of client confidence.** The person has not run negotiations but writes clearly. The difference between "cannot" and "has not tried" usually comes down to practice and to the right to say "I don't know, I'll answer in an hour".
-- **Missing one process item.** {{KCS | Knowledge-Centered Service — an approach where the knowledge base article is written at the moment of solving}}, ITIL processes, knowledge base work — these are skills installed in the first weeks if the team has a model to copy. If there is no model, the compromise is not acceptable: a person will not invent a process alone.
-
-The general rule: acceptable is what can be closed by training and mentoring within a quarter. Anything that requires a change of personality or a habit built over years cannot be taught, and a compromise there exists in name only.
-
-## Compromises that become time bombs
-
-A time bomb differs from a mistake in that the first months are fine. Then the workarounds become the norm, and the price arrives all at once.
-
-```mermaid
-flowchart TD
-    S["A compromise was accepted at the start and never named"]:::neutral --> T1["Months 1–3: the person tries hard, everything looks fine"]:::good
-    T1 --> T2["Months 3–6: workarounds grow around the weak spot"]:::neutral
-    T2 --> T3["Months 6–12: the workaround is the norm, nobody remembers the original decision"]:::bad
-    T3 --> T4["The first serious incident: the lead finds out they hold everything alone"]:::bad
-```
-
-Four time bombs I have set off myself or seen up close.
-
-**"Let's hire a strong technician and teach them to talk to clients."** It works if the teaching is somebody's task with hours in the calendar. It does not work when it is "they'll learn": the engineer starts avoiding the client, the client notices, the lead takes the correspondence back — and returns to being the only one who speaks, which is the role they were trying to leave.
-
-**"Let's hire a client-facing person, they'll catch up on the technical side."** Worse than the previous one, because enthusiasm cannot compensate for technique. The person studies for a month or two, then starts answering "that's for L3". {{L3 | third-line support}} is two people in the team, and one of them hands in their notice six months later.
-
-**"Let's split the role between two people."** Reasonable on paper and dangerous in life: the client gets a ball that is tossed between two. While the client waits, responsibility belongs to nobody. Splitting works only with explicit handover: who answers the client on a given ticket and who ultimately decides.
-
-**"Let's take someone for now and find the right person later."** The most expensive one, because the second hire happens against the backdrop of the first. The team calibrates its bar by the person hired on a compromise, and a failed hire takes the lead's time exactly when it should be spent on the next one.
-
-## What HR has to deal with
-
-HR's main job on such a vacancy is not to find a candidate but to bring the requirements to a shape the market actually responds to. That is uncomfortable, because it looks like haggling.
-
-- **A vacancy with twenty requirements filters out the strong.** Someone who meets fifteen of them does not apply to twenty: they assume they will be rejected. The first to walk away are not the weak ones but those who know how to read such lists.
-- **Screening becomes impossible.** HR cannot assess "worked with networking inside someone else's containers" from a CV and starts filtering by keywords — that is, by technology names, precisely the thing we agreed not to use.
-- **"There are no candidates on the market."** Usually that is true about our list and untrue about the market. Instead of arguing, it helps to rebuild the must-haves down to five items and watch how the funnel changes.
-- **Promises I did not make.** HR promises growth, a grade change, "a client portfolio in time". Those promises become mine although I did not know about them. Agreeing the boundaries of the conversation about the future has to happen before the first offer.
-- **Honesty in the vacancy text.** We argue regularly about whether to describe the difficulties plainly. I am for it: a person who joins on an honest text leaves less often after three months, when reality does not match the promises.
-
-<!-- вилка: как это устроено у автора — какие этапы и кто в них участвует, где проходил разрыв между вакансией и ожиданиями HR. -->
-
-## What I do as the hiring manager
-
-My order of operations now looks like this.
-
-1. **I cut the must-haves to five items.** Three hard skills (root-cause diagnosis, work within a constrained environment, understanding the price of a change) and two soft ones (a written answer with a date, refusing with an alternative). Everything else is a nice-to-have and a conversation about learning.
-2. **I name the owner of every compromise.** Not "they'll catch up", but "a mentor runs their first incidents in someone else's environment, review in four weeks". If there is no owner, the compromise does not pass.
-3. **I split the two interviews by skill.** The hard stage is a walkthrough of a real incident to root cause. The client stage is a case: an irritated client demands a date, there is no data. I run the second stage myself, because those are the decisions I will be making later.
-4. **I write in the vacancy what happens in a year.** Otherwise a strong candidate leaves not because of the difficulty but because of the missing horizon.
-5. **I close rejections fast.** A long wait for a strong candidate is a way to lose them and, at the same time, a way to lose your reputation on the market.
-
-## Conclusion
-
-A long requirements list is not a sign of strict selection but a sign that we have not decided whom we are looking for. A complex infrastructure product and a direct client really do demand two strong skill sets, but they do not demand that both live in one person at full volume. My job is to choose an explicit tilt, name the compromise, and assign it an owner and a review date.
-
-A time bomb looks like saving decisions at the start and costs more than any re-hire: it comes back as the first serious incident, as a client walking away, or as a strong colleague leaving after holding all of it.
+Agree on three things before publishing: which items are mandatory, what HR may promise about growth and pay, and what the vacancy says about the hard parts of the job. HR does the first screening by the mandatory items, and knowledge is tested by the person who will work with the candidate.
 
 <!-- lang:he -->
 
-## מבוא
+מודעת דרושים למהנדס תמיכה אני כותב בסעיפים כלליים. את השאלות לריאיון אני מכין בנפרד לכל אחד, לפי קורות החיים. את הידע של המועמד אפשר לבדוק רק בשיחה חיה; שאלון קבוע לא יראה אותו.
 
-דרישה למהנדס תמיכה במוצר תשתיות נראית תמימה — עד שמתחילים לכתוב אותה. המוצר מורכב: קונטיינרים, רשתות, וירטואליזציה, מהדורות פנימיות, תשתית של מישהו אחר אצל הלקוח. הלקוחות ישירים: לא דרך מנהל תיק לקוח, אלא בהתכתבות ובשיחות — איתי ועם המהנדס. וכך ברשימת הדרישות כבר חמישה־עשר סעיפים, שכל אחד מהם בנפרד הגיוני לחלוטין.
+## איך מתחילים את המודעה
 
-הטענה שלי: הבעיה במשרה כזו אינה שהדרישות גבוהות מדי, אלא שהן מגיעות ממקצועות שונים. רשימה אחת מתארת אדם שאחראי על מוצר תשתיות ברמת האבחון, ואדם שאחראי על היחסים עם לקוח עצבני ברמת המשא ומתן. לפעמים זה אותו אדם. אבל כשאנחנו כותבים את המשרה כאילו חייב להיות אותו אדם, אנחנו מקבלים לא סינון קפדני אלא שוק ריק וסירובים מנומסים מצד ה־HR.
+קודם פרקו את העבודה לשלוש שאלות:
 
-## מאיפה מגיעה הרשימה הארוכה
+- מה צריך לעשות בשלושת עד ששת החודשים הקרובים;
+- אילו מגבלות כבר קיימות: זמני SLA, דרישות רגולציה, התשתית של הלקוח;
+- מה יהיה אחר כך: הצוות ימשיך לתמוך במערכת או יעביר אותה.
 
-דרישות כמעט לא מומצאות. הן מורכבות מארבעה מקורות, וכל אחד מוסיף את שלו.
+מהתשובות מתקבלת רשימה קצרה של דרישות חובה. למוצר תשתית עם לקוחות ישירים הייתי משאיר חמש: מוצא את סיבת השורש, יודע לעבוד בלי גישה מלאה, מבין מה המחיר של שינוי בסביבת הייצור, כותב ללקוח ברור ועם מועד, יודע לסרב ולהציע דרך אחרת. את השאר אפשר ללמד, וכדאי לכתוב זאת במודעה.
 
-- **תשתיות.** מה שהצוות באמת מתקן כל יום: רשתות, קונטיינרים, KVM, תורי משימות, systemd, סקריפטים פנימיים. הדרישות כאן הוגנות וניתנות לבדיקה — אבל יש הרבה מהן, כי המוצר באמת רחב.
-- **המוצר של הספק.** צריך לדעת לא «קונטיינרים בכלל», אלא את המוצר הזה ספציפית: איך הוא מתנהג בגבול היכולת, באילו גרסאות השדרוג נשבר, היכן נגמרת התמיכה ומתחיל הפיתוח, ומה כבר מתועד כבעיות ידועות. אין קורס כללי שמכסה את זה — הידע חי בבסיס הידע, במערכת הפניות ובראשים של שני ותיקים.
-- **הלקוח.** מה שצריך כדי לדבר איתו ישירות: כתיבה, משא ומתן על מועדים, עמידה בלחץ, יכולת לומר «לא» עם חלופה ולא עם התנצלות.
-- **הצוות והתהליך.** מה שכואב למנהל עכשיו: שהאדם יתחזק את בסיס הידע, לא יאבד פניות במערכת, יעשה אסקלציה לפי הכללים, לא יתווכח על גבולות אחריות. אלה דרישות לבגרות, לא למקצוע.
+רשימה של עשרים דרישות מרתיעה אנשים שמתאימים לחמש עשרה. ומשאבי אנוש מתחילים לסנן קורות חיים לפי שמות של טכנולוגיות, כי אין להם לפי מה להשוות.
 
-כל סעיף בנפרד מוצדק. ביחד הם מתארים לא משרה אלא צוות של כמה אנשים — וכך בדיוק המועמד קורא את זה: «מחפשים גיבור־על, כלומר אין קריטריונים».
+## איך הופכים קורות חיים לשאלות
 
-<!-- вилка: реальный пример вакансии — сколько пунктов было в первой версии, что убрали после обсуждения с HR. -->
+קחו שורה מקורות החיים ובקשו לספר מה עומד מאחוריה.
 
-## בעצם יש שתי משרות
+| בקורות החיים | מה לשאול |
+| --- | --- |
+| «ניהל Podman» | איזו תקלה הייתה הכי לא ברורה? איזו השערה ראשונה התבררה כשגויה? |
+| «תמך בלקוחות על התשתית שלהם» | למה לא הייתה גישה? איך חיפשת את הסיבה בלעדיה? |
+| «תקשר עם לקוחות» | הלקוח דורש תאריך ואין נתונים להערכה. מה תכתוב לו? |
+| «הטמיע בסיס ידע» | מי השתמש במאמרים אחרי חצי שנה? מה היה צריך לעשות מחדש? |
 
-אם למיין את הרשימה לפי מקור, מתגלה התפצלות: כישורים קשים חזקים וכישורים רכים חזקים כמעט לא נפגשים בקורות חיים אחת באותה רמה, וזה לא פגם של השוק. אנשים גדלים לכיוון אחד: או לעומק האבחון, או לעבר הלקוח והתהליכים. מצוין בשני הכיוונים קיים, אבל הוא כבר תפוס ועולה יותר מכל תקציב המשרה.
+מכאן התשובה מובילה את השיחה. מי שחקר תקלה בעצמו זוכר מה בדק ולמה שינה את דעתו. שאלת המשך מועילה כאן יותר מהסעיף הבא ברשימה.
 
-```mermaid
-flowchart TD
-    A["רשימת דרישות לשתי תפקידים"]:::neutral --> B["מחפשים אדם אחד עם הכול"]
-    A --> C["הולכים על הטיה לכישורים קשים"]
-    A --> D["הולכים על הטיה לצד הלקוח"]
-    B:::bad --> E["המשרה תלויה חודשים, מועמדים חזקים נושרים בסינון"]:::bad
-    C:::neutral --> F["הלקוח מדבר עם מהנדס שעונה בעובדות בלי סינון"]:::neutral
-    D:::neutral --> G["תקלה בפרודקשן נתקלת בגבול הידע"]:::neutral
-    F --> H["נדרש מעגל שני: המנהל או מנהל תיק לקוח מול הלקוח"]:::good
-    G --> I["נדרש מעגל שני: L3 או מנטור בצוות"]:::good
-```
+שאלו גם מה המועמד רוצה לעשות בעוד שנה ומה שוחק אותו. אם שוחק אותו בדיוק מה שהעבודה מורכבת ממנו, עדיף לגלות זאת לפני ההצעה.
 
-המסקנה המעשית פשוטה: פשרה בלתי נמנעת, והשאלה היחידה היא אם היא מוצהרת בקול. פשרה לא מוצהרת צפה אחרי חצי שנה כ«גייסנו לא את מי שצריך».
+## על מה אפשר להתפשר
 
-## כישורים קשים: מה לבדוק במקום שמות טכנולוגיות
+אדם שחזק באותה מידה באבחון ובשיחה עם לקוח הוא נדיר. לכן החליטו מראש על מה אפשר לוותר.
 
-שמות טכנולוגיות במשרה נועדו לכך שהמועמד יזהה את עצמו, לא כדי לסנן לפיהם. לסנן לפיהם חסר טעם: «מכיר Podman» ו«פירק תקלת רשת עד שורש הבעיה בקונטיינרים של מישהו אחר» נכתבים באותה קצרנות ומשמעים דברים שונים לגמרי.
+אפשר להתפשר כשהפער נסגר בתוך רבעון: מוצר לא מוכר, hypervisor אחר, אין הרגל לכתוב מאמרים לבסיס הידע. לכל פער קבעו חונך ומועד בדיקה.
 
-מה אני באמת בודק בשלב הקשיח:
+שלוש אפשרויות מסוכנות יותר:
 
-- **הגבול בין אבחון לניחוש.** אני מבקש לספר על תקלה שבה ההשערה הראשונה הייתה שגויה. אני מסתכל איך האדם החליף אותה: לפי עובדות או לפי תחושה.
-- **קריאת המערכת, לא רק הלוגים.** האם הוא מסתכל על הרשת, על הדיסק, על המגבלות, על מה שקורה *מסביב* לשירות. תמיכת תשתיות היא בעיקר «למה זה לא עובד במקום שלא הסתכלתי».
-- **עבודה בסביבה של אחר.** תשתית של לקוח פירושה אילוצים: אין root, אין גישה ללוג, אסור להפעיל מחדש. אני בודק אם יש ניסיון בתיקון בתנאים כאלה, לא רק בסביבת הבדיקות שלו.
-- **היגיינת שינויים.** האם הוא מבין שבפרודקשן של לקוח לכל פעולה יש מחיר וחזרה אחורה.
+- **איש טכני חזק שילמד לבד לדבר עם לקוחות.** בלי חונך הוא יתחיל להתחמק מהתכתבות, והיא תחזור למנהל.
+- **איש שיחה נעים שישלים את הטכנולוגיה תוך כדי עבודה.** המקרים הקשים יעברו לקו השלישי, והעומס עליו יגדל.
+- **אדם זמני עד שיימצא המתאים.** תצטרכו לנהל חיפוש שני בזמן שאתם מתקנים את הראשון.
 
-הטכנולוגיות נגזרות מהרשימה הזו: אם אדם פירק תקלות עד שורש הבעיה במערכות דומות, הוא ישלים את ההיפרוויזור או מנוע הקונטיינרים המסוים תוך חודש. אם לא פירק — לא ישלים לעולם, וזה בדיוק החלק שאי אפשר ללמד.
+## מה לסכם עם משאבי אנוש
 
-## כישורים רכים ללקוח ישיר הם לא «כישורי תקשורת»
-
-«כישורי תקשורת» במודעת דרושים הן מילים ריקות. מאחוריהן עומד סט יכולות מסוים, והוא נבדק במקרה מבחן, לא בשיחה על תחביבים.
-
-- **כתיבה.** לקוח ישיר שופט את המוצר לפי המייל של המהנדס. אני בודק מבנה, לא דקדוק: האם בתשובה יש מה קורה, מה אנחנו עושים ומתי נדע תוצאה. תשובה «אנחנו בודקים» בלי מועד היא לא כישור רך — היא היעדר כישור.
-- **סירוב עם חלופה.** הלקוח מבקש להפעיל משהו שישבור לו את המוצר. מהנדס חזק אומר «לא» ומציע דרך אחרת; חלש מסכים ואחר כך מסביר את ההשלכות; שלישי מעביר למנהל כי «זו המדיניות».
-- **עמידה בלחץ בלי לאבד עובדות.** בשיחה עצבנית חלק מהאנשים מתחילים להבטיח מועדים שלא יעמדו בהם. אני בודק במקרה מבחן: הלקוח דורש תאריך, ואין נתונים להערכה. מה האדם יגיד?
-- **גבולות.** לקוח ישיר הוא פיתוי לעשות כל מה שמבקשים, כולל מה שאינו בתחום התמיכה. היכולת לשרטט את הגבול ובלי להיראות ביורוקרט היא כישור נפרד, והוא מתאמן גרוע יותר מאחרים.
-
-<!-- вилка: один-два собственных эпизода — клиент, инженер и решение, которое дало разницу. -->
-
-## מה קורה כשאחד מהשניים חסר
-
-חוסר הוא לא מושג מופשט, יש לו לוח זמנים.
-
-| פרופיל | מה מקבלים מיד | מה קורה בתוך חצי שנה |
-| --- | --- | --- |
-| כישורים קשים חזקים, לקוח חלש | תקלות נסגרות מהר, המנהל משוחרר מהעבודה הטכנית | הלקוח מבקש להחליף את המהנדס או עובר למנהל תיק הלקוח; המנהל מבזבז זמן על התכתבות במקום על עבודה |
-| לקוח חזק, כישורים קשים חלשים | הלקוח מרוצה מהטון וממהירות המענה | מקרים מורכבים נתקעים, האסקלציות גדלות, המנהל הופך לנקודת ההכרעה היחידה |
-| בינוני בשניהם | הוא לא מעצבן אף אחד ולא מציל אף אחד | העומס נופל על עמיתים חזקים, והם עוזבים ראשונים |
-| חזק בשניהם | הכול טוב | האדם נתקל בתקרת התפקיד ועובר למקום עם צעד הבא |
-
-השורה האחרונה היא זו ששוכחים. המועמד האידיאלי הוא המועמד שהכי סביר שיעזוב בתוך שנה, אם המשרה לא מתארת מה בא אחר כך.
-
-## פשרות שאני רואה כמקובלות
-
-פשרה מקובלת היא כזו שיש לה בעלים ותאריך סגירה.
-
-- **טכנולוגיה במקום ניסיון במחלקת מערכות.** האדם פירק תקלות עד שורש הבעיה במערכות אחרות אבל לא עבד בסט שלנו. ניתן ללמוד בחודש־חודשיים עם מנטור. התנאי: המנטור ממונה, לא משתמע.
-- **אי־הכרת המוצר של הספק.** הפשרה הנפוצה והבטוחה מכולן. תנאי אחד: חייב להיות מאיפה לקחת את האמת — בסיס ידע, גישה לבעיות ידועות, מנטור.
-- **תשתית של אחרים במקום של עצמך.** ניסיון רק בסביבה של עצמך, עם גישה מלאה. מפוצה בנוהל ובחודש ראשון בזוג עם מי שיודע לעבוד באילוצים.
-- **ניסיון לקוח במקום ביטחון מול לקוח.** האדם לא ניהל משא ומתן אבל כתב מיילים ברורים. ההבדל בין «לא יודע» ל«לא ניסה» הוא בדרך כלל תרגול וזכות לומר «אני לא יודע, אענה בעוד שעה».
-- **היעדר סעיף אחד מהתהליך.** {{KCS | Knowledge-Centered Service — גישה שבה מאמר בסיס הידע נכתב ברגע הפתרון}}, תהליכי ITIL, עבודה עם בסיס ידע — אלה כישורים שמותקנים בשבועות הראשונים, אם בצוות יש מודל לחיקוי. אם אין מודל, הפשרה אינה מקובלת: אדם לא ימציא תהליך לבד.
-
-הכלל הכללי: מקובל הוא מה שאפשר לסגור בלימוד והנחיה בתוך רבעון. כל מה שדורש שינוי אישיות או הרגל של שנים — אי אפשר ללמד, ופשרה שם היא רק בשם.
-
-## פשרות שהופכות למוקש מתקתק
-
-מוקש מתקתק נבדל מטעות בכך שהחודשים הראשונים טובים. ואז דרכי העקיפין הופכות לנורמה, והמחיר חוזר בבת אחת.
-
-```mermaid
-flowchart TD
-    S["קיבלנו פשרה בכניסה ולא הצהרנו עליה"]:::neutral --> T1["חודשים 1–3: האדם משתדל, הכול נראה תקין"]:::good
-    T1 --> T2["חודשים 3–6: סביב הנקודה החלשה צומחות דרכי עקיפין"]:::neutral
-    T2 --> T3["חודשים 6–12: העקיפה הפכה לנורמה, איש לא זוכר את ההחלטה המקורית"]:::bad
-    T3 --> T4["התקלה הרצינית הראשונה: המנהל מגלה שהוא מחזיק הכול לבד"]:::bad
-```
-
-ארבעת המוקשים שלי, שדרכתי עליהם או ראיתי מקרוב.
-
-**«נגייס טכנאי חזק ונלמד אותו לדבר עם לקוח».** עובד אם ההוראה היא משימה של מישהו עם שעות ביומן. לא עובד כש«הוא ילמד לבד»: המהנדס מתחיל להימנע מהלקוח, הלקוח שם לב, המנהל לוקח את ההתכתבות לעצמו — וחוזר לתפקיד היחיד שמדבר, שממנו ניסה לצאת.
-
-**«נגייס אדם של לקוח, הוא ישלים טכנית במקום».** גרוע מהמוקש הקודם, כי טכנית אי אפשר לפצות בהתלהבות. חודש־חודשיים האדם לומד, ואז מתחיל לענות «זה ל־L3». {{L3 | קו תמיכה שלישי}} הם שני אנשים בצוות, ואחד מהם מגיש מכתב פיטורים כעבור חצי שנה.
-
-**«נחלק את התפקיד בין שני אנשים».** הגיוני על הנייר ומסוכן בחיים: הלקוח מקבל כדור שמעבירים ביניהם. בזמן שהלקוח ממתין, האחריות לא שייכת לאיש. חלוקה עובדת רק עם מסירה מפורשת: מי עונה ללקוח בפנייה מסוימת ומי בסוף מכריע.
-
-**«בינתיים ניקח מישהו, אחר כך נמצא את המתאים».** המוקש היקר ביותר, כי הגיוס השני נעשה על רקע הראשון. הצוות כייל את הרף לפי האדם שנלקח בפשרה, וגיוס כושל גובה מהמנהל זמן בדיוק בתקופה שבה צריך להשקיע אותו בגיוס הבא.
-
-## מה עומד בפני ה־HR
-
-העבודה העיקרית של ה־HR במשרה כזו היא לא למצוא מועמד אלא להביא את הדרישות לצורה שהשוק בכלל מגיב אליה. זה לא נוח, כי זה נראה כמו מיקוח.
-
-- **משרה עם עשרים סעיפים מסננת את החזקים.** מי שעומד בחמישה־עשר מהם לא ניגש לעשרים: הוא מניח שיסרבו לו. הראשונים לעזוב הם לא החלשים אלא אלה שיודעים לקרוא רשימות כאלה.
-- **הסינון הופך לבלתי אפשרי.** ה־HR לא יכול להעריך «עבד עם רשתות בקונטיינרים של אחרים» לפי קורות חיים ומתחיל לסנן לפי מילות מפתח — כלומר לפי שמות טכנולוגיות, בדיוק מה שסיכמנו לא להשתמש בו.
-- **התשובה «אין מועמדים בשוק».** בדרך כלל זה נכון לגבי הרשימה שלנו ולא נכון לגבי השוק. במקום להתווכח, כדאי לכווץ את החובה לחמישה סעיפים ולראות איך משתנה המשפך.
-- **הבטחות שאני לא נתתי.** ה־HR מבטיח צמיחה, שינוי דרגה, «בהמשך — תיק לקוחות». ההבטחות האלה הופכות לשלי, למרות שלא ידעתי עליהן. על גבולות השיחה על העתיד צריך להסכים לפני ההצעה הראשונה.
-- **יושר של טקסט המשרה.** אנחנו מתווכחים באופן קבוע אם לכתוב על הקשיים בפשטות. אני בעד: מי שמגיע על טקסט ישר עוזב פחות אחרי שלושה חודשים, כשהמציאות לא תואמת את ההבטחות.
-
-<!-- вилка: как это устроено у автора — какие этапы и кто в них участвует, где проходил разрыв между вакансией и ожиданиями HR. -->
-
-## מה אני עושה כמנהל מגייס
-
-סדר הפעולות שלי היום כזה.
-
-1. **מצמצם את החובה לחמישה סעיפים.** שלושה קשים (אבחון עד שורש הבעיה, עבודה בסביבה מוגבלת, הבנת מחיר השינוי) ושניים רכים (מענה בכתב עם מועד, סירוב עם חלופה). כל השאר — רצוי ושיחה על לימוד.
-2. **נותן שם לבעלים של כל פשרה.** לא «יסתדר במקום», אלא «מנטור מלווה את התקלות הראשונות שלו בסביבה של אחר, בדיקה בעוד ארבעה שבועות». אם אין בעלים, הפשרה לא עוברת.
-3. **מפריד את שני הראיונות לפי כישור.** שלב קשיח — פירוק תקלה אמיתית עד שורש הבעיה. שלב לקוח — מקרה מבחן: לקוח עצבני דורש תאריך, אין נתונים. את השלב השני אני עורך בעצמי, כי אלה ההחלטות שאני אקבל אחר כך.
-4. **כותב במשרה מה יקרה בעוד שנה.** אחרת מועמד חזק עוזב לא בגלל הקושי אלא בגלל היעדר אופק.
-5. **סוגר סירובים מהר.** המתנה ארוכה למועמד חזק היא דרך לאבד אותו ובו־זמנית דרך לאבד מוניטין בשוק.
-
-## סיכום
-
-רשימת דרישות ארוכה היא לא סימן לסינון קפדני אלא סימן שלא החלטנו את מי אנחנו מחפשים. מוצר תשתיות מורכב ולקוח ישיר באמת דורשים שני סטים חזקים של כישורים, אבל הם לא דורשים ששניהם יהיו באדם אחד ובמלואם. התפקיד שלי הוא לבחור הטיה מפורשת, להצהיר על הפשרה, למנות לה בעלים ותאריך בדיקה.
-
-מוקש מתקתק נראה כמו חיסכון בהחלטות בכניסה ועולה יותר מכל גיוס מחדש: הוא חוזר בתקלה הרצינית הראשונה, בלקוח שעוזב, או בעמית חזק שהחזיק את הכול ועזב.
+סכמו שלושה דברים לפני הפרסום: אילו סעיפים הם חובה, מה מותר למשאבי אנוש להבטיח על קידום ושכר, ומה כתוב במודעה על הקשיים בעבודה. משאבי אנוש עושים סינון ראשון לפי דרישות החובה, ואת הידע בודק מי שיעבוד עם האדם.

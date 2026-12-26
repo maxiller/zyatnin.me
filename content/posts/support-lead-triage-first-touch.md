@@ -2,278 +2,156 @@
 slug: support-lead-triage-first-touch
 view: leader
 date: 2026-11-18
+updated: 2026-12-26
 tags: [process, support-management, sla]
 series: support-strategy
-part: 6
+part: 4
 translations:
   ru:
-    title: "Триаж при первом касании: категория, критичность, маршрут"
-    excerpt: "Триаж — единственный вход в сервис: сначала критичность, потом классификация. Матрица критичности и таймеры реакции экономят часы хаоса."
+    title: "Путь заявки: триаж, контроль сроков, эскалация"
+    excerpt: "Как принять заявку, не потерять срок и передать её в разработку: порядок триажа, три еженедельных фильтра и состав пакета для третьей линии."
   en:
-    title: "Triage at first touch: category, priority, route"
-    excerpt: "Triage is the single entry into the service: priority first, classification second. A priority matrix and response timers save hours of chaos."
+    title: "A ticket's path: triage, deadline control, escalation"
+    excerpt: "How to take in a ticket, keep its deadline, and hand it to development: the order of triage, three weekly filters, and what the third line needs in the package."
   he:
-    title: "מיון במגע ראשון: קטגוריה, דחיפות, מסלול"
-    excerpt: "מיון הוא הכניסה היחידה לשירות: קודם דחיפות, אחר כך סיווג. מטריצת דחיפות וטיימרים לתגובה חוסכים שעות של כאוס."
+    title: "מסלול הפנייה: מיון, בקרת זמנים, הסלמה"
+    excerpt: "איך לקלוט פנייה, לא לפספס את המועד ולהעביר אותה לפיתוח: סדר המיון, שלושה מסננים שבועיים ומה צריך להיות בחבילה לקו השלישי."
 ---
 
 <!-- lang:ru -->
 
-## Введение
+Заявка теряется в трёх местах: на входе, пока ждёт в работе и когда уходит в другую команду. Для каждого хватает простого правила.
 
-Триаж — это три решения в момент первого касания обращения: насколько это критично, что это за обращение и кому оно идёт. На них уходит несколько минут, и от них зависит вся остальная жизнь заявки.
+## На входе: сначала критичность
 
-В первые месяцы на позиции лида я занимался триажем, не называя его так: открывал тикет, думал «это к Саше», перекладывал — а приоритет оставлял тот, что был при создании. То есть никакой. Через месяц очередь жила своей жизнью: тикеты на интеграцию висели рядом с просьбой поменять подпись в письме, а самое критичное всплывало не потому, что оно критичное, а потому, что клиент позвонил.
+{{Триаж | первичный разбор обращения: насколько оно срочное, о чём оно и кому его передать}} начинается с критичности. От неё зависят срок и место в очереди, поэтому ошибка здесь обходится дороже всего. Категорию можно уточнить позже, когда станет понятна причина.
 
-[«Карта сервиса и Точка А»](/ru/blog/lead/support-lead-service-map-baseline/) показывает маршруты. Триаж превращает их в управляемый поток. Тезис: триаж — единственный вход в сервис, и порядок решений в нём не произвольный. Сначала критичность, потом классификация.
-
-## Что происходит без триажа
-
-Без триажа поток управляется громкостью: кто громче написал, тот в очереди первый, кто умеет звонить напрямую — вне очереди.
-
-- **Всё срочное.** Приоритет ставит автор обращения, и в очереди одни «высокие», которые невозможно различить.
-- **Критичное тонет в общем потоке.** Инцидент, затрагивающий всех клиентов, лежит в одной куче с косметическими правками.
-- **Третья линия перегружена лишним.** Она получает всё подряд, включая вопросы с ответом в документации: разработка тонет в поддержке, поддержка ждёт разработку.
-- **Нет данных.** Нельзя ответить, сколько было инцидентов и где реально болит: категории пустые или «прочее».
-- **Лид снова диспетчер** — ровно та роль, от которой мы отказывались в статье [«Границы ответственности»](/ru/blog/lead/support-lead-boundaries/).
-
-<!-- вилка: пример недели без триажа — что именно происходило с очередью и чем это закончилось. -->
-
-Вместе это сервис, в котором нельзя ни планировать, ни обещать.
-
-## Сначала критичность, потом классификация
-
-**Критичность запускает таймер и ставит в очередь.** Время пошло с момента создания обращения. Если через час выясняется, что это авария, а не вопрос, тикет уже час стоит не в той очереди.
-
-**Классификация выбирает маршрут и питает аналитику.** Её можно уточнить: инженер, разобравшийся в проблеме, почти всегда уточняет категорию, и это нормально.
-
-Порядок объясняет цена ошибки. Ошибка в критичности стоит сорванного срока и потерянного клиента; ошибка в категории — строчки в отчёте, которую исправят при закрытии. Первым делается то, что дорого исправлять. К тому же критичность видна из текста обращения — сколько людей затронуто и есть ли обходной путь, — а категория требует понимания причины, которая при первом касании часто неизвестна.
-
-Три правила, которые я держу в голове при каждом первом касании:
-
-1. **Критичность ставится по влиянию, а не по тону.** Спокойное письмо может сообщать о полном отказе сервиса, письмо капсом — просить поменять логотип.
-2. **Повысить можно без разбора, понизить — только с объяснением.** Асимметрия защищает от оптимизма.
-3. **Пустая критичность — не «средняя по умолчанию».** Если значение не выбрано, триаж не завершён.
-
-## Матрица критичности и таймеры
-
-Основа решения — два измерения: влияние (сколько людей и функций затронуто, есть ли обходной путь) и срочность (растёт ли ущерб со временем). Такой способ назначения приоритета описан в ITIL 4 (набор практик управления ИТ-услугами), и он избавляет от спора о каждом случае заново.
-
-```mermaid
-flowchart TD
-    I["Обращение на входе"]:::neutral --> A{"Влияние высокое?"}:::neutral
-    A -->|"да"| U{"Есть обходной путь?"}:::neutral
-    A -->|"нет"| G{"Ущерб растёт со временем?"}:::neutral
-    U -->|"нет"| C["Критический: свой таймер и очередь"]:::neutral
-    U -->|"да"| H["Высокий: обходной путь есть"]:::neutral
-    G -->|"да"| M["Средний"]:::neutral
-    G -->|"нет"| L["Низкий"]:::neutral
-    C --> R["Маршрут и владелец назначены"]:::good
-    H --> R
-    M --> R
-    L --> R
-```
-
-Каждая ячейка получает таймеры:
-
-| Уровень | Что означает | Что фиксирует таймер |
+| Уровень | Когда ставить | Что обещаем |
 | --- | --- | --- |
-| Критический | Сервис не работает для многих, обходного пути нет | Первый ответ и момент эскалации в L3 |
-| Высокий | Затронуто много людей, но обходной путь существует | Первый ответ и срок решения |
-| Средний | Затронут один клиент или одна функция, ущерб умеренный | Первый ответ в рабочие часы |
-| Низкий | Вопрос или косметика, работа идёт по плану | Ответ в порядке очереди |
+| Критический | Сервис не работает у многих, обхода нет | Немедленный ответ и вызов третьей линии |
+| Высокий | Затронуты многие, но обход есть | Срок ответа и срок решения |
+| Средний | Не работает одна функция или у одного клиента | Ответ в рабочие часы |
+| Низкий | Вопрос или мелочь | Ответ в порядке очереди |
 
-Цифры в таймерах — предмет договорённости, а не творчества лида. «Первый ответ за 30 минут» на критическом уровне означает, что кто-то в это время обязан быть на месте, а {{L3 | третья линия поддержки}} обязана ответить по своей части за сопоставимое время. Таймер, который держится только на первой линии, — обещание, которое она не выполнит в одиночку.
+Смотрите на влияние. Спокойное письмо может сообщать о полном отказе, а письмо капсом просить поменять логотип. Повысить критичность может любой инженер, для понижения нужна причина в комментарии. Сроки согласуйте с третьей линией: одна первая линия их не удержит.
 
-<!-- вилка: своя матрица и таймеры по уровням, согласованные с L3. -->
+## В работе: три фильтра раз в неделю
 
-## Маршрутизация тикета
+Статус «в работе» выглядит одинаково за час до срока и через неделю после него. Поэтому раз в неделю прогоняйте очередь через три фильтра:
 
-После критичности и категории у обращения появляется владелец. Маршрут — это зона (линия, продукт, система), компетенция (у кого есть право и знание решить), ожидание (что и когда увидит клиент) и следующий шаг при срыве.
+- до срока осталось меньше четверти времени;
+- в заявке несколько дней нет ответа;
+- заявку открыли повторно.
 
-Маршрут фиксируется одной строкой в тикете: «зона — интеграция с порталом, что проверили — логи и доступы, ждём — ответ разработки, срок — по таймеру высокого уровня». Минута на входе снимает половину повторных вопросов внутри команды.
+По каждой найденной заявке нужно решение: успеваем, переносим срок или зовём на помощь. Если переносите, напишите клиенту раньше, чем срок истечёт. Скажите, что происходит, почему задержка, какой новый срок и нужно ли что-то от него.
 
-Триаж не решает, кто прав, он решает, кто первый. Если первая линия может закрыть тикет — закрывает; если нет — передаёт с пакетом, а не с текстом «посмотри». Без пакета тикет вернётся с вопросами.
+Две похожие заявки в фильтре за неделю указывают на общую причину. Проверьте триаж, потом загрузку команды.
 
-## Где триаж ломается
+## На передаче: пакет и владелец
 
-- **Пустая критичность.** Лечится запретом: тикет без критичности не считается принятым в работу.
-- **Возвраты между линиями.** Тикет сходил во вторую линию, вернулся, ушёл в третью — признак плохого маршрута или пустого пакета.
-- **Триажит самый свободный.** Обычно новичок, который не знает признаков аварии. А ошибка здесь стоит дороже всего.
-- **Триаж на одном человеке.** Пока решения принимает один инженер или тем более лид, поток останавливается вместе с его отпуском.
+Третья линия возвращает заявки, когда ей не хватает данных. Перед передачей соберите:
 
-Триаж не делает сервис быстрым сам по себе — он делает его предсказуемым: у каждого обращения есть приоритет, владелец и срок. Следующий вопрос — кто следит, чтобы сроки не истекали тихо. Об этом — [«Ни одного тихого нарушения SLA: еженедельный контроль очереди»](/ru/blog/lead/support-lead-no-silent-sla/).
+- что делал клиент, чего ждал и что получил;
+- что уже проверили и с каким результатом;
+- версию, окружение и шаги, чтобы повторить проблему;
+- что и к какому сроку обещано клиенту;
+- по какому признаку заявку можно закрыть;
+- кто отвечает за неё в поддержке.
+
+Догадки пишите отдельно и так их и называйте.
+
+С разработкой договоритесь о трёх сроках: когда она ответит, когда даст оценку и что будет, если откажется. Для начала возьмите фактическое время ответа за последний месяц и спросите, какое значение команда готова держать.
+
+Клиент остаётся за поддержкой. Он пишет тому же человеку и получает новости так же часто, как до передачи. Поставьте в заявке дату следующей проверки, и еженедельный фильтр её подхватит.
 
 <!-- lang:en -->
 
-## Introduction
+A ticket gets lost in three places: at intake, while it waits in progress, and when it moves to another team. A simple rule is enough for each.
 
-Triage is three decisions made at the first touch of a request: how critical it is, what kind of request it is, and who it goes to. They take a few minutes, and the rest of the ticket's life depends on them.
+## At intake: severity first
 
-In my first months as a lead I did triage without calling it that: open a ticket, think "this is for Sasha," pass it on — and leave the priority as it was at creation. That is, none. A month later the queue lived its own life: integration tickets sat next to a request to change an email signature, and the most critical thing surfaced not because it was critical but because the customer called.
+{{Triage | the first look at a request: how urgent it is, what it is about, and who should get it}} starts with severity. It sets the deadline and the place in the queue, so a mistake here costs the most. The category can be corrected later, once the cause is clear.
 
-["Service map and point A"](/en/blog/lead/support-lead-service-map-baseline/) shows the routes. Triage turns them into a managed flow. The thesis: triage is the single entry into the service, and the order of decisions inside it isn't arbitrary. Priority first, classification second.
-
-## What happens without triage
-
-Without triage the flow is managed by loudness: whoever wrote loudest is first in the queue, whoever can call directly is outside it.
-
-- **Everything is urgent.** The requester sets the priority, and the queue holds only "highs" that can't be told apart.
-- **The critical drowns in the general flow.** An incident affecting all customers sits in the same pile as cosmetic fixes.
-- **The third line is flooded with noise.** It gets everything, including questions answered in the documentation: development drowns in support, support waits for development.
-- **No data.** You can't say how many incidents there were or where it really hurts: categories are empty or "other."
-- **The lead is a dispatcher again** — exactly the role we walked away from in ["Ownership boundaries"](/en/blog/lead/support-lead-boundaries/).
-
-<!-- вилка: пример недели без триажа — что именно происходило с очередью и чем это закончилось. -->
-
-Together that's a service where you can neither plan nor promise.
-
-## Priority first, classification second
-
-**Priority starts the timer and places the ticket in a queue.** The clock runs from the moment the request is created. If an hour later it turns out to be an outage, not a question, the ticket has already sat in the wrong queue for an hour.
-
-**Classification picks the route and feeds the analytics.** It can be refined: an engineer who has understood the problem almost always refines the category, and that's fine.
-
-The cost of error explains the order. A priority mistake costs a missed deadline and a lost customer; a category mistake costs a line in a report, fixed at closure. What's expensive to fix comes first. Besides, priority is visible from the request text — how many people are affected and whether there's a workaround — while the category needs an understanding of the cause, often unknown at first touch.
-
-Three rules I keep in mind at every first touch:
-
-1. **Priority is set by impact, not tone.** A calm message may report a full outage; one in caps may ask to change a logo.
-2. **Raise freely, lower only with an explanation.** The asymmetry protects against optimizm.
-3. **Empty priority isn't "medium by default."** If no value is chosen, triage isn't finished.
-
-## The priority matrix and timers
-
-The decision rests on two dimensions: impact (how many people and functions are affected, whether there's a workaround) and urgency (whether damage grows with time). This way of assigning priority is described in ITIL 4 (a set of IT service management practices), and it spares you arguing each case anew.
-
-```mermaid
-flowchart TD
-    I["Request at entry"]:::neutral --> A{"Impact high?"}:::neutral
-    A -->|"yes"| U{"Is there a workaround?"}:::neutral
-    A -->|"no"| G{"Does damage grow with time?"}:::neutral
-    U -->|"no"| C["Critical: its own timer and queue"]:::neutral
-    U -->|"yes"| H["High: workaround exists"]:::neutral
-    G -->|"yes"| M["Medium"]:::neutral
-    G -->|"no"| L["Low"]:::neutral
-    C --> R["Route and owner assigned"]:::good
-    H --> R
-    M --> R
-    L --> R
-```
-
-Each cell gets timers:
-
-| Level | What it means | What the timer fixes |
+| Level | When to set it | What we promise |
 | --- | --- | --- |
-| Critical | The service is down for many, with no workaround | First reply and the moment of escalation to L3 |
-| High | Many people affected, but a workaround exists | First reply and resolution deadline |
-| Medium | One customer or one function affected, moderate damage | First reply within business hours |
-| Low | A question or cosmetics, work proceeds as planned | Reply in queue order |
+| Critical | The service is down for many and there is no workaround | An immediate response and a call to the third line |
+| High | Many are affected, but there is a workaround | A response time and a resolution time |
+| Medium | One function or one client is affected | A response during business hours |
+| Low | A question or something minor | A response in queue order |
 
-The numbers in the timers are a matter of agreement, not the lead's imagination. "First reply within 30 minutes" at the critical level means someone must be at their desk during that time, and {{L3 | third-line support}} must answer its part within a comparable window. A timer resting on the first line alone is a promise it can't keep by itself.
+Look at the impact. A calm email may report a full outage, while one in capitals asks to change a logo. Any engineer can raise the severity; lowering it takes a reason in a comment. Agree on the times with the third line: the first line can't hold them alone.
 
-<!-- вилка: своя матрица и таймеры по уровням, согласованные с L3. -->
+## In progress: three filters a week
 
-## Routing the ticket
+"In progress" looks the same an hour before the deadline and a week after it. So once a week, run the queue through three filters:
 
-After priority and category the request gets an owner. A route is a zone (line, product, system), a competence (who has the right and the knowledge to solve it), an expectation (what the customer sees and when) and the next step if the deadline slips.
+- less than a quarter of the time is left;
+- the ticket has had no reply for several days;
+- the ticket was reopened.
 
-The route is recorded as one line in the ticket: "zone — portal integration, checked — logs and access, waiting for — the developers' answer, deadline — per the high-level timer." A minute at entry removes half the repeat questions inside the team.
+Every ticket you find needs a decision: we'll make it, we move the deadline, or we ask for help. If you move it, write to the client before the deadline passes. Say what is happening, why there is a delay, what the new date is, and whether you need anything from them.
 
-Triage doesn't decide who's right; it decides who's first. If the first line can close the ticket, it does; if not, it hands it over with a package, not a "take a look." Without a package the ticket comes back with questions.
+Two similar tickets in the filter within a week point to a common cause. Check the triage first, then the team's workload.
 
-## Where triage breaks
+## At handover: a package and an owner
 
-- **Empty priority.** Cured by a ban: a ticket without priority doesn't count as accepted.
-- **Returns between lines.** The ticket went to the second line, came back, went to the third — a sign of a bad route or an empty package.
-- **Whoever is free does triage.** Usually a newcomer who doesn't know the signs of an outage. Yet a mistake here costs the most.
-- **Triage rests on one person.** While one engineer — let alone the lead — makes the calls, the flow stops when they go on vacation.
+The third line returns tickets when it lacks information. Before handing one over, collect:
 
-Triage doesn't make a service fast by itself — it makes it predictable: every request has a priority, an owner and a deadline. The next question is who watches that deadlines don't expire quietly. That's ["Not one silent SLA breach: weekly queue control"](/en/blog/lead/support-lead-no-silent-sla/).
+- what the client did, expected, and got;
+- what you have already checked, with the results;
+- the version, environment, and steps to reproduce the problem;
+- what the client has been promised and by when;
+- how you will know the ticket can be closed;
+- who is responsible for it in support.
+
+Write guesses separately and call them guesses.
+
+Agree on three things with development: when they respond, when they give an estimate, and what happens if they decline. To start, take the actual response time for the last month and ask what value the team is ready to keep.
+
+The client stays with support. They write to the same person and get news as often as before the handover. Put the next check date in the ticket, and the weekly filter will pick it up.
 
 <!-- lang:he -->
 
-## מבוא
+פנייה הולכת לאיבוד בשלושה מקומות: בכניסה, בזמן שהיא ממתינה בטיפול וכשהיא עוברת לצוות אחר. לכל אחד מהם מספיק כלל פשוט.
 
-מיון הוא שלוש החלטות ברגע המגע הראשון עם הפנייה: כמה זה דחוף, איזו פנייה זאת ולמי היא הולכת. הן לוקחות כמה דקות, וכל שאר חיי הפנייה תלויים בהן.
+## בכניסה: קודם חומרה
 
-בחודשים הראשונים בתפקיד מנהל תמיכה עסקתי במיון בלי לקרוא לזה כך: פתחתי פנייה, חשבתי "זה של סשה", העברתי — והשארתי את הדחיפות כפי שהייתה ביצירה. כלומר, אין. כעבור חודש התור חי חיים משל עצמו: פניות אינטגרציה תלו ליד בקשה להחליף חתימה במכתב, והדבר הקריטי צף לא מפני שהוא קריטי אלא מפני שהלקוח התקשר.
+{{מיון | בדיקה ראשונה של פנייה: כמה היא דחופה, במה מדובר ולמי להעביר אותה}} מתחיל בחומרה. היא קובעת את המועד ואת המקום בתור, ולכן טעות כאן היא היקרה ביותר. את הקטגוריה אפשר לתקן אחר כך, כשהסיבה מתבררת.
 
-["מפת השירות ונקודת המוצא"](/he/blog/lead/support-lead-service-map-baseline/) מראה את המסלולים. המיון הופך אותם לזרימה מנוהלת. הטענה: מיון הוא הכניסה היחידה לשירות, וסדר ההחלטות בתוכו אינו מקרי. קודם דחיפות, אחר כך סיווג.
-
-## מה קורה בלי מיון
-
-בלי מיון הזרימה מנוהלת ברמת הקול: מי שכתב בקול רם יותר ראשון בתור, מי שיודע להתקשר ישירות — מחוץ לתור.
-
-- **הכל דחוף.** את הדחיפות קובע מחבר הפנייה, ובתור יש רק פניות "גבוהות" שאי אפשר להבדיל ביניהן.
-- **הקריטי שוקע בזרימה הכללית.** תקלה שנוגעת בכל הלקוחות שוכבת באותה ערימה עם תיקוני קוסמטיקה.
-- **הקו השלישי מוצף בדברים מיותרים.** הוא מקבל הכל, כולל שאלות שהתשובה עליהן בתיעוד: הפיתוח טובע בתמיכה, והתמיכה ממתינה לפיתוח.
-- **אין נתונים.** אי אפשר לומר כמה תקלות היו ואיפה באמת כואב: הקטגוריות ריקות או "אחר".
-- **מנהל התמיכה שוב מנתב** — בדיוק התפקיד שממנו פרשנו במאמר ["גבולות אחריות"](/he/blog/lead/support-lead-boundaries/).
-
-<!-- вилка: пример недели без триажа — что именно происходило с очередью и чем это закончилось. -->
-
-יחד זה שירות שאי אפשר לתכנן בו ואי אפשר להבטיח בו.
-
-## קודם דחיפות, אחר כך סיווג
-
-**הדחיפות מפעילה את הטיימר וקובעת תור.** הזמן רץ מרגע יצירת הפנייה. אם אחרי שעה מתברר שזו תקלה ולא שאלה, הפנייה כבר שעה בתור הלא נכון.
-
-**הסיווג בוחר מסלול ומזין את האנליטיקה.** אפשר לדייק אותו: מוקדן שהבין את הבעיה כמעט תמיד מדייק את הקטגוריה, וזה בסדר.
-
-את הסדר מסביר מחיר הטעות. טעות בדחיפות עולה במועד שהוחמץ ובלקוח שאבד; טעות בקטגוריה — בשורה בדוח שמתקנים בסגירה. קודם עושים את מה שיקר לתקן. חוץ מזה, הדחיפות נראית מטקסט הפנייה — כמה אנשים נפגעו והאם יש מעקף — ואילו הקטגוריה דורשת להבין את הסיבה, שבמגע הראשון לרוב לא ידועה.
-
-שלושה כללים שאני זוכר בכל מגע ראשון:
-
-1. **דחיפות נקבעת לפי השפעה, לא לפי טון.** הודעה רגועה יכולה לדווח על השבתה מלאה, והודעה באותיות צועקות — לבקש להחליף לוגו.
-2. **להעלות אפשר בלי בירור, להוריד — רק עם הסבר.** האסימטריה מגינה מאופטימיות.
-3. **דחיפות ריקה אינה "בינונית כברירת מחדל".** אם לא נבחר ערך, המיון לא הסתיים.
-
-## מטריצת הדחיפות והטיימרים
-
-ההחלטה נשענת על שני ממדים: השפעה (כמה אנשים ופונקציות נפגעו, האם יש מעקף) ודחיפות (האם הנזק גדל עם הזמן). השיטה הזאת לקביעת עדיפות מתוארת ב-ITIL 4 (אוסף פרקטיקות לניהול שירותי IT), והיא חוסכת ויכוח על כל מקרה מחדש.
-
-```mermaid
-flowchart TD
-    I["פנייה בכניסה"]:::neutral --> A{"ההשפעה גבוהה?"}:::neutral
-    A -->|"כן"| U{"יש מעקף?"}:::neutral
-    A -->|"לא"| G{"הנזק גדל עם הזמן?"}:::neutral
-    U -->|"לא"| C["קריטי: טיימר ותור משל עצמו"]:::neutral
-    U -->|"כן"| H["גבוה: יש מעקף"]:::neutral
-    G -->|"כן"| M["בינוני"]:::neutral
-    G -->|"לא"| L["נמוך"]:::neutral
-    C --> R["המסלול והבעלים נקבעו"]:::good
-    H --> R
-    M --> R
-    L --> R
-```
-
-כל תא מקבל טיימרים:
-
-| רמה | מה היא אומרת | מה הטיימר קובע |
+| רמה | מתי קובעים | מה מבטיחים |
 | --- | --- | --- |
-| קריטי | השירות לא עובד לרבים, אין מעקף | תגובה ראשונה ורגע ההסלמה ל-L3 |
-| גבוה | נפגעו רבים, אבל קיים מעקף | תגובה ראשונה ומועד פתרון |
-| בינוני | נפגע לקוח אחד או פונקציה אחת, נזק מתון | תגובה ראשונה בשעות העבודה |
-| נמוך | שאלה או קוסמטיקה, העבודה לפי התוכנית | תגובה לפי סדר התור |
+| קריטית | השירות לא עובד אצל רבים ואין מעקף | תגובה מיידית והזעקת הקו השלישי |
+| גבוהה | רבים מושפעים, אבל יש מעקף | זמן תגובה וזמן פתרון |
+| בינונית | פונקציה אחת או לקוח אחד מושפעים | תגובה בשעות העבודה |
+| נמוכה | שאלה או דבר קטן | תגובה לפי התור |
 
-המספרים בטיימרים הם עניין של הסכמה, לא של יצירתיות של מנהל התמיכה. "תגובה ראשונה בתוך 30 דקות" ברמה קריטית אומר שמישהו חייב להיות במקום בזמן הזה, ו-{{L3 | קו תמיכה שלישי}} חייב לענות על חלקו בזמן דומה. טיימר שנשען רק על הקו הראשון הוא הבטחה שהקו הראשון לא יקיים לבדו.
+הסתכלו על ההשפעה. מייל רגוע יכול לדווח על השבתה מלאה, ומייל נסער יכול לבקש להחליף לוגו. כל מהנדס רשאי להעלות חומרה; כדי להוריד צריך לכתוב סיבה בהערה. תאמו את הזמנים עם הקו השלישי: הקו הראשון לא יעמוד בהם לבדו.
 
-<!-- вилка: своя матрица и таймеры по уровням, согласованные с L3. -->
+## בטיפול: שלושה מסננים בשבוע
 
-## ניתוב הפנייה
+הסטטוס «בטיפול» נראה אותו דבר שעה לפני המועד ושבוע אחריו. לכן פעם בשבוע העבירו את התור דרך שלושה מסננים:
 
-אחרי הדחיפות והקטגוריה לפנייה יש בעלים. מסלול הוא אזור (קו, מוצר, מערכת), יכולת (למי יש סמכות וידע לפתור), ציפייה (מה הלקוח יראה ומתי) והצעד הבא אם המועד מוחמץ.
+- נשאר פחות מרבע מהזמן;
+- אין תשובה בפנייה כבר כמה ימים;
+- הפנייה נפתחה מחדש.
 
-המסלול נרשם בשורה אחת בפנייה: "אזור — אינטגרציה עם הפורטל, מה נבדק — לוגים והרשאות, ממתינים ל — תשובת הפיתוח, מועד — לפי טיימר של רמה גבוהה". דקה בכניסה חוסכת חצי מהשאלות החוזרות בתוך הצוות.
+לכל פנייה שנמצאה צריך החלטה: מספיקים, דוחים את המועד או מבקשים עזרה. אם דוחים, כתבו ללקוח לפני שהמועד עובר. אמרו מה קורה, למה יש עיכוב, מה המועד החדש ואם צריך ממנו משהו.
 
-המיון לא מכריע מי צודק, הוא מכריע מי ראשון. אם הקו הראשון יכול לסגור את הפנייה — הוא סוגר; אם לא — מעביר עם חבילה, לא עם "תסתכל". בלי חבילה הפנייה תחזור עם שאלות.
+שתי פניות דומות במסנן באותו שבוע מצביעות על סיבה משותפת. בדקו את המיון, ואחר כך את העומס על הצוות.
 
-## איפה המיון נשבר
+## בהעברה: חבילה ואחראי
 
-- **דחיפות ריקה.** מטפלים באיסור: פנייה בלי דחיפות לא נחשבת כהתקבלה לעבודה.
-- **חזרות בין קווים.** הפנייה הלכה לקו השני, חזרה, הלכה לשלישי — סימן למסלול גרוע או לחבילה ריקה.
-- **ממיין מי שפנוי.** בדרך כלל עובד חדש שלא מכיר סימני תקלה. ודווקא כאן טעות עולה הכי ביוקר.
-- **המיון תלוי באדם אחד.** כל עוד מוקדן אחד, ובוודאי מנהל התמיכה, מקבל את ההחלטות, הזרימה נעצרת יחד עם החופשה שלו.
+הקו השלישי מחזיר פניות כשחסר לו מידע. לפני ההעברה אספו:
 
-המיון לא עושה את השירות למהיר בעצמו — הוא עושה אותו לצפוי: לכל פנייה יש עדיפות, בעלים ומועד. השאלה הבאה היא מי עוקב שהמועדים לא יפוגו בשקט. על כך במאמר ["בלי הפרת SLA שקטה: בקרת תור שבועית"](/he/blog/lead/support-lead-no-silent-sla/).
+- מה הלקוח עשה, למה ציפה ומה קיבל;
+- מה כבר בדקתם ומה הייתה התוצאה;
+- גרסה, סביבה וצעדים לשחזור הבעיה;
+- מה הובטח ללקוח ועד מתי;
+- לפי איזה סימן אפשר לסגור את הפנייה;
+- מי אחראי עליה בתמיכה.
+
+השערות כתבו בנפרד וקראו להן השערות.
+
+סכמו עם הפיתוח שלושה דברים: מתי הם מגיבים, מתי הם נותנים הערכה ומה קורה אם הם מסרבים. להתחלה קחו את זמן התגובה בפועל בחודש האחרון ושאלו באיזה ערך הצוות מוכן לעמוד.
+
+הלקוח נשאר אצל התמיכה. הוא כותב לאותו אדם ומקבל עדכונים באותה תדירות כמו לפני ההעברה. רשמו בפנייה את מועד הבדיקה הבאה, והמסנן השבועי יתפוס אותה.

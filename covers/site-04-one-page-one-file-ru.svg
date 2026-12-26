@@ -2,16 +2,15 @@
   <rect width="1200" height="630" fill="#0f1115"/>
 
   <text x="96" y="92" text-anchor="start" font-family="Inter" font-size="24" font-weight="700" letter-spacing="4" fill="#61afef">ИНЖЕНЕР</text>
-  <text x="1104" y="92" text-anchor="end" font-family="Inter" font-size="24" font-weight="400" fill="#9aa1ad">24 января 2027 г.</text>
+  <text x="1104" y="92" text-anchor="end" font-family="Inter" font-size="24" font-weight="400" fill="#9aa1ad">26 января 2027 г.</text>
   <rect x="96" y="112" width="72" height="6" rx="3" fill="#98c379"/>
 
-  <text x="96" y="208" text-anchor="start" font-family="Inter" font-size="62" font-weight="800" fill="#d7dbe2">Одна страница — один файл:</text>
-  <text x="96" y="276" text-anchor="start" font-family="Inter" font-size="62" font-weight="800" fill="#d7dbe2">как инфраструктура</text>
-  <text x="96" y="344" text-anchor="start" font-family="Inter" font-size="62" font-weight="800" fill="#d7dbe2">выбрала модель контента</text>
-  <rect x="96.0" y="410" width="148.8" height="52" rx="26" fill="rgba(97, 175, 239, 0.14)"/>
-  <text x="170.4" y="445" text-anchor="middle" font-family="Inter" font-size="26" font-weight="600" fill="#8ecbff">Eleventy</text>
-  <rect x="258.8" y="410" width="253.6" height="52" rx="26" fill="rgba(97, 175, 239, 0.14)"/>
-  <text x="385.6" y="445" text-anchor="middle" font-family="Inter" font-size="26" font-weight="600" fill="#8ecbff">Автоматизация</text>
+  <text x="96" y="208" text-anchor="start" font-family="Inter" font-size="66" font-weight="800" fill="#d7dbe2">Одна страница, один</text>
+  <text x="96" y="281" text-anchor="start" font-family="Inter" font-size="66" font-weight="800" fill="#d7dbe2">файл, три языка</text>
+  <rect x="96.0" y="347" width="148.8" height="52" rx="26" fill="rgba(97, 175, 239, 0.14)"/>
+  <text x="170.4" y="382" text-anchor="middle" font-family="Inter" font-size="26" font-weight="600" fill="#8ecbff">Eleventy</text>
+  <rect x="258.8" y="347" width="253.6" height="52" rx="26" fill="rgba(97, 175, 239, 0.14)"/>
+  <text x="385.6" y="382" text-anchor="middle" font-family="Inter" font-size="26" font-weight="600" fill="#8ecbff">Автоматизация</text>
 
   <text x="96" y="556" text-anchor="start" font-family="Inter" font-size="24" font-weight="700" fill="#61afef">zyatnin.me</text>
   <text x="96" y="588" text-anchor="start" font-family="Inter" font-size="22" font-weight="400" fill="#9aa1ad">/ru/blog/dev/site-04-one-page-one-file/</text>
