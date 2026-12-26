@@ -2,272 +2,198 @@
 slug: support-lead-baseline-first
 view: leader
 date: 2026-11-10
+updated: 2026-12-26
 tags: [process, kpi, support-management]
 series: support-strategy
-part: 3
+part: 2
 translations:
   ru:
-    title: "Baseline раньше целей: почему годовые планы проваливаются на старте"
-    excerpt: "Цель без измеренной точки А — гипотеза, выдающая себя за план. Сначала baseline из трекера, потом калибровка целей с руководством."
+    title: "Сначала измерить: точка А и метрики, по которым действуют"
+    excerpt: "Первый месяц лида поддержки: пройти путь клиента, выгрузить шесть показателей, поставить цель от факта и оставить три метрики с понятным действием."
   en:
-    title: "Baseline before goals: why annual plans collapse at the start"
-    excerpt: "A goal without a measured point A is a hypothesis posing as a plan. Take the baseline from the tracker first, then calibrate goals with management."
+    title: "Measure first: a baseline and metrics you act on"
+    excerpt: "A support lead's first month: walk the client's path, export six indicators, set a goal based on facts, and keep three metrics that each have a clear action."
   he:
-    title: "בסיס לפני מטרות: למה תוכניות שנתיות קורסות כבר בהתחלה"
-    excerpt: "מטרה בלי נקודת מוצא מדודה היא השערה שמתיימרת להיות תוכנית. קודם בסיס מהמערכת, אחר כך כיול המטרות עם ההנהלה."
+    title: "קודם מודדים: נקודת מוצא ומדדים שפועלים לפיהם"
+    excerpt: "החודש הראשון של מנהל תמיכה: לעבור את מסלול הלקוח, לייצא שישה מדדים, לקבוע יעד לפי עובדות ולהשאיר שלושה מדדים עם פעולה ברורה."
 ---
 
 <!-- lang:ru -->
 
-## Введение
+Цель «сократить время решения вдвое» нельзя проверить, если никто не знает, сколько оно занимает сейчас. Поэтому первый месяц в роли лида поддержки я бы потратил на замер, а о целях говорил на втором.
 
-В первый рабочий день на позиции лида поддержки у меня было два документа: список ожиданий от руководства и уверенность, что я знаю, как их выполнить. Через месяц выяснилось, что половина ожиданий измерялась не тем, чем я думал, а вторая половина не измерялась никак. Цифры, которые я называл на планёрках, были суммой чужих впечатлений.
+## Пройдите путь клиента
 
-[«Границы ответственности»](/ru/blog/lead/support-lead-boundaries/) освобождают время лида от чужих решений. Эта статья — о том, на что его потратить в первые недели. Тезис простой и неприятный: цель, поставленная до измерения, — это гипотеза, которая выдаёт себя за план.
+Напишите в свою поддержку по каждому каналу: почтой, через портал, в чат, по телефону. Запишите, что произошло:
 
-## Цели в день старта — типовая ошибка
+- какие данные потребовали, чтобы принять обращение;
+- пришёл ли номер заявки;
+- виден ли клиенту статус;
+- кого ждёт заявка, если клиент не ответил на уточняющий вопрос;
+- где путь обрывается.
 
-Цели обычно приходят готовыми: из ожиданий руководителя, описания вакансии, прошлогоднего плана. «Первый ответ в течение 30 минут», «сократить время решения вдвое» — звучит как постановка задачи, а по сути пожелание. Такие цели не переживают первый месяц:
+Получится страница с каналами, передачами между людьми и тупиками. По ней видно, какие маршруты мерить отдельно. Заодно найдутся обращения, которых нет в трекере: вопросы в общем чате и звонки на личный номер.
 
-- **У них нет начала.** «Сократить вдвое» не содержит числа «от». Через квартал не с чем сравнивать.
-- **Они описывают не тот объект.** Среднее время решения включает заявки, которые месяцами ждут ответа клиента. Метрика двигается, когда клиент соизволил ответить, а не когда работает команда.
-- **Измеритель подбирается задним числом.** Сначала цель, потом метрика, которая её «подтвердит». Так появляются отчёты, где всё хорошо.
+## Выгрузите шесть показателей
 
-В годовом плане, по которому я работаю, это названо первой типовой ошибкой лида. Измерять страшно — факт может оказаться хуже ожиданий, — поэтому цель ставится первой: она создаёт ощущение контроля. Мнимое.
+| Показатель | Что считать |
+| --- | --- |
+| Поток | Заявки в неделю: инциденты, вопросы, запросы на изменение |
+| Первый ответ | От создания заявки до первого ответа по существу |
+| Решение | От создания до закрытия, время в работе и время ожидания отдельно |
+| Возвраты | Доля заявок, открытых повторно |
+| Эскалации | Доля заявок, ушедших на вторую и третью линию |
+| Возраст очереди | Сколько заявок открыто дольше норматива |
 
-```mermaid
-flowchart TD
-    Q{"На чём стоит цель?"}:::neutral
-    Q -->|"на ожиданиях"| A["Гипотеза, выданная за план"]:::bad
-    A --> M["Метрика подбирается под ответ"]:::bad
-    M --> Z["Через квартал непонятно, стало ли лучше"]:::bad
-    Q -->|"на измеренной точке А"| B["Цель с базой, сроком и владельцем"]:::good
-    B --> C["Видно узкое место и первый шаг"]:::good
-```
+До выгрузки договоритесь об определениях. Автоответ считается первым ответом? Заявку закрывает инженер или клиент? Запишите ответы рядом с таблицей, иначе через квартал цифры не с чем будет сравнить.
 
-## Что меняет точка А
+Берите один источник и один период. Рядом со средним ставьте девяностый процентиль: время, в которое укладываются девять заявок из десяти. Среднее может выглядеть прилично, пока десятая часть клиентов ждёт неделями.
 
-{{Baseline | в русской практике — базовая линия, точка А}} — измеренное состояние сервиса на входе: сколько заявок приходит, какого рода, сколько времени до первого ответа и до решения, где поток стоит. Не ощущение «вроде справляемся», а счёт по событиям из трекера.
+## Поставьте цель от факта
 
-Цель «первый ответ за 30 минут» при факте «первый ответ через три дня» — это не цель, а другой сервис с другим штатом. Между фактом и целью лежит не мотивация, а работа: триаж первого касания, дежурства, регламент эскалаций.
+Годовые цели редко уживаются с рутиной. Поэтому начните с дорожной карты компании: куда она идёт в этом году и что для этого нужно от поддержки. Цели команды и план развития каждого инженера берите оттуда. Сотрудник не может развиваться в отрыве от того, куда движется компания. Если такой карты нет, первым делом спросите о ней руководителя.
 
-Baseline даёт три вещи важнее самой цифры:
+У цели четыре части: сколько сейчас, сколько должно стать, к какому сроку и кто отвечает. Условный пример: первый ответ сейчас занимает три дня, к концу второго квартала должен занимать восемь рабочих часов, отвечает лид.
 
-1. **Масштаб.** Он почти всегда отличается от того, что кажется: часть потока — не инциденты, а вопросы и запросы на изменение.
-2. **Узкое место.** Гипотез обычно пять, факт называет одну — и это экономит квартал.
-3. **Проверяемость.** Не «ускорить реакцию», а «первый ответ с трёх дней до восьми часов к концу второго квартала». Такую цель можно проверить, оспорить и разбить на шаги.
+К руководителю идите с четырьмя пунктами: что показал замер, где узкое место, какие цели предлагаете, какой ресурс нужен. Если цель недостижима с нынешней командой, назовите условие: «к июню выйдем на восемь часов, если появится второй дежурный». Договорённость и дату пересмотра запишите.
 
-## Baseline из трекера за первый месяц
+## Оставьте три метрики
 
-Первый месяц — единственное время, когда у вас есть право не знать цифр. Поэтому выгрузка делается сразу и целиком, даже если разбирать её вы будете постепенно.
+Для ежедневной работы шесть показателей многовато. Я бы начал с трёх: время первого ответа, доля возвратов, доля заявок, решённых по базе знаний. Первая показывает скорость, вторая не даёт гнать её за счёт качества, третья говорит, накапливает ли команда опыт.
 
-| Показатель | Что показывает | Зачем в точке А |
-| --- | --- | --- |
-| Объём и структура потока | Заявок в неделю по категориям: инцидент, вопрос, запрос на изменение | Масштаб и правильная очередь |
-| Время первого ответа | От создания заявки до первого содержательного ответа | Дисциплина реакции, а не занятость |
-| Время до решения | От создания до закрытия — с разделением на время в работе и время в ожидании | Работа команды отдельно от ожидания клиента |
-| Реопены и возвраты | Доля заявок, открытых повторно | Качество решения, а не скорость закрытия |
-| Доля эскалаций | Передачи в L2 и L3 | Где ломается маршрут и не хватает компетенций |
-| Возраст бэклога | Заявки, висящие дольше норматива | Тихие нарушения, которых не видно в отчётах |
-| Нагрузка по инженерам | Распределение заявок и времени | Мощность и одноточечные риски |
+На каждую заведите короткий паспорт. Вот пример для возвратов, порог в нём условный:
 
-Правила, без которых выгрузка превращается в набор несопоставимых чисел:
+| Поле | Значение |
+| --- | --- |
+| Формула | Заявки, открытые повторно за 14 дней, делённые на все закрытые за тот же период |
+| Источник | История статусов в трекере |
+| Владелец | Лид поддержки |
+| Порог | Выше 10 % две недели подряд |
+| Действие | Прочитать десять последних возвратов и найти общую причину |
+| Чего не показывает | Клиентов, которые не вернулись и ушли молча |
 
-- **Один период, один источник.** Данные из чата, почты и памяти в baseline не входят.
-- **Определения записаны.** «Первый ответ» — шаблонное подтверждение или содержательный ответ? Пока это не зафиксировано, цифру можно трактовать как угодно.
-- **Считаем по событиям, а не по текущим статусам**, и разделяем время в работе и в ожидании.
-- **Никаких ручных правок.** Одна цифра, «поправленная, чтобы не выглядело так плохо», — и baseline перестаёт быть аргументом.
+Главное поле здесь «Действие». Если вы не можете его заполнить, метрику пока не заводите. Через месяц проверьте, приняли ли вы по этим цифрам хотя бы одно решение. Если нет, меняйте порог или владельца.
 
-Отдельно стоит учесть то, чего в трекере нет: ручные операции, переключение между системами, разбор инцидентов в чате. Именно это объясняет, почему инженер «занят, но заявки не закрываются».
+## Что должно быть на руках через два месяца
 
-## Калибровка с руководством
-
-Второй месяц — время разговора, и его лучше готовить как защиту проекта. Схема — четыре шага:
-
-1. **Факт.** Точка А без прикрас и оправданий.
-2. **Узкое место.** Одна-две причины, подтверждённые данными.
-3. **Вектор.** Что изменится после конкретных шагов и какие цели это даёт на год.
-4. **Запрос.** Если нужен ресурс — человек, инструмент, решение руководства, — он называется прямо и в том же разговоре.
-
-Правила, которые я вывел из собственных ошибок:
-
-- **Приходить с выгрузкой, а не с настроением.** «Команда перегружена» обсуждается, «в очереди висят заявки старше норматива, вот они» — решается.
-- **У каждой цели четыре атрибута:** «от», «до», срок и владелец. Цель, требующая ресурса, содержит запрос ресурса.
-- **Промежуточные вехи вместо годовых обещаний.** «К концу первого квартала — первый ответ в течение дня, к концу второго — восемь часов».
-- **Договорённость фиксируется письменно, с датой пересмотра.**
-
-Если руководитель настаивает на цели, недостижимой при текущем ресурсе, спорить с формулировкой бесполезно. Работает другое: согласиться с направлением и разложить его на вехи с условиями — «к такой-то дате выходим на такую-то цифру при таком-то ресурсе; без ресурса веха сдвигается». Цель остаётся амбициозной, а вы — не человеком, который обещал и не сделал.
-
-## Итог первых двух месяцев
-
-Старт удался, если выгрузка обновляется по одному правилу и у каждого показателя записано определение, узкое место подтверждено данными, а не авторитетом, и цели года имеют числа «от» и «до», срок и владельца. Точка А — способ перестать спорить о том, что происходит, и начать спорить о том, что делать. Следующий шаг — [дорожная карта на двенадцать месяцев](/ru/blog/lead/support-lead-year-roadmap/).
+Страница с путём клиента, таблица из шести показателей с определениями, цели с числами и три паспорта. Этого хватит, чтобы выбрать, чем заниматься в первом квартале.
 
 <!-- lang:en -->
 
-## Introduction
+You can't check the goal "cut resolution time in half" if nobody knows what it is now. So I would spend the first month as a support lead measuring, and talk about goals in the second.
 
-On my first day as a support lead I had two documents: a list of management's expectations and the confidence that I knew how to meet them. A month later it turned out that half of the expectations were measured by something other than I thought, and the other half weren't measured at all. The numbers I quoted at stand-ups weren't the state of the service but a sum of other people's impressions.
+## Walk the client's path
 
-["Ownership boundaries"](/en/blog/lead/support-lead-boundaries/) frees the lead's time from other people's decisions. This article is about what to spend it on in the first weeks. The thesis is simple and uncomfortable: a goal set before measurement is a hypothesis posing as a plan.
+Write to your own support through every channel: email, the portal, chat, phone. Note what happened:
 
-## Goals on day one are the standard mistake
+- what information was required to accept the request;
+- whether a ticket number arrived;
+- whether the client can see the status;
+- whom the ticket waits for if the client doesn't answer a clarifying question;
+- where the path breaks off.
 
-Goals usually arrive ready-made: from the manager's expectations, the job description, last year's plan. "First response within 30 minutes," "halve resolution time" — it sounds like a task statement, but it's a wish. Such goals don't survive the first month:
+You get a page with channels, handovers between people, and dead ends. It shows which routes to measure separately. You will also find requests that aren't in the tracker: questions in a shared chat and calls to a personal number.
 
-- **They have no starting point.** "Halve" contains no "from" number. A quarter later there's nothing to compare with.
-- **They describe the wrong object.** Average resolution time includes tickets that wait months for the client's reply. The metric moves when the client deigns to answer, not when the team works.
-- **The measure is picked after the fact.** First the goal, then a metric that "confirms" it. That's how reports where everything is fine appear.
+## Export six indicators
 
-The annual plan I work by calls this the lead's first standard mistake. Measuring is scary — the facts may be worse than expected — so the goal comes first: it creates a sense of control. An illusory one.
+| Indicator | What to count |
+| --- | --- |
+| Flow | Tickets per week: incidents, questions, change requests |
+| First response | From ticket creation to the first meaningful answer |
+| Resolution | From creation to closing, with working time and waiting time separate |
+| Reopens | The share of tickets that were reopened |
+| Escalations | The share of tickets that went to the second and third lines |
+| Queue age | How many tickets have been open longer than the target |
 
-```mermaid
-flowchart TD
-    Q{"What does the goal stand on?"}:::neutral
-    Q -->|"expectations"| A["A hypothesis posing as a plan"]:::bad
-    A --> M["The metric is chosen to match the answer"]:::bad
-    M --> Z["A quarter later nobody knows if it got better"]:::bad
-    Q -->|"a measured point A"| B["A goal with a baseline, a deadline and an owner"]:::good
-    B --> C["The bottleneck and the first step are visible"]:::good
-```
+Agree on definitions before exporting. Does an auto-reply count as a first response? Who closes the ticket, the engineer or the client? Write the answers next to the table, or in a quarter there will be nothing to compare the numbers with.
 
-## What point A changes
+Use one source and one period. Next to the average, put the 90th percentile: the time nine tickets out of ten fit into. The average can look decent while a tenth of your clients wait for weeks.
 
-The baseline is the measured state of the service at the start: how many tickets arrive, of what kind, how long to first response and to resolution, where the flow stalls. Not a feeling of "we seem to cope," but a count of events from the tracker.
+## Set a goal based on facts
 
-A goal of "first response in 30 minutes" against a fact of "first response in three days" isn't a goal — it's a different service with different staffing. Between fact and goal lies not motivation but work: first-touch triage, on-call duty, an escalation process.
+Yearly goals rarely get along with routine. So start with the company roadmap: where the company is going this year and what it needs from support. Take the team's goals and each engineer's development plan from there. An employee can't develop apart from where the company is moving. If there is no roadmap, ask your manager about it first.
 
-The baseline gives three things more important than the number itself:
+A goal has four parts: the current value, the target, the deadline, and who is responsible. An illustrative example: first response now takes three days, by the end of the second quarter it should take eight business hours, the lead is responsible.
 
-1. **Scale.** It almost always differs from how it seems: part of the flow isn't incidents but questions and change requests.
-2. **The bottleneck.** There are usually five hypotheses; the facts name one — and that saves a quarter.
-3. **Verifiability.** Not "speed up response," but "first response from three days to eight hours by the end of Q2." Such a goal can be checked, challenged and broken into steps.
+Go to your manager with four points: what the measurement showed, where the bottleneck is, what goals you propose, what resources you need. If the goal can't be reached with the current team, name the condition: "we'll get to eight hours by June if we have a second person on duty." Write down the agreement and the review date.
 
-## A baseline from the tracker in the first month
+## Keep three metrics
 
-The first month is the only time you have the right not to know the numbers. So the export is done at once and in full, even if you analyze it gradually.
+Six indicators are too many for daily work. I would start with three: first response time, the share of reopened tickets, and the share of tickets solved from the knowledge base. The first shows speed, the second keeps you from gaining it at the expense of quality, and the third tells you whether the team is accumulating experience.
 
-| Indicator | What it shows | Why it belongs in point A |
-| --- | --- | --- |
-| Volume and structure of the flow | Tickets per week by category: incident, question, change request | Scale and the right queue |
-| Time to first response | From ticket creation to the first substantive answer | Response discipline rather than busyness |
-| Time to resolution | From creation to closure — split into time in work and time waiting | The team's work separately from the client's waiting |
-| Reopens and returns | Share of tickets opened again | Quality of the resolution rather than speed of closing |
-| Escalation rate | Handovers to L2 and L3 | Where the route breaks and competences are missing |
-| Backlog age | Tickets pending longer than the norm | Silent breaches invisible in reports |
-| Load per engineer | Distribution of tickets and time | Capacity and single points of failure |
+Write a short passport for each. Here is one for reopens; the threshold is illustrative:
 
-Rules without which the export becomes a set of incomparable numbers:
+| Field | Value |
+| --- | --- |
+| Formula | Tickets reopened within 14 days divided by all tickets closed in the same period |
+| Source | Status history in the tracker |
+| Owner | Support lead |
+| Threshold | Above 10% two weeks in a row |
+| Action | Read the last ten reopened tickets and find a common cause |
+| What it doesn't show | Clients who didn't come back and left silently |
 
-- **One period, one source.** Data from chat, email and memory don't go into the baseline.
-- **Definitions are written down.** Is "first response" a template acknowledgement or a substantive answer? Until that's fixed, the number can be read any way you like.
-- **Count by events, not current statuses**, and separate time in work from time waiting.
-- **No manual corrections.** One number "adjusted so it doesn't look so bad" — and the baseline stops being an argument.
+The main field here is "Action." If you can't fill it in, don't introduce the metric yet. After a month, check whether you made at least one decision based on these numbers. If not, change the threshold or the owner.
 
-Separately, account for what the tracker doesn't hold: manual operations, switching between systems, incident analysis in chat. That's what explains why an engineer is "busy, but tickets don't close."
+## What you should have after two months
 
-## Calibration with management
-
-The second month is the time for the conversation, and it's best prepared like a project defense. The outline is four steps:
-
-1. **Fact.** Point A without embellishment or excuses.
-2. **Bottleneck.** One or two causes backed by data.
-3. **Direction.** What changes after concrete steps and what annual goals that gives.
-4. **Request.** If a resource is needed — a person, a tool, a management decision — it's named directly, in the same conversation.
-
-Rules I drew from my own mistakes:
-
-- **Come with the export, not a mood.** "The team is overloaded" gets debated; "here are the tickets older than the norm sitting in the queue" gets decided.
-- **Every goal has four attributes:** from, to, deadline and owner. A goal that needs a resource includes the resource request.
-- **Milestones instead of annual promises.** "By the end of Q1 — first response within a day, by the end of Q2 — eight hours."
-- **The agreement is written down, with a review date.**
-
-If a manager insists on a goal unreachable with the current resources, arguing with the wording is useless. What works is agreeing with the direction and breaking it into milestones with conditions: "by this date we reach this number with this resource; without the resource the milestone moves." The goal stays ambitious, and you aren't the person who promised and didn't deliver.
-
-## The outcome of the first two months
-
-The start succeeded if the export is updated by one rule and every indicator has a written definition, the bottleneck is backed by data rather than authority, and the year's goals have from and to numbers, a deadline and an owner. Point A is a way to stop arguing about what is happening and start arguing about what to do. The next step is a [twelve-month roadmap](/en/blog/lead/support-lead-year-roadmap/).
+A page with the client's path, a table of six indicators with definitions, goals with numbers, and three passports. That is enough to choose what to work on in the first quarter.
 
 <!-- lang:he -->
 
-## מבוא
+אי אפשר לבדוק את היעד «לקצר את זמן הפתרון בחצי» אם אף אחד לא יודע כמה הוא היום. לכן את החודש הראשון בתפקיד מנהל תמיכה הייתי מקדיש למדידה, ועל יעדים הייתי מדבר בשני.
 
-ביום העבודה הראשון שלי כמנהל תמיכה היו לי שני מסמכים: רשימת הציפיות של ההנהלה, והביטחון שאני יודע איך למלא אותן. כעבור חודש התברר שחצי מהציפיות נמדדו במשהו אחר ממה שחשבתי, והחצי השני לא נמדד בכלל. המספרים שציטטתי בישיבות היו סכום של רשמים של אחרים.
+## עברו את מסלול הלקוח
 
-["גבולות אחריות"](/he/blog/lead/support-lead-boundaries/) משחררים את הזמן של מנהל התמיכה מהחלטות של אחרים. המאמר הזה עוסק במה לעשות איתו בשבועות הראשונים. הטענה פשוטה ולא נוחה: מטרה שנקבעה לפני המדידה היא השערה שמתיימרת להיות תוכנית.
+כתבו לתמיכה שלכם בכל ערוץ: במייל, בפורטל, בצ'אט, בטלפון. רשמו מה קרה:
 
-## מטרות ביום הראשון — הטעות השגרתית
+- אילו פרטים נדרשו כדי לקבל את הפנייה;
+- האם הגיע מספר פנייה;
+- האם הלקוח רואה סטטוס;
+- למי הפנייה מחכה אם הלקוח לא ענה על שאלת הבהרה;
+- איפה המסלול נקטע.
 
-המטרות מגיעות בדרך כלל מוכנות: מציפיות הממונה, מתיאור התפקיד, מהתוכנית של השנה שעברה. "תגובה ראשונה בתוך 30 דקות", "לחצות את זמן הפתרון" — זה נשמע כמו הצבת משימה, אבל בפועל זו משאלה. מטרות כאלה לא שורדות את החודש הראשון:
+מתקבל עמוד עם ערוצים, העברות בין אנשים ומבואות סתומים. רואים בו אילו מסלולים למדוד בנפרד. בדרך יימצאו גם פניות שאינן במערכת: שאלות בצ'אט משותף ושיחות למספר פרטי.
 
-- **אין להן נקודת התחלה.** "לחצות" לא מכיל "מ". רבעון אחר כך אין עם מה להשוות.
-- **הן מתארות את האובייקט הלא נכון.** זמן פתרון ממוצע כולל פניות שממתינות חודשים לתשובת הלקוח. המדד זז כשהלקוח טרח להגיב, לא כשהצוות עובד.
-- **המדד נבחר בדיעבד.** קודם המטרה, אחר כך המדד ש"יאשר" אותה. כך נולדים דוחות שבהם הכל בסדר.
+## ייצאו שישה מדדים
 
-בתוכנית השנתית שלפיה אני עובד זה נקרא הטעות השגרתית הראשונה של מנהל תמיכה. למדוד מפחיד — העובדה עשויה להיות גרועה מהציפיות — ולכן המטרה באה ראשונה: היא יוצרת תחושת שליטה. מדומה.
+| מדד | מה סופרים |
+| --- | --- |
+| זרם | פניות בשבוע: תקלות, שאלות, בקשות שינוי |
+| תגובה ראשונה | מפתיחת הפנייה ועד התשובה העניינית הראשונה |
+| פתרון | מפתיחה ועד סגירה, זמן עבודה וזמן המתנה בנפרד |
+| פתיחה מחדש | חלק הפניות שנפתחו שוב |
+| הסלמות | חלק הפניות שעברו לקו השני והשלישי |
+| גיל התור | כמה פניות פתוחות מעבר לתקן |
 
-```mermaid
-flowchart TD
-    Q{"על מה נשענת המטרה?"}:::neutral
-    Q -->|"על ציפיות"| A["השערה שמתיימרת להיות תוכנית"]:::bad
-    A --> M["המדד נבחר כדי להתאים לתשובה"]:::bad
-    M --> Z["רבעון אחר כך לא ברור אם נהיה טוב יותר"]:::bad
-    Q -->|"על נקודת מוצא מדודה"| B["מטרה עם בסיס, מועד ובעלים"]:::good
-    B --> C["רואים את צוואר הבקבוק ואת הצעד הראשון"]:::good
-```
+לפני הייצוא סכמו על ההגדרות. האם מענה אוטומטי נחשב תגובה ראשונה? מי סוגר את הפנייה, המהנדס או הלקוח? כתבו את התשובות ליד הטבלה, אחרת בעוד רבעון לא יהיה למה להשוות את המספרים.
 
-## מה משנה נקודת המוצא
+קחו מקור אחד ותקופה אחת. ליד הממוצע שימו את האחוזון התשעים: הזמן שתשע מכל עשר פניות עומדות בו. הממוצע יכול להיראות סביר בזמן שעשירית מהלקוחות מחכים שבועות.
 
-נקודת המוצא היא המצב המדוד של השירות בכניסה: כמה פניות מגיעות, מאיזה סוג, כמה זמן עד תגובה ראשונה ועד פתרון, איפה הזרימה נתקעת. לא תחושה של "נראה שאנחנו מסתדרים", אלא ספירת אירועים מהמערכת.
+## קבעו יעד לפי העובדות
 
-מטרה של "תגובה ראשונה בתוך 30 דקות" מול עובדה של "תגובה ראשונה אחרי שלושה ימים" היא לא מטרה, אלא שירות אחר עם כוח אדם אחר. בין העובדה למטרה עומדת לא מוטיבציה אלא עבודה: טריאז' במגע הראשון, תורנויות, נוהל הסלמה.
+יעדים שנתיים כמעט לא מסתדרים עם השגרה. לכן התחילו ממפת הדרכים של החברה: לאן היא הולכת השנה ומה היא צריכה לשם כך מהתמיכה. משם קחו את יעדי הצוות ואת תוכנית הפיתוח של כל מהנדס. עובד לא יכול להתפתח במנותק מהכיוון של החברה. אם אין מפה כזאת, שאלו עליה קודם כול את המנהל.
 
-הבסיס נותן שלושה דברים חשובים יותר מהמספר עצמו:
+ליעד יש ארבעה חלקים: כמה עכשיו, כמה צריך להיות, עד מתי ומי אחראי. דוגמה להמחשה: התגובה הראשונה לוקחת עכשיו שלושה ימים, עד סוף הרבעון השני היא צריכה לקחת שמונה שעות עבודה, אחראי מנהל התמיכה.
 
-1. **קנה מידה.** הוא כמעט תמיד שונה ממה שנדמה: חלק מהזרימה הוא לא תקלות אלא שאלות ובקשות שינוי.
-2. **צוואר הבקבוק.** יש בדרך כלל חמש השערות; העובדה מצביעה על אחת — וזה חוסך רבעון.
-3. **אפשרות לבדיקה.** לא "להאיץ את התגובה" אלא "תגובה ראשונה משלושה ימים לשמונה שעות עד סוף הרבעון השני". אפשר לבדוק מטרה כזאת, לערער עליה ולפרק אותה לצעדים.
+למנהל שלכם הביאו ארבעה סעיפים: מה הראתה המדידה, איפה צוואר הבקבוק, אילו יעדים אתם מציעים, איזה משאב נדרש. אם היעד לא אפשרי עם הצוות הנוכחי, אמרו מה התנאי: «עד יוני נגיע לשמונה שעות אם יהיה תורן שני». כתבו את ההסכמה ואת מועד הבחינה מחדש.
 
-## בסיס מהמערכת בחודש הראשון
+## השאירו שלושה מדדים
 
-החודש הראשון הוא הזמן היחיד שבו מותר לכם לא לדעת את המספרים. לכן מוציאים את הדיווח מיד ובמלואו, גם אם מנתחים אותו בהדרגה.
+שישה מדדים הם יותר מדי לעבודה יומיומית. הייתי מתחיל בשלושה: זמן תגובה ראשונה, חלק הפניות שנפתחו מחדש, חלק הפניות שנפתרו בעזרת בסיס הידע. הראשון מראה מהירות, השני מונע ממנה לבוא על חשבון האיכות, והשלישי מראה אם הצוות צובר ניסיון.
 
-| מדד | מה הוא מראה | למה הוא נחוץ בבסיס |
-| --- | --- | --- |
-| היקף ומבנה הזרימה | פניות בשבוע לפי קטגוריה: תקלה, שאלה, בקשת שינוי | קנה מידה ותור נכון |
-| זמן לתגובה ראשונה | מרגע פתיחת הפנייה ועד תשובה מהותית | משמעת תגובה ולא עומס |
-| זמן לפתרון | מרגע הפתיחה עד הסגירה — בפיצול לזמן בעבודה ולזמן המתנה | עבודת הצוות בנפרד מההמתנה ללקוח |
-| פתיחות חוזרות | חלק הפניות שנפתחו שוב | איכות הפתרון ולא מהירות הסגירה |
-| שיעור הסלמות | העברות ל-L2 ול-L3 | איפה נשבר המסלול ואיפה חסרות יכולות |
-| גיל תור הפניות | פניות שממתינות מעבר לנוהל | הפרות שקטות שלא נראות בדוחות |
-| עומס לפי מוקדן | התפלגות הפניות והזמן | כושר נשיאה ונקודות כשל יחידות |
+לכל אחד כתבו דרכון קצר. הנה דוגמה לפתיחות מחדש, הסף בה להמחשה:
 
-כללים שבלעדיהם הדיווח הופך לאוסף מספרים שאי אפשר להשוות:
+| שדה | ערך |
+| --- | --- |
+| נוסחה | פניות שנפתחו מחדש בתוך 14 יום, חלקי כל הפניות שנסגרו באותה תקופה |
+| מקור | היסטוריית הסטטוסים במערכת |
+| אחראי | מנהל התמיכה |
+| סף | מעל 10% שבועיים ברצף |
+| פעולה | לקרוא את עשר הפתיחות האחרונות ולמצוא סיבה משותפת |
+| מה זה לא מראה | לקוחות שלא חזרו ועזבו בשקט |
 
-- **תקופה אחת, מקור אחד.** נתונים מהצ'אט, מהמייל ומהזיכרון לא נכנסים לבסיס.
-- **ההגדרות כתובות.** "תגובה ראשונה" — אישור קבלה אוטומטי או תשובה מהותית? כל עוד זה לא נקבע, אפשר לפרש את המספר איך שרוצים.
-- **סופרים לפי אירועים ולא לפי סטטוסים נוכחיים**, ומפרידים זמן בעבודה מזמן המתנה.
-- **בלי תיקונים ידניים.** מספר אחד ש"תוקן כדי שלא ייראה כל כך רע" — והבסיס מפסיק להיות טיעון.
+השדה העיקרי כאן הוא «פעולה». אם אינכם יכולים למלא אותו, אל תכניסו עדיין את המדד. אחרי חודש בדקו אם קיבלתם לפי המספרים האלה לפחות החלטה אחת. אם לא, שנו את הסף או את האחראי.
 
-בנפרד כדאי להביא בחשבון את מה שאין במערכת: פעולות ידניות, מעבר בין מערכות, ניתוח תקלות בצ'אט. זה מה שמסביר למה מוקדן "עסוק, אבל הפניות לא נסגרות".
+## מה צריך להיות ביד אחרי חודשיים
 
-## כיול עם ההנהלה
-
-החודש השני הוא זמן השיחה, ועדיף להתכונן אליה כמו להגנה על פרויקט. המבנה — ארבעה שלבים:
-
-1. **עובדה.** נקודת המוצא בלי ייפוי ובלי התנצלות.
-2. **צוואר הבקבוק.** סיבה אחת או שתיים שמבוססות על נתונים.
-3. **כיוון.** מה ישתנה אחרי צעדים קונקרטיים ואילו מטרות שנתיות זה נותן.
-4. **בקשה.** אם צריך משאב — אדם, כלי, החלטת הנהלה — אומרים זאת ישירות ובאותה שיחה.
-
-כללים שהסקתי מהטעויות שלי:
-
-- **לבוא עם דיווח, לא עם מצב רוח.** "הצוות עמוס" מתווכחים עליו; "בתור תלויות פניות מעל לנוהל, הנה הן" — מחליטים על זה.
-- **לכל מטרה ארבעה מאפיינים:** מוצא, יעד, מועד ובעלים. מטרה שדורשת משאב מכילה בקשת משאב.
-- **אבני דרך במקום הבטחות שנתיות.** "עד סוף הרבעון הראשון — תגובה ראשונה בתוך יום, עד סוף השני — שמונה שעות".
-- **ההסכמה נרשמת בכתב, עם תאריך בחינה מחדש.**
-
-אם הממונה מתעקש על מטרה שאי אפשר להשיג עם המשאב הנוכחי, להתווכח על הניסוח חסר תועלת. מה שעובד: להסכים עם הכיוון ולפרק אותו לאבני דרך עם תנאים — "עד תאריך כזה מגיעים למספר כזה עם משאב כזה; בלי המשאב אבן הדרך זזה". המטרה נשארת שאפתנית, ואתם לא האדם שהבטיח ולא עמד בזה.
-
-## מה נשאר אחרי החודשיים הראשונים
-
-ההתחלה הצליחה אם הדיווח מתעדכן לפי כלל אחד ולכל מדד יש הגדרה כתובה, צוואר הבקבוק מבוסס על נתונים ולא על סמכות, ולמטרות השנה יש מספרי מוצא ויעד, מועד ובעלים. נקודת המוצא היא דרך להפסיק להתווכח על מה קורה ולהתחיל להתווכח על מה לעשות. הצעד הבא — [מפת דרכים לשנים עשר חודש](/he/blog/lead/support-lead-year-roadmap/).
+עמוד עם מסלול הלקוח, טבלה של שישה מדדים עם הגדרות, יעדים עם מספרים ושלושה דרכונים. זה מספיק כדי לבחור במה לעסוק ברבעון הראשון.

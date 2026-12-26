@@ -5,13 +5,13 @@
   <text x="1104" y="92" text-anchor="end" font-family="Inter" font-size="24" font-weight="400" fill="#5f6d80">25 ноября 2026 г.</text>
   <rect x="96" y="112" width="72" height="6" rx="3" fill="#2b5fb0"/>
 
-  <text x="96" y="208" text-anchor="start" font-family="Inter" font-size="46" font-weight="800" fill="#182231">Найм на двадцать пунктов:</text>
-  <text x="96" y="259" text-anchor="start" font-family="Inter" font-size="46" font-weight="800" fill="#182231">инфраструктурный продукт, прямой</text>
-  <text x="96" y="310" text-anchor="start" font-family="Inter" font-size="46" font-weight="800" fill="#182231">клиент и цена компромисса</text>
-  <rect x="96.0" y="376" width="108.5" height="52" rx="26" fill="rgba(43, 95, 176, 0.09)"/>
-  <text x="150.2" y="411" text-anchor="middle" font-family="Inter" font-size="26" font-weight="600" fill="#1f4a91">Найм</text>
-  <rect x="218.5" y="376" width="189.1" height="52" rx="26" fill="rgba(43, 95, 176, 0.09)"/>
-  <text x="313.0" y="411" text-anchor="middle" font-family="Inter" font-size="26" font-weight="600" fill="#1f4a91">Лидерство</text>
+  <text x="96" y="208" text-anchor="start" font-family="Inter" font-size="62" font-weight="800" fill="#182231">Найм инженера поддержки:</text>
+  <text x="96" y="276" text-anchor="start" font-family="Inter" font-size="62" font-weight="800" fill="#182231">общая вакансия, личный</text>
+  <text x="96" y="344" text-anchor="start" font-family="Inter" font-size="62" font-weight="800" fill="#182231">разговор</text>
+  <rect x="96.0" y="410" width="108.5" height="52" rx="26" fill="rgba(43, 95, 176, 0.09)"/>
+  <text x="150.2" y="445" text-anchor="middle" font-family="Inter" font-size="26" font-weight="600" fill="#1f4a91">Найм</text>
+  <rect x="218.5" y="410" width="189.1" height="52" rx="26" fill="rgba(43, 95, 176, 0.09)"/>
+  <text x="313.0" y="445" text-anchor="middle" font-family="Inter" font-size="26" font-weight="600" fill="#1f4a91">Лидерство</text>
 
   <text x="96" y="556" text-anchor="start" font-family="Inter" font-size="24" font-weight="700" fill="#2b5fb0">zyatnin.me</text>
   <text x="96" y="588" text-anchor="start" font-family="Inter" font-size="22" font-weight="400" fill="#5f6d80">/ru/blog/lead/hiring-wide-requirements/</text>

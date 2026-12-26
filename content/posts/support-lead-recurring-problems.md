@@ -2,209 +2,138 @@
 slug: support-lead-recurring-problems
 view: leader
 date: 2026-12-02
+updated: 2026-12-26
 tags: [process, product, knowledge]
 series: support-strategy
-part: 11
+part: 6
 translations:
   ru:
-    title: "Повторяющиеся проблемы: от потока тикетов к записям с владельцем"
-    excerpt: "Три обращения с одной причиной за месяц — это одна проблема, у которой появляется владелец, обходной путь и путь в продуктовый отчёт."
+    title: "От повторных заявок к карточке для продукта"
+    excerpt: "Как заметить, что команда решает одно и то же, собрать данные о проблеме в одну карточку и получить от продукта ответ вместо молчания."
   en:
-    title: "Recurring problems: from the ticket stream to records with an owner"
-    excerpt: "Three requests with one cause in a month are not three tickets but one problem: it gets an owner, a workaround and a route into the product."
+    title: "From repeat tickets to a card for the product team"
+    excerpt: "How to notice that the team keeps solving the same thing, gather the data about a problem in one card, and get an answer from the product team instead of silence."
   he:
-    title: "תקלות חוזרות: מזרימת הפניות לרשומות עם בעלים"
-    excerpt: "שלוש פניות עם אותה סיבה בחודש הן לא שלוש פניות אלא תקלה אחת, שיש לה בעלים, מעקף ומסלול לדוח המוצר."
+    title: "מפניות חוזרות לכרטיס בעיה לצוות המוצר"
+    excerpt: "איך לשים לב שהצוות פותר שוב ושוב את אותו דבר, לרכז את הנתונים בכרטיס אחד ולקבל מצוות המוצר תשובה במקום שתיקה."
 ---
 
 <!-- lang:ru -->
 
-## Введение
-
-Самый дорогой тикет в поддержке — тот, который команда уже решала: за него каждый раз платит другой инженер, и каждый раз заново.
-
-Одно время я смотрел на отчёт и видел здоровье: поток закрывается, очередь не растёт, просрочек нет. Потом слушал разбор недели и понимал, что три инженера рассказывают об одном и том же разными словами. В отчёте это были три закрытые заявки, в реальности — одна проблема, которую никто не собирался решать.
-
-Заявка — единица работы, у неё есть срок. Проблема — единица причины, у неё есть владелец, обходной путь и путь в продукт. Пока эти два списка не разделены, поддержка обречена решать одно и то же вечно.
-
-## Невидимая стоимость одинаковых тикетов
-
-Каждое повторное обращение выглядит нормально: пришло, разобрали, ответили, закрыли. Метрика «закрыто» растёт, а проблема не двигается. Стоимость при этом в отчёт не попадает:
-
-- **Часы команды.** Каждое повторение — разбор с нуля: тот же поиск, те же проверки.
-- **Доверие клиента.** Человек, который пишет третий раз за месяц и слышит «а вы пробовали…», делает вывод не про продукт, а про поддержку.
-- **Знание, которое не оседает.** Обход остаётся в голове инженера и в одном закрытом тикете и уходит вместе с инженером в отпуск или в другую команду.
-
-Стандартный отчёт повторы не покажет: он группирует заявки по категориям, а проблема живёт в причине, и две заявки из разных категорий могут иметь один механизм отказа. Искать повторы приходится на разборе недели и в поиске по текстам обращений.
+Три инженера за неделю закрыли три заявки. В отчёте всё хорошо, а на разборе выясняется, что причина была одна. Заявки закрыты, проблема осталась и вернётся.
 
 ## Правило трёх обращений
 
-Три обращения за месяц с одной причиной — не три тикета, а одна запись о проблеме. Одно обращение — случайность, два — совпадение, три — паттерн. Чтобы правило не стало формальностью, важны три уточнения:
+Если за месяц пришло три обращения с одной причиной, заведите карточку проблемы. Считайте по причине, которую установил инженер. Клиенты описывают одно и то же разными словами, а категории в трекере часто не совпадают.
 
-- **Одна причина, а не один текст.** Клиенты описывают одно и то же разными словами, поэтому считать надо по механизму, который установил инженер.
-- **Окно — месяц.** За год проблема съест больше, чем стоит её решение; за неделю редкие проблемы не наберут трёх обращений.
-- **Замечает любой, а не только лид.** Иначе правило живёт до первой загруженной недели. Повторы называет команда на разборе недели, лид подтверждает.
+Заметить повтор может любой в команде. Удобнее всего делать это на еженедельном разборе: каждый называет, что показалось знакомым.
 
-```mermaid
-flowchart TD
-    A["Обращения приходят по одному"]:::neutral --> C{"За месяц набралось три с одной причиной?"}:::neutral
-    C -->|"нет"| B["Обычный поток, заявка закрывается"]:::neutral
-    C -->|"да"| D["Создаётся запись о проблеме"]:::good
-    D --> E["У записи есть владелец и обходной путь"]:::good
-    E --> F["Следующие обращения закрываются обходом"]:::good
-    F --> G{"Продукт исправил причину?"}:::neutral
-    G -->|"нет"| E
-    G -->|"да"| H["Запись закрыта, обход снят"]:::good
-```
+## Что записать в карточку
 
-Обратная стрелка — главное отличие записи от тикета: пока причина не исправлена, запись живёт и продолжает приносить пользу.
+| Поле | Пример |
+| --- | --- |
+| Что происходит | После смены пароля старые сессии остаются активными |
+| Кого задело | Список заявок и клиентов |
+| Сколько стоит | Число обращений, умноженное на среднее время разбора |
+| Обход | Что делают инженеры сейчас и чем это рискованно |
+| Как повторить | Версия, окружение, шаги |
+| Варианты | Дешёвое исправление и полное, если они известны |
+| Владелец в поддержке | Имя |
+| Владелец в продукте | Имя, статус, дата следующего ответа |
 
-## Анатомия записи о проблеме
+Владелец в поддержке следит за карточкой и обновляет обход, чтобы все инженеры отвечали клиентам одинаково. Чинить самому ему необязательно.
 
-Запись — короткий документ, который живёт дольше любого обращения и читается теми, кто не участвовал в разборе. В ней шесть блоков: причина, владелец, масштаб, обходной путь, ссылка на статью КБ и путь в продукт. Ломаются обычно на двух.
+Не преувеличивайте. Если вместо «страдают все» указать одиннадцать заявок от четырёх клиентов, продукт сможет это проверить и сравнить с другими задачами. В одной карточке держите одну причину.
 
-**Причина.** Механизм, а не симптом: не «проблемы с доступом», а «после смены пароля старые сессии не инвалидируются». Такую причину можно проверить, передать продукту и закрыть.
+## Как получить ответ
 
-**Владелец.** Имя, а не команда. Владелец не обязан чинить сам: у него есть полномочия решать, что делать с проблемой, и он помнит контекст. Запись без владельца — тот же тикет, только длиннее.
+Раз в квартал приносите продукту одну страницу: пять проблем, которые обходятся поддержке дороже всего. По каждой покажите цену, динамику, статус и просьбу. Начните с того, что уже исправили по прошлому списку.
 
-## Что даёт владелец
+У карточки может быть один из четырёх ответов:
 
-С владельцем у проблемы появляется будущее. В записи хранится проверенный обходной путь с границей «до какого момента он верен», и клиент получает одинаковый ответ от любого инженера. Лиду не приходится заново возвращаться к каждой повторной проблеме: решение принято один раз. А список активных проблем с владельцами и статусами честнее графика закрытых заявок отвечает руководству на вопрос «что происходит в поддержке».
+- **Берём.** Есть версия или срок.
+- **Откладываем.** Есть дата, когда вернёмся к вопросу.
+- **Отказываем.** Записана причина, поддержка продолжает жить с обходом и знает его цену.
+- **Нет ответа.** Отметьте дату и напомните. Если молчат и дальше, идите к руководителю с той же карточкой.
 
-Владельца стоит брать из поддержки, а не из продукта: он знает клиентов и обход, решает в своих границах и держит проблему в поле зрения. У продукта другой ритм, и запись с владельцем оттуда умирает.
-
-## Мост в продукт
-
-Запись живёт в поддержке, а решение лежит в продукте; без моста запись превращается в вечный обходной путь. Мост собирается из того, что уже есть в записи: причина, масштаб, обход. Из этого получается карточка для продукта — о ней в статье [«Карточка проблемы для продукта, которую не закрыть без статуса»](/ru/blog/lead/support-lead-problem-card/).
-
-Ключевое правило: запись не закрывается по факту «мы отправили». Она закрывается, когда у неё есть внешний статус — принято в работу, отклонено с причиной, запланировано на версию. Отсутствие статуса — тоже статус, и его надо называть вслух на разборе.
-
-Сам список проблем живёт не в голове лида и не в чате, а там, где его видит любой инженер до того, как начнёт разбирать очередное похожее обращение.
+Пока ответа нет, карточка открыта, даже если её давно «отправили в разработку». Как просить решение у руководителя, я описал в [статье о ресурсах](/ru/blog/lead/support-lead-capacity-planning/).
 
 <!-- lang:en -->
 
-## Introduction
-
-The most expensive ticket in support is the one the team has already solved: a different engineer pays for it every time, and each time from scratch.
-
-For a while I looked at the report and saw health: the flow was closing, the queue wasn't growing, nothing overdue. Then I listened to the weekly review and understood that three engineers were telling the same story in different words. In the report those were three closed tickets; in reality it was one problem nobody intended to solve.
-
-A request is a unit of work and has a deadline. A problem is a unit of cause and has an owner, a workaround and a route into product. Until those two lists are separated, support is condemned to solve the same thing forever.
-
-## The invisible cost of identical tickets
-
-Each recurring request looks normal: it came in, was worked out, answered, closed. The "closed" metric grows while the problem doesn't move. Meanwhile the cost never reaches the report:
-
-- **Team hours.** Every repetition is analysis from scratch: the same search, the same checks.
-- **Client trust.** Someone writing for the third time in a month and hearing "have you tried..." draws a conclusion not about the product but about support.
-- **Knowledge that doesn't settle.** The workaround stays in an engineer's head and in one closed ticket, and leaves with the engineer on vacation or to another team.
-
-The standard report won't show the repeats: it groups tickets by category, while a problem lives in a cause, and two tickets from different categories can share one failure mechanizm. Repeats have to be found at the weekly review and in a search across request texts.
+Three engineers closed three tickets this week. The report looks fine, but the weekly review shows that the cause was the same. The tickets are closed; the problem remains and will be back.
 
 ## The rule of three requests
 
-Three requests in a month with one cause are not three tickets but one problem record. One request is an accident, two a coincidence, three a pattern. To keep the rule from becoming a formality, three clarifications matter:
+If three requests with the same cause arrive within a month, create a problem card. Count by the cause the engineer established. Clients describe the same thing in different words, and tracker categories often don't match.
 
-- **One cause, not one text.** Clients describe the same thing in different words, so you count by the mechanizm the engineer established.
-- **The window is a month.** Over a year the problem eats more than its solution is worth; in a week rare problems won't gather three requests.
-- **Anyone notices, not only the lead.** Otherwise the rule lives until the first busy week. The team names the repeats at the weekly review, the lead confirms.
+Anyone on the team can notice a repeat. The weekly review is the easiest place to do it: everyone names what seemed familiar.
 
-```mermaid
-flowchart TD
-    A["Requests arrive one by one"]:::neutral --> C{"Three with one cause this month?"}:::neutral
-    C -->|"no"| B["Normal flow, ticket is closed"]:::neutral
-    C -->|"yes"| D["A problem record is created"]:::good
-    D --> E["The record has an owner and a workaround"]:::good
-    E --> F["Further requests are closed with the workaround"]:::good
-    F --> G{"Has product fixed the cause?"}:::neutral
-    G -->|"no"| E
-    G -->|"yes"| H["Record closed, workaround lifted"]:::good
-```
+## What to put in the card
 
-The backward arrow is what sets a record apart from a ticket: until the cause is fixed, the record lives and keeps paying off.
+| Field | Example |
+| --- | --- |
+| What happens | After a password change, old sessions stay active |
+| Who is affected | A list of tickets and clients |
+| What it costs | The number of requests times the average handling time |
+| Workaround | What engineers do now and what the risk is |
+| How to reproduce | Version, environment, steps |
+| Options | A cheap fix and a full one, if known |
+| Owner in support | A name |
+| Owner in product | A name, a status, the date of the next answer |
 
-## The anatomy of a problem record
+The owner in support watches the card and updates the workaround, so that all engineers give clients the same answer. They don't have to fix the problem themselves.
 
-A record is a short document that outlives any single request and is read by people who took no part in the analysis. It has six blocks: cause, owner, scale, workaround, a link to the KB article, and the route to product. Records usually break on two of them.
+Don't exaggerate. If you write "eleven tickets from four clients" instead of "everyone is suffering," the product team can verify it and compare it with other work. Keep one cause per card.
 
-**Cause.** A mechanizm, not a symptom: not "access issues" but "after a password change, old sessions are not invalidated". Such a cause can be checked, handed to product and closed.
+## How to get an answer
 
-**Owner.** A name, not a team. The owner doesn't have to fix things personally: they have the authority to decide what happens to the problem, and they remember the context. A record without an owner is the same ticket, only longer.
+Once a quarter, bring the product team one page: the five problems that cost support the most. For each, show the cost, the trend, the status, and your request. Start with what has been fixed from the previous list.
 
-## What an owner gives you
+A card can have one of four answers:
 
-With an owner the problem acquires a future. The record holds a verified workaround with the boundary "until when it holds", and the client gets the same answer from any engineer. The lead doesn't have to return to each recurring problem anew: the decision is made once. And a list of active problems with owners and statuses answers management's "what is happening in support" more honestly than a chart of closed tickets.
+- **We'll take it.** There is a version or a date.
+- **We're postponing it.** There is a date to return to the question.
+- **We're declining it.** The reason is recorded; support lives with the workaround and knows what it costs.
+- **No answer.** Note the date and send a reminder. If the silence continues, take the same card to your manager.
 
-The owner is better taken from support than from product: they know the clients and the workaround, decide within their own boundaries and keep the problem in sight. Product has a different rhythm, and a record owned from there dies.
-
-## A bridge into product
-
-The record lives in support while the solution lives in product; without a bridge the record turns into a permanent workaround. The bridge is built from what the record already holds: cause, scale, workaround. That becomes a card for product — covered in ["A problem card for product that won't close without a status"](/en/blog/lead/support-lead-problem-card/).
-
-The key rule: a record doesn't close on "we sent it". It closes when it has an external status — accepted for work, rejected with a reason, scheduled for a version. No status is also a status, and it has to be said out loud at the review.
-
-The list of problems itself lives not in the lead's head or a chat but where any engineer sees it before starting on the next similar request.
+Until there is an answer, the card stays open, even if it was "sent to development" long ago. I described how to ask a manager for a decision in the [article on resources](/en/blog/lead/support-lead-capacity-planning/).
 
 <!-- lang:he -->
 
-## מבוא
-
-הפנייה היקרה ביותר בתמיכה היא זו שהצוות כבר פתר: בכל פעם משלם עליה מוקדן אחר, ובכל פעם מאפס.
-
-במשך תקופה הסתכלתי על הדוח וראיתי בריאות: הזרימה נסגרת, התור לא גדל, אין איחורים. אחר כך הקשבתי לניתוח השבועי והבנתי ששלושה מוקדנים מספרים את אותו סיפור במילים אחרות. בדוח אלה היו שלוש פניות סגורות; במציאות זאת הייתה תקלה אחת שאף אחד לא התכוון לפתור.
-
-פנייה היא יחידת עבודה, ויש לה מועד. תקלה היא יחידת סיבה, ויש לה בעלים, מעקף ומסלול למוצר. כל עוד שתי הרשימות לא מופרדות, התמיכה נידונה לפתור את אותו דבר לנצח.
-
-## המחיר הבלתי נראה של פניות זהות
-
-כל פנייה חוזרת נראית רגילה: הגיעה, פורקה, נענתה, נסגרה. מדד "נסגרו" גדל והתקלה לא זזה. בינתיים העלות לא מגיעה לדוח:
-
-- **שעות של הצוות.** כל חזרה היא פירוק מאפס: אותו חיפוש, אותן בדיקות.
-- **אמון הלקוח.** מי שכותב בפעם השלישית בחודש ושומע "האם ניסית..." מסיק מסקנה לא על המוצר אלא על התמיכה.
-- **ידע שלא שוקע.** המעקף נשאר בראש של המוקדן ובפנייה סגורה אחת, ויוצא איתו לחופשה או לצוות אחר.
-
-הדוח הסטנדרטי לא יראה את החזרות: הוא מקבץ פניות לפי קטגוריות, והתקלה חיה בסיבה, ושתי פניות מקטגוריות שונות יכולות לחלוק מנגנון כשל אחד. מחפשים חזרות בניתוח השבועי ובחיפוש בטקסטי הפניות.
+שלושה מהנדסים סגרו השבוע שלוש פניות. בדוח הכול בסדר, אבל בסקירה השבועית מתברר שהסיבה הייתה אחת. הפניות נסגרו, הבעיה נשארה והיא תחזור.
 
 ## כלל שלוש הפניות
 
-שלוש פניות בחודש עם אותה סיבה הן לא שלוש פניות אלא רשומת תקלה אחת. פנייה אחת היא מקרה, שתיים צירוף מקרים, שלוש כבר דפוס. כדי שהכלל לא יהפוך לפורמליות, חשובים שלושה דיוקים:
+אם בתוך חודש הגיעו שלוש פניות עם אותה סיבה, פתחו כרטיס בעיה. ספרו לפי הסיבה שהמהנדס מצא. לקוחות מתארים אותו דבר במילים שונות, והקטגוריות במערכת לרוב לא תואמות.
 
-- **סיבה אחת ולא נוסח אחד.** לקוחות מתארים את אותו דבר במילים שונות, ולכן סופרים לפי המנגנון שהמוקדן זיהה.
-- **החלון — חודש.** בשנה התקלה תאכל יותר ממה ששווה הפתרון שלה; בשבוע תקלות נדירות לא יאספו שלוש פניות.
-- **מבחין כל אחד, לא רק מנהל התמיכה.** אחרת הכלל חי עד השבוע העמוס הראשון. הצוות מציין את החזרות בניתוח השבועי, והמנהל מאשר.
+כל אחד בצוות יכול לשים לב לחזרה. הכי נוח לעשות זאת בסקירה השבועית: כל אחד אומר מה נראה לו מוכר.
 
-```mermaid
-flowchart TD
-    A["פניות מגיעות אחת אחת"]:::neutral --> C{"נאספו שלוש עם אותה סיבה בחודש?"}:::neutral
-    C -->|"לא"| B["זרימה רגילה, הפנייה נסגרת"]:::neutral
-    C -->|"כן"| D["נוצרת רשומת תקלה"]:::good
-    D --> E["לרשומה יש בעלים ומעקף"]:::good
-    E --> F["הפניות הבאות נסגרות עם המעקף"]:::good
-    F --> G{"המוצר תיקן את הסיבה?"}:::neutral
-    G -->|"לא"| E
-    G -->|"כן"| H["הרשומה נסגרת, המעקף מוסר"]:::good
-```
+## מה כותבים בכרטיס
 
-החץ האחורי הוא מה שמבדיל רשומה מפנייה: כל עוד הסיבה לא תוקנה, הרשומה חיה וממשיכה להועיל.
+| שדה | דוגמה |
+| --- | --- |
+| מה קורה | אחרי שינוי סיסמה סשנים ישנים נשארים פעילים |
+| מי נפגע | רשימת פניות ולקוחות |
+| כמה זה עולה | מספר הפניות כפול זמן הטיפול הממוצע |
+| מעקף | מה המהנדסים עושים עכשיו ומה הסיכון |
+| איך משחזרים | גרסה, סביבה, צעדים |
+| אפשרויות | תיקון זול ותיקון מלא, אם ידועים |
+| אחראי בתמיכה | שם |
+| אחראי במוצר | שם, סטטוס, מועד התשובה הבאה |
 
-## אנטומיה של רשומת תקלה
+האחראי בתמיכה עוקב אחרי הכרטיס ומעדכן את המעקף, כדי שכל המהנדסים יענו ללקוחות אותו דבר. הוא לא חייב לתקן בעצמו.
 
-רשומה היא מסמך קצר שחי יותר מכל פנייה ונקרא על ידי אנשים שלא השתתפו בפירוק. יש בה שישה בלוקים: סיבה, בעלים, היקף, מעקף, קישור למאמר בבסיס הידע ומסלול למוצר. רשומות נשברות בדרך כלל על שניים מהם.
+אל תגזימו. אם במקום «כולם סובלים» תכתבו «אחת עשרה פניות מארבעה לקוחות», צוות המוצר יוכל לבדוק זאת ולהשוות למשימות אחרות. בכל כרטיס סיבה אחת.
 
-**סיבה.** מנגנון ולא תסמין: לא "בעיות גישה" אלא "אחרי החלפת סיסמה הסשנים הישנים לא מתבטלים". סיבה כזאת אפשר לבדוק, למסור למוצר ולסגור.
+## איך מקבלים תשובה
 
-**בעלים.** שם ולא צוות. הבעלים לא חייב לתקן בעצמו: יש לו סמכות להחליט מה קורה עם התקלה, והוא זוכר את ההקשר. רשומה בלי בעלים היא אותה פנייה, רק ארוכה יותר.
+פעם ברבעון הביאו לצוות המוצר עמוד אחד: חמש הבעיות שעולות לתמיכה הכי הרבה. לכל אחת הציגו עלות, מגמה, סטטוס ובקשה. התחילו במה שכבר תוקן מהרשימה הקודמת.
 
-## מה נותן הבעלים
+לכרטיס יכולה להיות אחת מארבע תשובות:
 
-עם בעלים יש לתקלה עתיד. ברשומה נשמר מעקף שנבדק, עם גבול "עד מתי הוא תקף", והלקוח מקבל אותה תשובה מכל מוקדן. מנהל התמיכה לא צריך לחזור מחדש לכל תקלה חוזרת: ההחלטה מתקבלת פעם אחת. ורשימת תקלות פעילות עם בעלים וסטטוסים עונה לשאלת ההנהלה "מה קורה בתמיכה" ביושר רב יותר מגרף הפניות הסגורות.
+- **לוקחים.** יש גרסה או מועד.
+- **דוחים.** יש תאריך שבו נחזור לשאלה.
+- **מסרבים.** הסיבה רשומה, התמיכה ממשיכה עם המעקף ויודעת מה מחירו.
+- **אין תשובה.** רשמו את התאריך ושלחו תזכורת. אם השתיקה נמשכת, פנו למנהל עם אותו כרטיס.
 
-עדיף לקחת את הבעלים מהתמיכה ולא מהמוצר: הוא מכיר את הלקוחות ואת המעקף, מחליט בגבולות שלו ומחזיק את התקלה בשדה הראייה. למוצר קצב אחר, ורשומה שהבעלים שלה משם — מתה.
-
-## גשר למוצר
-
-הרשומה חיה בתמיכה והפתרון נמצא במוצר; בלי גשר הרשומה הופכת למעקף נצחי. הגשר נבנה ממה שכבר יש ברשומה: סיבה, היקף, מעקף. מזה נוצר כרטיס למוצר — עליו במאמר ["כרטיס בעיה למוצר שאי אפשר לסגור בלי סטטוס"](/he/blog/lead/support-lead-problem-card/).
-
-הכלל המרכזי: רשומה לא נסגרת על "שלחנו". היא נסגרת כשיש לה סטטוס חיצוני — התקבל לעבודה, נדחה עם סיבה, תוכנן לגרסה. גם היעדר סטטוס הוא סטטוס, וצריך לומר אותו בקול בניתוח.
-
-רשימת התקלות עצמה לא חיה בראש של מנהל התמיכה ולא בצ'אט, אלא במקום שבו כל מוקדן רואה אותה לפני שהוא מתחיל לפרק פנייה דומה.
+כל עוד אין תשובה, הכרטיס פתוח, גם אם מזמן «העבירו לפיתוח». איך מבקשים החלטה מהמנהל תיארתי ב[מאמר על משאבים](/he/blog/lead/support-lead-capacity-planning/).

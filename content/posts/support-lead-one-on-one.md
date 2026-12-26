@@ -2,209 +2,165 @@
 slug: support-lead-one-on-one
 view: leader
 date: 2026-12-10
-tags: [team-leadership, hiring]
+updated: 2026-12-26
+tags: [team-leadership, support-management]
 series: support-strategy
-part: 14
+part: 7
 translations:
   ru:
-    title: "1:1, которые не превращаются в отчёт и аттестацию"
-    excerpt: "1:1 — ритуал про человека, а не про статус: структура 40 минут, банк вопросов и граница между рабочими фактами и личным."
+    title: "1:1 и оценка по заявкам, а не по впечатлению"
+    excerpt: "Как разделить встречу один на один и оценку работы: повестка на 40 минут, выборка заявок по шести критериям и разговор, после которого что-то меняется."
   en:
-    title: "One-on-ones that don't turn into a status report or an appraisal"
-    excerpt: "A one-on-one is a ritual about the person, not the status: a 40-minute structure, a question bank, and the line between work facts and private matters."
+    title: "One-on-ones and assessment based on tickets, not impressions"
+    excerpt: "How to keep one-on-ones and assessment apart: a 40-minute agenda, a ticket sample scored on six criteria, and a conversation that changes something."
   he:
-    title: "שיחות 1:1 שלא הופכות לדוח סטטוס ולהערכה"
-    excerpt: "שיחה אישית היא טקס שעניינו האדם ולא הסטטוס: מבנה של 40 דקות, בנק שאלות וגבול בין עובדות עבודה לעניינים אישיים."
+    title: "פגישות אחד על אחד והערכה לפי פניות ולא לפי רושם"
+    excerpt: "איך להפריד בין פגישה אישית להערכת עבודה: סדר יום של 40 דקות, מדגם פניות לפי שישה קריטריונים ושיחה שאחריה משהו משתנה."
 ---
 
 <!-- lang:ru -->
 
-## Введение
+Встреча один на один портится, если на ней спрашивать о статусе заявок или исподволь оценивать человека. Статусы есть в трекере, а при оценке люди говорят осторожно. Поэтому я развожу два разговора: встреча о том, как человеку работается, и отдельная оценка по его заявкам.
 
-Первые полгода встречи один на один у меня были отчётом с человеческим лицом. Я приходил со списком вопросов про задачи, инженер — с готовыми ответами, через полчаса мы расходились, и никто не сказал того, что действительно важно. Ритуал формально был, а работать начал только после того, как я поменял не расписание, а предмет разговора.
+## Встреча на 40 минут
 
-Встреча один на один — ритуал про человека. Не про его задачи (они живут в трекере) и не про его оценку (для этого есть наблюдаемые факты), а про то, как ему работается и что мешает. В [ритме руководителя](/ru/blog/lead/support-lead-rhythm-40-percent/) это один из пяти обязательных ритуалов; здесь — как сделать, чтобы этот час не был потерян.
+| Блок | Кто ведёт |
+| --- | --- |
+| Что накопилось с прошлого раза | Инженер |
+| Что мешает работать | Инженер, лид забирает препятствие себе |
+| Что меняется в компании и почему | Лид |
+| Один навык и следующий шаг | Оба |
+| О чём договорились | Лид записывает |
 
-## Два вырожденных формата
+Навык для развития выбирайте с оглядкой на дорожную карту компании. Человек не может развиваться в отрыве от того, куда она идёт: выученное не пригодится, и время на учёбу первым отдадут рутине.
 
-**Отчёт о статусе.** Лид спрашивает, что с тем тикетом и когда закроешь этот. Информация уже есть в трекере, а человек приносит только то, что безопасно принести. О препятствиях он промолчит: препятствие — признание, что не справляешься, а разговор идёт про сроки.
+Если разговор не идёт, помогают вопросы, на которые нет ответа в трекере:
 
-**Скрытая аттестация.** Лид не говорит «это оценка», но спрашивает, что не получилось и почему ты не сделал так, как сделал бы я. Человек начинает защищаться, готовит формулировки заранее, и через два месяца встречи становятся вежливыми и пустыми.
-
-Превращённая в отчёт, встреча дублирует трекер; превращённая в аттестацию, она перестаёт получать правду.
-
-## Структура 40 минут
-
-Формат, который у меня прижился: сорок минут и пять блоков. Важна не точность до минуты, а порядок — сначала человек, потом контекст, в конце договорённости.
-
-| Блок | Кто ведёт | Что должно остаться |
-| --- | --- | --- |
-| Что накопилось с прошлого раза | Инженер | Список тем, с которыми он пришёл |
-| Препятствия | Инженер, лид разбирает | Одно-два препятствия с владельцем и сроком |
-| Контекст и решения сверху | Лид | Понятное «почему», а не только «что меняется» |
-| Развитие | Оба | Один следующий шаг по одному навыку |
-| Итог | Лид | Решения с владельцем и датой |
-
-Первый блок — его повестка. Если лид начинает со своих вопросов, дальше всё превращается в интервью; работает простое «с чего начнём — с того, что у тебя накопилось».
-
-Препятствия — единственная часть, где лид не слушает, а действует: нет доступа, непонятно, чья задача, инструкция устарела. Задача лида — не объяснить, почему так сложилось, а забрать препятствие и вернуться с результатом. Контекст сверху нужен, чтобы инженер спорил с решением, а не саботировал его. Для развития хватает одного навыка и одного шага до следующей встречи — не плана на год.
-
-Решения фиксируются не протоколом — дословная запись делает людей осторожными, — а строкой в общем документе: что решили, кто сделает, к какому сроку.
-
-## Банк вопросов
-
-Хороший вопрос не имеет готового ответа в трекере. Я держу банк из трёх групп — рабочий контекст, препятствия, развитие — и меняю его раз в несколько месяцев: вопросы, которые задаются годами, вытаскивают только вежливость. Несколько формулировок:
-
-- Что за последние две недели отняло больше времени, чем ты ожидал?
-- Где ты спрашиваешь меня, хотя мог решить сам?
+- Что за последние две недели заняло больше времени, чем ты ждал?
+- Где ты спрашиваешь меня, хотя мог бы решить сам?
 - Что я делаю такого, что мешает тебе работать?
-- Какой навык нужен, чтобы брать более сложные заявки, и что мешает начать?
-- Что в правилах команды кажется тебе устаревшим?
 
-Не работают вопросы с готовой оценкой («тебе не кажется, что ты медленно закрываешь?») и вопросы-тесты («а как бы ты поступил на месте клиента?»).
+Договорённости записывайте, личное нет. Сразу предупредите, о чём не сможете промолчать: угроза безопасности, нарушение закона.
 
-## Граница личного
+Встречу можно перенести на конкретное время, но не отменить. Если переносите третий раз подряд, честнее собираться реже.
 
-Рабочие факты — препятствия, договорённости, планы по навыкам — можно записать и передать. Личные признания не записываются, не пересказываются и никогда не используются при оценке. Без этого условия встреча работает в одну сторону.
+## Оценка по выборке
 
-В самом начале стоит проговорить вслух, что я не могу держать в секрете: длительный больничный, угроза безопасности, нарушение закона. Обещать полную конфиденциальность, зная это, — обман. Если личные обстоятельства влияют на работу, обсуждается следствие — нагрузка, график, отсрочка, — а не причина.
+Число закрытых заявок показывает, какой поток достался человеку. Качество видно только в самих заявках. Раз в период возьмите несколько случайных закрытых заявок каждого инженера, разных по теме и критичности, и прочитайте целиком.
 
-Обратная сторона границы: лид не использует встречу как терапию для себя. Жалобы инженеру на руководство отнимают у него место, чтобы говорить о себе.
+Поставьте по каждому критерию 0, 1 или 2:
 
-## Правила отмены
+1. Правильно ли понята проблема.
+2. Устранена ли причина.
+3. Понятно ли клиенту, что происходит и что дальше.
+4. Верны ли категория, критичность и сроки.
+5. Осталась ли ссылка на статью или новая статья.
+6. Полон ли пакет, если заявку передавали.
 
-Самый частый способ убить этот ритуал — отменять его по уважительной причине. Инцидент, срочный запрос, встреча у руководства — и через шесть недель встреч нет вообще.
+Не складывайте баллы. Инженер, который хорошо объясняет, но не находит причину, и инженер с обратной проблемой получат одну сумму, а помощь им нужна разная. Хорошо, если часть заявок читает второй человек.
 
-- **Перенос можно, отмену — нет.** Перенос — это конкретный новый слот, предложенный сразу. «Ладно, на следующей неделе» слотом не является.
-- **Третий перенос подряд читается однозначно: встреча не важна.** Лучше сказать это словами и уменьшить частоту. Если переносит инженер, это тоже сигнал: разговор перестал быть для него полезным.
-- **Пропущенная встреча не удлиняет следующую.** Догоняющие двухчасовые встречи превращаются в тот самый отчёт.
+Если человек был в отпуске или весь период брал однотипные заявки, так и напишите: данных мало. Замена в виде числа закрытых заявок здесь не годится.
 
-Встреча один на один стоит дорого, но только на ней можно узнать о препятствии до того, как оно сорвало срок, и о выгорании — до заявления. Если этот час стабильно пропадает, начинать надо не с нового банка вопросов, а с правила отмены.
+## Разговор об оценке
+
+Сначала инженер сам оценивает те же заявки. Обсуждайте только места, где вы разошлись, и на конкретных примерах. В конце договоритесь об одном изменении до следующей выборки.
+
+О слабых местах человек должен узнать задолго до пересмотра зарплаты. Для этого выборку и делают регулярно.
 
 <!-- lang:en -->
 
-## Introduction
+A one-on-one goes wrong when you use it to ask about ticket status or quietly assess the person. Statuses are in the tracker, and people speak carefully when they are being judged. So I keep two conversations apart: a meeting about how work is going for the person, and a separate assessment based on their tickets.
 
-For my first six months, one-on-ones were a status report with a human face. I came in with a list of questions about tasks, the engineer with ready answers, half an hour later we parted, and neither of us had said what actually mattered. Formally the ritual existed; it started working only when I changed what the conversation was about rather than when it happened.
+## A 40-minute meeting
 
-A one-on-one is a ritual about the person. Not about their tasks (those live in the tracker) and not about their assessment (that needs observable facts), but about how the work feels and what gets in the way. In [the lead's rhythm](/en/blog/lead/support-lead-rhythm-40-percent/) it is one of five mandatory rituals; here it's about making sure that hour isn't wasted.
+| Block | Who leads |
+| --- | --- |
+| What has come up since last time | The engineer |
+| What gets in the way | The engineer; the lead takes the obstacle on |
+| What is changing in the company and why | The lead |
+| One skill and the next step | Both |
+| What we agreed on | The lead writes it down |
 
-## Two formats that go wrong
+Choose the skill with the company roadmap in mind. A person can't develop apart from where the company is going: what they learn won't be used, and routine will be the first to take the study time.
 
-**The status report.** The lead asks what's up with that ticket and when this one will close. The information is already in the tracker, and a person only brings what is safe to bring. They won't mention obstacles: an obstacle is an admission that you're not coping, and the conversation is about deadlines.
+If the conversation stalls, questions that the tracker can't answer help:
 
-**The hidden appraisal.** The lead never says "this is an assessment" but asks what you failed at and why you didn't do what I would have done. The person starts defending, prepares their wording in advance, and two months in the meetings are polite and empty.
-
-Turned into a status report, the meeting duplicates the tracker; turned into an appraisal, it stops receiving the truth.
-
-## The 40-minute structure
-
-The format that stuck with me: forty minutes and five blocks. Minute precision doesn't matter; the order does — the person first, then context, agreements last.
-
-| Block | Who leads | What should remain |
-| --- | --- | --- |
-| What piled up since last time | The engineer | The list of topics they came with |
-| Obstacles | The engineer, the lead works through them | One or two obstacles with an owner and a date |
-| Context and decisions from above | The lead | A clear "why", not just "what changes" |
-| Development | Both | One next step on one skill |
-| Wrap-up | The lead | Decisions with an owner and a date |
-
-The first block is their agenda. If the lead opens with their own questions, everything after becomes an interview; a simple "where shall we start — with what's piled up on your side" works.
-
-Obstacles are the only part where the lead doesn't listen but acts: no access, unclear ownership, an outdated instruction. The lead's job isn't to explain why it's like that but to take the obstacle away and come back with a result. Context from above is there so the engineer argues with a decision instead of sabotaging it. Development needs one skill and one step before the next meeting — not an annual plan.
-
-Decisions aren't recorded in a transcript — verbatim notes make people cautious — but as a line in a shared document: what was decided, who does it, by when.
-
-## A question bank
-
-A good question has no ready answer in the tracker. I keep a bank of three groups — work context, obstacles, development — and reshuffle it every few months: questions asked for years pull out nothing but politeness. A few phrasings:
-
-- What took more time than you expected over the last two weeks?
-- Where do you ask me although you could decide yourself?
+- What took more time than you expected in the last two weeks?
+- Where do you ask me when you could decide yourself?
 - What do I do that gets in the way of your work?
-- Which skill do you need to take on harder tickets, and what stops you from starting?
-- What in the team's rules feels outdated to you?
 
-What doesn't work: questions with the verdict built in ("don't you think you're closing tickets slowly?") and test questions ("what would you do in the client's place?").
+Write down agreements, not personal matters. Say up front what you can't keep to yourself: a safety threat, a violation of the law.
 
-## The boundary of the personal
+A meeting can be moved to a specific time but not canceled. If you are moving it for the third time in a row, it's more honest to meet less often.
 
-Work facts — obstacles, agreements, skill plans — can be written down and passed on. Personal disclosures are never recorded, never repeated, and never used in an assessment. Without that condition the meeting only works one way.
+## Assessment from a sample
 
-At the start it's worth saying out loud what I can't keep secret: a long sick leave, a safety threat, a breach of the law. Promising full confidentiality while knowing that is a lie. If private circumstances affect the work, we discuss the consequence — load, schedule, a deferral — not the cause.
+The number of closed tickets shows what flow a person got. Quality is visible only in the tickets themselves. Once a period, take a few random closed tickets from each engineer, with different topics and severity, and read them in full.
 
-The other side of the boundary: the lead doesn't use the meeting as therapy. Complaining to an engineer about management takes away their room to talk about themselves.
+Score each criterion 0, 1, or 2:
 
-## Rules for canceling
+1. Was the problem understood correctly?
+2. Was the cause removed?
+3. Does the client understand what is happening and what comes next?
+4. Are the category, severity, and deadlines right?
+5. Is there a link to an article, or a new article?
+6. Is the package complete, if the ticket was handed over?
 
-The most common way to kill this ritual is to cancel it for a good reason. An incident, an urgent request, a meeting with management — and six weeks later there are no meetings at all.
+Don't add up the scores. An engineer who explains well but doesn't find the cause and one with the opposite problem would get the same total, yet they need different help. It's good if a second person reads some of the tickets.
 
-- **Moving is allowed, canceling isn't.** Moving means a specific new slot proposed right there. "Let's do next week" isn't a slot.
-- **A third move in a row reads one way: the meeting doesn't matter.** Better to say so out loud and reduce the frequency. If the engineer is the one moving it, that's a signal too: the conversation stopped being useful to them.
-- **A skipped meeting doesn't lengthen the next one.** Two-hour catch-ups turn into exactly the report we were escaping.
+If someone was on vacation or handled only one type of ticket all period, say so: there isn't enough data. The number of closed tickets is no substitute here.
 
-A one-on-one is expensive, but it's the only place where you learn about an obstacle before it breaks a deadline, and about burnout before the resignation letter. If that hour keeps disappearing, start not with a new question bank but with the cancellation rule.
+## Talking about the assessment
+
+First, the engineer scores the same tickets. Discuss only the places where you differ, using specific examples. At the end, agree on one change before the next sample.
+
+People should learn about their weak spots long before a salary review. That is why the sampling is regular.
 
 <!-- lang:he -->
 
-## מבוא
+פגישה אחד על אחד מתקלקלת כששואלים בה על סטטוס של פניות או מעריכים את האדם בעקיפין. הסטטוסים נמצאים במערכת, וכשמעריכים אנשים הם מדברים בזהירות. לכן אני מפריד בין שתי שיחות: פגישה על איך האדם עובד ומה מפריע לו, והערכה נפרדת לפי הפניות שלו.
 
-בחצי השנה הראשונה שיחותיי אחת־על־אחד היו דוח סטטוס עם פנים אנושיות. באתי עם רשימת שאלות על משימות, המוקדן — עם תשובות מוכנות, כעבור חצי שעה נפרדנו, ואף אחד לא אמר את מה שחשוב באמת. פורמלית הטקס התקיים; הוא התחיל לעבוד רק אחרי ששיניתי לא את התדירות אלא על מה מדברים.
+## פגישה של 40 דקות
 
-שיחה אחת־על־אחד היא טקס על האדם. לא על המשימות שלו (אלה חיות במערכת) ולא על ההערכה שלו (לכך דרושות עובדות נצפות), אלא על איך מתנהלת העבודה שלו ומה מפריע. ב[קצב של מנהל התמיכה](/he/blog/lead/support-lead-rhythm-40-percent/) זה אחד מחמישה טקסים מחייבים; כאן — איך לעשות שהשעה הזאת לא תלך לאיבוד.
+| חלק | מי מוביל |
+| --- | --- |
+| מה הצטבר מאז הפעם הקודמת | המהנדס |
+| מה מפריע לעבוד | המהנדס, והמנהל לוקח את המכשול על עצמו |
+| מה משתנה בחברה ולמה | המנהל |
+| מיומנות אחת והצעד הבא | שניהם |
+| על מה הסכמנו | המנהל רושם |
 
-## שני פורמטים שהשתבשו
+בחרו את המיומנות לפי מפת הדרכים של החברה. אדם לא יכול להתפתח במנותק מהכיוון שאליו היא הולכת: מה שילמד לא יהיה בשימוש, והשגרה תיקח ראשונה את הזמן ללימוד.
 
-**דוח סטטוס.** מנהל התמיכה שואל מה עם הפנייה ההיא ומתי תסגור את זאת. המידע כבר קיים במערכת, ואדם מביא רק את מה שבטוח להביא. על מכשולים הוא ישתוק: מכשול הוא הודאה שאינך מתמודד, והשיחה הרי על מועדים.
-
-**הערכה סמויה.** המנהל לא אומר "זו הערכה", אבל שואל מה לא הצלחת ולמה לא עשית את מה שהייתי עושה במקומך. האדם מתחיל להתגונן, מכין ניסוחים מראש, ובעוד חודשיים השיחות מנומסות וריקות.
-
-כשהשיחה הופכת לדוח, היא משכפלת את המערכת; כשהיא הופכת להערכה, היא מפסיקה לקבל את האמת.
-
-## מבנה של 40 דקות
-
-הפורמט שאצלי החזיק מעמד: ארבעים דקות וחמישה בלוקים. הדיוק בדקה לא חשוב — הסדר חשוב: קודם האדם, אחר כך ההקשר, ובסוף ההסכמות.
-
-| בלוק | מי מוביל | מה צריך להישאר |
-| --- | --- | --- |
-| מה הצטבר מהפעם הקודמת | המוקדן | רשימת הנושאים שאיתם בא |
-| מכשולים | המוקדן, המנהל מפרק | מכשול אחד או שניים עם בעלים ומועד |
-| הקשר והחלטות מלמעלה | מנהל התמיכה | "למה" ברור, ולא רק "מה משתנה" |
-| התפתחות | שניהם | צעד הבא אחד בכישור אחד |
-| סיכום | מנהל התמיכה | החלטות עם בעלים ומועד |
-
-הבלוק הראשון — סדר היום שלו. אם המנהל מתחיל מהשאלות שלו, הכל הופך לראיון; עובד פשוט "ממה נתחיל — ממה שהצטבר אצלך".
-
-מכשולים הם החלק היחיד שבו המנהל לא מקשיב אלא פועל: אין הרשאה, לא ברור של מי המשימה, הוראה מיושנת. תפקידו אינו להסביר למה כך קרה, אלא לקחת את המכשול ולחזור עם תוצאה. ההקשר מלמעלה נועד לכך שהמוקדן יתווכח עם ההחלטה ולא יחבל בה. להתפתחות מספיקים כישור אחד וצעד אחד עד השיחה הבאה — לא תוכנית שנתית.
-
-ההחלטות לא נרשמות בפרוטוקול — רישום מילה במילה הופך אנשים לזהירים — אלא בשורה במסמך משותף: מה הוחלט, מי יעשה, עד מתי.
-
-## בנק שאלות
-
-לשאלה טובה אין תשובה מוכנה במערכת. אני מחזיק בנק משלוש קבוצות — הקשר העבודה, מכשולים, התפתחות — ומחליף אותו כל כמה חודשים: שאלות שנשאלות שנים מוציאות רק נימוס. כמה ניסוחים:
+אם השיחה נתקעת, עוזרות שאלות שאין להן תשובה במערכת:
 
 - מה לקח בשבועיים האחרונים יותר זמן ממה שציפית?
-- איפה אתה שואל אותי, למרות שיכולת להחליט בעצמך?
+- איפה אתה שואל אותי למרות שיכולת להחליט לבד?
 - מה אני עושה שמפריע לך לעבוד?
-- איזה כישור דרוש לך כדי לקחת פניות מורכבות יותר, ומה מפריע להתחיל?
-- מה בכללי הצוות נראה לך מיושן?
 
-לא עובדות שאלות עם הערכה מובנית ("לא נראה לך שאתה סוגר לאט?") ושאלות־מבחן ("מה היית עושה במקום הלקוח?").
+רשמו הסכמות ולא עניינים אישיים. אמרו מראש על מה לא תוכלו לשתוק: סכנה בטיחותית, הפרת חוק.
 
-## גבול האישי
+אפשר להעביר פגישה למועד מוגדר, אבל לא לבטל. אם אתם מעבירים אותה בפעם השלישית ברצף, הוגן יותר להיפגש לעתים רחוקות יותר.
 
-עובדות עבודה — מכשולים, הסכמות, תוכניות לכישורים — אפשר לרשום ולהעביר. וידויים אישיים לא נרשמים, לא מסופרים הלאה ולעולם לא משמשים בהערכה. בלי התנאי הזה השיחה עובדת רק לכיוון אחד.
+## הערכה לפי מדגם
 
-כבר בהתחלה כדאי לומר בקול מה אני לא יכול לשמור בסוד: מחלה ממושכת, איום על ביטחון, הפרת חוק. להבטיח סודיות מלאה כשיודעים את זה — זו הונאה. אם נסיבות אישיות משפיעות על העבודה, דנים בתוצאה — עומס, לוח זמנים, דחייה — ולא בסיבה.
+מספר הפניות שנסגרו מראה איזה זרם האדם קיבל. האיכות נראית רק בפניות עצמן. פעם בתקופה קחו מכל מהנדס כמה פניות סגורות באקראי, בנושאים וברמות חומרה שונות, וקראו אותן במלואן.
 
-הצד השני של הגבול: המנהל לא משתמש בשיחה כטיפול לעצמו. תלונות בפני המוקדן על ההנהלה לוקחות ממנו את המקום לדבר על עצמו.
+לכל קריטריון תנו 0, 1 או 2:
 
-## כללי ביטול
+1. האם הבעיה הובנה נכון.
+2. האם הסיבה טופלה.
+3. האם הלקוח מבין מה קורה ומה הלאה.
+4. האם הקטגוריה, החומרה והזמנים נכונים.
+5. האם נשאר קישור למאמר או נכתב מאמר חדש.
+6. האם החבילה מלאה, אם הפנייה הועברה.
 
-הדרך הנפוצה ביותר להרוג את הטקס הזה היא לבטל אותו מסיבה טובה. תקלה, בקשה דחופה, פגישה בהנהלה — ואחרי שישה שבועות אין שיחות בכלל.
+אל תסכמו את הנקודות. מהנדס שמסביר היטב אבל לא מוצא את הסיבה ומהנדס עם הבעיה ההפוכה יקבלו אותו סכום, והם צריכים עזרה שונה. טוב שאדם נוסף יקרא חלק מהפניות.
 
-- **לדחות מותר, לבטל אסור.** דחייה פירושה חלון חדש וקונקרטי שמוצע מיד. "טוב, בשבוע הבא" אינו חלון.
-- **דחייה שלישית ברציפות נקראת חד־משמעית: השיחה לא חשובה.** עדיף לומר את זה במילים ולהוריד את התדירות. אם המוקדן הוא שדוחה, גם זה סימן: השיחה הפסיקה להועיל לו.
-- **שיחה שהוחמצה לא מאריכה את הבאה.** שיחות השלמה של שעתיים הופכות בדיוק לדוח שממנו ברחנו.
+אם אדם היה בחופשה או טיפל כל התקופה בפניות מאותו סוג, כתבו כך: אין מספיק נתונים. מספר הפניות שנסגרו הוא לא תחליף.
 
-שיחה אחת־על־אחד יקרה, אבל רק בה אפשר לשמוע על מכשול לפני שהוא שבר מועד, ועל שחיקה לפני מכתב ההתפטרות. אם השעה הזאת נעלמת שוב ושוב, מתחילים לא מבנק שאלות חדש אלא מכלל הביטול.
+## השיחה על ההערכה
+
+קודם המהנדס מעריך בעצמו את אותן פניות. דברו רק על המקומות שבהם נחלקתם, ועל דוגמאות מוגדרות. בסוף הסכימו על שינוי אחד עד המדגם הבא.
+
+אדם צריך לדעת על נקודות התורפה שלו הרבה לפני דיון על שכר. בשביל זה עושים את המדגם באופן קבוע.
