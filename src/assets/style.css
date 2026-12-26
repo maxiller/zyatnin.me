@@ -908,6 +908,7 @@ a.tag--active {
 }
 
 .article__body {
+  position: relative;
   font-size: 17px;
   line-height: 1.75;
   color: var(--text-secondary);
@@ -1074,6 +1075,22 @@ a.tag--active {
   opacity: 1;
 }
 
+/* Below this width a term near the end of a line would push its balloon past
+   the screen edge and make the page scroll sideways. The balloon is then
+   placed by the text column instead of the term: right under the line with the
+   term, as wide as the column. */
+@media (max-width: 1024px) {
+  .article__body .term { position: static; }
+
+  .article__body .term__balloon {
+    inset-inline: 0;
+    bottom: auto;
+    width: auto;
+    max-width: none;
+    margin-top: 4px;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .article__body .term__balloon {
     transition: opacity 0.12s ease;
@@ -1237,6 +1254,12 @@ a.tag--active {
 }
 
 @media (max-width: 480px) {
+  /* A table wider than the phone scrolls inside itself, not with the page. */
+  .article__body table {
+    display: block;
+    overflow-x: auto;
+  }
+
   .container { width: min(1120px, 100% - 36px); }
 
   .brand__name { display: none; }

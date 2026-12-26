@@ -16,7 +16,9 @@
      shared root keys;
    - every CSS rule is closed and no rule body opens with another selector;
    - every content file is a valid page (`lib/content.js`: metadata, three
-     language branches, tags, excerpt length). */
+     language branches, tags, excerpt length);
+   - no definition balloon stands in a Markdown table row (FR-130): its `|` is
+     read as a cell border and the whole table falls apart into plain text. */
 "use strict";
 
 const fs = require("fs");
@@ -138,6 +140,21 @@ try {
   contentPages = contentModel.load().pages.length;
 } catch (error) {
   errors.push(String(error.message));
+}
+
+// --- definition balloons in tables ------------------------------------------
+for (const file of walk("content", []).filter((f) => f.endsWith(".md"))) {
+  let fence = null;
+  fs.readFileSync(file, "utf8")
+    .split("\n")
+    .forEach((text, index) => {
+      const mark = text.match(/^\s*(`{3,}|~{3,})/);
+      if (mark && !fence) fence = mark[1];
+      else if (mark && mark[1].startsWith(fence)) fence = null;
+      else if (!fence && /^\s*\|.*\{\{[^{}]*\|[^{}]*\}\}/.test(text)) {
+        errors.push(`${file}:${index + 1}: балун {{термин | определение}} в строке таблицы ломает таблицу — перенесите его в текст`);
+      }
+    });
 }
 
 // --- report -----------------------------------------------------------------
