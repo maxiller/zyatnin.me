@@ -2,7 +2,6 @@
 slug: support-lead-ask-for-decisions
 view: leader
 date: 2026-12-26
-draft: true
 tags: [team-leadership, support-management]
 series: support-strategy
 part: 20
