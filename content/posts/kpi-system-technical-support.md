@@ -22,7 +22,9 @@ translations:
 
 ## Блок A, 70 %: SLA с весами
 
-| Приоритет | Срок по {{SLA | Service Level Agreement — соглашение об уровне сервиса с клиентом}} | Вес |
+{{SLA | Service Level Agreement — соглашение об уровне сервиса с клиентом}} задаёт срок по приоритету, и у каждого приоритета свой вес:
+
+| Приоритет | Срок по SLA | Вес |
 | --- | --- | --- |
 | P1, полный сбой | 4 часа | 4,0 |
 | P2, серьёзное снижение функций | 8 часов | 2,5 |
@@ -58,7 +60,9 @@ If you count closed tickets for {{L3 | the third line of support}} engineers, wh
 
 ## Part A, 70%: SLA with weights
 
-| Priority | Time under the {{SLA | Service Level Agreement: an agreement with the client on the level of service}} | Weight |
+The {{SLA | Service Level Agreement: an agreement with the client on the level of service}} sets the deadline by priority, and each priority has its own weight:
+
+| Priority | Time under the SLA | Weight |
 | --- | --- | --- |
 | P1, complete outage | 4 hours | 4.0 |
 | P2, serious loss of function | 8 hours | 2.5 |
@@ -94,7 +98,9 @@ The system shows deadlines and workload. It doesn't see the quality of solutions
 
 ## חלק A, 70%: SLA עם משקלים
 
-| עדיפות | זמן לפי {{SLA | Service Level Agreement: הסכם עם הלקוח על רמת השירות}} | משקל |
+ה-{{SLA | Service Level Agreement: הסכם עם הלקוח על רמת השירות}} קובע את הזמן לפי העדיפות, ולכל עדיפות יש משקל משלה:
+
+| עדיפות | זמן לפי SLA | משקל |
 | --- | --- | --- |
 | P1, השבתה מלאה | 4 שעות | 4.0 |
 | P2, פגיעה חמורה בתפקוד | 8 שעות | 2.5 |
