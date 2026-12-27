@@ -197,7 +197,7 @@
       "cta_tasks": "What I can solve"
     },
     "stage": {
-      "label": "A kitchen calculator: one half is the finished screen a customer sees, the other half is its technical blueprint",
+      "label": "A request form: one half is the finished screen a customer sees, the other half is its technical blueprint",
       "management": "Management",
       "engineering": "Engineering",
       "management_items": [
@@ -226,14 +226,14 @@
         "Support"
       ],
       "ui": {
-        "name": "Kitchens",
-        "field": "Your city",
-        "shape": "Kitchen shape",
+        "name": "Your business",
+        "field": "Your name",
+        "when": "Best time",
         "options": [
-          "Straight",
-          "Corner"
+          "Tomorrow",
+          "Today"
         ],
-        "length": "Wall length",
+        "amount": "Quantity",
         "send": "Send a request"
       },
       "plan": {
@@ -277,15 +277,15 @@
       "items": [
         {
           "title": "Price calculator",
-          "text": "Renovation and custom furniture"
+          "text": "Customers see the price right away"
         },
         {
           "title": "Client area",
-          "text": "Online schools and clubs"
+          "text": "Orders, documents and payments in one place"
         },
         {
           "title": "Online booking",
-          "text": "Craftspeople and independent specialists"
+          "text": "Customers pick the time that suits them"
         },
         {
           "title": "Site migration",
