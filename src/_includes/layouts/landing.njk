@@ -1,14 +1,56 @@
 <!DOCTYPE html>
 {#- Landing page of a language (FR-140): the unique selling proposition. It is
     a frame of its own, next to the two view frames: the palette follows the
-    browser (light = the leader view tokens, dark = the dev view tokens), and
-    the page links into both blog branches and the projects section. -#}
+    browser, and the page links into both blog branches and the projects
+    section. One screen split in two carries the idea: the finished interface
+    on one side, its blueprint on the other. -#}
 {%- set L = i18n.landing -%}
 {%- set tg = "https://t.me/" + site.telegram -%}
 {%- set altRu = collections.all | altUrl(page.url, 'ru') -%}
 {%- set altEn = collections.all | altUrl(page.url, 'en') -%}
 {%- set altHe = collections.all | altUrl(page.url, 'he') -%}
 {%- set localeNames = { ru: "ru_RU", en: "en_US", he: "he_IL" } -%}
+{%- set icons = {
+  search: "M10 4a6 6 0 1 0 0 12a6 6 0 0 0 0-12M15 15l5 5",
+  doc: "M6 3h8l4 4v14H6zM9 12h6M9 16h6",
+  gauge: "M4 17a8 8 0 1 1 16 0M12 17l4-6",
+  risk: "M12 3l8 3v6c0 5-4 8-8 9c-4-1-8-4-8-9V6zM12 8v5M12 16v.1",
+  book: "M5 4h14v16H5zM9 4v16M12 9h4",
+  handover: "M4 12h15M13 6l6 6l-6 6",
+  window: "M3 5h18v14H3zM3 9h18",
+  box: "M12 3l8 4v10l-8 4l-8-4V7zM4 7l8 4l8-4M12 11v10",
+  code: "M8 7l-5 5l5 5M16 7l5 5l-5 5",
+  lock: "M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3",
+  copy: "M8 8h12v12H8zM4 16V4h12",
+  pulse: "M3 12h4l3-7l4 14l3-7h4",
+  chat: "M4 5h16v11H10l-5 4v-4H4z",
+  eye: "M3 12c5-8 13-8 18 0c-5 8-13 8-18 0M12 10a2 2 0 1 0 0 4a2 2 0 0 0 0-4",
+  build: "M4 20V10h7v10M11 20V4h9v16M2 20h20",
+  key: "M8 9a4 4 0 1 0 0 8a4 4 0 0 0 0-8M11 11l9-7M16 7l3 3",
+  shield: "M12 3l8 3v6c0 5-4 8-8 9c-4-1-8-4-8-9V6zM8 12l3 3l5-6"
+} -%}
+{%- macro icon(path, size) -%}
+<svg aria-hidden="true" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ path }}"/></svg>
+{%- endmacro -%}
+{%- macro callouts(items, names, side) -%}
+<ul class="lp-callouts lp-callouts--{{ side }}" role="list">
+  {% for item in items %}
+  <li><span class="lp-pill">{{ icon(icons[names[loop.index0]], 20) }}{{ item }}</span><svg class="lp-wire" aria-hidden="true" viewBox="0 0 120 48" preserveAspectRatio="none"><path d="{% if side == 'start' %}M0 14H60L88 34H120{% else %}M120 14H60L32 34H0{% endif %}" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg></li>
+  {% endfor %}
+</ul>
+{%- endmacro -%}
+{%- macro twoSides(column, items, linkBase) -%}
+<div class="lp-table" data-rv>
+  <div class="lp-table__row lp-table__head" aria-hidden="true"><span>{{ column }}</span><span class="lp-manager">{{ L.manager }}</span><span class="lp-engineer">{{ L.engineer }}</span></div>
+  {% for item in items %}
+  <div class="lp-table__row">
+    <h3>{% if linkBase %}<a href="{{ linkBase }}{{ item.slug }}/">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}</h3>
+    <p><span class="lp-side lp-manager">{{ L.manager }}</span>{{ item.manager }}</p>
+    <p><span class="lp-side lp-engineer">{{ L.engineer }}</span>{{ item.engineer }}</p>
+  </div>
+  {% endfor %}
+</div>
+{%- endmacro -%}
 <html lang="{{ i18n.lang }}" dir="{{ i18n.dir }}">
 <head>
   <meta charset="UTF-8">
@@ -23,8 +65,8 @@
   {%- for lang, u in { ru: altRu, en: altEn, he: altHe } %}{% if u and lang != i18n.lang %}
   <meta property="og:locale:alternate" content="{{ localeNames[lang] }}">{% endif %}{% endfor %}
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#131519" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#e4e5e7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17191c" media="(prefers-color-scheme: dark)">
   <meta property="og:image" content="https://{{ site.domain }}/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -38,191 +80,153 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231a1b2e'/><text x='4' y='23' font-family='monospace' font-size='18' font-weight='bold' fill='%230ea5e9'>MZ</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/landing.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
   <a href="#main" class="skip-link">{{ i18n.skip_link }}</a>
-  <div class="lp-progress" id="lp-progress" aria-hidden="true"></div>
 
   <header class="lp-header">
     <div class="lp-wrap lp-header__inner">
-      <a href="/{{ i18n.lang }}/" class="lp-brand">
-        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true" width="28" height="28"><rect width="32" height="32" rx="7" fill="currentColor" opacity="0.1"/><path d="M5 22V10l5.5 7L16 10v12M18 10h9l-9 12h9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span>{{ site.domain }}</span>
-      </a>
+      <a href="/{{ i18n.lang }}/" class="lp-brand" dir="ltr">{{ site.domain }}</a>
       <nav class="lp-nav" id="lp-nav" aria-label="{{ i18n.a11y.navigation }}">
-        {% for id in ["problem", "promise", "included", "segments", "process", "contact"] %}
+        {% for id in ["tasks", "tools", "experience"] %}
         <a href="#{{ id }}">{{ L.nav[id] }}</a>
         {% endfor %}
         <a href="/{{ i18n.lang }}/blog/lead/">{{ i18n.nav.blog }}</a>
         <a href="/{{ i18n.lang }}/projects/lead/">{{ i18n.nav.projects }}</a>
       </nav>
-      <div class="lp-lang">
-        <a href="/ru/" class="{% if i18n.lang == 'ru' %}active{% endif %}" hreflang="ru">RU</a>
-        <a href="/en/" class="{% if i18n.lang == 'en' %}active{% endif %}" hreflang="en">EN</a>
-        <a href="/he/" class="{% if i18n.lang == 'he' %}active{% endif %}" hreflang="he">HE</a>
+      <div class="lp-lang" dir="ltr">
+        {% for code in ["ru", "en", "he"] %}
+        <a href="/{{ code }}/" hreflang="{{ code }}"{% if i18n.lang == code %} class="active" aria-current="true"{% endif %}>{{ code | upper }}</a>
+        {% endfor %}
       </div>
-      <a class="lp-btn lp-btn--sm" href="{{ tg }}" target="_blank" rel="noopener">{{ L.cta }}</a>
+      <a class="lp-btn lp-btn--sm lp-header__cta" href="{{ tg }}" target="_blank" rel="noopener">{{ L.cta }}</a>
+      <details class="lp-menu" id="lp-menu">
+        <summary>{{ L.nav.menu }}</summary>
+        <nav aria-label="{{ i18n.a11y.navigation }}">
+        {% for id in ["tasks", "tools", "experience"] %}
+        <a href="#{{ id }}">{{ L.nav[id] }}</a>
+        {% endfor %}
+        <a href="/{{ i18n.lang }}/blog/lead/">{{ i18n.nav.blog }}</a>
+        <a href="/{{ i18n.lang }}/projects/lead/">{{ i18n.nav.projects }}</a>
+        </nav>
+      </details>
     </div>
   </header>
 
   <main id="main">
-    <section id="top" class="lp-band lp-band--alt lp-hero">
-      <div class="lp-wrap lp-hero__grid">
-        <div data-rv>
-          <p class="lp-kick">{{ L.hero.kicker }}</p>
-          <h1>{{ L.hero.title }}</h1>
-          <p class="lp-lead">{{ L.hero.lead }}</p>
-          <div class="lp-cta">
-            <a class="lp-btn" href="{{ tg }}" target="_blank" rel="noopener">{{ L.hero.cta_demo }}</a>
-            <a class="lp-btn lp-btn--ghost" href="#promise">{{ L.hero.cta_promise }}</a>
+    <section id="top" class="lp-wrap lp-hero">
+      <h1>{% for line in L.hero.title %}<span>{{ line }}</span> {% endfor %}</h1>
+      <p class="lp-lead">{{ L.hero.lead }}</p>
+      <div class="lp-cta">
+        <a class="lp-btn" href="{{ tg }}" target="_blank" rel="noopener">{{ L.hero.cta_demo }}</a>
+        <a class="lp-btn lp-btn--ghost" href="#tasks">{{ L.hero.cta_tasks }}</a>
+      </div>
+
+      <div class="lp-stage">
+        <div class="lp-stage__side">
+          <h2 class="lp-manager">{{ L.stage.management }}</h2>
+          {{ callouts(L.stage.management_items, ["search", "doc", "gauge", "risk", "book", "handover"], "start") }}
+        </div>
+        <div class="lp-device">
+          <div class="lp-device__screen" role="img" aria-label="{{ L.stage.label }}">
+            <div class="lp-half lp-half--ui">
+              <div class="lp-half__top"><b>{{ L.stage.ui.name }}</b><span class="lp-field">{{ L.stage.ui.field }}</span></div>
+              <p>{{ L.stage.ui.shape }}</p>
+              <div class="lp-options">{% for o in L.stage.ui.options %}<span>{{ o }}</span>{% endfor %}</div>
+              <div class="lp-picture"><svg viewBox="0 0 300 180" preserveAspectRatio="xMinYMid slice"><g fill="#4a2a08"><rect x="22" y="24" width="62" height="46" rx="3"/><rect x="88" y="24" width="62" height="46" rx="3"/><rect x="22" y="108" width="190" height="8"/></g><g fill="#fff3e2"><rect x="24" y="118" width="60" height="44" rx="2"/><rect x="88" y="118" width="60" height="44" rx="2"/><rect x="152" y="118" width="60" height="44" rx="2"/></g><path d="M50 108V92q0-8 8-8t8 8" fill="none" stroke="#4a2a08" stroke-width="4"/><path d="M76 132v14M96 132v14M76 42v14M96 42v14" stroke="#e8862a" stroke-width="3"/></svg></div>
+              <p>{{ L.stage.ui.length }}</p>
+              <div class="lp-range"><i></i></div>
+              <div class="lp-send">{{ L.stage.ui.send }}</div>
+            </div>
+            <div class="lp-half lp-half--plan">
+              <div class="lp-half__top"><b dir="ltr">{{ L.stage.plan.domain }}</b><span class="lp-field">HTTPS</span></div>
+              <p>{{ L.stage.plan.calc }}</p>
+              <div class="lp-options"><span>{{ L.stage.plan.field }}</span><span>{{ L.stage.plan.field }}</span></div>
+              <div class="lp-picture"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0L100 100M0 100L100 0" stroke="#bfd8f5" vector-effect="non-scaling-stroke"/></svg></div>
+              <p>{{ L.stage.plan.check }}</p>
+              <div class="lp-range"></div>
+              <div class="lp-send">{{ L.stage.plan.control }}</div>
+            </div>
+          </div>
+          <div class="lp-glass">
+            <strong>{{ L.stage.project }}</strong>
+            <ol role="list">
+              {% set stepIcons = ["chat", "eye", "doc", "build", "key", "shield"] %}
+              {% for step in L.stage.steps %}
+              <li>{{ icon(icons[stepIcons[loop.index0]], 26) }}{{ step }}</li>
+              {% endfor %}
+            </ol>
           </div>
         </div>
-        <div class="lp-art" data-rv>
-          <svg viewBox="0 0 520 440" role="img" aria-label="{{ L.hero.art_label }}">
-            <g class="lp-float">
-              <rect x="20" y="16" width="380" height="250" rx="14" class="a-panel"/>
-              <rect x="20" y="16" width="380" height="40" rx="14" class="a-bar"/><rect x="20" y="42" width="380" height="14" class="a-bar a-bar--flat"/>
-              <circle cx="46" cy="36" r="6" class="a-accent"/><circle cx="66" cy="36" r="6" class="a-dim"/><circle cx="86" cy="36" r="6" class="a-dim"/>
-              <rect x="110" y="28" width="190" height="16" rx="8" class="a-field"/>
-              <text x="124" y="40" font-size="11" class="a-text-dim" direction="ltr">{{ L.hero.art_domain }}</text>
-              <rect x="48" y="80" width="170" height="16" rx="4" class="a-ink"/>
-              <rect x="48" y="108" width="120" height="10" rx="4" class="a-dim"/>
-              <rect x="48" y="140" width="150" height="30" rx="6" class="a-field"/><rect x="210" y="140" width="150" height="30" rx="6" class="a-field"/>
-              <rect x="48" y="182" width="312" height="30" rx="6" class="a-field"/>
-              <rect x="48" y="224" width="150" height="28" rx="14" class="a-accent"/>
-              <text x="123" y="243" font-size="13" font-weight="600" text-anchor="middle" class="a-on-accent">{{ L.hero.art_button }}</text>
-            </g>
-            <path d="M210 266v40" class="a-wire"/>
-            <rect x="90" y="306" width="240" height="56" rx="10" class="a-panel"/>
-            <rect x="90" y="370" width="240" height="56" rx="10" class="a-panel"/>
-            <circle class="lp-led a-ok" cx="114" cy="334" r="6"/><circle class="lp-led lp-led--b a-accent" cx="134" cy="334" r="6"/>
-            <circle class="lp-led lp-led--b a-ok" cx="114" cy="398" r="6"/><circle class="lp-led a-accent" cx="134" cy="398" r="6"/>
-            <text x="156" y="339" font-size="14" class="a-text">{{ L.hero.art_server }}</text>
-            <text x="156" y="403" font-size="14" class="a-text">{{ L.hero.art_backup }}</text>
-            <path d="M430 120l56 22v44c0 40-26 66-56 78-30-12-56-38-56-78v-44z" class="a-accent"/>
-            <path d="M406 186l18 18 32-36" fill="none" class="a-check"/>
-            <text x="430" y="296" font-size="13" text-anchor="middle" class="a-text-dim">{{ L.hero.art_monitoring }}</text>
-            <path class="lp-pulse" d="M350 334h40l12-26 16 52 14-38 10 12h70"/>
-            <text x="430" y="390" font-size="13" text-anchor="middle" class="a-ok-text">{{ L.hero.art_ok }}</text>
-          </svg>
+        <div class="lp-stage__side lp-stage__side--end">
+          <h2 class="lp-engineer">{{ L.stage.engineering }}</h2>
+          {{ callouts(L.stage.engineering_items, ["window", "box", "code", "lock", "copy", "pulse"], "end") }}
         </div>
       </div>
     </section>
 
-    <section id="problem" class="lp-band">
-      <div class="lp-wrap">
-        <div data-rv><p class="lp-kick">{{ L.problem.kicker }}</p><h2>{{ L.problem.title }}</h2></div>
-        <div class="lp-grid3" data-rv>
-          {% set icons = [
-            '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6"/><path d="M16 16l5 5M21 16l-5 5"/>',
-            '<path d="M3 12h4l2-5 4 10 2-5h6"/>',
-            '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3 3 7 3M19 6v6"/><path d="M15 16l5 5M20 16l-5 5"/>'
-          ] %}
-          {% for item in L.problem.items %}
-          <div class="lp-card">
-            <div class="lp-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">{{ icons[loop.index0] | safe }}</svg></div>
-            <h3>{{ item.title }}</h3><p>{{ item.text }}</p>
-          </div>
-          {% endfor %}
+    <section id="tasks" class="lp-wrap lp-section">
+      <h2>{{ L.tasks.title }}</h2>
+      {{ twoSides(L.tasks.column, L.tasks.items) }}
+    </section>
+
+    <section id="tools" class="lp-wrap lp-section">
+      <h2>{{ L.tools.title }}</h2>
+      <div class="lp-tools" data-rv>
+        {% set drawings = [
+          ["M20 30h50M20 50h34M20 78h60v22H20z", "M100 30h80v70h-80zM100 53h80M100 76h80M127 30v70M153 30v70"],
+          ["M20 28h60v14H20zM20 52h60v14H20zM20 76h60v14H20z", "M100 28h80v62h-80zM118 28v62M128 44h40M128 58h40M128 72h26"],
+          ["M20 34h60v62H20zM20 50h60M36 26v14M64 26v14M34 72l9 9l18-18", "M140 32a32 32 0 1 0 0 64a32 32 0 0 0 0-64M140 46v18l13 9"],
+          ["M20 34h60v54H20zM20 48h60M34 68h32", "M104 30h72v20h-72zM104 54h72v20h-72zM104 78h72v20h-72zM114 40h4M114 64h4M114 88h4"]
+        ] %}
+        {% for item in L.tools.items %}
+        <div>
+          <svg class="lp-drawing" aria-hidden="true" viewBox="0 0 200 124"><g class="d-ui-half"><rect class="d-ui" width="100" height="124"/><path class="d-ui-line" d="{{ drawings[loop.index0][0] }}"/></g><g class="d-plan-half"><rect class="d-plan" x="100" width="100" height="124"/><path class="d-plan-line" d="{{ drawings[loop.index0][1] }}"/></g></svg>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.text }}</p>
         </div>
+        {% endfor %}
       </div>
     </section>
 
-    <section id="statement" class="lp-band lp-statement">
-      <div class="lp-wrap">
-        <p class="lp-kick">{{ L.statement.kicker }}</p>
-        <h2 id="lp-say">{{ L.statement.title }}</h2>
-        <p>{{ L.statement.text }}</p>
+    <section id="experience" class="lp-wrap lp-section">
+      <h2>{{ L.experience.title }}</h2>
+      {{ twoSides(L.experience.column, L.experience.items, "/" + i18n.lang + "/projects/lead/") }}
+    </section>
+
+    <section id="rely" class="lp-wrap lp-section">
+      <h2>{{ L.rely.title }}</h2>
+      <div class="lp-rely" data-rv>
+        {% for item in L.rely.items %}
+        <div><h3>{{ item.title }}</h3><p>{{ item.text }}</p></div>
+        {% endfor %}
       </div>
     </section>
 
-    <section id="promise" class="lp-band">
-      <div class="lp-wrap">
-        <div data-rv><p class="lp-kick">{{ L.promise.kicker }}</p><h2>{{ L.promise.title }}</h2></div>
-        <div class="lp-grid3" data-rv>
-          {% for item in L.promise.items %}
-          <div class="lp-card">
-            <p class="lp-tag">{{ item.tag }}</p><h3>{{ item.title }}</h3><p>{{ item.text }}</p>
-            <p class="lp-proof"><b>{{ L.promise.proof }}</b>{{ item.proof }}</p>
-          </div>
-          {% endfor %}
+    <section id="contact" class="lp-contact">
+      <div class="lp-wrap lp-contact__inner">
+        <div>
+          <h2>{{ L.contact.title }}</h2>
+          <p>{{ L.contact.lead }}</p>
+          <a class="lp-btn" href="{{ tg }}" target="_blank" rel="noopener">{{ L.contact.write }}</a>
         </div>
-      </div>
-    </section>
-
-    <section id="included" class="lp-band lp-band--alt">
-      <div class="lp-wrap">
-        <div data-rv><p class="lp-kick">{{ L.included.kicker }}</p><h2>{{ L.included.title }}</h2></div>
-        <ul class="lp-checks" data-rv role="list">
-          {% for item in L.included.items %}
-          <li><i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i><span>{{ item }}</span></li>
-          {% endfor %}
-        </ul>
-      </div>
-    </section>
-
-    <section id="segments" class="lp-band">
-      <div class="lp-wrap">
-        <div data-rv><p class="lp-kick">{{ L.segments.kicker }}</p><h2>{{ L.segments.title }}</h2></div>
-        <div class="lp-grid2" data-rv>
-          {% for item in L.segments.items %}
-          <div class="lp-card"><h3>{{ item.title }}</h3><p>{{ item.text }}</p></div>
-          {% endfor %}
-        </div>
-      </div>
-    </section>
-
-    <section id="process" class="lp-band lp-band--alt">
-      <div class="lp-wrap">
-        <div data-rv><p class="lp-kick">{{ L.process.kicker }}</p><h2>{{ L.process.title }}</h2></div>
-        <ol class="lp-steps" data-rv>
-          {% for item in L.process.items %}
-          <li><h3>{{ item.title }}</h3><p>{{ item.text }}</p></li>
-          {% endfor %}
-        </ol>
-      </div>
-    </section>
-
-    <section id="honest" class="lp-band">
-      <div class="lp-wrap">
-        <div data-rv><p class="lp-kick">{{ L.honest.kicker }}</p><h2>{{ L.honest.title }}</h2></div>
-        <div class="lp-rows" data-rv>
-          {% for item in L.honest.items %}
-          <div class="lp-row"><h3>{{ item.title }}</h3><p>{{ item.text }}</p></div>
-          {% endfor %}
-        </div>
-      </div>
-    </section>
-
-    <section id="more" class="lp-band lp-band--alt">
-      <div class="lp-wrap lp-more">
-        <div data-rv><p class="lp-kick">{{ L.more.kicker }}</p><h2>{{ L.more.title }}</h2><p class="lp-lead">{{ L.more.text }}</p></div>
-        <div class="lp-more__links" data-rv>
-          <a class="lp-link-card" href="/{{ i18n.lang }}/blog/lead/">{{ L.more.blog_lead }} <span aria-hidden="true">→</span></a>
-          <a class="lp-link-card" href="/{{ i18n.lang }}/blog/dev/">{{ L.more.blog_dev }} <span aria-hidden="true">→</span></a>
-          <a class="lp-link-card" href="/{{ i18n.lang }}/projects/lead/">{{ L.more.projects }} <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="lp-band">
-      <div class="lp-wrap lp-contact">
-        <div data-rv><p class="lp-kick">{{ L.contact.kicker }}</p><h2>{{ L.contact.title }}</h2><p class="lp-lead">{{ L.contact.lead }}</p></div>
-        <div class="lp-links" data-rv>
-          <div><span>{{ L.contact.telegram }}</span><b dir="ltr">@{{ site.telegram }}</b><a class="lp-btn lp-btn--sm" href="{{ tg }}" target="_blank" rel="noopener">{{ L.contact.write }}</a></div>
-          <div><span>{{ L.contact.email }}</span><b dir="ltr">{{ site.email }}</b><a class="lp-btn lp-btn--sm lp-btn--ghost" href="mailto:{{ site.email }}">{{ L.contact.write }}</a></div>
-        </div>
+        <div class="lp-portrait"><img src="/assets/portrait.webp" width="800" height="872" alt="{{ i18n.name }}" loading="lazy"></div>
       </div>
     </section>
   </main>
 
   <footer class="lp-footer">
-    <div class="lp-wrap lp-footer__inner">
-      <span>© {{ site.year }} {{ i18n.name }} · {{ site.domain }}</span>
-      <a href="#top">{{ L.top }}</a>
+    <div class="lp-wrap">
+      <div class="lp-footer__inner">
+        <span>© {{ site.year }} {{ i18n.name }}</span>
+        <a href="/{{ i18n.lang }}/blog/lead/">{{ L.contact.blog_lead }}</a>
+        <a href="/{{ i18n.lang }}/blog/dev/">{{ L.contact.blog_dev }}</a>
+        <a href="/{{ i18n.lang }}/projects/lead/">{{ L.contact.projects }}</a>
+        <a href="mailto:{{ site.email }}" dir="ltr">{{ site.email }}</a>
+      </div>
     </div>
   </footer>
 
