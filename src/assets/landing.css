@@ -62,6 +62,9 @@ html {
   --header-h: 72px;
   scroll-behavior: smooth;
   scroll-padding-top: var(--header-h);
+  /* With this the clip on body applies to body itself, not to the window:
+     otherwise parts flying in from the sides widen the page on phones */
+  overflow-x: clip;
 }
 
 body {
@@ -405,7 +408,6 @@ summary:focus-visible {
 
 .lp-device {
   position: relative;
-  height: 720px;
   margin-top: 24px;
   font-size: 16px;
 }
@@ -413,46 +415,96 @@ summary:focus-visible {
 .lp-device__screen {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  height: 100%;
-  overflow: hidden;
+}
+
+/* The shadow belongs to the finished screen and grows as the parts arrive */
+.lp-device::before {
+  content: "";
+  position: absolute;
+  inset: 0;
   border-radius: 36px;
   box-shadow: 0 30px 60px var(--shadow);
+  opacity: var(--built, 1);
 }
 
 .lp-half {
   /* --edge is the outer padding; blocks run up to the seam under the glass */
   --edge: 24px;
+  /* Every row is a multiple of the 16px grid, so the blueprint lines meet */
+  --picture-row: 256px;
   min-width: 0;
-  display: flex;
-  flex-direction: column;
-  padding-bottom: 24px;
-  overflow: hidden;
+  display: grid;
+  grid-template-rows: 144px 112px var(--picture-row) 96px 112px;
+}
+
+/* A part of the screen. landing.js moves --p from 0 (apart) to 1 (in place)
+   while the page scrolls; without it the screen is assembled. */
+.lp-part {
+  --away: calc(1 - var(--p, 1));
+  min-width: 0;
+  opacity: calc(var(--p, 1) * 2.5);
+  transform: translate(calc(var(--away) * var(--from) * var(--far, 72px)), calc(var(--away) * 36px)) rotate(calc(var(--away) * var(--from) * var(--tilt, 5deg)));
+}
+
+.lp-part:nth-child(even) {
+  --tilt: -4deg;
 }
 
 .lp-half--ui {
-  background: var(--screen);
+  --from: -1;
 }
 
 .lp-half--plan {
-  background-color: var(--blue);
-  background-image: var(--plan-grid);
-  background-size: 16px 16px;
+  --from: 1;
   color: #ffffff;
   text-align: end;
 }
 
+[dir="rtl"] .lp-half--ui {
+  --from: 1;
+}
+
+[dir="rtl"] .lp-half--plan {
+  --from: -1;
+}
+
+.lp-half--ui .lp-part {
+  background-color: var(--screen);
+}
+
+.lp-half--plan .lp-part {
+  background-color: var(--blue);
+  background-image: var(--plan-grid);
+  background-size: 16px 16px;
+}
+
+.lp-half--ui .lp-part:first-child {
+  border-start-start-radius: 36px;
+}
+
+.lp-half--ui .lp-part:last-child {
+  border-end-start-radius: 36px;
+}
+
+.lp-half--plan .lp-part:first-child {
+  border-start-end-radius: 36px;
+}
+
+.lp-half--plan .lp-part:last-child {
+  border-end-end-radius: 36px;
+}
+
 .lp-half__top {
-  height: 140px;
   padding-top: 26px;
   color: #ffffff;
 }
 
 .lp-half--ui .lp-half__top {
-  background: var(--screen-head);
+  background-color: var(--screen-head);
 }
 
 .lp-half--plan .lp-half__top {
-  background: rgba(255, 255, 255, 0.07);
+  background-image: linear-gradient(rgba(255, 255, 255, 0.07) 0 0), var(--plan-grid);
   border-bottom: 1px solid var(--plan-line);
 }
 
@@ -528,7 +580,7 @@ summary:focus-visible {
 
 .lp-picture {
   height: 244px;
-  margin-top: 20px;
+  margin-top: 12px;
   overflow: hidden;
   border-start-start-radius: 14px;
   border-end-start-radius: 14px;
@@ -570,7 +622,7 @@ summary:focus-visible {
   display: flex;
   align-items: center;
   height: 56px;
-  margin-top: auto;
+  margin-top: 32px;
   padding: 0 16px;
   border-start-start-radius: 12px;
   border-end-start-radius: 12px;
@@ -645,6 +697,7 @@ summary:focus-visible {
   gap: 6px;
   font-size: 17px;
   font-weight: 500;
+  opacity: calc(0.3 + 0.7 * var(--p, 1));
 }
 
 /* Two sides of a task or a project */
@@ -853,36 +906,80 @@ summary:focus-visible {
     display: block;
   }
 
+  /* Under the screen the skills stand as two columns, each below its half.
+     Subgrid keeps the rows level when a long name takes two lines. */
   .lp-stage {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 40px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto repeat(6, auto);
+    gap: 0 24px;
+    max-width: 600px;
+    margin-inline: auto;
   }
 
   .lp-device {
     order: -1;
+    grid-column: 1 / -1;
     width: 100%;
-    max-width: 600px;
-    margin: 24px auto;
+    margin: 24px 0 64px;
+  }
+
+  .lp-stage__side {
+    display: grid;
+    grid-row: span 7;
+    grid-template-rows: subgrid;
+  }
+
+  .lp-stage__side h2 {
+    align-self: end;
+    height: auto;
+    padding-bottom: 12px;
+    border-bottom: 2px solid;
+    text-align: start;
+  }
+
+  .lp-callouts {
+    display: grid;
+    grid-row: span 6;
+    grid-template-rows: subgrid;
+    justify-content: stretch;
+  }
+
+  .lp-callouts li {
+    height: auto;
+    min-height: 52px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .lp-callouts li:last-child {
+    border-bottom: 0;
+  }
+
+  .lp-callouts--end li {
+    flex-direction: row;
+  }
+
+  .lp-pill {
+    height: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    line-height: 1.25;
+    white-space: normal;
+  }
+
+  .lp-callouts--start svg {
+    color: var(--amber-text);
+  }
+
+  .lp-callouts--end svg {
+    color: var(--blue-text);
   }
 
   .lp-wire,
   .lp-callouts li::after {
     display: none;
-  }
-
-  .lp-stage__side h2 {
-    align-self: flex-start;
-    height: 44px;
-  }
-
-  .lp-callouts {
-    flex-flow: row wrap;
-    justify-content: flex-start;
-    gap: 10px;
-  }
-
-  .lp-callouts li {
-    height: auto;
   }
 
   .lp-tools {
@@ -982,17 +1079,46 @@ summary:focus-visible {
     width: 100%;
   }
 
+  /* Small pictures beside the text instead of full-width ones */
   .lp-tools {
     grid-template-columns: minmax(0, 1fr);
+    row-gap: 24px;
+    margin-top: 32px;
+  }
+
+  .lp-tools > * {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto 1fr;
+    column-gap: 16px;
+  }
+
+  .lp-tools .lp-drawing {
+    grid-row: 1 / -1;
+    align-self: center;
+    border-radius: 10px;
+    stroke-width: 4;
+  }
+
+  .lp-tools h3 {
+    grid-row: 2;
+    margin-top: 0;
+  }
+
+  .lp-tools p {
+    grid-area: 3 / 2;
+    font-size: 16px;
+    line-height: 1.4;
   }
 
   .lp-device {
-    height: 680px;
     font-size: 15px;
   }
 
   .lp-half {
     --edge: 14px;
+    --picture-row: 224px;
+    --far: 120px;
   }
 
   .lp-half__top b {
@@ -1019,6 +1145,7 @@ summary:focus-visible {
   /* Text wraps before the glass panel (half its width is 46px) */
   .lp-send {
     height: 60px;
+    margin-top: 28px;
     padding-inline: 12px 50px;
     font-size: 14px;
     line-height: 1.25;
@@ -1043,6 +1170,15 @@ summary:focus-visible {
 }
 
 @media (max-width: 360px) {
+  .lp-stage {
+    column-gap: 16px;
+  }
+
+  .lp-pill {
+    gap: 8px;
+    font-size: 14px;
+  }
+
   .lp-lang a {
     padding: 0 5px;
   }

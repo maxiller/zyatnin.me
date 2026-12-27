@@ -179,7 +179,7 @@
   },
   "landing": {
     "title": "I get what your business needs. I build the tool for it",
-    "description": "Turnkey websites and web services for small businesses: working out the task, hosting on your own server and domain, backups, monitoring and support.",
+    "description": "Turnkey websites and web services for small businesses: working out the task, a site in your name, backups, round-the-clock checks and support.",
     "nav": {
       "tasks": "Tasks",
       "tools": "Tools",
@@ -197,24 +197,24 @@
       "cta_tasks": "What I can solve"
     },
     "stage": {
-      "label": "A kitchen calculator: one half is the finished screen a customer sees, the other half is its technical blueprint",
+      "label": "A request form: one half is the finished screen a customer sees, the other half shows how it works inside",
       "management": "Management",
       "engineering": "Engineering",
       "management_items": [
         "Task analysis",
-        "Scope and acceptance",
-        "SLA and metrics",
+        "A clear work plan",
+        "Agreed deadlines",
         "Risk management",
-        "Knowledge base",
-        "Handover"
+        "Instructions",
+        "Access is yours"
       ],
       "engineering_items": [
-        "Web services",
-        "Linux and containers",
+        "Sites and services",
+        "Your own server",
         "Automation",
-        "Network and HTTPS",
+        "Site protection",
         "Backups",
-        "Monitoring"
+        "Regular checks"
       ],
       "project": "Your project",
       "steps": [
@@ -226,18 +226,19 @@
         "Support"
       ],
       "ui": {
-        "name": "Kitchens",
-        "field": "Your city",
-        "shape": "Kitchen shape",
+        "name": "Your business",
+        "field": "Your name",
+        "when": "Best time",
         "options": [
-          "Straight",
-          "Corner"
+          "Tomorrow",
+          "Today"
         ],
-        "length": "Wall length",
+        "amount": "Quantity",
         "send": "Send a request"
       },
       "plan": {
         "domain": "your-site.com",
+        "secure": "Secure",
         "calc": "Estimate",
         "field": "Field",
         "check": "Validation",
@@ -257,17 +258,17 @@
         },
         {
           "title": "Access to the site",
-          "manager": "I write a service fact sheet: what lives where and in whose name",
-          "engineer": "I host the site on your server and domain, and you hold all the access"
+          "manager": "I write a short guide: what is kept where and in whose name",
+          "engineer": "I register the site and its address in your name, and you hold all the access"
         },
         {
           "title": "Weekend uptime",
           "manager": "I put the response time and the way we work into the contract",
-          "engineer": "I set up round-the-clock monitoring and alerts"
+          "engineer": "I set up round-the-clock checks, and alerts reach me right away"
         },
         {
           "title": "Safe data",
-          "manager": "I report every month on uptime, backups and updates",
+          "manager": "I send a monthly report: how the site ran, what was backed up and updated",
           "engineer": "I automate backups and check that they restore"
         }
       ]
@@ -277,19 +278,19 @@
       "items": [
         {
           "title": "Price calculator",
-          "text": "Renovation and custom furniture"
+          "text": "Customers see the price right away"
         },
         {
           "title": "Client area",
-          "text": "Online schools and clubs"
+          "text": "Orders, documents and payments in one place"
         },
         {
           "title": "Online booking",
-          "text": "Craftspeople and independent specialists"
+          "text": "Customers pick the time that suits them"
         },
         {
           "title": "Site migration",
-          "text": "A move to your own server and domain"
+          "text": "The site and its address are in your name"
         }
       ]
     },
@@ -298,21 +299,21 @@
       "column": "Project",
       "items": [
         {
-          "title": "VDI vendor",
-          "manager": "An L2–L3 team: structure, competency matrix, capacity planning, KPIs",
-          "engineer": "Jira alerts in Telegram, data collection through the Jira API, services in Podman",
+          "title": "Remote desktop provider",
+          "manager": "A support team: roles, a skills map, workload planning, performance goals",
+          "engineer": "Request alerts in Telegram and automatic data collection for reports",
           "slug": "vdi-vendor-support"
         },
         {
-          "title": "Oil sector",
-          "manager": "SLA and procedures for a closed network with two intermediaries",
-          "engineer": "SLA calculated from email threads in Power BI",
+          "title": "Oil company",
+          "manager": "Deadlines and ways of working with two intermediaries between the team and the client",
+          "engineer": "A report that works out response times from email threads",
           "slug": "oil-sector-digital-twin"
         },
         {
           "title": "Interactive TV startup",
-          "manager": "A support department from scratch: hiring, onboarding, success criteria",
-          "engineer": "A knowledge base and scripts that resolve about 80% of requests",
+          "manager": "A support department from scratch: hiring, training, clear goals",
+          "engineer": "A knowledge base and ready answers that resolve about 80% of requests",
           "slug": "interactive-tv-support"
         }
       ]
@@ -322,11 +323,11 @@
       "items": [
         {
           "title": "A solution for years",
-          "text": "The service can grow with your business: it is documented and hosted in your name."
+          "text": "The service can grow with your business: it is documented and registered in your name."
         },
         {
           "title": "A proven result",
-          "text": "I check every decision myself and answer for the result. You get a working service with documentation."
+          "text": "I check every decision myself and answer for the result. You get a working service with instructions."
         },
         {
           "title": "Clear support",
