@@ -178,179 +178,169 @@
     }
   },
   "landing": {
-    "title": "A turnkey website you never have to rescue",
-    "description": "Turnkey websites and web services for small businesses: hosted on your own server and domain, with backups, monitoring and support.",
+    "title": "I get what your business needs. I build the tool for it",
+    "description": "Turnkey websites and web services for small businesses: working out the task, hosting on your own server and domain, backups, monitoring and support.",
     "nav": {
-      "problem": "Problem",
-      "promise": "Promise",
-      "included": "What's included",
-      "segments": "Who it's for",
-      "process": "How we work",
-      "contact": "Contact"
+      "tasks": "Tasks",
+      "tools": "Tools",
+      "experience": "Experience",
+      "menu": "Menu"
     },
-    "cta": "Discuss a project",
+    "cta": "Discuss your task",
     "hero": {
-      "kicker": "Websites and web services for small business",
-      "title": "A turnkey website you never have to rescue",
-      "lead": "I build the site, host it on your server and your domain, and set up backups and monitoring. If something breaks, I fix it.",
+      "title": [
+        "I get what your business needs.",
+        "I build the tool for it."
+      ],
+      "lead": "Turnkey websites and web services for small businesses. Your project goes all the way, from working out the task to launch and support.",
       "cta_demo": "Get a free demo",
-      "cta_promise": "What I promise",
-      "art_label": "A website window on the client's own server, protected, with monitoring and a backup",
-      "art_domain": "https://your-domain.com",
-      "art_button": "Get a quote",
-      "art_server": "Your server",
-      "art_backup": "Backup",
-      "art_monitoring": "Monitoring",
-      "art_ok": "all systems up"
+      "cta_tasks": "What I can solve"
     },
-    "problem": {
-      "kicker": "Problem",
-      "title": "What a business owner is really afraid of",
+    "stage": {
+      "label": "A kitchen calculator: one half is the finished screen a customer sees, the other half is its technical blueprint",
+      "management": "Management",
+      "engineering": "Engineering",
+      "management_items": [
+        "Task analysis",
+        "Scope and acceptance",
+        "SLA and metrics",
+        "Risk management",
+        "Knowledge base",
+        "Handover"
+      ],
+      "engineering_items": [
+        "Web services",
+        "Linux and containers",
+        "Automation",
+        "Network and HTTPS",
+        "Backups",
+        "Monitoring"
+      ],
+      "project": "Your project",
+      "steps": [
+        "Discussion",
+        "Demo",
+        "Contract",
+        "Build",
+        "Handover",
+        "Support"
+      ],
+      "ui": {
+        "name": "Kitchens",
+        "field": "Your city",
+        "shape": "Kitchen shape",
+        "options": [
+          "Straight",
+          "Corner"
+        ],
+        "length": "Wall length",
+        "send": "Send a request"
+      },
+      "plan": {
+        "domain": "your-site.com",
+        "calc": "Estimate",
+        "field": "Field",
+        "check": "Validation",
+        "control": "24/7 checks"
+      }
+    },
+    "manager": "As a manager",
+    "engineer": "As an engineer",
+    "tasks": {
+      "title": "I solve every task from two sides",
+      "column": "Risks I cover",
       "items": [
         {
-          "title": "The contractor vanished",
-          "text": "The site, hosting and domain logins left with them. Every small change turns into an ordeal."
+          "title": "Requests from chats",
+          "manager": "I lay out the path of a request from the first message to the reply",
+          "engineer": "I add a calculator or a form, and requests land in Telegram right away"
         },
         {
-          "title": "The site went down over the weekend",
-          "text": "Nobody noticed, leads went nowhere, and customers were the ones who reported it."
+          "title": "Access to the site",
+          "manager": "I write a service fact sheet: what lives where and in whose name",
+          "engineer": "I host the site on your server and domain, and you hold all the access"
         },
         {
-          "title": "The data is gone",
-          "text": "Hosting was paid from someone else's card, the domain expired, and there were no backups."
+          "title": "Weekend uptime",
+          "manager": "I put the response time and the way we work into the contract",
+          "engineer": "I set up round-the-clock monitoring and alerts"
+        },
+        {
+          "title": "Safe data",
+          "manager": "I report every month on uptime, backups and updates",
+          "engineer": "I automate backups and check that they restore"
         }
       ]
     },
-    "statement": {
-      "kicker": "The difference",
-      "title": "Most people sell a website on launch day. I sell peace of mind after it.",
-      "text": "The value is not how the site looks on launch day, but what happens to it a year later."
-    },
-    "promise": {
-      "kicker": "Three promises",
-      "title": "What I promise and how I prove it",
-      "proof": "Proof",
+    "tools": {
+      "title": "Tools that work for the business",
       "items": [
         {
-          "tag": "Everything is yours",
-          "title": "Server, domain and billing account in your name",
-          "text": "I only hold access, which you can revoke at any time.",
-          "proof": "A service fact sheet: what lives where and how to cut off my access"
+          "title": "Price calculator",
+          "text": "Renovation and custom furniture"
         },
         {
-          "tag": "Nothing lost, nothing down",
-          "title": "Backups, monitoring, updates",
-          "text": "Backups with tested restores, outage alerts, regular security updates.",
-          "proof": "A monthly report on uptime, backups and updates"
+          "title": "Client area",
+          "text": "Online schools and clubs"
         },
         {
-          "tag": "Someone to fix it",
-          "title": "Support with a clear response time",
-          "text": "Small changes are part of support; outages are handled by an agreed procedure.",
-          "proof": "Support tiers and the outage procedure written into the contract"
+          "title": "Online booking",
+          "text": "Craftspeople and independent specialists"
+        },
+        {
+          "title": "Site migration",
+          "text": "A move to your own server and domain"
         }
       ]
     },
-    "included": {
-      "kicker": "What's included",
-      "title": "Turnkey means more than a website",
-      "items": [
-        "A site or service built for the job: price calculator, lead forms, booking, client area",
-        "Hosting on your server and your domain",
-        "HTTPS and basic server hardening",
-        "Automatic backups with tested restores",
-        "Uptime monitoring with alerts",
-        "An owner's guide and a service fact sheet",
-        "All access handed over in your name",
-        "Monthly support with small improvements"
-      ]
-    },
-    "segments": {
-      "kicker": "Who it's for",
-      "title": "One promise, different jobs",
+    "experience": {
+      "title": "The experience behind it",
+      "column": "Project",
       "items": [
         {
-          "title": "Renovation and custom furniture",
-          "text": "A price calculator: clients see a ballpark and leave a request, which lands in your Telegram right away."
+          "title": "VDI vendor",
+          "manager": "An L2–L3 team: structure, competency matrix, capacity planning, KPIs",
+          "engineer": "Jira alerts in Telegram, data collection through the Jira API, services in Podman",
+          "slug": "vdi-vendor-support"
         },
         {
-          "title": "Online schools and clubs",
-          "text": "One client area instead of five group chats: schedule, materials and payments on your server."
+          "title": "Oil sector",
+          "manager": "SLA and procedures for a closed network with two intermediaries",
+          "engineer": "SLA calculated from email threads in Power BI",
+          "slug": "oil-sector-digital-twin"
         },
         {
-          "title": "Craftspeople and independent specialists",
-          "text": "Online booking with reminders that runs without you and won't disappear with the contractor."
-        },
-        {
-          "title": "A business with an orphaned website",
-          "text": "I take the site over from the old contractor, move it to your account, set up backups and document everything."
+          "title": "Interactive TV startup",
+          "manager": "A support department from scratch: hiring, onboarding, success criteria",
+          "engineer": "A knowledge base and scripts that resolve about 80% of requests",
+          "slug": "interactive-tv-support"
         }
       ]
     },
-    "process": {
-      "kicker": "How we work",
-      "title": "From the first message to worry-free support",
+    "rely": {
+      "title": "What you can count on",
       "items": [
         {
-          "title": "Conversation",
-          "text": "We find where leads and time get lost, and talk budget"
+          "title": "A solution for years",
+          "text": "The service can grow with your business: it is documented and hosted in your name."
         },
         {
-          "title": "Demo",
-          "text": "A free draft with your data, reviewed on your phone"
+          "title": "A proven result",
+          "text": "I check every decision myself and answer for the result. You get a working service with documentation."
         },
         {
-          "title": "Contract",
-          "text": "Scope, stages, cost and acceptance criteria"
-        },
-        {
-          "title": "Build",
-          "text": "Every screen checked, deployed to your server"
-        },
-        {
-          "title": "Handover",
-          "text": "Access, documentation and a guide"
-        },
-        {
-          "title": "Support",
-          "text": "Monitoring, backups, improvements and a report"
+          "title": "Clear support",
+          "text": "We choose the response time together and write it into the contract."
         }
       ]
-    },
-    "honest": {
-      "kicker": "To be honest",
-      "title": "What I don't promise",
-      "items": [
-        {
-          "title": "“Cheap and done in one evening”",
-          "text": "Site builders exist for that. I build things that keep working for years and never need rescuing."
-        },
-        {
-          "title": "“Made with AI” as the main selling point",
-          "text": "AI is my production tool. You get a tested, deployed and documented service."
-        },
-        {
-          "title": "24/7 support by default",
-          "text": "Response time depends on the support tier and is fixed in the contract, with no promises that can't be kept."
-        }
-      ]
-    },
-    "more": {
-      "kicker": "Who builds it",
-      "title": "An engineer who ran support as a service",
-      "text": "For years I have built customer support and infrastructure: processes, SLAs, automation, containers. I write about how I work in the blog.",
-      "blog_lead": "Blog: support leadership",
-      "blog_dev": "Blog: engineering notes",
-      "projects": "Projects"
     },
     "contact": {
-      "kicker": "Next step",
-      "title": "I'll show you what yours could look like",
-      "lead": "Message me on Telegram: we'll discuss the job and the budget, and I'll put together a free demo with your data and show it to you right on your phone.",
-      "telegram": "Telegram",
-      "email": "Email",
-      "write": "Message"
-    },
-    "top": "Back to top"
+      "title": "Tell me what you want to improve",
+      "lead": "We'll discuss the task and the budget, and I'll put together a free demo with your data. You can open it right on your phone.",
+      "write": "Message me on Telegram",
+      "blog_lead": "Management blog",
+      "blog_dev": "Engineering blog",
+      "projects": "Projects"
+    }
   }
 }
