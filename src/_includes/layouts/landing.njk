@@ -133,22 +133,30 @@
         <div class="lp-device">
           <div class="lp-device__screen" role="img" aria-label="{{ L.stage.label }}">
             <div class="lp-half lp-half--ui">
-              <div class="lp-half__top"><b>{{ L.stage.ui.name }}</b><span class="lp-field">{{ L.stage.ui.field }}</span></div>
-              <p>{{ L.stage.ui.when }}</p>
-              <div class="lp-options">{% for o in L.stage.ui.options %}<span>{{ o }}</span>{% endfor %}</div>
-              <div class="lp-picture"><svg viewBox="0 0 300 180" preserveAspectRatio="xMinYMid slice"><path d="M28 60h244v106H28z" fill="#fff3e2"/><path d="M40 94h44v72H40z" fill="#4a2a08"/><path d="M98 94h162v46H98z" fill="#f8c98a"/><path d="M76 126v12" stroke="#e8862a" stroke-width="3"/><path d="M108 128l22-22M122 130l14-14" stroke="#fff3e2" stroke-width="3"/><path d="M20 30h26v38a13 13 0 0 1-26 0z" fill="#4a2a08"/><path d="M46 30h26v38a13 13 0 0 1-26 0z" fill="#fff3e2"/><path d="M72 30h26v38a13 13 0 0 1-26 0z" fill="#4a2a08"/><path d="M98 30h26v38a13 13 0 0 1-26 0z" fill="#fff3e2"/><path d="M124 30h26v38a13 13 0 0 1-26 0z" fill="#4a2a08"/><path d="M150 30h26v38a13 13 0 0 1-26 0z" fill="#fff3e2"/><path d="M176 30h26v38a13 13 0 0 1-26 0z" fill="#4a2a08"/><path d="M202 30h26v38a13 13 0 0 1-26 0z" fill="#fff3e2"/><path d="M228 30h26v38a13 13 0 0 1-26 0z" fill="#4a2a08"/><path d="M254 30h26v38a13 13 0 0 1-26 0z" fill="#fff3e2"/><path d="M16 164h268v6H16z" fill="#4a2a08"/></svg></div>
-              <p>{{ L.stage.ui.amount }}</p>
-              <div class="lp-range"><i></i></div>
-              <div class="lp-send">{{ L.stage.ui.send }}</div>
+              <div class="lp-part lp-half__top"><b>{{ L.stage.ui.name }}</b><span class="lp-field">{{ L.stage.ui.field }}</span></div>
+              <div class="lp-part">
+                <p>{{ L.stage.ui.when }}</p>
+                <div class="lp-options">{% for o in L.stage.ui.options %}<span>{{ o }}</span>{% endfor %}</div>
+              </div>
+              <div class="lp-part"><div class="lp-picture"><svg viewBox="0 0 300 180" preserveAspectRatio="xMinYMid slice"><path d="M28 60h244v106H28z" fill="#fff3e2"/><path d="M40 94h44v72H40z" fill="#4a2a08"/><path d="M98 94h162v46H98z" fill="#f8c98a"/><path d="M76 126v12" stroke="#e8862a" stroke-width="3"/><path d="M108 128l22-22M122 130l14-14" stroke="#fff3e2" stroke-width="3"/><path d="M20 30h26v38a13 13 0 0 1-26 0z" fill="#4a2a08"/><path d="M46 30h26v38a13 13 0 0 1-26 0z" fill="#fff3e2"/><path d="M72 30h26v38a13 13 0 0 1-26 0z" fill="#4a2a08"/><path d="M98 30h26v38a13 13 0 0 1-26 0z" fill="#fff3e2"/><path d="M124 30h26v38a13 13 0 0 1-26 0z" fill="#4a2a08"/><path d="M150 30h26v38a13 13 0 0 1-26 0z" fill="#fff3e2"/><path d="M176 30h26v38a13 13 0 0 1-26 0z" fill="#4a2a08"/><path d="M202 30h26v38a13 13 0 0 1-26 0z" fill="#fff3e2"/><path d="M228 30h26v38a13 13 0 0 1-26 0z" fill="#4a2a08"/><path d="M254 30h26v38a13 13 0 0 1-26 0z" fill="#fff3e2"/><path d="M16 164h268v6H16z" fill="#4a2a08"/></svg></div></div>
+              <div class="lp-part">
+                <p>{{ L.stage.ui.amount }}</p>
+                <div class="lp-range"><i></i></div>
+              </div>
+              <div class="lp-part"><div class="lp-send">{{ L.stage.ui.send }}</div></div>
             </div>
             <div class="lp-half lp-half--plan">
-              <div class="lp-half__top"><b dir="ltr">{{ L.stage.plan.domain }}</b><span class="lp-field">{{ L.stage.plan.secure }}</span></div>
-              <p>{{ L.stage.plan.calc }}</p>
-              <div class="lp-options"><span>{{ L.stage.plan.field }}</span><span>{{ L.stage.plan.field }}</span></div>
-              <div class="lp-picture"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0L100 100M0 100L100 0" stroke="#bfd8f5" vector-effect="non-scaling-stroke"/></svg></div>
-              <p>{{ L.stage.plan.check }}</p>
-              <div class="lp-range"></div>
-              <div class="lp-send">{{ L.stage.plan.control }}</div>
+              <div class="lp-part lp-half__top"><b dir="ltr">{{ L.stage.plan.domain }}</b><span class="lp-field">{{ L.stage.plan.secure }}</span></div>
+              <div class="lp-part">
+                <p>{{ L.stage.plan.calc }}</p>
+                <div class="lp-options"><span>{{ L.stage.plan.field }}</span><span>{{ L.stage.plan.field }}</span></div>
+              </div>
+              <div class="lp-part"><div class="lp-picture"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0L100 100M0 100L100 0" stroke="#bfd8f5" vector-effect="non-scaling-stroke"/></svg></div></div>
+              <div class="lp-part">
+                <p>{{ L.stage.plan.check }}</p>
+                <div class="lp-range"></div>
+              </div>
+              <div class="lp-part"><div class="lp-send">{{ L.stage.plan.control }}</div></div>
             </div>
           </div>
           <div class="lp-glass">
