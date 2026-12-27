@@ -853,36 +853,80 @@ summary:focus-visible {
     display: block;
   }
 
+  /* Under the screen the skills stand as two columns, each below its half.
+     Subgrid keeps the rows level when a long name takes two lines. */
   .lp-stage {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 40px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto repeat(6, auto);
+    gap: 0 24px;
+    max-width: 600px;
+    margin-inline: auto;
   }
 
   .lp-device {
     order: -1;
+    grid-column: 1 / -1;
     width: 100%;
-    max-width: 600px;
-    margin: 24px auto;
+    margin: 24px 0 64px;
+  }
+
+  .lp-stage__side {
+    display: grid;
+    grid-row: span 7;
+    grid-template-rows: subgrid;
+  }
+
+  .lp-stage__side h2 {
+    align-self: end;
+    height: auto;
+    padding-bottom: 12px;
+    border-bottom: 2px solid;
+    text-align: start;
+  }
+
+  .lp-callouts {
+    display: grid;
+    grid-row: span 6;
+    grid-template-rows: subgrid;
+    justify-content: stretch;
+  }
+
+  .lp-callouts li {
+    height: auto;
+    min-height: 52px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .lp-callouts li:last-child {
+    border-bottom: 0;
+  }
+
+  .lp-callouts--end li {
+    flex-direction: row;
+  }
+
+  .lp-pill {
+    height: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    line-height: 1.25;
+    white-space: normal;
+  }
+
+  .lp-callouts--start svg {
+    color: var(--amber-text);
+  }
+
+  .lp-callouts--end svg {
+    color: var(--blue-text);
   }
 
   .lp-wire,
   .lp-callouts li::after {
     display: none;
-  }
-
-  .lp-stage__side h2 {
-    align-self: flex-start;
-    height: 44px;
-  }
-
-  .lp-callouts {
-    flex-flow: row wrap;
-    justify-content: flex-start;
-    gap: 10px;
-  }
-
-  .lp-callouts li {
-    height: auto;
   }
 
   .lp-tools {
@@ -1043,6 +1087,15 @@ summary:focus-visible {
 }
 
 @media (max-width: 360px) {
+  .lp-stage {
+    column-gap: 16px;
+  }
+
+  .lp-pill {
+    gap: 8px;
+    font-size: 14px;
+  }
+
   .lp-lang a {
     padding: 0 5px;
   }
