@@ -124,7 +124,14 @@
         <a class="lp-btn" href="{{ tg }}" target="_blank" rel="noopener">{{ L.hero.cta_demo }}</a>
         <a class="lp-btn lp-btn--ghost" href="#tasks">{{ L.hero.cta_tasks }}</a>
       </div>
+    </section>
 
+    <section id="tasks" class="lp-wrap lp-section">
+      <h2>{{ L.tasks.title }}</h2>
+      {{ twoSides(L.tasks.column, L.tasks.items) }}
+    </section>
+
+    <div class="lp-wrap">
       <div class="lp-stage">
         <div class="lp-stage__side">
           <h2 class="lp-manager">{{ L.stage.management }}</h2>
@@ -174,12 +181,7 @@
           {{ callouts(L.stage.engineering_items, ["window", "box", "code", "lock", "copy", "pulse"], "end") }}
         </div>
       </div>
-    </section>
-
-    <section id="tasks" class="lp-wrap lp-section">
-      <h2>{{ L.tasks.title }}</h2>
-      {{ twoSides(L.tasks.column, L.tasks.items) }}
-    </section>
+    </div>
 
     <section id="tools" class="lp-wrap lp-section">
       <h2>{{ L.tools.title }}</h2>
