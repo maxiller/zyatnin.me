@@ -93,8 +93,8 @@ module.exports = () => {
   };
 
   for (const lang of LANGS) {
-    // Section indexes of the previous layout.
-    add(`/${lang}/blog/`, sectionUrl("posts", "leader", lang));
+    // Section indexes of the previous layout. /{lang}/blog/ is a page again:
+    // the choice between the two blog branches (FR-143).
     add(`/${lang}/projects/`, sectionUrl("projects", "leader", lang));
     add(`/${lang}/dev/`, sectionUrl("posts", "dev", lang));
     add(`/${lang}/dev/blog/`, sectionUrl("posts", "dev", lang));

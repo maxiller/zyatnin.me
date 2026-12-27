@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+{#- Frame shared by the landing page (FR-140) and the blog choice page (FR-143):
+    head, header, footer. It is a frame of its own, next to the two view frames:
+    the palette follows the browser. A page sets `pageTitle`, `pageDescription`
+    and `anchors` (address of the landing page for section links, empty on the
+    landing page itself) and fills the `main` block. -#}
+{%- set L = i18n.landing -%}
+{%- set tg = "https://t.me/" + site.telegram -%}
+{%- set altRu = collections.all | altUrl(page.url, 'ru') -%}
+{%- set altEn = collections.all | altUrl(page.url, 'en') -%}
+{%- set altHe = collections.all | altUrl(page.url, 'he') -%}
+{%- set localeNames = { ru: "ru_RU", en: "en_US", he: "he_IL" } -%}
+<html lang="{{ i18n.lang }}" dir="{{ i18n.dir }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ pageDescription }}">
+  <meta property="og:title" content="{{ pageTitle }}">
+  <meta property="og:description" content="{{ pageDescription }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://{{ site.domain }}{{ page.url }}">
+  <meta property="og:locale" content="{{ localeNames[i18n.lang] }}">
+  {%- for lang, u in { ru: altRu, en: altEn, he: altHe } %}{% if u and lang != i18n.lang %}
+  <meta property="og:locale:alternate" content="{{ localeNames[lang] }}">{% endif %}{% endfor %}
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#e4e5e7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17191c" media="(prefers-color-scheme: dark)">
+  <meta property="og:image" content="https://{{ site.domain }}/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ pageTitle }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://{{ site.domain }}{{ page.url }}">
+  {% if altRu %}<link rel="alternate" hreflang="ru" href="https://{{ site.domain }}{{ altRu }}">{% endif %}
+  {% if altEn %}<link rel="alternate" hreflang="en" href="https://{{ site.domain }}{{ altEn }}">{% endif %}
+  {% if altHe %}<link rel="alternate" hreflang="he" href="https://{{ site.domain }}{{ altHe }}">{% endif %}
+  <link rel="alternate" hreflang="x-default" href="https://{{ site.domain }}{{ altEn or page.url }}">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231a1b2e'/><text x='4' y='23' font-family='monospace' font-size='18' font-weight='bold' fill='%230ea5e9'>MZ</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/landing.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a href="#main" class="skip-link">{{ i18n.skip_link }}</a>
+
+  <header class="lp-header">
+    <div class="lp-wrap lp-header__inner">
+      <a href="/{{ i18n.lang }}/" class="lp-brand" dir="ltr">{{ site.domain }}</a>
+      <nav class="lp-nav" id="lp-nav" aria-label="{{ i18n.a11y.navigation }}">
+        {% for id in ["tasks", "tools", "experience"] %}
+        <a href="{{ anchors }}#{{ id }}">{{ L.nav[id] }}</a>
+        {% endfor %}
+        <a href="/{{ i18n.lang }}/blog/"{% if onBlog %} class="on" aria-current="page"{% endif %}>{{ i18n.nav.blog }}</a>
+        <a href="/{{ i18n.lang }}/projects/lead/">{{ i18n.nav.projects }}</a>
+      </nav>
+      <div class="lp-lang" dir="ltr">
+        {% for code in ["ru", "en", "he"] %}
+        <a href="{{ collections.all | switchLangUrl(page.url, code) }}" hreflang="{{ code }}"{% if i18n.lang == code %} class="active" aria-current="true"{% endif %}>{{ code | upper }}</a>
+        {% endfor %}
+      </div>
+      <a class="lp-btn lp-btn--sm lp-header__cta" href="{{ tg }}" target="_blank" rel="noopener">{{ L.cta }}</a>
+      <details class="lp-menu" id="lp-menu">
+        <summary>{{ L.nav.menu }}</summary>
+        <nav aria-label="{{ i18n.a11y.navigation }}">
+        {% for id in ["tasks", "tools", "experience"] %}
+        <a href="{{ anchors }}#{{ id }}">{{ L.nav[id] }}</a>
+        {% endfor %}
+        <a href="/{{ i18n.lang }}/blog/"{% if onBlog %} class="on" aria-current="page"{% endif %}>{{ i18n.nav.blog }}</a>
+        <a href="/{{ i18n.lang }}/projects/lead/">{{ i18n.nav.projects }}</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+{% block main %}{% endblock %}
+  </main>
+
+  <footer class="lp-footer">
+    <div class="lp-wrap">
+      <div class="lp-footer__inner">
+        <span>© {{ site.year }} {{ i18n.name }}</span>
+        <a href="/{{ i18n.lang }}/blog/lead/">{{ L.contact.blog_lead }}</a>
+        <a href="/{{ i18n.lang }}/blog/dev/">{{ L.contact.blog_dev }}</a>
+        <a href="/{{ i18n.lang }}/projects/lead/">{{ L.contact.projects }}</a>
+        <a href="mailto:{{ site.email }}" dir="ltr">{{ site.email }}</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/landing.js" defer></script>
+</body>
+</html>
