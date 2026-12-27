@@ -177,6 +177,16 @@
       "linux-desktop": "Linux on the desktop"
     }
   },
+  "blog_choice": {
+    "title": "Blog on support management and engineering",
+    "description": "Two branches of one blog: the support leader writes about teams, response times and knowledge, the engineer about containers, Linux and automation.",
+    "heading": "A blog with two sides",
+    "lead": "On managing support and on engineering work. Choose the side to start with.",
+    "lead_text": "Teams, hiring, response times, knowledge base",
+    "lead_cta": "Read articles",
+    "dev_text": "Containers, Linux, automation, how this site is built",
+    "dev_cta": "Read notes"
+  },
   "landing": {
     "title": "I get what your business needs. I build the tool for it",
     "description": "Turnkey websites and web services for small businesses: working out the task, a site in your name, backups, round-the-clock checks and support.",

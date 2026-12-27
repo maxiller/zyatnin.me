@@ -1,4 +1,4 @@
-/* Landing page behaviour (FR-140): the split screen that assembles while the
+/* Landing (FR-140) and blog choice (FR-143) behaviour: the split screen that assembles while the
    page scrolls, reveal on scroll, the active section in the
    header and closing the phone menu. Without JS the page is complete: the .js
    class that hides content for the reveal is only set by the inline script in
@@ -20,31 +20,7 @@
   // Each row of the split screen docks as it rises from the bottom edge of the
   // window to about two thirds of its height, and leaves again on the way back.
   var device = document.querySelector('.lp-device');
-  var glass = device.querySelector('.lp-glass');
-  var parts = Array.prototype.slice.call(device.querySelectorAll('.lp-part, .lp-glass li'));
-  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var queued = false;
-  function assemble() {
-    queued = false;
-    var h = window.innerHeight;
-    var top = device.getBoundingClientRect().top;
-    var state = parts.map(function (el) {
-      if (calm.matches) return 1;
-      // offsetTop ignores transforms, so a moving part does not chase itself
-      var y = top + el.offsetTop + el.offsetHeight / 2 + (glass.contains(el) ? glass.offsetTop : 0);
-      var p = Math.min(1, Math.max(0, (h * 0.98 - y) / (h * 0.34)));
-      return 1 - Math.pow(1 - p, 2);
-    });
-    parts.forEach(function (el, i) { el.style.setProperty('--p', state[i].toFixed(3)); });
-    device.style.setProperty('--built', Math.min.apply(null, state).toFixed(3));
-  }
-  function queue() {
-    if (!queued) { queued = true; requestAnimationFrame(assemble); }
-  }
-  window.addEventListener('scroll', queue, { passive: true });
-  window.addEventListener('resize', queue);
-  calm.addEventListener('change', queue);
-  assemble();
+  if (device) assembleOnScroll(device);
 
   var targets = document.querySelectorAll('[data-rv]');
   targets.forEach(function (el) {
@@ -69,4 +45,32 @@
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
   document.querySelectorAll('main section[id]').forEach(function (s) { spy.observe(s); });
+
+  function assembleOnScroll(device) {
+    var glass = device.querySelector('.lp-glass');
+    var parts = Array.prototype.slice.call(device.querySelectorAll('.lp-part, .lp-glass li'));
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var queued = false;
+    function assemble() {
+      queued = false;
+      var h = window.innerHeight;
+      var top = device.getBoundingClientRect().top;
+      var state = parts.map(function (el) {
+        if (calm.matches) return 1;
+        // offsetTop ignores transforms, so a moving part does not chase itself
+        var y = top + el.offsetTop + el.offsetHeight / 2 + (glass.contains(el) ? glass.offsetTop : 0);
+        var p = Math.min(1, Math.max(0, (h * 0.98 - y) / (h * 0.34)));
+        return 1 - Math.pow(1 - p, 2);
+      });
+      parts.forEach(function (el, i) { el.style.setProperty('--p', state[i].toFixed(3)); });
+      device.style.setProperty('--built', Math.min.apply(null, state).toFixed(3));
+    }
+    function queue() {
+      if (!queued) { queued = true; requestAnimationFrame(assemble); }
+    }
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    calm.addEventListener('change', queue);
+    assemble();
+  }
 })();
