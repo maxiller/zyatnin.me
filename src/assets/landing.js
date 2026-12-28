@@ -98,6 +98,8 @@
       steps.forEach(function (step) {
         if (stepRow(step) !== row) return;
         together(step);
+        // The piece of glass shows the same place of the backdrop as the column
+        step.style.setProperty('--y', step.offsetTop - 12);
         step.classList.add('alone');
       });
       setTimeout(function () { grow(row); }, DRAW);
