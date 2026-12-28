@@ -374,6 +374,15 @@ summary:focus-visible {
   stroke: var(--wire);
 }
 
+/* The skill, its line and the dot wait until their row has docked */
+.lp-callouts li {
+  transition: opacity 0.4s ease;
+}
+
+.lp-callouts li.apart {
+  opacity: 0;
+}
+
 .lp-callouts li::after {
   content: "";
   position: absolute;
@@ -417,14 +426,18 @@ summary:focus-visible {
   grid-template-columns: 1fr 1fr;
 }
 
-/* The shadow belongs to the finished screen and grows as the parts arrive */
+/* The shadow belongs to the finished screen and appears once the parts have arrived */
 .lp-device::before {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: 36px;
   box-shadow: 0 30px 60px var(--shadow);
-  opacity: var(--built, 1);
+  transition: opacity 0.5s ease;
+}
+
+.lp-device.apart::before {
+  opacity: 0;
 }
 
 .lp-half {
@@ -437,13 +450,16 @@ summary:focus-visible {
   grid-template-rows: 144px 112px var(--picture-row) 96px 112px;
 }
 
-/* A part of the screen. landing.js moves --p from 0 (apart) to 1 (in place)
-   while the page scrolls; without it the screen is assembled. */
+/* A part of the screen. landing.js marks the parts .apart and takes the mark
+   off when a row should dock; without it the screen is assembled. */
 .lp-part {
-  --away: calc(1 - var(--p, 1));
   min-width: 0;
-  opacity: calc(var(--p, 1) * 2.5);
-  transform: translate(calc(var(--away) * var(--from) * var(--far, 72px)), calc(var(--away) * 36px)) rotate(calc(var(--away) * var(--from) * var(--tilt, 5deg)));
+  transition: transform var(--dock, 0.8s) cubic-bezier(0.2, 0.75, 0.25, 1), opacity 0.4s ease;
+}
+
+.lp-part.apart {
+  opacity: 0;
+  transform: translate(calc(var(--from) * var(--far, 72px)), 36px) rotate(calc(var(--from) * var(--tilt, 5deg)));
 }
 
 .lp-part:nth-child(even) {
@@ -697,7 +713,11 @@ summary:focus-visible {
   gap: 6px;
   font-size: 17px;
   font-weight: 500;
-  opacity: calc(0.3 + 0.7 * var(--p, 1));
+  transition: opacity var(--dock, 0.8s) ease;
+}
+
+.lp-glass li.apart {
+  opacity: 0.3;
 }
 
 /* Blog choice: an open book, its fold is the seam between the two branches */
