@@ -48,18 +48,23 @@
 
   function assembleOnScroll(device) {
     var DOCK = 800; // how long a row travels, ms
+    var DRAW = 300; // how long a step appears on its own glass, ms
+    var GROW = 350; // how long the glass column stretches to the next step, ms
     var STEP = 140; // the least time between the starts of two rows, ms
     var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (calm.matches) return;
     var stage = device.closest('.lp-stage');
     var glass = device.querySelector('.lp-glass');
     var list = function (root, selector) { return Array.prototype.slice.call(root.querySelectorAll(selector)); };
+    var pane = glass.querySelector('.lp-glass__pane');
+    var title = glass.querySelector('strong');
     var steps = list(device, '.lp-glass li');
     var notes = list(stage, '.lp-callouts li');
     var ui = list(device, '.lp-half--ui .lp-part');
     var plan = list(device, '.lp-half--plan .lp-part');
-    var moving = ui.concat(plan, steps, notes, device);
+    var moving = ui.concat(plan, steps, notes, pane, title, device);
     var started = 0;
+    var taken = -1; // the last row whose steps the column has taken in
     var last = 0;
     var queued = false;
 
@@ -71,20 +76,46 @@
       ui.forEach(function (part, i) { if (part.offsetTop <= y) row = i; });
       return row;
     }
+    function stepRow(step) {
+      return rowAt(glass.offsetTop + step.offsetTop + step.offsetHeight / 2);
+    }
+    // The column takes in the steps that have come with the rows up to this one
+    function grow(row) {
+      taken = row;
+      var end = title;
+      steps.forEach(function (step) {
+        if (stepRow(step) > row) return;
+        step.classList.remove('alone');
+        end = step;
+      });
+      pane.style.height = row === ui.length - 1 ? '' : end.offsetTop + end.offsetHeight + 14 + 'px';
+    }
+    // One after another without pauses: the row stands, its steps are drawn, the
+    // column takes them in, the skills beside the row appear
     function arrived(row) {
+      together(pane);
+      together(title);
+      steps.forEach(function (step) {
+        if (stepRow(step) !== row) return;
+        together(step);
+        step.classList.add('alone');
+      });
+      setTimeout(function () { grow(row); }, DRAW);
+      setTimeout(function () { showNotes(row); }, DRAW + GROW);
+    }
+    function showNotes(row) {
       var top = device.getBoundingClientRect().top;
       notes.forEach(function (note) {
         // 34px down is the dot at the end of the line
         if (rowAt(note.getBoundingClientRect().top - top + 34) <= row) together(note);
       });
-      if (row === ui.length - 1) together(device);
+      if (row < ui.length - 1) return;
+      together(device);
+      glass.classList.remove('building');
     }
     function start(row) {
       together(ui[row]);
       together(plan[row]);
-      steps.forEach(function (step) {
-        if (rowAt(glass.offsetTop + step.offsetTop + step.offsetHeight / 2) <= row) together(step);
-      });
       setTimeout(function () { arrived(row); }, DOCK);
     }
     function check() {
@@ -105,10 +136,20 @@
     }
 
     stage.style.setProperty('--dock', DOCK + 'ms');
+    stage.style.setProperty('--draw', DRAW + 'ms');
+    stage.style.setProperty('--grow', GROW + 'ms');
+    glass.classList.add('building');
+    grow(-1);
     moving.forEach(function (el) { el.classList.add('apart'); });
-    calm.addEventListener('change', function () { if (calm.matches) moving.forEach(together); });
+    calm.addEventListener('change', function () {
+      if (!calm.matches) return;
+      moving.forEach(together);
+      grow(ui.length - 1);
+      glass.classList.remove('building');
+    });
     window.addEventListener('scroll', queue, { passive: true });
     window.addEventListener('resize', queue);
+    window.addEventListener('resize', function () { grow(taken); });
     // Two frames, so that the first rows are painted apart before they move
     requestAnimationFrame(queue);
   }

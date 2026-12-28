@@ -681,14 +681,58 @@ summary:focus-visible {
   flex-direction: column;
   align-items: center;
   gap: 16px;
-  padding: 40px 8px 32px;
+  padding: 41px 0 33px;
+  color: #ffffff;
+  text-align: center;
+}
+
+/* The glass itself. While the screen is being assembled every step comes on a
+   piece of glass of its own, and the pane then grows down to take it in. */
+.lp-glass__pane,
+.lp-glass.building li::before {
+  position: absolute;
+  inset-inline: 0;
   border: 1px solid rgba(255, 255, 255, 0.55);
   border-radius: 24px;
   background: var(--glass);
   -webkit-backdrop-filter: blur(10px) brightness(0.62);
   backdrop-filter: blur(10px) brightness(0.62);
-  color: #ffffff;
-  text-align: center;
+}
+
+.lp-glass__pane {
+  top: 0;
+  height: 100%;
+  transition: height var(--grow, 0.35s) ease-out, opacity var(--draw, 0.3s) ease;
+}
+
+.lp-glass.building li::before {
+  content: "";
+  z-index: -1;
+  inset-block: -12px;
+  border-radius: 18px;
+  opacity: 0;
+  transition: opacity var(--draw, 0.3s) ease;
+}
+
+.lp-glass.building li.alone::before {
+  opacity: 1;
+}
+
+.lp-glass strong,
+.lp-glass li {
+  position: relative;
+  transition: color var(--draw, 0.3s) ease, transform var(--draw, 0.3s) ease-out;
+}
+
+/* Colour and not opacity: glass inside a see-through box has nothing to blur */
+.lp-glass strong.apart,
+.lp-glass li.apart {
+  color: transparent;
+  transform: scale(0.8);
+}
+
+.lp-glass__pane.apart {
+  opacity: 0;
 }
 
 .lp-glass strong {
@@ -700,6 +744,7 @@ summary:focus-visible {
 }
 
 .lp-glass ol {
+  align-self: stretch;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -713,11 +758,6 @@ summary:focus-visible {
   gap: 6px;
   font-size: 17px;
   font-weight: 500;
-  transition: opacity var(--dock, 0.8s) ease;
-}
-
-.lp-glass li.apart {
-  opacity: 0.3;
 }
 
 /* Blog choice: an open book, its fold is the seam between the two branches */
@@ -1338,7 +1378,7 @@ body:has(.lp-book) .lp-footer__inner {
 
   .lp-glass {
     width: 92px;
-    padding: 28px 2px 20px;
+    padding: 29px 0 21px;
   }
 
   .lp-glass strong {
