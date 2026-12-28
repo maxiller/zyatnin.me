@@ -450,10 +450,10 @@ summary:focus-visible {
 }
 
 /* A part of the screen. landing.js marks the parts .apart and takes the mark
-   off when a row should dock; without it the screen is assembled. */
+   off when a row has docked; without it the screen is assembled. On the way
+   --away goes from 1 to 0 and --seen from 0 to 1, both set frame by frame. */
 .lp-part {
   min-width: 0;
-  transition: transform var(--dock, 0.8s) cubic-bezier(0.2, 0.75, 0.25, 1), opacity 0.4s ease;
 }
 
 /* Drawn in advance, so that a row starts without a hitch */
@@ -462,8 +462,8 @@ summary:focus-visible {
 }
 
 .lp-part.apart {
-  opacity: 0;
-  transform: translate(calc(var(--from) * var(--far, 72px)), 36px) rotate(calc(var(--from) * var(--tilt, 5deg)));
+  opacity: var(--seen, 0);
+  transform: translate(calc(var(--away, 1) * var(--from) * var(--far, 72px)), calc(var(--away, 1) * 36px)) rotate(calc(var(--away, 1) * var(--from) * var(--tilt, 5deg)));
 }
 
 .lp-part:nth-child(even) {

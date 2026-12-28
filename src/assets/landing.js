@@ -115,10 +115,23 @@
       together(device);
       glass.classList.remove('building');
     }
+    // The row is moved by script and not by a CSS transition: Safari on the Mac
+    // kept such a transition at its first frame and jumped to the end
     function start(row) {
-      together(ui[row]);
-      together(plan[row]);
-      setTimeout(function () { arrived(row); }, DOCK);
+      var pair = [ui[row], plan[row]];
+      var from = null;
+      requestAnimationFrame(function move(now) {
+        if (from === null) from = now;
+        var t = Math.min(1, (now - from) / DOCK);
+        if (calm.matches) t = 1;
+        pair.forEach(function (part) {
+          part.style.setProperty('--away', Math.pow(1 - t, 3).toFixed(4));
+          part.style.setProperty('--seen', Math.min(1, t * 2).toFixed(3));
+        });
+        if (t < 1) { requestAnimationFrame(move); return; }
+        pair.forEach(together);
+        arrived(row);
+      });
     }
     function check() {
       queued = false;
@@ -137,7 +150,6 @@
       if (!queued) { queued = true; requestAnimationFrame(check); }
     }
 
-    stage.style.setProperty('--dock', DOCK + 'ms');
     stage.style.setProperty('--draw', DRAW + 'ms');
     stage.style.setProperty('--grow', GROW + 'ms');
     glass.classList.add('building');
