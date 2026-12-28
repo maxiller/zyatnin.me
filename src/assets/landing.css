@@ -702,7 +702,7 @@ summary:focus-visible {
 .lp-glass__pane {
   top: 0;
   height: 100%;
-  transition: height var(--grow, 0.45s) cubic-bezier(0.3, 0.7, 0.2, 1), opacity 0.4s ease;
+  transition: height var(--grow, 0.35s) ease-out, opacity var(--draw, 0.3s) ease;
 }
 
 .lp-glass.building li::before {
@@ -711,7 +711,7 @@ summary:focus-visible {
   inset-block: -12px;
   border-radius: 18px;
   opacity: 0;
-  transition: opacity 0.4s ease;
+  transition: opacity var(--draw, 0.3s) ease;
 }
 
 .lp-glass.building li.alone::before {
@@ -721,7 +721,7 @@ summary:focus-visible {
 .lp-glass strong,
 .lp-glass li {
   position: relative;
-  transition: color 0.4s ease, transform var(--dock, 0.8s) cubic-bezier(0.2, 0.75, 0.25, 1);
+  transition: color var(--draw, 0.3s) ease, transform var(--draw, 0.3s) ease-out;
 }
 
 /* Colour and not opacity: glass inside a see-through box has nothing to blur */

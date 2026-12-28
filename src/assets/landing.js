@@ -48,7 +48,8 @@
 
   function assembleOnScroll(device) {
     var DOCK = 800; // how long a row travels, ms
-    var GROW = 450; // how long the glass column stretches to the next step, ms
+    var DRAW = 300; // how long a step appears on its own glass, ms
+    var GROW = 350; // how long the glass column stretches to the next step, ms
     var STEP = 140; // the least time between the starts of two rows, ms
     var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (calm.matches) return;
@@ -89,9 +90,18 @@
       });
       pane.style.height = row === ui.length - 1 ? '' : end.offsetTop + end.offsetHeight + 14 + 'px';
     }
+    // One after another without pauses: the row stands, its steps are drawn, the
+    // column takes them in, the skills beside the row appear
     function arrived(row) {
-      grow(row);
-      setTimeout(function () { showNotes(row); }, GROW);
+      together(pane);
+      together(title);
+      steps.forEach(function (step) {
+        if (stepRow(step) !== row) return;
+        together(step);
+        step.classList.add('alone');
+      });
+      setTimeout(function () { grow(row); }, DRAW);
+      setTimeout(function () { showNotes(row); }, DRAW + GROW);
     }
     function showNotes(row) {
       var top = device.getBoundingClientRect().top;
@@ -106,13 +116,6 @@
     function start(row) {
       together(ui[row]);
       together(plan[row]);
-      together(pane);
-      together(title);
-      steps.forEach(function (step) {
-        if (stepRow(step) !== row) return;
-        together(step);
-        step.classList.add('alone');
-      });
       setTimeout(function () { arrived(row); }, DOCK);
     }
     function check() {
@@ -133,6 +136,7 @@
     }
 
     stage.style.setProperty('--dock', DOCK + 'ms');
+    stage.style.setProperty('--draw', DRAW + 'ms');
     stage.style.setProperty('--grow', GROW + 'ms');
     glass.classList.add('building');
     grow(-1);
