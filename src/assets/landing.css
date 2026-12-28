@@ -21,7 +21,7 @@
   --on-btn: #ffffff;
   --shadow: rgba(30, 35, 45, 0.16);
   --glass: rgba(120, 130, 145, 0.42);
-  --header-bg: rgba(228, 229, 231, 0.92);
+  --header-bg: rgba(228, 229, 231, 0.97);
   /* Lines of the blueprint, on blue in both palettes */
   --plan-line: #bfd8f5;
   --plan-grid:
@@ -48,7 +48,7 @@
     --on-btn: #17191c;
     --shadow: rgba(0, 0, 0, 0.45);
     --glass: rgba(60, 68, 80, 0.5);
-    --header-bg: rgba(23, 25, 28, 0.92);
+    --header-bg: rgba(23, 25, 28, 0.97);
   }
 }
 
@@ -198,7 +198,6 @@ summary:focus-visible {
   top: 0;
   z-index: 20;
   background: var(--header-bg);
-  backdrop-filter: blur(8px);
   font-size: 16px;
 }
 
@@ -416,6 +415,8 @@ summary:focus-visible {
 }
 
 .lp-device {
+  /* Every row is a multiple of the 16px grid, so the blueprint lines meet */
+  --picture-row: 256px;
   position: relative;
   margin-top: 24px;
   font-size: 16px;
@@ -443,8 +444,6 @@ summary:focus-visible {
 .lp-half {
   /* --edge is the outer padding; blocks run up to the seam under the glass */
   --edge: 24px;
-  /* Every row is a multiple of the 16px grid, so the blueprint lines meet */
-  --picture-row: 256px;
   min-width: 0;
   display: grid;
   grid-template-rows: 144px 112px var(--picture-row) 96px 112px;
@@ -455,6 +454,11 @@ summary:focus-visible {
 .lp-part {
   min-width: 0;
   transition: transform var(--dock, 0.8s) cubic-bezier(0.2, 0.75, 0.25, 1), opacity 0.4s ease;
+}
+
+/* Drawn in advance, so that a row starts without a hitch */
+.lp-device.apart .lp-part {
+  will-change: transform, opacity;
 }
 
 .lp-part.apart {
@@ -681,22 +685,51 @@ summary:focus-visible {
   flex-direction: column;
   align-items: center;
   gap: 16px;
+  /* The rows of the screen and 24px above and below them */
+  --glass-height: calc(512px + var(--picture-row));
+  --to-plan: 90deg;
   padding: 41px 0 33px;
   color: #ffffff;
   text-align: center;
 }
 
-/* The glass itself. While the screen is being assembled every step comes on a
+/* The glass itself. The blur behind it is painted with gradients that repeat the
+   rows of the screen: a real backdrop-filter is computed anew for every frame
+   of the assembly and stutters on large screens. While the screen is being assembled every step comes on a
    piece of glass of its own, and the pane then grows down to take it in. */
+[dir="rtl"] .lp-glass {
+  --to-plan: 270deg;
+}
+
 .lp-glass__pane,
 .lp-glass.building li::before {
   position: absolute;
   inset-inline: 0;
   border: 1px solid rgba(255, 255, 255, 0.55);
   border-radius: 24px;
-  background: var(--glass);
-  -webkit-backdrop-filter: blur(10px) brightness(0.62);
-  backdrop-filter: blur(10px) brightness(0.62);
+  background-image:
+    linear-gradient(var(--glass) 0 0),
+    linear-gradient(rgba(0, 0, 0, 0.38) 0 0),
+    linear-gradient(var(--bg) 10px, transparent 38px calc(100% - 38px), var(--bg) calc(100% - 10px)),
+    linear-gradient(var(--to-plan), transparent calc(50% - 16px), var(--blue) calc(50% + 16px)),
+    linear-gradient(
+      var(--screen-head) 82px,
+      #ffffff 108px 128px,
+      var(--screen-head) 152px,
+      var(--screen) 180px 280px,
+      #f2a33c 304px 322px,
+      #a58a6c 346px 372px,
+      #f6dcb4 398px,
+      #f8c98a 424px 474px,
+      #f2dcbb calc(var(--picture-row) + 246px),
+      #c08038 calc(var(--picture-row) + 268px),
+      var(--screen) calc(var(--picture-row) + 294px) calc(var(--picture-row) + 392px),
+      var(--btn) calc(var(--picture-row) + 420px) calc(var(--picture-row) + 452px),
+      var(--screen) calc(var(--picture-row) + 478px)
+    );
+  background-origin: border-box;
+  background-position: 0 calc(var(--y, 0) * -1px);
+  background-size: 100% var(--glass-height);
 }
 
 .lp-glass__pane {
@@ -724,7 +757,6 @@ summary:focus-visible {
   transition: color var(--draw, 0.3s) ease, transform var(--draw, 0.3s) ease-out;
 }
 
-/* Colour and not opacity: glass inside a see-through box has nothing to blur */
 .lp-glass strong.apart,
 .lp-glass li.apart {
   color: transparent;
@@ -1333,12 +1365,12 @@ body:has(.lp-book) .lp-footer__inner {
   }
 
   .lp-device {
+    --picture-row: 224px;
     font-size: 15px;
   }
 
   .lp-half {
     --edge: 14px;
-    --picture-row: 224px;
     --far: 120px;
   }
 
