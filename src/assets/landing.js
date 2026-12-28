@@ -17,8 +17,8 @@
     menu.querySelector('summary').focus();
   });
 
-  // Each row of the split screen docks as it rises from the bottom edge of the
-  // window to about two thirds of its height, and leaves again on the way back.
+  // Scrolling only starts a row of the split screen: it then docks at its own
+  // pace and stays. The skills beside a row appear once the row has stopped.
   var device = document.querySelector('.lp-device');
   if (device) assembleOnScroll(device);
 
@@ -47,30 +47,69 @@
   document.querySelectorAll('main section[id]').forEach(function (s) { spy.observe(s); });
 
   function assembleOnScroll(device) {
-    var glass = device.querySelector('.lp-glass');
-    var parts = Array.prototype.slice.call(device.querySelectorAll('.lp-part, .lp-glass li'));
+    var DOCK = 800; // how long a row travels, ms
+    var STEP = 140; // the least time between the starts of two rows, ms
     var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (calm.matches) return;
+    var stage = device.closest('.lp-stage');
+    var glass = device.querySelector('.lp-glass');
+    var list = function (root, selector) { return Array.prototype.slice.call(root.querySelectorAll(selector)); };
+    var steps = list(device, '.lp-glass li');
+    var notes = list(stage, '.lp-callouts li');
+    var ui = list(device, '.lp-half--ui .lp-part');
+    var plan = list(device, '.lp-half--plan .lp-part');
+    var moving = ui.concat(plan, steps, notes, device);
+    var started = 0;
+    var last = 0;
     var queued = false;
-    function assemble() {
-      queued = false;
-      var h = window.innerHeight;
+
+    function together(el) { el.classList.remove('apart'); }
+    // The row that holds a height given from the top of the screen. Whatever
+    // stands below the screen, as the skills on a phone, belongs to the last one.
+    function rowAt(y) {
+      var row = 0;
+      ui.forEach(function (part, i) { if (part.offsetTop <= y) row = i; });
+      return row;
+    }
+    function arrived(row) {
       var top = device.getBoundingClientRect().top;
-      var state = parts.map(function (el) {
-        if (calm.matches) return 1;
-        // offsetTop ignores transforms, so a moving part does not chase itself
-        var y = top + el.offsetTop + el.offsetHeight / 2 + (glass.contains(el) ? glass.offsetTop : 0);
-        var p = Math.min(1, Math.max(0, (h * 0.98 - y) / (h * 0.34)));
-        return 1 - Math.pow(1 - p, 2);
+      notes.forEach(function (note) {
+        // 34px down is the dot at the end of the line
+        if (rowAt(note.getBoundingClientRect().top - top + 34) <= row) together(note);
       });
-      parts.forEach(function (el, i) { el.style.setProperty('--p', state[i].toFixed(3)); });
-      device.style.setProperty('--built', Math.min.apply(null, state).toFixed(3));
+      if (row === ui.length - 1) together(device);
+    }
+    function start(row) {
+      together(ui[row]);
+      together(plan[row]);
+      steps.forEach(function (step) {
+        if (rowAt(glass.offsetTop + step.offsetTop + step.offsetHeight / 2) <= row) together(step);
+      });
+      setTimeout(function () { arrived(row); }, DOCK);
+    }
+    function check() {
+      queued = false;
+      var top = device.getBoundingClientRect().top;
+      // offsetTop ignores transforms, so the place where a row will stand counts
+      while (started < ui.length && top + ui[started].offsetTop + ui[started].offsetHeight / 2 < window.innerHeight * 0.88) {
+        last = Math.max(performance.now(), last + STEP);
+        setTimeout(start, last - performance.now(), started);
+        started += 1;
+      }
+      if (started < ui.length) return;
+      window.removeEventListener('scroll', queue);
+      window.removeEventListener('resize', queue);
     }
     function queue() {
-      if (!queued) { queued = true; requestAnimationFrame(assemble); }
+      if (!queued) { queued = true; requestAnimationFrame(check); }
     }
+
+    stage.style.setProperty('--dock', DOCK + 'ms');
+    moving.forEach(function (el) { el.classList.add('apart'); });
+    calm.addEventListener('change', function () { if (calm.matches) moving.forEach(together); });
     window.addEventListener('scroll', queue, { passive: true });
     window.addEventListener('resize', queue);
-    calm.addEventListener('change', queue);
-    assemble();
+    // Two frames, so that the first rows are painted apart before they move
+    requestAnimationFrame(queue);
   }
 })();
